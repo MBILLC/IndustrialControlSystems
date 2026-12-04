@@ -32,7 +32,7 @@ partial model BaseCounter "Partial interface of a generic counter"
       Placement(transformation(extent={{80,20},{100,40}}), iconTransformation(
           extent={{80,20},{100,40}})));
   Modelica.Blocks.Interfaces.BooleanOutput Q
-    "status of the counter (1: counting, 0: not counting)"
+    "Status of the counter: false after a reset or when CV = 0"
     annotation (Placement(transformation(extent={{80,-40},{100,-20}}),
         iconTransformation(extent={{80,-40},{100,-20}})));
   annotation (Icon(graphics={

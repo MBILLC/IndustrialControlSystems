@@ -1,17 +1,17 @@
 within IndustrialControlSystems.MathOperations.RealType.Signals;
 model SmoothToothSignal "Smooth tooth Set Point generator, driven by signals"
   extends Interfaces.RealNinOperation(final useInputs=true,final nInput = 2, final FixedPoint=false, final Nbit = 1, final scaleFactor = 1, final MAX = 1, final MIN = 0);
-  Modelica.Blocks.Interfaces.BooleanInput ENup annotation (Placement(
+  Modelica.Blocks.Interfaces.BooleanInput ENup "Rising edge starts the rise from u[1] to u[2]" annotation (Placement(
         transformation(extent={{-100,36},{-60,76}}), iconTransformation(extent={{-100,40},
             {-60,80}})));
-  Modelica.Blocks.Interfaces.BooleanInput ENdown annotation (Placement(
+  Modelica.Blocks.Interfaces.BooleanInput ENdown "Rising edge starts the fall back to u[1]" annotation (Placement(
         transformation(extent={{-100,-70},{-60,-30}}),
                                                      iconTransformation(extent={{-100,
             -80},{-60,-40}})));
   Real ts "Rising transition start time";
   Real td "Falling transition start time";
-  Boolean Sali(start=false);
-  Boolean Scendi(start=false);
+  Boolean Sali(start=false) "True after the first rising edge of ENup";
+  Boolean Scendi(start=false) "True after the first rising edge of ENdown";
   parameter Real alfa =  0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
@@ -69,15 +69,16 @@ equation
   <HTML>
   <h4>Description</h4>
   <p>
-  Model of a smooth thooth signal.
+  Model of a smooth tooth signal.
   <br><br>
   <img src=\"modelica://IndustrialControlSystems/Resources/Images/Math/RealType/Signals/SmoothToothSignal.png\">
   <br><br>
-  The output ( <FONT FACE=Courier>y</FONT> ) remains at its initial value <FONT FACE=Courier>yin</FONT> 
-  until the enabling input <FONT FACE=Courier>ENup</FONT> remains <FONT FACE=Courier>false</FONT>.<br>
+  The output ( <FONT FACE=Courier>y</FONT> ) remains at its initial value, given by the input <FONT FACE=Courier>u[1]</FONT>,
+  as long as the enabling input <FONT FACE=Courier>ENup</FONT> has not had a rising edge.<br>
   Then the signal changes smoothly. After the smoth start the signal grows up linearly with a slope <FONT FACE=Courier>m</FONT>.
-  When the output signal is close to the final value <FONT FACE=Courier>yfin</FONT>, it is reached smoothly.<br>
-  The signal returns at its initial value in a specular way, when the input <FONT FACE=Courier>ENup</FONT> becomes <FONT FACE=Courier>true</FONT>.<br>
+  When the output signal is close to the final value, given by the input <FONT FACE=Courier>u[2]</FONT>, it is reached smoothly.<br>
+  The signal returns to its initial value in a specular way after a rising edge of the input <FONT FACE=Courier>ENdown</FONT>
+  (only if <FONT FACE=Courier>ENup</FONT> has already had a rising edge).<br>
   The parameter <FONT FACE=Courier>alfa</FONT> (that has to be coprises between 0 and 1), indicates the portion of the rising 
   time occupied by the smooth junction.<br>
   The rising is delayed by <FONT FACE=Courier>wait_s</FONT> seconds, while the falling is delayed by <FONT FACE=Courier>wait_d</FONT> seconds.<br>

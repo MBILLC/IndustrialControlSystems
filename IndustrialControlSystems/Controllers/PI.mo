@@ -16,14 +16,14 @@ model PI "Proportional + Integral controller"
   Real cs "Pre-biased Control Signal";
   Real satin "input of the saturation block";
   Real FBin "input of the feedback (reset) filter: cs, or in tracking mode the value giving CS = TR on release";
-  Modelica.Blocks.Interfaces.RealInput Kp_GS if useGS annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealInput Kp_GS if useGS "Proportional gain (gain scheduling input)" annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         rotation=90,
         origin={0,-92}), iconTransformation(
         extent={{-20,-20},{20,20}},
         rotation=90,
         origin={-20,-80})));
-  Modelica.Blocks.Interfaces.RealInput Ti_GS if useGS annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealInput Ti_GS if useGS "Integral time (gain scheduling input)" annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         rotation=90,
         origin={0,-92}), iconTransformation(

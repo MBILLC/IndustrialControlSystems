@@ -3,13 +3,13 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
   extends Modelica.Icons.Example;
 
   IndustrialControlSystems.Applications.TransferFunctions.TypicalTF NoControl(delay_FOD=
-       1, delay_iD=1)
+       1, delay_iD=1) "Processes in open loop (response to the set point)"
     annotation (Placement(transformation(extent={{0,132},{40,212}})));
   Modelica.Blocks.Sources.TimeTable
-                               step(table=[0,0; 0,0.6; 400,0.6; 400,1; 600,1])
+                               step(table=[0,0; 0,0.6; 400,0.6; 400,1; 600,1]) "Set point profile (also open-loop input)"
     annotation (Placement(transformation(extent={{-100,190},{-80,210}})));
   IndustrialControlSystems.Applications.TransferFunctions.TypicalTF Controlled(delay_FOD=
-       1, delay_iD=1)
+       1, delay_iD=1) "Processes in closed loop"
     annotation (Placement(transformation(extent={{60,44},{100,124}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_FO(
@@ -19,7 +19,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     permOxPeriodPerc=5,
     pm=65,
     nOxMin=3,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the first order process"
     annotation (Placement(transformation(extent={{-64,104},{-44,124}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_FOD(
@@ -32,7 +32,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     pm=65,
     nOxMin=3,
     slope=0.1,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the first order + delay process"
     annotation (Placement(transformation(extent={{-64,74},{-44,94}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_i(
@@ -42,7 +42,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     nOxMin=3,
     AntiWindup=true,
     CSmin=-5,
-    pm=65)
+    pm=65) "Auto-tuning PI for the integrating process"
     annotation (Placement(transformation(extent={{-64,42},{-44,62}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_iD(
@@ -55,7 +55,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     nOxMin=3,
     permOxPeriodPerc=30,
     pm=70,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the integrator + delay process"
     annotation (Placement(transformation(extent={{-64,10},{-44,30}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_OS(
@@ -65,7 +65,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     permOxPeriodPerc=5,
     pm=65,
     nOxMin=3,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the overshooting process"
     annotation (Placement(transformation(extent={{-64,-22},{-44,-2}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_US(
@@ -78,7 +78,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     Kp=0.1,
     permOxPeriodPerc=5,
     nOxMin=3,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the undershooting process"
     annotation (Placement(transformation(extent={{-64,-52},{-44,-32}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_Osc(
@@ -91,7 +91,7 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     pm=65,
     nOxMin=3,
     slope=0.1,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the process with complex poles"
     annotation (Placement(transformation(extent={{-64,-82},{-44,-62}})));
   Controllers.AutoTuning.ATPIrelayNCmixedMode
                 R_FS(
@@ -101,9 +101,9 @@ model ATProcessControl "PI control of typical processes, with automatic tuning"
     permOxPeriodPerc=5,
     pm=65,
     nOxMin=3,
-    AntiWindup=true)
+    AntiWindup=true) "Auto-tuning PI for the fast-slow process"
     annotation (Placement(transformation(extent={{-64,-118},{-44,-98}})));
-  Modelica.Blocks.Sources.BooleanTable      ATpulse(table={120,120.1})
+  Modelica.Blocks.Sources.BooleanTable      ATpulse(table={120,120.1}) "Auto-tuning request pulse (t = 120 s to 120.1 s)"
                           annotation (Placement(transformation(extent={{-98,140},
             {-80,158}},rotation=0)));
 equation
@@ -295,9 +295,9 @@ equation
   <h4>Description</h4>
   <p>
   In this examples the typical processes (contained in model
-   <a href=\"modelica://IndustrialControlSystems.Applications.TrasferFunctions.TypicalTF\">TypicalTF</a> ) 
+   <a href=\"modelica://IndustrialControlSystems.Applications.TransferFunctions.TypicalTF\">TypicalTF</a> ) 
   are controlled with PI regulators with automatic tuning. The aim of this example is to show how the automatic
-  tuning algorithm works with varius processes. For each trasfer function taken into account have been compared the 
+  tuning algorithm works with varius processes. For each transfer function taken into account have been compared the 
   parameter values before and after the tuning. Also the algorith parameters are listed too. It is possible to see 
   that they have different values, depending on the considered example (e.g. the slope must be adapted in order to 
   avoid big oscillations, the percentual tolerance have to be adapted if the period of the oscillation changes,...).<br>
@@ -314,9 +314,9 @@ equation
   <tr>
   <td colspan =2>
   <pre>
-  Y(s)     1
+  Y(s)    0.1
   ---- = -----
-  U(s)     5s  </pre>
+  U(s)     s  </pre>
   </td>
   </tr>
   </table><br><br>
@@ -342,9 +342,9 @@ equation
   <tr>
   <td colspan =2>
   <pre>
-  Y(s)     1     -1s
+  Y(s)    0.1    -1s
   ---- = ----- e
-  U(s)     5s  </pre>
+  U(s)     s  </pre>
   </td>
   </tr>
   </table><br><br>

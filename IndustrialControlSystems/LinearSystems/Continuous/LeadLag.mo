@@ -7,7 +7,7 @@ model LeadLag "Lead lag process: mu(1+T1*s)/(1+T2*s)"
     annotation(Dialog(group = "Block parameters"));
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real y_start = 0 "output initial value"
+  parameter Real y_start = 0 "Initial value of the lag state dy (y(0) = mu*T1/T2*u(0) + y_start)"
     annotation(Dialog(group = "Initial conditions"));
   Real dy "Lag state variable (pole output)";
 protected
@@ -48,7 +48,20 @@ equation
   <br>
   The time constant <FONT FACE=Courier>T1</FONT> must be different from <FONT FACE=Courier>T2</FONT>.
   </p>
-  </HTML>", revisions="<html>
+    <p>
+  The block is implemented as the sum of a static gain and a first order lag:
+  </p>
+  <pre>
+   y = mu*A*u + dy,   dy + T2*der(dy) = mu*(1 - A)*u,   A = T1/T2
+  </pre>
+  <p>
+  The parameter <FONT FACE=Courier>y_start</FONT> initialises the state <FONT FACE=Courier>dy</FONT> of the lag, not the output: at
+  <FONT FACE=Courier>t = 0</FONT> the output is <FONT FACE=Courier>y = mu*T1/T2*u + y_start</FONT>. To start with the output at a value
+  <FONT FACE=Courier>y0</FONT>, set <FONT FACE=Courier>y_start = y0 - mu*T1/T2*u(0)</FONT> (as done in
+  <a href=\"modelica://IndustrialControlSystems.Applications.ControlStrategies.LeadLagFilter\">LeadLagFilter</a>).
+  <FONT FACE=Courier>T1</FONT> must be different from <FONT FACE=Courier>T2</FONT> (assertion).
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

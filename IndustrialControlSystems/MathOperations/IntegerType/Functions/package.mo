@@ -15,7 +15,7 @@ package Functions "Functions"
         must extend.</li>
   </ul>
   Concrete implementations such as <code>SumSquare</code> reside in the
-  <a href=\"modelica://Tests.MathOperations\">Tests.MathOperations</a> package and extend <code>GeneralFunction</code> to supply
+  Tests.MathOperations package of the separate <b>Tests</b> library and extend <code>GeneralFunction</code> to supply
   specific algorithmic behaviour.
   </p>
   </HTML>", revisions="<html>

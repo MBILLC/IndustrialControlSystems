@@ -59,9 +59,15 @@ equation
    U(s)            s*(1 + s*T3)
   </pre>
   <br>
-  The time constants <FONT FACE=Courier>T1</FONT> and <FONT FACE=Courier>T2</FONT> must be different from <FONT FACE=Courier>T3</FONT>.
+  The time constant <FONT FACE=Courier>T2</FONT> must be different from <FONT FACE=Courier>T3</FONT> (checked by an assertion).
   </p>
-  </HTML>", revisions="<html>
+    <p>
+  Implementation: <FONT FACE=Courier>z = T1*u + h</FONT> with <FONT FACE=Courier>der(h) = u</FONT> gives <FONT FACE=Courier>z = (1 + s*T1)/s*u</FONT>; the lead-lag
+  part <FONT FACE=Courier>mu*(1 + s*T2)/(1 + s*T3)</FONT> is written as <FONT FACE=Courier>y = mu*A*z + dy</FONT>, <FONT FACE=Courier>dy + T3*der(dy) = mu*(1 - A)*z</FONT>,
+  with <FONT FACE=Courier>A = T2/T3</FONT>. Only the output is initialised (<FONT FACE=Courier>y = y_start</FONT>); the split of the initial value
+  between the two states is left to the tool.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

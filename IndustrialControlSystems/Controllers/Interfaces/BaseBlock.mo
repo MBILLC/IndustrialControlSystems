@@ -1,5 +1,5 @@
 within IndustrialControlSystems.Controllers.Interfaces;
-partial model BaseBlock "partial interface for a continuous time control block"
+partial model BaseBlock "Partial interface for a SISO control block with sampling time"
    parameter Real Ts = 0
     "Sampling time (if <= 0 continuous time)"
     annotation(Evaluate = true, Dialog(group = "Discretisation"));
@@ -32,9 +32,10 @@ partial model BaseBlock "partial interface for a continuous time control block"
   </ul>
   The parameter <b>Ts</b> (sampling time) controls the operating mode: when Ts is zero
   the block works in continuous time; when Ts is greater than zero the block is treated
-  as a discrete-time element sampled at period Ts. Concrete control blocks such as P,
-  I, FO and LeadLAG extend this partial model and add the control law, saturation
-  limits and optional tracking logic.
+  as a discrete-time element sampled at period Ts. The relays
+  <a href=\"modelica://IndustrialControlSystems.Controllers.Logic.Relay\">Logic.Relay</a> and
+  <a href=\"modelica://IndustrialControlSystems.Controllers.Logic.RelayHysteresis\">Logic.RelayHysteresis</a>
+  extend this partial model.
   </p>
   </HTML>",
         revisions="<html>

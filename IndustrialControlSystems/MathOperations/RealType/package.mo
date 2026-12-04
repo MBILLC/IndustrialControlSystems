@@ -1,6 +1,6 @@
 within IndustrialControlSystems.MathOperations;
 package RealType "Real mathematical operations"
-  extends Modelica.Icons.TypeReal;
+  extends Modelica.Icons.Package;
 
 
   annotation (Documentation(

@@ -1,5 +1,6 @@
 within IndustrialControlSystems.MathOperations.RealType.Functions;
 partial function GeneralReScalingFunction
+  "Interface of the output re-scaling function of the real Expression block"
   input Real u[:] "input of the function";
   input Real Y "computed output";
   input Real scaleFactor "scale factor";
@@ -25,7 +26,7 @@ partial function GeneralReScalingFunction
     <li><b>y</b> — the rescaled real output value.</li>
   </ul>
   <p>
-  Concrete rescaling functions such as <code>reScale</code> extend this partial function and
+  Concrete rescaling functions such as <code>Tests.MathOperations.reScale</code> (separate Tests library) extend this partial function and
   implement the rescaling algorithm (typically <code>y := Y / scaleFactor</code>).
   </p>
   </HTML>", revisions="<html>

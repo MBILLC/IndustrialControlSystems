@@ -1,8 +1,8 @@
 within IndustrialControlSystems.Logical.LogicalOperations.Functions;
 function And "Function AND"
-  input Boolean u[:];
-  input Integer nInput = 2;
-  output Boolean y;
+  input Boolean u[:] "Boolean input vector (at least 2 elements)";
+  input Integer nInput = 2 "Number of inputs (not used: size(u,1) is used)";
+  output Boolean y "Logical AND of all elements of u";
 algorithm
   y := u[1] and u[2];
 

@@ -1,8 +1,8 @@
 within IndustrialControlSystems.Logical.LogicalOperations.Functions;
 function Or "Function OR"
-  input Boolean u[:];
-  input Integer nInput = 2;
-  output Boolean y;
+  input Boolean u[:] "Boolean input vector (at least 2 elements)";
+  input Integer nInput = 2 "Number of inputs (not used: size(u,1) is used)";
+  output Boolean y "Logical OR of all elements of u";
 algorithm
   y := u[1] or u[2];
 

@@ -1,5 +1,5 @@
 within IndustrialControlSystems.Controllers.Blocks;
-model P "Integrator with tracking mode (and limiter)"
+model P "Proportional block with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
   parameter Real Kp = 5 "Proportional gain" annotation(Evaluate = true);
 equation
@@ -23,12 +23,12 @@ equation
   </pre>
   
   <h4>AntiWindUp mode</h4>
-  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is tue the output of the block ( <FONT FACE=Courier>y</FONT> ) saturates
+  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>y</FONT> ) saturates
   at the levels specified by <FONT FACE=Courier>Ymin</FONT> and <FONT FACE=Courier>Ymax</FONT>.
   
   <h4>Tracking mode</h4>
   If the boolean flag <FONT FACE=Courier>useTS</FONT>, the inputs <FONT FACE=Courier>TS</FONT> and <FONT FACE=Courier>TR</FONT> are enabled.<br>
-  When enabled, is the <FONT FACE=Courier>TS</FONT> signal is true the output <FONT FACE=Courier>y</FONT> is forced to follow the track reference signal <FONT FACE=Courier>TR</FONT>.
+  When enabled, if the <FONT FACE=Courier>TS</FONT> signal is true the output <FONT FACE=Courier>y</FONT> is forced to follow the track reference signal <FONT FACE=Courier>TR</FONT>.
   </p>
   </HTML>",
         revisions="<html>

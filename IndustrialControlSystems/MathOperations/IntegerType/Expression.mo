@@ -4,7 +4,10 @@ model Expression "User defined function integer function"
     IndustrialControlSystems.MathOperations.IntegerType.Interfaces.IntNinOperation;
   replaceable function f =
       IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction
-    "generic integer function" annotation (Documentation(revisions="<html>
+    "generic integer function" annotation (Documentation(info="<html>
+<p>Replaceable integer function <code>y = f(u)</code> evaluated by the block on the input vector. Redeclare it with a function that extends
+<a href=\"modelica://IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction\">GeneralFunction</a>.</p>
+</html>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

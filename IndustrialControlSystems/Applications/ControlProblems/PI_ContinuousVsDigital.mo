@@ -3,7 +3,7 @@ model PI_ContinuousVsDigital
   "Comparison between continuous time PID and its discrete time implementations"
   extends Modelica.Icons.Example;
 
-  LinearSystems.Continuous.TransferFunction      P_disc(num={12,1}, den={20,12,1})
+  LinearSystems.Continuous.TransferFunction      P_disc(num={12,1}, den={20,12,1}) "Process controlled by the sampled PID"
     annotation (Placement(transformation(extent={{54,60},{80,80}})));
   Controllers.PID               R_disc(
     Ti=5,
@@ -16,9 +16,9 @@ model PI_ContinuousVsDigital
     Ts=0.01,
     Kp=10,
     N=8,
-    AntiWindup=true)
+    AntiWindup=true) "Sampled (discretised) PID, Ts = 0.01 s"
     annotation (Placement(transformation(extent={{-10,60},{10,80}})));
-  Modelica.Blocks.Sources.Step SetPointSTEP(height=0.5, startTime=5)
+  Modelica.Blocks.Sources.Step SetPointSTEP(height=0.5, startTime=5) "Step set point"
                                     annotation (
       Placement(transformation(extent={{-100,70},{-80,90}},rotation=0)));
   Controllers.PID               R_cont(
@@ -32,18 +32,18 @@ model PI_ContinuousVsDigital
     Kp=10,
     Ts=0,
     N=8,
-    AntiWindup=true)
+    AntiWindup=true) "Continuous-time PID"
     annotation (Placement(transformation(extent={{-10,0},{10,20}})));
-  Modelica.Blocks.Math.Feedback sum1
+  Modelica.Blocks.Math.Feedback sum1 "Control signal minus disturbance (sampled PID)"
     annotation (Placement(transformation(extent={{20,60},{40,80}})));
-  Modelica.Blocks.Math.Feedback sum2
+  Modelica.Blocks.Math.Feedback sum2 "Control signal minus disturbance (continuous PID)"
     annotation (Placement(transformation(extent={{20,0},{40,20}})));
   Modelica.Blocks.Sources.Step Disturb(
     offset=0,
     height=-0.2,
-    startTime=30)
+    startTime=30) "Load disturbance at the process input"
     annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
-  Modelica.Blocks.Math.Feedback sum3
+  Modelica.Blocks.Math.Feedback sum3 "Control signal minus disturbance (digital PID)"
     annotation (Placement(transformation(extent={{22,-60},{42,-40}})));
   Controllers.Digital.PID_2dof R_dig(
     Ti=5,
@@ -56,19 +56,19 @@ model PI_ContinuousVsDigital
     Ts=0.01,
     Kp=10,
     N=8,
-    AntiWindup=true)
+    AntiWindup=true) "Digital incremental PID, Ts = 0.01 s"
     annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
-  LinearSystems.Continuous.TransferFunction P_cont(num={12,1}, den={20,12,1})
+  LinearSystems.Continuous.TransferFunction P_cont(num={12,1}, den={20,12,1}) "Process controlled by the continuous PID"
     annotation (Placement(transformation(extent={{54,0},{80,20}})));
-  LinearSystems.Continuous.TransferFunction P_dig(num={12,1}, den={20,12,1})
+  LinearSystems.Continuous.TransferFunction P_dig(num={12,1}, den={20,12,1}) "Process controlled by the digital PID"
     annotation (Placement(transformation(extent={{54,-60},{80,-40}})));
   Modelica.Blocks.Sources.Ramp SetPointRAMP(
     height=0.5,
     startTime=5,
-    duration=5)                     annotation (
+    duration=5) "Ramp set point"                     annotation (
       Placement(transformation(extent={{-100,-40},{-80,-20}},
                                                            rotation=0)));
-  Modelica.Blocks.Logical.Switch switch
+  Modelica.Blocks.Logical.Switch switch "Selects the step or the ramp set point"
     annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
   Modelica.Blocks.Sources.BooleanConstant SelectSP(k=true)
     "if true the SP is a step, otherwise is a ramp"
@@ -183,7 +183,7 @@ equation
   <li>and the digital implementation of the PID with two degrees of freedom in the incremental form
   (model <a href=\"modelica://IndustrialControlSystems.Controllers.Digital.PID_2dof\">PID_2dof</a> ).</li>
   </ul><br>
-  There controllers regulates a second order process with trasfer function<br>
+  There controllers regulates a second order process with transfer function<br>
   <pre>
    Y(s)          (1+15s)
    ----  =  ----------------

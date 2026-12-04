@@ -1,5 +1,5 @@
 within IndustrialControlSystems.MathOperations.RealType.Interfaces;
-partial model RealSimpleOperation "Real operation interface"
+partial model RealSimpleOperation "Partial interface of a real operation with two inputs (optional fixed-point arithmetic)"
   parameter Real Ts = 0.1 "sampling time" annotation(Evaluate=true);
   parameter Boolean FixedPoint = false
     "Use fixed point real numbers"
@@ -9,9 +9,9 @@ partial model RealSimpleOperation "Real operation interface"
   parameter Real scaleFactor = 1
     "Scale factor for Fixed Point numbers"
     annotation(Dialog(group = "Fixed Point"));
-  Integer U1fp "floating point converted input";
-  Integer U2fp "floating point converted input";
-  Integer Yfp "floating point converted output";
+  Integer U1fp "Fixed-point (integer) value of the input";
+  Integer U2fp "Fixed-point (integer) value of the input";
+  Integer Yfp "Fixed-point (integer) value of the result";
   Modelica.Blocks.Interfaces.RealInput u1 "input"
     annotation (Placement(transformation(extent={{-100,20},{-60,60}},
           rotation=0), iconTransformation(extent={{-100,20},{-60,60}})));

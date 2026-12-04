@@ -1,11 +1,11 @@
 within IndustrialControlSystems.MathOperations.RealType.Functions;
 function toFixedPoint
   "Converts a real value to a saturated fixed-point integer"
-  input Real u;
-  input Real scaleFactor;
-  input Integer MAX;
-  input Integer MIN;
-  output Integer y;
+  input Real u "Real value to convert";
+  input Real scaleFactor "Fixed-point scale factor";
+  input Integer MAX "Upper saturation limit";
+  input Integer MIN "Lower saturation limit";
+  output Integer y "Rounded and saturated fixed-point value";
 algorithm
   if u >= 0 then
     y := integer(floor(max(MIN, min(MAX, u*scaleFactor)) + 0.5));

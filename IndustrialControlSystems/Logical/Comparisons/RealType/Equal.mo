@@ -19,7 +19,7 @@ info="
   <h4>Description</h4>
   <p>
   Model of a comparison for Real numbers.<br>
-  The output <FONT FACE=Courier>y</FONT> is true if the inputs <FONT FACE=Courier>u1</FONT> and <FONT FACE=Courier>u2</FONT> are equal.
+  The output <FONT FACE=Courier>y</FONT> is true if the inputs <FONT FACE=Courier>u1</FONT> and <FONT FACE=Courier>u2</FONT> are equal within the tolerance <FONT FACE=Courier>eps</FONT>, i.e. if <FONT FACE=Courier>abs(u1 - u2) &lt; eps</FONT>.
   </p>
   <p>
   Depending on the value of the sampling time (<FONT FACE=Courier>Ts</FONT>), the model has two different behaviours:

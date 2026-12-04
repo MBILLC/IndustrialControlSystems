@@ -1,7 +1,7 @@
 within IndustrialControlSystems.MathOperations.RealType.Signals;
 model SmoothStepSignal "Smooth step Set Point generator, driven by signals"
   extends Interfaces.RealNinOperation(final useInputs=false, final FixedPoint=false, final Nbit = 1, final scaleFactor = 1, final MAX = 1, final MIN = 0);
-  Modelica.Blocks.Interfaces.BooleanInput ENup annotation (Placement(
+  Modelica.Blocks.Interfaces.BooleanInput ENup "Rising edge starts the transition" annotation (Placement(
         transformation(extent={{-100,40},{-60,80}}), iconTransformation(extent={{-100,40},
             {-60,80}})));
   parameter Real alfa = 0.1
@@ -20,7 +20,7 @@ model SmoothStepSignal "Smooth step Set Point generator, driven by signals"
 protected
   discrete Boolean En_d "Sampled ENup (edge detection)";
   discrete Boolean St(start=false) "Flag: transition started";
-  Real StartTime(   start=0);
+  Real StartTime(   start=0) "Time of the last rising edge of ENup [s]";
 equation
   En_d = ENup;
   when
@@ -63,7 +63,16 @@ equation
   The additional parameter <FONT FACE=Courier>Delay = 1.5</FONT>, indicates that the output has to be delayed by <FONT FACE=Courier>1.5</FONT> seconds. 
     </p>
   <p><br><b>Fixed Point not available in this model</b>  </p>
-  </HTML>", revisions="<html>
+    <p>
+  The transition starts at the time of the last rising edge of <FONT FACE=Courier>ENup</FONT> plus <FONT FACE=Courier>delay</FONT>, and is computed
+  with <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>.
+  The parameter <FONT FACE=Courier>tin</FONT> is not used by this block.
+  </p>
+  <p>
+  With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
+  lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

@@ -3,9 +3,9 @@ model LeadLag "Lead lag process: mu(1+T1*s)/(1+T2*s)"
   extends Interfaces.DiscreteBaseBlock;
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real T1 = 0.001 "Costante di tempo dello zero"
+  parameter Real T1 = 0.001 "Zero time constant"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real T2 = 0.25 "Costante di tempo del polo"
+  parameter Real T2 = 0.25 "Pole time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));

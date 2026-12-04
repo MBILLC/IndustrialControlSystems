@@ -16,15 +16,17 @@ info="
   <ul>
   <li><b>Comparisons</b> &mdash; relational operator blocks (==, !=, &gt;, &lt;, &gt;=, &lt;=)
   for both integer and real-valued signals.</li>
-  <li><b>LogicalOperations</b> &mdash; configurable Boolean logic blocks (AND, OR, NOT, XOR)
-  and an SR flip-flop.</li>
-  <li><b>Timers</b> &mdash; on-delay and off-delay timer blocks, including edge-triggered
-  variants and residual-time outputs.</li>
+  <li><b>LogicalOperations</b> &mdash; configurable Boolean logic blocks (AND, NAND, OR, NOR,
+  NOT, XOR, XNOR) and an SR flip-flop.</li>
+  <li><b>Timers</b> &mdash; timer blocks (pulse-type ON timers and delay timers), including
+  edge-triggered variants, with a residual-time output.</li>
   <li><b>Counter</b> &mdash; modular up/down counter blocks with Set, Reset, Count-Up, and
   Count-Down inputs.</li>
   </ul>
   <p>
-  All blocks operate in discrete time with a configurable sampling period <em>Ts</em>.
+  The comparison and logical-operation blocks are sampled with period <em>Ts</em> if <em>Ts</em> &gt; 0
+  and work in continuous time if <em>Ts</em> &le; 0. The flip-flop, the timers and the counter are
+  always sampled with period <em>Ts</em>, which must be positive.
   </p>
   </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

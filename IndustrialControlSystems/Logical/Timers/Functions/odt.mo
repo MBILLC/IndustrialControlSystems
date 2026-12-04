@@ -1,12 +1,12 @@
 within IndustrialControlSystems.Logical.Timers.Functions;
 function odt "This logical function represents the Off-Delay timer behaviour."
-  input Boolean S;
-  input Boolean R;
-  input Real durata;
-  input Real t;
-  input Real inizio;
-  output Boolean run;
-  output Boolean Q;
+  input Boolean S "Set signal";
+  input Boolean R "Reset signal";
+  input Real durata "Programmed delay PV [s]";
+  input Real t "Current time [s]";
+  input Real inizio "Start time of the timing interval [s]";
+  output Boolean run "Same value as Q";
+  output Boolean Q "Timer output";
 algorithm
   if (S==true and R==false and t >= inizio + durata) then
     Q := true;

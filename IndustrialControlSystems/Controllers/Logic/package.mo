@@ -14,18 +14,16 @@ info="
   binary or quantised control output rather than a continuously variable signal. The
   following models are provided:
   <ul>
-  <li><b>Relay</b> &mdash; an ideal two-position relay controller. The control signal
-      switches between a high output value and a low output value depending on the sign
-      of the error (SP &minus; PV). No hysteresis is applied, so switching occurs exactly
-      at the zero-crossing of the error.</li>
-  <li><b>RelayHysteresis</b> &mdash; a relay with a configurable hysteresis band. The
-      output switches to the high value when the error exceeds the upper threshold and
-      returns to the low value only when the error falls below the lower threshold. The
-      hysteresis reduces unwanted chattering near the switching point and is the element
-      used internally by the auto-tuning controllers in the <b>AutoTuning</b> sub-package
-      to induce controlled oscillations in the process.</li>
+  <li><b>Relay</b> &mdash; an ideal two-position relay. The output is Ymax when the input
+      <em>u</em> is at or above the threshold Th, and Ymin otherwise. No hysteresis is applied.</li>
+  <li><b>RelayHysteresis</b> &mdash; a relay with a hysteresis band. The output switches to
+      Ymax when <em>u</em> reaches the upper threshold ThH and back to Ymin only when <em>u</em>
+      falls to the lower threshold ThL. The hysteresis reduces chattering near the switching point.</li>
   </ul>
-  Simulation examples are provided in <a href=\"modelica://Tests.Controllers.Logic\">Tests.Controllers.Logic</a>.
+  Both blocks have a single input <em>u</em> (to use them as controllers, connect for example the
+  control error) and work in continuous time (Ts &le; 0) or sampled (Ts &gt; 0). The auto-tuning
+  controllers in the <b>AutoTuning</b> sub-package implement their own relay and do not use these blocks.
+  Simulation examples are provided in the separate <b>Tests</b> library (Tests.Controllers.Logic).
   </p>
   </HTML>",
           revisions="<html>

@@ -16,9 +16,10 @@ partial model BaseResidualTimer
   <em>tr</em> that provides the residual time remaining until the timer expires. It inherits
   the Set input <em>S</em>, Reset input <em>R</em>, Programmed Value input <em>PV</em>,
   Boolean status output <em>Q</em>, and sampling time parameter <em>Ts</em> from
-  <em>BaseTimer</em>. Concrete residual timer blocks implement the computation of <em>tr</em>
-  as <em>PV</em> minus the elapsed time since the timer was started, clamped to zero when the
-  timer has expired or is inactive.
+  <em>BaseTimer</em>. While the timer is timing, the concrete blocks compute <em>tr</em> as
+  <em>PV</em> minus the time elapsed since the timer was started. Outside the timing interval
+  the value differs between the blocks: the ON timers set <em>tr</em> = 0 when <em>Q</em> is
+  false, the delay timers set <em>tr</em> = <em>PV</em> when <em>Q</em> is true.
   </p>
   </HTML>", revisions="<html>
 <dl><dt>First release of the Industrial Control Systems: April-May 2012</dt>

@@ -3,10 +3,10 @@ model P "Proportional controller"
   extends Interfaces.Controller;
   parameter Real Kp = 5 "Proportional gain"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
-  Real Kp_act "Actual proportianal gain";
+  Real Kp_act "Actual proportional gain";
   Real Pout "output of the proportional block";
   Real satin "input of the saturation block";
-  Modelica.Blocks.Interfaces.RealInput Kp_GS if useGS annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealInput Kp_GS if useGS "Proportional gain (gain scheduling input)" annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         rotation=90,
         origin={0,-92})));
@@ -41,7 +41,7 @@ equation
   Proportional controller with Automatic, Tracking mode and bias signal.<br/>
   The control law is defined as
   <pre>
-  CS(s) = Kp*(SP(s) - PV(s))
+  CS(s) = Kp*(SP(s) - PV(s)) + Bias(s)
   </pre>
   <br/><br/>
   <b>Scheme</b><br/><br/>

@@ -1,5 +1,5 @@
 within IndustrialControlSystems.Logical.Comparisons.IntegerType;
-model GreatEq "Greather or equal (>=)"
+model GreatEq "Greater or equal (>=)"
   extends Interfaces.IntComparison;
 equation
   if Ts > 0 then

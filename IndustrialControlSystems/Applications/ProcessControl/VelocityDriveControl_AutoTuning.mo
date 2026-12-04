@@ -10,16 +10,16 @@ model VelocityDriveControl_AutoTuning
     CSmin=0,
     Kp=0.2,
     Ti=0.5,
-    pm=70)
+    pm=70) "Auto-tuning PI speed controller (mixed-mode version)"
     annotation (Placement(transformation(extent={{-20,20},{6,40}}, rotation=0)));
   Modelica.Blocks.Sources.Step SP(
     height=50,
     offset=20,
-    startTime=8)
+    startTime=8) "Speed set point [rad/s]"
                 annotation (Placement(transformation(extent={{-70,26},{-50,46}},
           rotation=0)));
   Modelica.Blocks.Sources.BooleanExpression ATpulse(y=time > 4 and time <
-        4.1)              annotation (Placement(transformation(extent={{-80,-12},
+        4.1) "Auto-tuning request (4 s to 4.1 s)"              annotation (Placement(transformation(extent={{-80,-12},
             {-40,12}}, rotation=0)));
   Modelica.Electrical.Machines.BasicMachines.DCMachines.DC_PermanentMagnet
     M1(
@@ -32,36 +32,36 @@ model VelocityDriveControl_AutoTuning
     alpha20a=0,
     La=0.0015,
     Jr =    0.0005,
-    wNominal=(1000)*2*3.14159265358979323846/60)
+    wNominal=(1000)*2*3.14159265358979323846/60) "Permanent magnet DC motor"
                    annotation (Placement(transformation(extent={{66,-16},{86,4}},
           rotation=0)));
-  Modelica.Electrical.Analog.Sources.SignalVoltage VG1
+  Modelica.Electrical.Analog.Sources.SignalVoltage VG1 "Armature voltage source driven by CS"
     annotation (Placement(transformation(
         origin={40,30},
         extent={{-10,10},{10,-10}},
         rotation=270)));
-  Modelica.Electrical.Analog.Basic.Ground ground
+  Modelica.Electrical.Analog.Basic.Ground ground "Electrical ground"
     annotation (Placement(transformation(extent={{30,-16},{50,4}}, rotation=0)));
-  Modelica.Electrical.Analog.Basic.Resistor R1(R=0.01)
+  Modelica.Electrical.Analog.Basic.Resistor R1(R=0.01) "Series resistance of the supply"
     annotation (Placement(transformation(extent={{58,30},{78,50}}, rotation=0)));
   Modelica.Mechanics.Rotational.Components.SpringDamper
-                                             J1(c=0.2, d=0.03)
+                                             J1(c=0.2, d=0.03) "Elastic shaft between motor and load"
     annotation (Placement(transformation(
         origin={104,-6},
         extent={{-10,-10},{10,10}},
         rotation=180)));
   Modelica.Mechanics.Rotational.Components.Inertia
-                                        L1(J=0.004)
+                                        L1(J=0.004) "Load inertia"
     annotation (Placement(transformation(
         origin={130,-6},
         extent={{-10,-10},{10,10}},
         rotation=180)));
-  Modelica.Mechanics.Rotational.Sensors.SpeedSensor speedSensor
+  Modelica.Mechanics.Rotational.Sensors.SpeedSensor speedSensor "Load speed sensor"
     annotation (Placement(transformation(extent={{148,-16},{168,4}}, rotation=0)));
-  Modelica.Blocks.Math.Add addNoise
+  Modelica.Blocks.Math.Add addNoise "Measured speed plus noise"
                                 annotation (Placement(transformation(extent={{118,
             20},{138,40}}, rotation=0)));
-  MathOperations.RealType.Signals.noiseGen noiseGen(amp=0.1)
+  MathOperations.RealType.Signals.noiseGen noiseGen(amp=0.1) "Measurement noise"
     annotation (Placement(transformation(extent={{40,60},{60,80}})));
 equation
   connect(SP.y, ATPIdigital.SP)    annotation (Line(points={{-49,36},{-17.4,36}},

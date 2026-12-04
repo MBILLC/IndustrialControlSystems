@@ -4,7 +4,11 @@ model Expression "User defined real function"
     IndustrialControlSystems.MathOperations.RealType.Interfaces.RealNinOperation;
   replaceable function f =
       IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction
-    "generic real function" annotation (Documentation(revisions="<html>
+    "generic real function" annotation (Documentation(info="<html>
+<p>Replaceable real function <code>y = f(u)</code> evaluated by the block on the input vector (on the fixed-point values <code>Ufp</code> if
+<code>FixedPoint = true</code>). Redeclare it with a function that extends
+<a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction\">GeneralFunction</a>.</p>
+</html>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>
@@ -27,7 +31,12 @@ model Expression "User defined real function"
       IndustrialControlSystems.MathOperations.RealType.Functions.GeneralReScalingFunction
     "Output re-scaling function" annotation (
    Dialog(group = "Fixed Point"),
-   Documentation(
+   Documentation(info="<html>
+<p>Replaceable function <code>y = g(Ufp, Yfp, scaleFactor)</code> that converts the fixed-point result <code>Yfp</code> back to the real
+output when <code>FixedPoint = true</code>. Redeclare it with a function that extends
+<a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.GeneralReScalingFunction\">GeneralReScalingFunction</a>,
+consistent with the function <code>f</code>.</p>
+</html>",
         revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
@@ -129,7 +138,19 @@ equation
   To note that the Fixed Point numbers have a maximum and minimum value. In order to avoid saturation when 
   performing the computations, the number of bit as well the scale factor have to be choosen carefully. 
   </p>
-  </HTML>", revisions="<html>
+    <h4>Sampling</h4>
+  <p>
+  If <FONT FACE=Courier>Ts</FONT> &gt; 0 the result is computed at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT> and held
+  in between; if <FONT FACE=Courier>Ts</FONT> &le; 0 the block works in continuous time.
+  </p>
+  <h4>Fixed-point computation in this block</h4>
+  <p>
+  With <FONT FACE=Courier>FixedPoint = true</FONT> the replaceable function <FONT FACE=Courier>f</FONT> is applied to the fixed-point inputs
+  <FONT FACE=Courier>Ufp</FONT>, its result is converted to an integer and limited to [MIN, MAX] (<FONT FACE=Courier>Yfp</FONT>), and the
+  output is computed by the replaceable re-scaling function <FONT FACE=Courier>g(Ufp, Yfp, scaleFactor)</FONT>, which must
+  be chosen consistently with <FONT FACE=Courier>f</FONT>. With <FONT FACE=Courier>useInputs = false</FONT> the inputs are replaced by zeros.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

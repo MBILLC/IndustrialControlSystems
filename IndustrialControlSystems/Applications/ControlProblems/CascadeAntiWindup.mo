@@ -5,41 +5,41 @@ model CascadeAntiWindup "Example of cascade control with external lock"
     useForbid=true,
     Ts=0.01,
     Kp=0.2,
-    Ti=1) annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
+    Ti=1) "Outer controller, locked by the inner one's saturation" annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
   Controllers.Digital.PID_2dof PID_inner_extLock(
     AntiWindup=true,
     CSmin=0,
     CSmax=1,
     Ti=0.1,
     Ts=0.01,
-    Kp=0.8) annotation (Placement(transformation(extent={{-20,52},{0,72}})));
+    Kp=0.8) "Inner controller with anti-windup, scheme with lock" annotation (Placement(transformation(extent={{-20,52},{0,72}})));
   LinearSystems.Continuous.TransferFunction P1(num={0.5}, den={0.1,1})
-    "inner process trasfer function"
+    "inner process transfer function"
     annotation (Placement(transformation(extent={{26,52},{46,72}})));
   LinearSystems.Continuous.TransferFunction P2(num={4}, den={2.5,1})
-    "outer process trasfer function"
+    "outer process transfer function"
     annotation (Placement(transformation(extent={{60,52},{80,72}})));
   Modelica.Blocks.Sources.TimeTable
                                SetPoint(table=[0,0; 1,0; 1,1; 15,1; 15,2; 30,2;
-        30,1; 50,1], startTime=0)
+        30,1; 50,1], startTime=0) "Set point profile"
     annotation (Placement(transformation(extent={{-100,68},{-80,88}})));
   Controllers.Digital.PID_2dof PID_outer(
     Ts=0.01,
     useForbid=false,
     Kp=0.2,
-    Ti=1) annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
+    Ti=1) "Outer controller, scheme without lock" annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
   Controllers.Digital.PID_2dof PID_inner(
     AntiWindup=true,
     CSmin=0,
     CSmax=1,
     Ti=0.1,
     Ts=0.01,
-    Kp=0.8) annotation (Placement(transformation(extent={{-20,-28},{0,-8}})));
+    Kp=0.8) "Inner controller with anti-windup, scheme without lock" annotation (Placement(transformation(extent={{-20,-28},{0,-8}})));
   LinearSystems.Continuous.TransferFunction P3(num={0.5}, den={0.1,1})
-    "inner process trasfer function"
+    "inner process transfer function"
     annotation (Placement(transformation(extent={{26,-28},{46,-8}})));
   LinearSystems.Continuous.TransferFunction P4(num={4}, den={2.5,1})
-    "outer process trasfer function"
+    "outer process transfer function"
     annotation (Placement(transformation(extent={{60,-28},{80,-8}})));
 equation
 

@@ -205,7 +205,7 @@ end when;
   </p>
   <h4>Auto Tuning</h4>
   <p>
-  This section presents the Modelica realisations of the fully digital of the considered autotuning methodology.
+  This section presents the fully digital Modelica realisation of the considered autotuning methodology.
 
   The block inputs are the set point (SP) and the process variable (PV), plus a boolean one, a pulse on which
   initiates the autotuning procedure; the output is clearly the control signal (CS).

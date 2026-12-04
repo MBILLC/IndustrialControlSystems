@@ -2,7 +2,7 @@ within IndustrialControlSystems.Controllers.Interfaces;
 partial model Block "Partial interface for a continuous time control block"
 
   Real tr "track reference value";
-  Boolean ts "track reference signal";
+  Boolean ts "Track switch (true: tracking mode)";
   parameter Boolean useTS = false "=true, if TS input is enabled"
   annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
   parameter Real eps = 0.001
@@ -35,8 +35,8 @@ partial model Block "Partial interface for a continuous time control block"
     annotation (Placement(transformation(extent={{80,-10},{100,10}},
           rotation=0)));
 protected
-  Modelica.Blocks.Interfaces.RealInput TR_in;
-  Modelica.Blocks.Interfaces.BooleanInput TS_in;
+  Modelica.Blocks.Interfaces.RealInput TR_in "Internal TR (0 if not useTS)";
+  Modelica.Blocks.Interfaces.BooleanInput TS_in "Internal TS (false if not useTS)";
 equation
   connect(TR_in, TR);
   connect(TS_in, TS);
@@ -68,12 +68,12 @@ equation
   The block has one input and one output (SISO); additional inputs can be used for control purposes.<br>
   
   <h4>AntiWindUp mode</h4>
-  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is tue the output of the block ( <FONT FACE=Courier>y</FONT> ) saturates
+  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>y</FONT> ) saturates
   at the levels specified by <FONT FACE=Courier>Ymin</FONT> and <FONT FACE=Courier>Ymax</FONT>.
   
   <h4>Tracking mode</h4>
   If the boolean flag <FONT FACE=Courier>useTS</FONT>, the inputs <FONT FACE=Courier>TS</FONT> and <FONT FACE=Courier>TR</FONT> are enabled.<br>
-  When enabled, is the <FONT FACE=Courier>TS</FONT> signal is true the output <FONT FACE=Courier>y</FONT> is forced to follow the track reference signal <FONT FACE=Courier>TR</FONT>.
+  When enabled, if the <FONT FACE=Courier>TS</FONT> signal is true the output <FONT FACE=Courier>y</FONT> is forced to follow the track reference signal <FONT FACE=Courier>TR</FONT>.
   </p>
   </HTML>",
         revisions="<html>

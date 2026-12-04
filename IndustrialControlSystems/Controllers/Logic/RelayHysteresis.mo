@@ -3,11 +3,11 @@ model RelayHysteresis "Relay with hysteresis"
   extends IndustrialControlSystems.Controllers.Interfaces.BaseBlock;
   parameter Real Ymax = 1 "maximum output value" annotation(Evaluate = true);
   parameter Real Ymin = 0 "minimum output value" annotation(Evaluate = true);
-  parameter Real ThL = 0 "input treshold (low) value" annotation(Evaluate = true);
-  parameter Real ThH = 0 "input treshold (high) value" annotation(Evaluate = true);
+  parameter Real ThL = 0 "Input threshold (low) value" annotation(Evaluate = true);
+  parameter Real ThH = 0 "Input threshold (high) value" annotation(Evaluate = true);
   parameter Boolean initState = false "initial state" annotation(Evaluate = true);
 protected
-  discrete Boolean state( start = initState);
+  discrete Boolean state( start = initState) "Relay state (true: y = Ymax)";
 initial equation
   pre(state) = initState;
 equation
@@ -67,15 +67,17 @@ equation
   <p>
   On-Off relay with hysteresis controller.<br>
   <pre>
-            1 if u(t) >= ThH and y(t) == 0
+            Ymax  if u(t) >= ThH and y was Ymin
    y(t)  = 
-            0 if u(t) &lt; ThL  and y(t) == 1
+            Ymin  if u(t) &lt;= ThL and y was Ymax
   </pre>
   
   <h4>Characteristic</h4><br>
   <img src=\"modelica://IndustrialControlSystems/Resources/Images/Controllers/Logic/RelayHystChar.png\"><br>
   If the sampling time parameter <FONT FACE=Courier>Ts</FONT> is less or equal to zero, ( <FONT FACE=Courier>Ts &lt;= 0</FONT> )
-  The continuous time vesion is used, otherwise the discrete time one.
+  The continuous time version is used, otherwise the discrete time one, in which the switching conditions are
+  checked at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT>. The initial state is given by
+  <FONT FACE=Courier>initState</FONT> (true: output Ymax). ThL should be lower than ThH (both default to 0).
   
   </p>
   </HTML>",

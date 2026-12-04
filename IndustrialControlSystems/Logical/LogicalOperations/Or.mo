@@ -25,7 +25,7 @@ info="
   <h4>Description</h4>
   <p>
   Model of a n bit OR gate.<br>
-  The number of the input (<FONT FACE=Courier>nInput</FONT>) signals must be higher than 2, while the number of output 
+  The number of the input (<FONT FACE=Courier>nInput</FONT>) signals must be 2 or higher, while the number of output 
   (<FONT FACE=Courier>nOutput</FONT>) signals is equal to 1.
   </p>
   <p>

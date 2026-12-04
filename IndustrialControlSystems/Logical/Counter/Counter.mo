@@ -1,7 +1,7 @@
 within IndustrialControlSystems.Logical.Counter;
 model Counter "Model of an Up-Down counter"
   extends Interfaces.BaseCounter;
-  discrete Integer Value( start=0);
+  discrete Integer Value( start=0) "Counter value, updated at each sampling instant (= CV)";
   discrete Boolean CUd "Sampled count-up input CU";
   discrete Boolean CDd "Sampled count-down input CD";
   discrete Boolean Sd "Sampled set signal S";

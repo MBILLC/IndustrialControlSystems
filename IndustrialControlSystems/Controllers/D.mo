@@ -92,7 +92,7 @@ equation
   <li>and Tracking</li>
   </ul><br/>
   
-  In the Automatic mode, the control output is computed with the integral control law, while in the tracking mode<br>
+  In the Automatic mode, the control output is computed with the derivative control law, while in the tracking mode<br>
   it is defined by the input TR.<br/><br/>
   To note that in the tracking mode the output signal CS is equal to TR.
   </p>

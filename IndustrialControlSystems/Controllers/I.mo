@@ -6,7 +6,7 @@ model I "Integral controller"
   Real T_act "Actual integral time";
   Real Iout "output of the Integral block";
   Real satin "input of the saturation block";
-  Modelica.Blocks.Interfaces.RealInput T_GS if useGS annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealInput T_GS if useGS "Integral time (gain scheduling input)" annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         rotation=90,
         origin={0,-92})));

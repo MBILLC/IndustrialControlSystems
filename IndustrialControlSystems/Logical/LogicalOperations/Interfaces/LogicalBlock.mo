@@ -26,10 +26,11 @@ partial model LogicalBlock
   This partial model defines the common interface for generic n-input m-output Boolean blocks.
   It declares a Boolean input vector <em>u</em> of length <em>nInput</em>, a Boolean output
   vector <em>y</em> of length <em>nOutput</em>, and a sampling time parameter <em>Ts</em>.
-  When <em>Ts</em> is set to zero the block operates in continuous time; a positive value
-  introduces a sampling delay equal to one period. Concrete logical blocks (AND, OR, NOT, XOR)
-  extend this interface and implement their operation in a when-clause sampled at rate
-  <em>1/Ts</em>.
+  Concrete logical blocks (AND, NAND, OR, NOR, NOT, XOR, XNOR) extend this interface. When
+  <em>Ts</em> &gt; 0 they evaluate their operation in a when-clause at the sampling instants
+  <em>sample(0, Ts)</em> and hold the output between samples (no additional delay); when
+  <em>Ts</em> &le; 0 they work in continuous time. The defaults <em>nInput</em> = 1 and
+  <em>nOutput</em> = 1 are changed by the extending blocks.
   </p>
   </HTML>", revisions="<html>
 <dl><dt>First release of the Industrial Control Systems: April-May 2012</dt>

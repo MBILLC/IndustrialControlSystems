@@ -32,6 +32,16 @@ package IndustrialControlSystems "Modelica Industrial Control Systems Library"
 <img src=\"modelica://IndustrialControlSystems/Resources/Images/Applications/ControlProblems/LevelControl_Scheme.png\"/><br>
 
 </p>
+<p>The library is organised into the following packages:</p>
+<ul>
+<li><b>UserGuide</b> &mdash; information for the users of the library.</li>
+<li><b>Logical</b> &mdash; comparisons, Boolean logic, flip-flop, timers and counters.</li>
+<li><b>MathOperations</b> &mdash; integer and real mathematical operations (with optional fixed-point arithmetic) and set-point and noise signal generators.</li>
+<li><b>LinearSystems</b> &mdash; continuous-time and discrete-time linear systems (integrator, first order, lead-lag, complex poles, delays, generic transfer functions).</li>
+<li><b>Controllers</b> &mdash; P, I, D, PI, PD and PID controllers (continuous or discretised), digital PID controllers, relays, auto-tuning PI controllers and basic control blocks with tracking and saturation.</li>
+<li><b>Applications</b> &mdash; examples of use of the library.</li>
+<li><b>Icons</b> &mdash; icons used in the library.</li>
+</ul>
 </html>"),
     uses(Modelica(version="4.1.0")),
     version="2.0.1",

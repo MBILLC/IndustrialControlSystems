@@ -6,7 +6,7 @@ function f1Pole "Function first order process : k/(1+s*tau)"
   input Real y_pre "Previous output";
   input Real Ts "Sampling time [s]";
   input Real k "Gain";
-  input Real tau "Pole";
+  input Real tau "Pole time constant [s]";
   output Real y "Output";
 protected
   Real A "Weighted time step alfa*Ts";

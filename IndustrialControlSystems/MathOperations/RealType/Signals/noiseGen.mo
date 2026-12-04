@@ -53,7 +53,10 @@ algorithm
   <br><br>
   The output ( <FONT FACE=Courier>y</FONT> ) is the result of an algorithm that produces a sequence of pseudo random values.<br>
   The properties of the signal can be modified through the algorithm parameters: <FONT FACE=Courier>amp</FONT> and <FONT FACE=Courier>X_start</FONT>.<br>
-  The output is filtered through a first order low pass filter, with time constant <FONT FACE=Courier>Ts</FONT>
+  At each sampling instant (<FONT FACE=Courier>sample(0, Ts)</FONT>) the state of a linear congruential generator is updated,
+  <FONT FACE=Courier>X := mod(a*X + c, m)</FONT> with <FONT FACE=Courier>a = 7^5</FONT>, <FONT FACE=Courier>c = 10</FONT>, <FONT FACE=Courier>m = 2^31 - 1</FONT>, and starts from <FONT FACE=Courier>X_start</FONT>.
+  The raw sample <FONT FACE=Courier>U = (X/2e9 - 0.5)*amp</FONT> is filtered by a sampled first order low pass filter with time
+  constant <FONT FACE=Courier>Tf</FONT> (backward Euler): <FONT FACE=Courier>y := (Tf*y + Ts*U)/(Tf + Ts)</FONT>.
   </p>
   <p><br><b>Fixed Point not available in this model</b>  </p>
   </HTML>", revisions="<html>

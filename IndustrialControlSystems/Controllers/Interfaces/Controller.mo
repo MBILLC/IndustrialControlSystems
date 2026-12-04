@@ -2,7 +2,7 @@ within IndustrialControlSystems.Controllers.Interfaces;
 partial model Controller "Partial interface for a generic controller"
   Real bias "bias signal";
   Real tr "track reference value";
-  Boolean ts "track reference signal";
+  Boolean ts "Track switch (true: tracking mode)";
   Boolean at_req "auto tuning enabling signal";
   Boolean satHigh "High saturation signal";
   Boolean satLow "Low saturation signal";
@@ -77,19 +77,19 @@ partial model Controller "Partial interface for a generic controller"
   Modelica.Blocks.Interfaces.BooleanInput ATreq if useAT "Auto Tuning request"
                                                           annotation (Placement(transformation(extent={{-100,-80},{-60,-40}},
           rotation=0), iconTransformation(extent={{-100,-100},{-60,-60}})));
-  Modelica.Blocks.Interfaces.BooleanOutput satHI if useSAT annotation (
+  Modelica.Blocks.Interfaces.BooleanOutput satHI if useSAT "True if CS is at CSmax (AntiWindup only)" annotation (
       Placement(transformation(extent={{80,30},{100,50}}), iconTransformation(
           extent={{80,34},{100,54}})));
-  Modelica.Blocks.Interfaces.BooleanOutput satLOW if useSAT
+  Modelica.Blocks.Interfaces.BooleanOutput satLOW if useSAT "True if CS is at CSmin (AntiWindup only)"
     annotation (Placement(transformation(extent={{80,-50},{100,-30}}),
         iconTransformation(extent={{82,-48},{102,-28}})));
 protected
-  Modelica.Blocks.Interfaces.RealInput TR_in;
-  Modelica.Blocks.Interfaces.BooleanInput TS_in;
-  Modelica.Blocks.Interfaces.BooleanInput ATreq_in;
-  Modelica.Blocks.Interfaces.BooleanOutput satHIGH_in;
-  Modelica.Blocks.Interfaces.BooleanOutput satLOW_in;
-  Modelica.Blocks.Interfaces.RealInput BIAS_in;
+  Modelica.Blocks.Interfaces.RealInput TR_in "Internal TR (0 if not useTS)";
+  Modelica.Blocks.Interfaces.BooleanInput TS_in "Internal TS (false if not useTS)";
+  Modelica.Blocks.Interfaces.BooleanInput ATreq_in "Internal ATreq (false if not useAT)";
+  Modelica.Blocks.Interfaces.BooleanOutput satHIGH_in "Internal satHI (false if not useSAT)";
+  Modelica.Blocks.Interfaces.BooleanOutput satLOW_in "Internal satLOW (false if not useSAT)";
+  Modelica.Blocks.Interfaces.RealInput BIAS_in "Internal BIAS (0 if not useBIAS)";
   Real alfa "discretisation coefficient";
 equation
 
@@ -178,13 +178,15 @@ equation
   <tr>  <td>TS</td><td>Track Switch signal</td><td>YES (useTS)</td></tr>
   <tr>  <td>Bias</td><td>Biasing signal</td><td>YES (useBIAS)</td></tr>
   <tr>  <td>ATreq</td><td>AutoTuning request</td><td>YES (useAT)</td></tr>
+  <tr>  <td>satHI, satLOW</td><td>CS at the high/low saturation limit (only with AntiWindup = true)</td><td>YES (useSAT)</td></tr>
+  <tr>  <td>Kp_GS, Ti_GS, Td_GS, ...</td><td>Gain scheduling inputs, declared by the controllers that support them</td><td>YES (useGS)</td></tr>
   </table>
   <br/><br/>
   And some of them can be conditionally selected, by specifying a boolean flag.
   <br/><br/>
   
   <h4>AntiWindUp mode</h4>
-  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is tue the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
+  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
   at the values specified by <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>.
   
   <h4>Tracking mode</h4>

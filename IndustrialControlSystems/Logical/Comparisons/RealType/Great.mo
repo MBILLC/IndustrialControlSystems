@@ -1,5 +1,5 @@
 within IndustrialControlSystems.Logical.Comparisons.RealType;
-model Great "Greather (>)"
+model Great "Greater (>)"
   extends Interfaces.RealComparison;
 equation
   if Ts > 0 then

@@ -24,7 +24,7 @@ algorithm
   parameter <code>alpha</code> (0 = Forward Euler, 1 = Backward Euler,
   0.5 = Tustin).  The recurrence equation is:
   <pre>
-   y[n] = ( u[n] - u[n-1] + (alpha-1)*Ts*y[n-1] ) / (alpha*Ts)
+   y[n] = ( k*(u[n] - u[n-1]) + (alpha-1)*Ts*y[n-1] ) / (alpha*Ts)
   </pre>
   </p>
   <h4>Inputs</h4>
@@ -42,7 +42,11 @@ algorithm
     <tr><th>Name</th><th>Description</th></tr>
     <tr><td>y</td><td>Current output sample y[n]</td></tr>
   </table>
-  </HTML>", revisions="<html>
+    <p>
+  The recurrence divides by <em>alpha*Ts</em>, so <em>alpha</em> = 0 (Forward Euler) cannot be used.
+  The library calls this function with <em>alpha</em> = 1 (Backward Euler) only.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

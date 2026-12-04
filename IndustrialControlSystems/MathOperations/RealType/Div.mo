@@ -57,7 +57,7 @@ equation
   <HTML>
   <h4>Description</h4>
   <p>
-  Diivision of two real numbers.
+  Division of two real numbers.
   The output ( <FONT FACE=Courier>y</FONT> ) is the division of the inputs ( <FONT FACE=Courier>u1</FONT>, <FONT FACE=Courier>u2</FONT> ) signals.
   <pre>
     y = u1 / u2
@@ -92,7 +92,20 @@ equation
   To note that the Fixed Point numbers have a maximum and minimum value. In order to avoid saturation when<br>
   performing the computations, the number of bit as well the scale factor have to be choosen carefully. 
   </p>
-  </HTML>", revisions="<html>
+    <h4>Sampling</h4>
+  <p>
+  If <FONT FACE=Courier>Ts</FONT> &gt; 0 the result is computed at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT> and held
+  in between; if <FONT FACE=Courier>Ts</FONT> &le; 0 the block works in continuous time.
+  </p>
+  <h4>Fixed-point computation in this block</h4>
+  <p>
+  With <FONT FACE=Courier>FixedPoint = true</FONT>: <FONT FACE=Courier>Yfp</FONT> is the quotient <FONT FACE=Courier>U1fp/U2fp</FONT> converted again with <FONT FACE=Courier>toFixedPoint</FONT> (scaled by <FONT FACE=Courier>scaleFactor</FONT>, rounded and limited to [MIN, MAX]), and <FONT FACE=Courier>y = Yfp/scaleFactor</FONT>. <FONT FACE=Courier>U2fp = 0</FONT> stops the simulation.
+  The inputs are converted with
+  <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.toFixedPoint\">toFixedPoint</a>
+  (rounded to the nearest integer and limited to [MIN, MAX]); an assertion stops the simulation if a converted
+  input reaches MIN or MAX.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

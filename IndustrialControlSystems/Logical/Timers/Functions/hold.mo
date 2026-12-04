@@ -1,11 +1,11 @@
 within IndustrialControlSystems.Logical.Timers.Functions;
 function hold
   "this function keeps high the set value after a rising edge, until an high value of the reset signal"
-  input Boolean S_old;
-  input Boolean S;
-  input Boolean R;
-  input Boolean S_hold;
-  output Boolean Y;
+  input Boolean S_old "Set signal at the previous sampling instant";
+  input Boolean S "Set signal at the current sampling instant";
+  input Boolean R "Reset signal";
+  input Boolean S_hold "Hold output at the previous sampling instant";
+  output Boolean Y "Held set signal";
 algorithm
   if (S_old==false and S==true and R==false) then
     Y := true;

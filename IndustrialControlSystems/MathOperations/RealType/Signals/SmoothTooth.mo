@@ -41,7 +41,7 @@ equation
   <HTML>
   <h4>Description</h4>
   <p>
-  Model of a smooth thooth signal.
+  Model of a smooth tooth signal.
   <br><br>
   <img src=\"modelica://IndustrialControlSystems/Resources/Images/Math/RealType/Signals/SmoothTooth.png\">
   <br><br>
@@ -55,7 +55,11 @@ equation
   In figure are compared two models that have respectively <FONT FACE=Courier>alfa = 0.1</FONT> and <FONT FACE=Courier>alfa = 0.4</FONT>.
   </p>
   <p><br><b>Fixed Point not available in this model</b>  </p>
-  </HTML>", revisions="<html>
+    <p>
+  With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
+  lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>
