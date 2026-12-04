@@ -10,7 +10,7 @@ repository. The documentation of every class refers to this section.</p>
 Association; since version 2.0.2 the library refers only to the BSD 3-Clause License, which the Modelica
 Association uses for its own libraries.</p>
 <hr>
-<p>Copyright 2012 Marco Bonvini and Alberto Leva</p>
+<p>Copyright 2010-2026 Marco Bonvini and Alberto Leva</p>
 
 <p>Redistribution and use in source and binary forms, with or without 
 modification, are permitted provided that the following conditions are 

@@ -20,6 +20,7 @@ libraries instead of its own Modelica License. The documentation of every class 
 BSD 3-Clause License and links to the new license section
 <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>, which holds the
 license text (the same as <code>LICENSE.md</code>).</li>
+<li>The copyright notices of Marco Bonvini and Alberto Leva (in <code>LICENSE.md</code>, the license section and every class) cover 2010-2026.</li>
 <li>Two links in <code>Tests.Controllers.TestPI_tracking</code> and <code>TestPID_tracking</code> pointed to the
 old package name <code>ControlLibrary</code>; they point to <code>IndustrialControlSystems.Controllers</code>.</li>
 <li>No conversion is needed from 2.0.1 (<code>noneFromVersion=\"2.0.1\"</code>).</li>

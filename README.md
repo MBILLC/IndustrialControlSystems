@@ -44,6 +44,7 @@ The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 License only; no model changes, the simulation results are those of 2.0.1.
 
 - The library is licensed under the BSD 3-Clause License, which the Modelica Association now uses for its libraries instead of its own Modelica License. The documentation of every class of `IndustrialControlSystems` and `Tests` referred to the Modelica License; it now names the BSD 3-Clause License and links to the new license section `IndustrialControlSystems.UserGuide.License`, which holds the license text (the same as [LICENSE.md](LICENSE.md)).
+- The copyright notices of Marco Bonvini and Alberto Leva (in `LICENSE.md`, the license section and every class) cover 2010-2026.
 - Two links in `Tests.Controllers.TestPI_tracking` and `TestPID_tracking` pointed to the old package name `ControlLibrary`; they point to `IndustrialControlSystems.Controllers`.
 - No conversion is needed from 2.0.1 (`noneFromVersion="2.0.1"`).
 

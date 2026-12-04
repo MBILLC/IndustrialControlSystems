@@ -1,6 +1,6 @@
 BSD 3-Clause License
 
-Copyright (c) 2019, Marco Bonvini, Alberto Leva
+Copyright (c) 2010-2026, Marco Bonvini, Alberto Leva
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
