@@ -3,12 +3,12 @@ model ProcessControl "PID control of typical processes"
   extends Modelica.Icons.Example;
 
   IndustrialControlSystems.Applications.TransferFunctions.TypicalTF NoControl(delay_FOD=
-       1, delay_iD=1)
+       1, delay_iD=1) "Processes in open loop (step response)"
     annotation (Placement(transformation(extent={{40,120},{100,220}})));
-  Modelica.Blocks.Sources.Step step
+  Modelica.Blocks.Sources.Step step "Set point step (also open-loop input)"
     annotation (Placement(transformation(extent={{-100,190},{-80,210}})));
   IndustrialControlSystems.Applications.TransferFunctions.TypicalTF Controlled(delay_FOD=
-       1, delay_iD=1)
+       1, delay_iD=1) "Processes in closed loop"
     annotation (Placement(transformation(extent={{38,8},{98,108}})));
   Controllers.PID
                 R_FO(
@@ -18,7 +18,7 @@ model ProcessControl "PID control of typical processes"
     Kp=10,
     Td=0.8,
     N=8,
-    Ti=3)
+    Ti=3) "PID for the first order process"
     annotation (Placement(transformation(extent={{-64,104},{-44,124}})));
   Controllers.PID
                 R_FOD(
@@ -28,7 +28,7 @@ model ProcessControl "PID control of typical processes"
     Kp=1,
     Ti=4,
     Td=0.2,
-    N=5)
+    N=5) "PID for the first order + delay process"
     annotation (Placement(transformation(extent={{-64,74},{-44,94}})));
   Controllers.PID
                 R_i(
@@ -37,7 +37,7 @@ model ProcessControl "PID control of typical processes"
     CSmax=5,
     Td=0.1,
     Kp=100,
-    Ti=1)
+    Ti=1) "PID for the integrating process"
     annotation (Placement(transformation(extent={{-64,42},{-44,62}})));
   Controllers.PID
                 R_iD(
@@ -47,7 +47,7 @@ model ProcessControl "PID control of typical processes"
     N=8,
     Ti=30,
     AntiWindup=true,
-    CSmin=-5)
+    CSmin=-5) "PID for the integrator + delay process"
     annotation (Placement(transformation(extent={{-64,10},{-44,30}})));
   Controllers.PID
                 R_OS(
@@ -55,7 +55,7 @@ model ProcessControl "PID control of typical processes"
     CSmin=0,
     CSmax=5,
     Ti=2,
-    Kp=5)
+    Kp=5) "PID for the overshooting process"
     annotation (Placement(transformation(extent={{-64,-22},{-44,-2}})));
   Controllers.PID
                 R_US(
@@ -65,7 +65,7 @@ model ProcessControl "PID control of typical processes"
     N=5,
     Td=5,
     Kp=0.1,
-    Ti=2)
+    Ti=2) "PID for the undershooting process"
     annotation (Placement(transformation(extent={{-64,-52},{-44,-32}})));
   Controllers.PID
                 R_Osc(
@@ -74,7 +74,7 @@ model ProcessControl "PID control of typical processes"
     CSmax=5,
     Ti=2.5,
     Kp=10,
-    Td=1)
+    Td=1) "PID for the process with complex poles"
     annotation (Placement(transformation(extent={{-64,-82},{-44,-62}})));
   Controllers.PID
                 R_FS(
@@ -82,7 +82,7 @@ model ProcessControl "PID control of typical processes"
     CSmin=0,
     CSmax=5,
     Td=0.2,
-    Ti=0.8)
+    Ti=0.8) "PID for the fast-slow process"
     annotation (Placement(transformation(extent={{-64,-118},{-44,-98}})));
 equation
   connect(step.y, NoControl.FO_u) annotation (Line(
@@ -225,7 +225,7 @@ equation
   <h4>Description</h4>
   <p>
   In this examples the typical processes (contained in model
-   <a href=\"modelica://IndustrialControlSystems.Applications.TrasferFunctions.TypicalTF\">TypicalTF</a> ) 
+   <a href=\"modelica://IndustrialControlSystems.Applications.TransferFunctions.TypicalTF\">TypicalTF</a> ) 
   are controlled with PID regulators.
   
   <br/><br/>Process Trasfer function </br>
@@ -234,9 +234,9 @@ equation
   <tr>
   <td colspan =2>
   <pre>
-  Y(s)     1
+  Y(s)    0.1
   ---- = -----
-  U(s)     5s  </pre>
+  U(s)     s  </pre>
   </td>
   </tr>
   </table><br><br>
@@ -258,9 +258,9 @@ equation
   <tr>
   <td colspan =2>
   <pre>
-  Y(s)     1     -1s
+  Y(s)    0.1    -1s
   ---- = ----- e
-  U(s)     5s  </pre>
+  U(s)     s  </pre>
   </td>
   </tr>
   </table><br><br>

@@ -19,17 +19,17 @@ model Process "Two inputs Two outputs process
   parameter Real P22_den[:] = {1,1} "Transfer function den."
     annotation(Dialog(group = " P22 "));
   LinearSystems.Continuous.TransferFunction
-                                      P11(num=P11_num, den=P11_den)
+                                      P11(num=P11_num, den=P11_den) "Transfer function from u1 to y1"
     annotation (Placement(transformation(extent={{-20,50},{0,70}})));
   LinearSystems.Continuous.TransferFunction
-                                      P12(num=P12_num, den=P12_den)
+                                      P12(num=P12_num, den=P12_den) "Transfer function from u2 to y1"
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   LinearSystems.Continuous.TransferFunction
-                                      P21(             den=P21_den, num=P21_num)
+                                      P21(             den=P21_den, num=P21_num) "Transfer function from u1 to y2"
                                                          annotation (
       Placement(transformation(extent={{-20,-20},{0,0}})));
   LinearSystems.Continuous.TransferFunction
-                                      P22(num=P22_num, den=P22_den)
+                                      P22(num=P22_num, den=P22_den) "Transfer function from u2 to y2"
                                                        annotation (
       Placement(transformation(extent={{-20,-50},{0,-30}})));
   Modelica.Blocks.Interfaces.RealInput u1 "input" annotation (Placement(
@@ -44,9 +44,9 @@ model Process "Two inputs Two outputs process
   Modelica.Blocks.Interfaces.RealOutput y2 "output" annotation (
       Placement(transformation(extent={{80,-50},{100,-30}}),
         iconTransformation(extent={{80,-50},{100,-30}})));
-  Modelica.Blocks.Math.Add add
+  Modelica.Blocks.Math.Add add "y1 = P11*u1 + P12*u2"
     annotation (Placement(transformation(extent={{40,50},{60,70}})));
-  Modelica.Blocks.Math.Add add1
+  Modelica.Blocks.Math.Add add1 "y2 = P21*u1 + P22*u2"
     annotation (Placement(transformation(extent={{40,-50},{60,-30}})));
 equation
   connect(P11.u, u1) annotation (Line(

@@ -1,12 +1,12 @@
 within IndustrialControlSystems.Logical.Timers.Functions;
 function tim "This function represent the logical of the timer"
-    input Boolean S;
-    input Boolean R;
-    input Real durata;
-    input Real t;
-    input Real inizio;
-    output Boolean run;
-    output Boolean Q;
+    input Boolean S "Set signal";
+    input Boolean R "Reset signal";
+    input Real durata "Programmed duration PV [s]";
+    input Real t "Current time [s]";
+    input Real inizio "Start time of the timing interval [s]";
+    output Boolean run "Timer running (same value as Q)";
+    output Boolean Q "Timer output";
 algorithm
     if (S==true and R==false and t-inizio <= durata) then
       Q := true;
@@ -18,7 +18,7 @@ algorithm
   <HTML>
   <h4>Description</h4>
   <p>
-  This function implements the core on-delay timer logic. Given the Set signal <em>S</em>, the
+  This function implements the logic of the pulse-type (ON) timers. Given the Set signal <em>S</em>, the
   Reset signal <em>R</em>, the programmed duration <em>durata</em>, the current simulation time
   <em>t</em>, and the timer start time <em>inizio</em>, it returns:
   </p>

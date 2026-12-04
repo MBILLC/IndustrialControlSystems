@@ -49,7 +49,18 @@ equation
   <br>
   The damping coefficient <FONT FACE=Courier>xi</FONT> must be between <FONT FACE=Courier>[0,1]</FONT>.
   </p>
-  </HTML>", revisions="<html>
+    <p>
+  The block is implemented with the second order differential equation
+  </p>
+  <pre>
+   mu*u = y + 2*xi/omegan*der(y) + der(der(y))/omegan^2
+  </pre>
+  <p>
+  with <FONT FACE=Courier>dy = der(y)</FONT>. The output starts at <FONT FACE=Courier>y_start</FONT> with slope <FONT FACE=Courier>dy_start</FONT>.
+  The static gain is <FONT FACE=Courier>mu</FONT>, the natural frequency <FONT FACE=Courier>omegan</FONT> [rad/s] and the damping coefficient
+  <FONT FACE=Courier>xi</FONT>; an assertion stops the simulation if <FONT FACE=Courier>xi</FONT> is outside [0, 1].
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

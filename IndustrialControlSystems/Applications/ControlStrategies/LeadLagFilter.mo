@@ -4,7 +4,7 @@ model LeadLagFilter
   extends Modelica.Icons.Example;
 
   // Required for MSL BandLimitedWhiteNoise; fixed seed ensures reproducible runs
-  inner Modelica.Blocks.Noise.GlobalSeed globalSeed(fixedSeed = 1234)
+  inner Modelica.Blocks.Noise.GlobalSeed globalSeed(fixedSeed = 1234) "Global seed of the noise generator (fixed)"
     annotation (Placement(transformation(extent={{59.76,59.89},{80.24,80.11}},rotation = 0.0,origin = {0.0,0.0})));
 
   // ---- Process signal ----
@@ -28,8 +28,8 @@ model LeadLagFilter
 
   // ---- Low-pass filter ----
   parameter Real process_offset = 10.0
-    "Low-pass filter time constant [s]; 10 x tau_sensor — strong noise rejection"
-    annotation(Dialog(group = "Low-pass filter"));
+    "Process signal value before the step (offset of the step source)"
+    annotation(Dialog(group = "Process signal"));
 
 
   // ---- Observable signals ----
@@ -41,34 +41,34 @@ model LeadLagFilter
   Modelica.Blocks.Sources.Step processStep(
     height    = step_height,
     offset=process_offset,
-    startTime = step_startTime)
+    startTime = step_startTime) "Process signal (step)"
     annotation (Placement(transformation(extent={{-80.0,20.0},{-60.0,40.0}},rotation = 0.0,origin = {0.0,0.0})));
 
   LinearSystems.Continuous.FirstOrder sensor(
     tau     = tau_sensor,
     mu      = 1,
-    y_start=process_offset)
+    y_start=process_offset) "Sensor dynamics (first order)"
     annotation (Placement(transformation(extent={{-39.71,0.29},{-20.29,19.71}},rotation = 0.0,origin = {0.0,0.0})));
 
   Modelica.Blocks.Noise.BandLimitedWhiteNoise noiseSource(
     samplePeriod = noise_samplePeriod,
-    noisePower   = noise_power)
+    noisePower   = noise_power) "Measurement noise"
     annotation (Placement(transformation(extent={{-80.15,-20.4},{-59.85,0.4}},rotation = 0.0,origin = {0.0,0.0})));
 
-  Modelica.Blocks.Math.Add addNoise(k1 = 1, k2 = 1)
+  Modelica.Blocks.Math.Add addNoise(k1 = 1, k2 = 1) "Sensor output plus noise"
     annotation (Placement(transformation(extent={{0.1,-9.9},{19.9,9.9}},rotation = 0.0,origin = {0.0,0.0})));
 
   LinearSystems.Continuous.FirstOrder lowPassFilter(
     tau=2,
     mu      = 1,
-    y_start=process_offset)
+    y_start=process_offset) "Low-pass filter (noise rejection)"
     annotation (Placement(transformation(extent={{30.1,-9.9},{49.9,9.9}},rotation = 0.0,origin = {0.0,0.0})));
 
   LinearSystems.Continuous.LeadLag leadLagFilter(
     T1=2,
     T2=0.5,
     mu      = 1,
-    y_start=-30)
+    y_start=-30) "Lead-lag filter (speed recovery)"
     annotation (Placement(transformation(extent={{80.44,-9.56},{99.56,9.56}},rotation = 0.0,origin = {0.0,0.0})));
 
 equation

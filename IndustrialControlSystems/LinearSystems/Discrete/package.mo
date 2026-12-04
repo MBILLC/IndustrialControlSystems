@@ -37,8 +37,10 @@ info="
     <li><b>Types</b> &mdash; enumeration type for the discretisation method
         selection.</li>
   </ul>
-  In addition, discrete-time block models (e.g. Delay, MultiStepsDelay) are
-  provided directly in this package.
+  The blocks in this package are the sampled counterparts of the continuous-time blocks
+  (Integrator, FirstOrder, LeadLag, ComplexPoles, TwoPolesTwoZeroes, TransferFunction), plus
+  Delay (one sample) and MultiStepsDelay (N samples). All of them are sampled with period
+  <code>Ts</code> (<code>sample(0, Ts)</code>) and hold the output between samples.
   </p>
   </HTML>", revisions="<html>
 </html>"));

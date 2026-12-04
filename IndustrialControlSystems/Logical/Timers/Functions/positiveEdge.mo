@@ -1,12 +1,12 @@
 within IndustrialControlSystems.Logical.Timers.Functions;
 function positiveEdge
   "The positive Edge Detection function detects a change from 0 to 1"
-  input Boolean S_old;
-  input Boolean S;
-  input Boolean R;
-  input Real s_time;
-  input Real t;
-  output Real st_time;
+  input Boolean S_old "Set signal at the previous sampling instant";
+  input Boolean S "Set signal at the current sampling instant";
+  input Boolean R "Reset signal";
+  input Real s_time "Previously recorded start time [s]";
+  input Real t "Current time [s]";
+  output Real st_time "Start time, max(s_time, t at a rising edge) [s]";
 algorithm
   st_time := if (S_old==false and S==true and R==false) then t else 0.0;
   st_time := max(s_time,st_time);

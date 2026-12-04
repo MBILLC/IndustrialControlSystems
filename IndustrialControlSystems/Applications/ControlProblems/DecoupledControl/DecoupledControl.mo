@@ -9,13 +9,13 @@ extends Modelica.Icons.Example;
     P11_den={5,1},
     P12_num={0.5},
     P21_num={0.5},
-    P21_den={3,1})
+    P21_den={3,1}) "2x2 process"
     annotation (Placement(transformation(extent={{40,0},{80,40}})));
   Decoupler decoupler(
     P_21_22_num={1,0.5},
     P_21_22_den={3,1},
     P_12_11_num={2.5,0.5},
-    P_12_11_den={4,1})
+    P_12_11_den={4,1}) "Backward decoupler, acting through the BIAS inputs"
     annotation (Placement(transformation(extent={{-22,0},{18,40}})));
   Controllers.PI controller1(
     useBIAS=true,
@@ -24,7 +24,7 @@ extends Modelica.Icons.Example;
     Ts=0.05,
     AntiWindup=true,
     CSmin=-20,
-    CSmax=20)
+    CSmax=20) "PI controller of output y1"
     annotation (Placement(transformation(extent={{-52,40},{-32,60}})));
   Controllers.PI controller2(
     useBIAS=true,
@@ -33,17 +33,17 @@ extends Modelica.Icons.Example;
     Ts=0.05,
     AntiWindup=true,
     CSmin=-20,
-    CSmax=20)
+    CSmax=20) "PI controller of output y2"
     annotation (Placement(transformation(extent={{-52,-40},{-32,-20}})));
   Modelica.Blocks.Sources.Step setPoint1(
     offset=0,
     height=10,
-    startTime=0)          annotation (Placement(transformation(extent={{-82,46},
+    startTime=0) "Set point of y1 (step at t = 0)"          annotation (Placement(transformation(extent={{-82,46},
             {-62,66}})));
   Modelica.Blocks.Sources.Step setPoint2(
     offset=0,
     height=10,
-    startTime=30)
+    startTime=30) "Set point of y2 (step at t = 30 s)"
               annotation (Placement(transformation(extent={{-82,-34},{-62,-14}})));
 equation
   connect(controller1.CS, decoupler.u1)

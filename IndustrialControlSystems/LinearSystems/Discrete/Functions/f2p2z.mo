@@ -1,10 +1,10 @@
 within IndustrialControlSystems.LinearSystems.Discrete.Functions;
 function f2p2z
-  "Function of a process with oneintegrator, one pole and two zeroes: k(1+sT1)(1+sT2)/(1+sT3)s"
-  input Real alpha "Parametro di discretizzazione";
-  input Real T1 "Zero";
-  input Real T2 "Zero";
-  input Real T3 "Polo";
+  "Function of a process with one integrator, one pole and two zeroes: k(1+sT1)(1+sT2)/(1+sT3)s"
+  input Real alpha "Discretisation parameter";
+  input Real T1 "First zero time constant [s]";
+  input Real T2 "Second zero time constant [s]";
+  input Real T3 "Pole time constant [s]";
   input Real u "Current input";
   input Real u_pre1 "Previous input";
   input Real u_pre2 "two steps ago input";

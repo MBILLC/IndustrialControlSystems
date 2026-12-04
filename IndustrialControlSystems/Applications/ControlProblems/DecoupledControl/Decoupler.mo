@@ -21,18 +21,18 @@ model Decoupler "Model of the 2x2 decoupler"
       Placement(transformation(extent={{80,-50},{100,-30}}),
         iconTransformation(extent={{80,-50},{100,-30}})));
   LinearSystems.Continuous.TransferFunction P_21_22(
-                    num=P_21_22_num, den=P_21_22_den)
+                    num=P_21_22_num, den=P_21_22_den) "Decoupling transfer function P21/P22"
     annotation (Placement(transformation(extent={{-12,20},{8,40}})));
   LinearSystems.Continuous.TransferFunction P_12_11(num=P_12_11_num, den=
-        P_12_11_den)
+        P_12_11_den) "Decoupling transfer function P12/P11"
     annotation (Placement(transformation(extent={{-12,-20},{8,0}})));
   Modelica.Blocks.Interfaces.RealOutput toU1 "output"
     annotation (Placement(transformation(extent={{80,20},{100,40}})));
   Modelica.Blocks.Interfaces.RealOutput toU2 "output"
     annotation (Placement(transformation(extent={{80,-20},{100,0}})));
-  Modelica.Blocks.Math.Gain gainA(k=-1)
+  Modelica.Blocks.Math.Gain gainA(k=-1) "Sign change, toU2 = -(P21/P22)*u1"
     annotation (Placement(transformation(extent={{34,20},{54,40}})));
-  Modelica.Blocks.Math.Gain gainB(k=-1)
+  Modelica.Blocks.Math.Gain gainB(k=-1) "Sign change, toU1 = -(P12/P11)*u2"
     annotation (Placement(transformation(extent={{34,-20},{54,0}})));
 equation
   connect(u1, y1) annotation (Line(

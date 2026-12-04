@@ -62,7 +62,10 @@ equation
     y = u1 ^ u2
   </pre>
   <br>
-  The input <FONT FACE=Courier>u1</FONT> cannot be equal to zero if the second one,  <FONT FACE=Courier>u2</FONT>, is less than zero.
+  The intended restriction is that <FONT FACE=Courier>u1</FONT> cannot be zero when <FONT FACE=Courier>u2</FONT> is zero or negative.
+  Note that the assertion actually implemented, <FONT FACE=Courier>abs(u1) &lt; eps or u2 &gt; 0</FONT>, stops the
+  simulation whenever <FONT FACE=Courier>u1</FONT> is not zero and <FONT FACE=Courier>u2</FONT> &le; 0.
+  A negative <FONT FACE=Courier>u1</FONT> with a non-integer <FONT FACE=Courier>u2</FONT> has no real result.
   </p>
   <h4>Fixed Point numbers</h4>
   <p>
@@ -90,7 +93,20 @@ equation
   To note that the Fixed Point numbers have a maximum and minimum value. In order to avoid saturation when 
   performing the computations, the number of bit as well the scale factor have to be choosen carefully. 
   </p>
-  </HTML>", revisions="<html>
+    <h4>Sampling</h4>
+  <p>
+  If <FONT FACE=Courier>Ts</FONT> &gt; 0 the result is computed at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT> and held
+  in between; if <FONT FACE=Courier>Ts</FONT> &le; 0 the block works in continuous time.
+  </p>
+  <h4>Fixed-point computation in this block</h4>
+  <p>
+  With <FONT FACE=Courier>FixedPoint = true</FONT>: the exponent is rounded to an integer, <FONT FACE=Courier>U2fp = round(u2)</FONT> (scale factor 1), <FONT FACE=Courier>Yfp = U1fp^U2fp</FONT> (limited to [MIN, MAX]) and <FONT FACE=Courier>y = Yfp/scaleFactor^U2fp</FONT>.
+  The inputs are converted with
+  <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.toFixedPoint\">toFixedPoint</a>
+  (rounded to the nearest integer and limited to [MIN, MAX]); an assertion stops the simulation if a converted
+  input reaches MIN or MAX.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

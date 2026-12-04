@@ -50,12 +50,12 @@ partial model BaseTimer "Partial interface of a generic timer"
   timer.</li>
   <li><em>PV</em> (Real input) &mdash; Programmed Value: the target duration of the timer in
   seconds.</li>
-  <li><em>Q</em> (Boolean output) &mdash; Status output: true while the timer is running,
-  false otherwise.</li>
+  <li><em>Q</em> (Boolean output) &mdash; timer output; when it is true depends on the timer
+  type (pulse or delay, see the blocks).</li>
   </ul>
   <p>
   The parameter <em>Ts</em> specifies the sampling period in seconds. Concrete timer blocks
-  extend this interface and implement their specific timing behaviour (on-delay, off-delay,
+  extend this interface and implement their specific timing behaviour (pulse and delay timers,
   edge-triggered variants) using the functions in the Functions sub-package.
   </p>
   </HTML>", revisions="<html>

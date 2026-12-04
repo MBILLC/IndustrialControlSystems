@@ -9,13 +9,13 @@ model CascadeControl "Cascade control"
                                       P1(
     y_start=0,
     num={1},
-    den={0.05,1})
+    den={0.05,1}) "Fast process, single-loop scheme"
           annotation (Placement(transformation(extent={{-26,44},{-2,64}})));
   LinearSystems.Continuous.TransferFunction
                                       P2(
     y_start=0,
     num={1},
-    den={1,2,1})
+    den={1,2,1}) "Slow process, single-loop scheme"
           annotation (Placement(transformation(extent={{60,44},{84,64}})));
   Controllers.PI            R(
     CSmax=5,
@@ -24,23 +24,23 @@ model CascadeControl "Cascade control"
     Kp=0.5,
     Ts=Ts,
     CS_start=0,
-    AntiWindup=true)
+    AntiWindup=true) "PI controller of the single-loop scheme"
     annotation (Placement(transformation(extent={{-60,44},{-40,64}})));
-  Modelica.Blocks.Math.Add add
+  Modelica.Blocks.Math.Add add "Disturbance added to the output of P1"
     annotation (Placement(transformation(extent={{30,50},{50,70}})));
-  Modelica.Blocks.Sources.Step Disturb(height=-2, startTime=50)
+  Modelica.Blocks.Sources.Step Disturb(height=-2, startTime=50) "Load disturbance between the two processes"
     annotation (Placement(transformation(extent={{-20,74},{0,94}})));
   LinearSystems.Continuous.TransferFunction
                                       P_inner(
     y_start=0,
     num={1},
-    den={0.05,1})
+    den={0.05,1}) "Fast process, cascade scheme"
           annotation (Placement(transformation(extent={{-4,-40},{20,-20}})));
   LinearSystems.Continuous.TransferFunction
                                         P_outer(
     y_start=0,
     num={1},
-    den={1,2,1})
+    den={1,2,1}) "Slow process, cascade scheme"
           annotation (Placement(transformation(extent={{60,-40},{84,-20}})));
   Controllers.PI R_outer(
     CSmax=5,
@@ -49,11 +49,11 @@ model CascadeControl "Cascade control"
     Kp=0.5,
     Ts=Ts,
     CS_start=0,
-    AntiWindup=true)
+    AntiWindup=true) "Outer (slow loop) PI controller"
     annotation (Placement(transformation(extent={{-60,-34},{-40,-14}})));
-  Modelica.Blocks.Sources.Step SetPoint(height=1, startTime=2)
+  Modelica.Blocks.Sources.Step SetPoint(height=1, startTime=2) "Set point step"
     annotation (Placement(transformation(extent={{-100,0},{-80,20}})));
-  Modelica.Blocks.Math.Add add_C
+  Modelica.Blocks.Math.Add add_C "Disturbance added to the output of P_inner"
     annotation (Placement(transformation(extent={{30,-34},{50,-14}})));
   Controllers.PI R_inner(
     CSmax=5,
@@ -62,7 +62,7 @@ model CascadeControl "Cascade control"
     Kp=5,
     Ts=Ts_inner,
     CS_start=0,
-    AntiWindup=true)
+    AntiWindup=true) "Inner (fast loop) PI controller"
     annotation (Placement(transformation(extent={{-32,-40},{-12,-20}})));
 equation
   connect(P2.y, R.PV)      annotation (Line(
@@ -152,7 +152,7 @@ equation
   In this examples are compared two control schemes. The aim of this example is to show how classic control
   strategy can be implemented with the models contained within the <b>ControlLibrary</b>.<br>
   The system to be controlled is composed by two dynamics: a fast one and a slow one.
-  The trasfer functions follow:<br>
+  The transfer functions follow:<br>
   <b>Fast</b>
   <pre>
            Y(s)           1

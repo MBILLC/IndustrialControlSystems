@@ -1,12 +1,12 @@
 within IndustrialControlSystems.MathOperations.RealType.Functions;
 function fSmoothStep "This function generates a smooth set point signal"
-  input Real t;
-  input Real tin;
-  input Real alfa;
-  input Real M;
-  input Real yin;
-  input Real yfin;
-  output Real y;
+  input Real t "Current time [s]";
+  input Real tin "Start time of the transition [s]";
+  input Real alfa "Parabolic junction parameter (0: pure ramp)";
+  input Real M "Slope of the ramp (sign ignored)";
+  input Real yin "Initial value";
+  input Real yfin "Final value";
+  output Real y "Smooth step value at time t";
 protected
   Real a "Parabolic acceleration coefficient";
   Real tp "Duration of parabolic segment";

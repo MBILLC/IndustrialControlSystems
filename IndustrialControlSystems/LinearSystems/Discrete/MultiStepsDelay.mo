@@ -1,10 +1,10 @@
 within IndustrialControlSystems.LinearSystems.Discrete;
 model MultiStepsDelay "Multistep time delay"
   extends LinearSystems.Interfaces.DiscreteBaseBlock;
-  parameter Integer N = 1 "Fixed multi-step dalay";
+  parameter Integer N = 1 "Number of delay steps (delay N*Ts)";
   parameter Real y_start = 0 "Initial output value";
 protected
-  discrete Real buffer[N](each start = y_start);
+  discrete Real buffer[N](each start = y_start) "Shift register, buffer[i] = u delayed by i-1 samples";
 algorithm
   assert(N>=1,"The number of N steps delay must be positive");
 
@@ -49,7 +49,7 @@ algorithm
   <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
     <tr><th>Name</th><th>Default</th><th>Description</th></tr>
     <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s]</td></tr>
-    <tr><td>N</td><td>1</td><td>Number of delay steps (must be &gt; 1)</td></tr>
+    <tr><td>N</td><td>1</td><td>Number of delay steps (must be &ge; 1)</td></tr>
     <tr><td>y_start</td><td>0</td><td>Initial value for all buffer elements and output</td></tr>
   </table>
   </HTML>", revisions="<html>

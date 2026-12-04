@@ -10,7 +10,18 @@ info="
   <HTML>
   <h4>Description</h4>
   <p>
-  This package contains a quite large set of examples to better understand and use the library.<br>
+  This package contains a quite large set of examples to better understand and use the library.
+  It is organised into the following sub-packages:
+  </p>
+  <ul>
+  <li><b>TransferFunctions</b> &mdash; a collection of typical process transfer functions (first order,
+      delay, integrator, overshooting, undershooting, oscillating, ...), used by the other examples.</li>
+  <li><b>ControlProblems</b> &mdash; control-oriented examples (PID and auto-tuning control of typical
+      processes, cascade control, Smith predictor, decoupling, continuous vs. digital PI).</li>
+  <li><b>ProcessControl</b> &mdash; control of models of industrial processes (tank level, drive velocity).</li>
+  <li><b>ControlStrategies</b> &mdash; signal conditioning examples (lead-lag filtering of a sensor signal).</li>
+  </ul>
+  <p>
   </p>
   </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

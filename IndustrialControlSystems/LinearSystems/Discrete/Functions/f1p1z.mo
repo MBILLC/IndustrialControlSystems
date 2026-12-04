@@ -1,8 +1,8 @@
 within IndustrialControlSystems.LinearSystems.Discrete.Functions;
 function f1p1z "Function lead lag process: k(1+sT1)/(1+sT2)"
-  input Real alfa "Parametro di discretizzazione";
-  input Real T1 "Zero";
-  input Real T2 "Polo";
+  input Real alfa "Discretisation parameter";
+  input Real T1 "Zero time constant [s]";
+  input Real T2 "Pole time constant [s]";
   input Real u "Current input";
   input Real u_pre "Previous input";
   input Real y_pre "Previous output";

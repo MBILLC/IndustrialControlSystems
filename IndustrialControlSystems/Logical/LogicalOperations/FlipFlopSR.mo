@@ -54,11 +54,21 @@ info="
   <tr>  <td>0</td><td>0</td><td>Q<sup>OLD</sup></td>  </tr>
   <tr>  <td>0</td><td>1</td><td>0</td>  </tr>
   <tr>  <td>1</td><td>0</td><td>1</td>  </tr>
-  <tr>  <td>1</td><td>1</td><td> not Q<sup>OLD</sup></td>  </tr>
+  <tr>  <td>1</td><td>1</td><td>0</td>  </tr>
   </table><br>
   </p>
   
-  </HTML>", revisions="<html>
+    <p>
+  Reset is dominant: when <FONT FACE=Courier>S</FONT> and <FONT FACE=Courier>R</FONT> are both true
+  the output <FONT FACE=Courier>Q</FONT> becomes 0 (see <a href=\"modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.SR\">Functions.SR</a>).
+  The output <FONT FACE=Courier>y2</FONT> is always <FONT FACE=Courier>not y1</FONT>.
+  </p>
+  <p>
+  The block is always sampled with period <FONT FACE=Courier>Ts</FONT> (there is no continuous-time mode,
+  so <FONT FACE=Courier>Ts</FONT> must be positive). The output starts at <FONT FACE=Courier>q_start</FONT>;
+  the first sample is taken at time 0.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>First release of the Industrial Control Systems: April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

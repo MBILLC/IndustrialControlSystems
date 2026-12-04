@@ -168,7 +168,7 @@ algorithm
   With such an approach very high frequency sampling is avoided.
   
   <h4>AntiWindUp mode</h4>
-  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is tue the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
+  If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
   at the values specified by <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>.
   
   <h4>Tracking mode</h4>
@@ -178,8 +178,9 @@ algorithm
   
   <h4>Manual mode</h4>
   If the boolean flag <FONT FACE=Courier>useMAN</FONT> is true, the inputs <FONT FACE=Courier>MAN</FONT> and <FONT FACE=Courier>CSinc</FONT> are enabled.<br>
-  When enabled, if the <FONT FACE=Courier>MAN</FONT> signal is true the output <FONT FACE=Courier>CS</FONT> can be manually controlled via the signals 
-  <FONT FACE=Courier>CSinc</FONT> and <FONT FACE=Courier>CSdec</FONT>, that respectively increment or decrement the control signal.
+  When enabled, if the <FONT FACE=Courier>MAN</FONT> signal is true the output <FONT FACE=Courier>CS</FONT> can be manually controlled via the signal 
+  <FONT FACE=Courier>CSinc</FONT>: at each sampling instant it is added to the control signal (a negative value decrements it).
+  Manual mode has priority over tracking mode; in manual mode the forbid inputs are ignored.
   
   <h4>Forbid mode</h4>
   If the boolean flag <FONT FACE=Courier>useForbid</FONT> is true, the inputs <FONT FACE=Courier>Finc</FONT> and <FONT FACE=Courier>Fdec</FONT> are enabled.<br>

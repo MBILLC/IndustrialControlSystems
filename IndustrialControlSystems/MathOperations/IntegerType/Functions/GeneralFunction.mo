@@ -1,14 +1,15 @@
 within IndustrialControlSystems.MathOperations.IntegerType.Functions;
 partial function GeneralFunction
-  input Integer u[:];
-  output Integer y;
+  "Interface of an integer function of an integer vector (single output)"
+  input Integer u[:] "Integer input vector";
+  output Integer y "Integer result";
   annotation (Documentation(info="
   <HTML>
   <h4>Description</h4>
   <p>
   This partial function defines the common interface for all integer-valued mathematical
   functions used in the IndustrialControlSystems library. Concrete functions that perform
-  specific integer computations (such as <code>SumSquare</code>) extend this class and
+  specific integer computations (such as <code>Tests.MathOperations.SumSquare</code> in the separate Tests library) extend this class and
   provide an algorithm body.
   </p>
   <p>

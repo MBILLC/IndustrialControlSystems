@@ -1,5 +1,5 @@
 within IndustrialControlSystems.MathOperations.RealType.Interfaces;
-partial model RealNinOperation "Real comparison interface"
+partial model RealNinOperation "Partial interface of a real operation with nInput inputs (optional fixed-point arithmetic)"
   parameter Modelica.Units.SI.Time Ts=0.1 "sampling time"
     annotation (Evaluate=true);
   parameter Integer nInput = 1 "number of inputs" annotation(Evaluate=true);
@@ -13,8 +13,8 @@ partial model RealNinOperation "Real comparison interface"
   parameter Real scaleFactor = 1
     "Scale factor for Fixed Point numbers"
     annotation(Dialog(group = "Fixed Point"));
-  Integer Ufp[nInput] "floating point converted input";
-  Integer Yfp "floating point converted output";
+  Integer Ufp[nInput] "Fixed-point (integer) value of the inputs";
+  Integer Yfp "Fixed-point (integer) value of the result";
   Modelica.Blocks.Interfaces.RealInput u[nInput] if useInputs "input vector"
                                                               annotation (Placement(
         transformation(
@@ -32,7 +32,7 @@ partial model RealNinOperation "Real comparison interface"
     "minimum number that can be represented with Fixed Point notation"
     annotation(Evaluate=true, Dialog(group = "Fixed Point"));
   //parameter Real u_par[nInput] = ones(nInput) "input u when the connector is disabled";
-    .Modelica.Blocks.Sources.RealExpression[nInput]  u_par(y = zeros(nInput)) if (not useInputs) annotation(Placement(transformation(extent = {{-63.0,22.0},{-53.0,34.0}},rotation = 0.0,origin = {0.0,0.0})));
+    .Modelica.Blocks.Sources.RealExpression[nInput]  u_par(y = zeros(nInput)) if (not useInputs) "Zero inputs, used if useInputs = false" annotation(Placement(transformation(extent = {{-63.0,22.0},{-53.0,34.0}},rotation = 0.0,origin = {0.0,0.0})));
     .Modelica.Blocks.Interfaces.RealOutput u_set[nInput] "u value if not an input" annotation(Placement(transformation(extent = {{-38.0,18.0},{-18.0,38.0}},rotation = 0.0,origin = {0.0,0.0}),iconTransformation(extent = {{80,-10},{100,10}})));
 equation
     connect(u_par.y,u_set) annotation(Line(points = {{-52.5,28},{-28,28}},color = {0,0,127}));

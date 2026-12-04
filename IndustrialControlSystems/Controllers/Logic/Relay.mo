@@ -3,7 +3,7 @@ model Relay "Relay"
   extends IndustrialControlSystems.Controllers.Interfaces.BaseBlock;
   parameter Real Ymax = 1 "maximum output value" annotation(Evaluate = true);
   parameter Real Ymin = 0 "minimum output value" annotation(Evaluate = true);
-  parameter Real Th = 0 "input treshold value" annotation(Evaluate = true);
+  parameter Real Th = 0 "Input threshold value" annotation(Evaluate = true);
 equation
   if Ts > 0 then
     // Discrete time relay
@@ -36,15 +36,16 @@ equation
   <p>
   On-Off relay controller.<br>
   <pre>
-            1 if u(t) >= 0
+            Ymax if u(t) >= Th
    y(t)  = 
-            0 if u(t) &lt; 0
+            Ymin if u(t) &lt; Th
   </pre>
   
   <h4>Characteristic</h4><br>
   <img src=\"modelica://IndustrialControlSystems/Resources/Images/Controllers/Logic/RelayChar.png\"><br>
   If the sampling time parameter <FONT FACE=Courier>Ts</FONT> is less or equal to zero, ( <FONT FACE=Courier>Ts &lt;= 0</FONT> )
-  The continuous time vesion is used, otherwise the discrete time one.
+  The continuous time version is used, otherwise the discrete time one, in which the input is compared
+  with the threshold at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT> and the output is held in between.
   
   </p>
   </HTML>",

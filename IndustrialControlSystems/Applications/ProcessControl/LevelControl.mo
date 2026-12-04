@@ -98,7 +98,7 @@ model LevelControl "Level control with a PI controller"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={26,30})));
-  inner Modelica.Fluid.System system
+  inner Modelica.Fluid.System system "System properties (ambient pressure, gravity)"
     annotation (Placement(transformation(extent={{114,0},{134,20}})));
   Modelica.Blocks.Continuous.FirstOrder actuator(
     k=1,

@@ -50,7 +50,7 @@ info="
     The output ( <FONT FACE=Courier>Q</FONT> ) of the timer rises up <FONT FACE=Courier>PV</FONT> seconds after the 
     Set ( <FONT FACE=Courier>S</FONT> ) becomes false (falling edge).<br>
     If the Set signal become true while counting, the timer does not stop.<br>
-    If the Reset signal ( <FONT FACE=Courier>R</FONT> ) has a rising edge, the output remains false and the timer stops.<br><br>
+    If the Reset signal ( <FONT FACE=Courier>R</FONT> ) is true, the output remains false and the timer stops.<br><br>
     
     Images show:
     <ul>

@@ -32,6 +32,10 @@ info="
     <li><b>FirstOrder</b> &mdash; first-order lag mu/(1+s*tau)</li>
     <li><b>Delay</b> &mdash; pure time delay e^(-s*T)</li>
     <li><b>SmithDelay</b> &mdash; Smith predictor delay element (1-e^(-s*T))</li>
+    <li><b>LeadLag</b> &mdash; lead-lag mu*(1+s*T1)/(1+s*T2)</li>
+    <li><b>ComplexPoles</b> &mdash; second order with complex poles mu/(1+2*xi*s/omegan+(s/omegan)^2)</li>
+    <li><b>TwoPolesTwoZeroes</b> &mdash; integrator, one pole and two zeros mu*(1+s*T1)*(1+s*T2)/(s*(1+s*T3))</li>
+    <li><b>TransferFunction</b> &mdash; generic rational transfer function num(s)/den(s)</li>
   </ul>
   </p>
   </HTML>", revisions="<html>

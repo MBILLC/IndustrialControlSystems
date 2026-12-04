@@ -52,7 +52,7 @@ equation
   <HTML>
   <h4>Description</h4>
   <p>
-  product of two real numbers.
+  Product of two real numbers.
   The output ( <FONT FACE=Courier>y</FONT> ) is the product of the inputs ( <FONT FACE=Courier>u1</FONT>, <FONT FACE=Courier>u2</FONT> ) signals.
   <pre>
     y = u1 * u2
@@ -83,7 +83,20 @@ equation
   To note that the Fixed Point numbers have a maximum and minimum value. In order to avoid saturation when <br>
   performing the computations, the number of bit as well the scale factor have to be choosen carefully. 
   </p>
-  </HTML>", revisions="<html>
+    <h4>Sampling</h4>
+  <p>
+  If <FONT FACE=Courier>Ts</FONT> &gt; 0 the result is computed at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT> and held
+  in between; if <FONT FACE=Courier>Ts</FONT> &le; 0 the block works in continuous time.
+  </p>
+  <h4>Fixed-point computation in this block</h4>
+  <p>
+  With <FONT FACE=Courier>FixedPoint = true</FONT>: <FONT FACE=Courier>Yfp = U1fp*U2fp</FONT> (limited to [MIN, MAX], so the product of the scaled inputs must fit in the range) and <FONT FACE=Courier>y = Yfp/scaleFactor<sup>2</sup></FONT>.
+  The inputs are converted with
+  <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.toFixedPoint\">toFixedPoint</a>
+  (rounded to the nearest integer and limited to [MIN, MAX]); an assertion stops the simulation if a converted
+  input reaches MIN or MAX.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

@@ -1,12 +1,12 @@
 within IndustrialControlSystems.Logical.Timers.Functions;
 function odts
   "This function represents the Off-Delay timer (active on a rising edge) behaviour."
-  input Boolean R;
-  input Real durata;
-  input Real t;
-  input Real inizio;
-  input Boolean run;
-  output Boolean Q;
+  input Boolean R "Reset signal";
+  input Real durata "Programmed delay PV [s]";
+  input Real t "Current time [s]";
+  input Real inizio "Start time of the timing interval [s]";
+  input Boolean run "True after the triggering edge, until reset";
+  output Boolean Q "Timer output";
 algorithm
   if (R==false and t >= inizio + durata and run==true) then
     Q := true;

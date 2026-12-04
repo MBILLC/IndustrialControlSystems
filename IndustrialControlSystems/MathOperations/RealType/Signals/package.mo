@@ -17,14 +17,16 @@ annotation (Documentation(revisions="<html>
         initial value to a final value <code>yfin</code> using a trapezoidal-velocity
         profile with configurable slope <code>m</code> and parabolic blending
         coefficient <code>alfa</code>.</li>
-    <li><b>SmoothTooth</b> — a periodic smooth tooth-wave signal built from repeated
-        smooth step transitions.</li>
+    <li><b>SmoothTooth</b> — a single smooth pulse: a smooth step from <code>yin</code> to
+        <code>yfin</code> starting at <code>ts</code>, and the mirrored transition back to <code>yin</code>
+        starting at <code>td</code>.</li>
     <li><b>SmoothStepSignal</b> — a triggered version of <code>SmoothStep</code>: the
         transition is initiated by a Boolean enable input and an optional delay.</li>
     <li><b>SmoothToothSignal</b> — a triggered tooth signal driven by separate Boolean
-        rise and fall enable inputs, with configurable start and end levels.</li>
-    <li><b>noiseGen</b> — a pseudo-random noise signal generator producing a bounded
-        real disturbance signal.</li>
+        rise and fall enable inputs; the start and end levels are the inputs <code>u[1]</code> and
+        <code>u[2]</code>.</li>
+    <li><b>noiseGen</b> — a sampled pseudo-random noise generator (linear congruential
+        generator followed by a first order filter).</li>
   </ul>
   </HTML>"));
 end Signals;

@@ -13,8 +13,9 @@ extends IndustrialControlSystems.Icons.InterfacesPackage;
   <li><b>Controller</b> &mdash; a partial model that declares the standard connector
       signals for a digital (discrete-time) controller: set point (SP), process variable
       (PV) and control signal (CS), together with the sampling period parameter Ts and
-      conditional connectors for tracking reference (TR), track switch (TS) and bias
-      (Bias).</li>
+      conditional connectors for tracking reference (TR), track switch (TS), bias (BIAS),
+      manual mode (MAN, CSinc) and increment/decrement lock (Finc, Fdec), and the saturation
+      status outputs (satHI, satLOW).</li>
   </ul>
   Concrete digital controller models extend this interface and provide the algorithmic
   or equation-based implementation of the control law.

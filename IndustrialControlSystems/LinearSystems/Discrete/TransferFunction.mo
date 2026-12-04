@@ -3,10 +3,10 @@ model TransferFunction " Model of a generic rational transfer function
   [a(m)*s^m + a(m-1)*s^(m-1) + ... + a(1)*s + a(0) ]/[b(n)*s^n + b(n-1)*s^(n-1) + ... + b(1)*s + b(0) ] "
   extends Interfaces.DiscreteBaseBlock;
   parameter Real num[:] = {1,1}
-    "Numerators coefficients (4*s + 2) is {4,2}"
+    "Numerator coefficients, highest power first: (4*s + 2) is {4,2}"
     annotation(Dialog(group = "Block parameters"));
   parameter Real den[:] = {2,1,1}
-    "Denumerators coefficients (4*s + 2) is {4,2}"
+    "Denominator coefficients, highest power first: (4*s + 2) is {4,2}"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
@@ -20,13 +20,13 @@ model TransferFunction " Model of a generic rational transfer function
     "Initialise at steady output"
     annotation(Dialog(group = "Initial conditions"));
 protected
-  parameter Integer N = size(num,1) "grade of the numerator";
-  parameter Integer D = size(den,1) "grade of the denumerator";
+  parameter Integer N = size(num,1) "Number of numerator coefficients (degree + 1)";
+  parameter Integer D = size(den,1) "Number of denominator coefficients (degree + 1)";
   parameter Real b[D] = den[:] "den. coefficients";
   Real a[D] "num. coefficients";
   Real c[D-1] "num. coefficients (proper part)";
-  discrete Real Y[D];
-  discrete Real U[D-1];
+  discrete Real Y[D] "Derivative, value and integrals of w";
+  discrete Real U[D-1] "Input u and its repeated integrals";
   Real A "terms used if the system is not strictly proper";
   discrete Real w "proper part of the output";
 initial equation
@@ -96,14 +96,14 @@ equation
   <HTML>
   <h4>Description</h4>
   <p>
-  Discretised version of the continuous time transfer function, defined by its numerator and denumerator.
+  Discretised version of the continuous time transfer function, defined by its numerator and denominator.
   <pre>
    Y(s)     a(m)*s^m + a(m-1)*s^(m-1) + ... + a(1)*s + a(0) 
    ----  = -------------------------------------------------
    U(s)     b(n)*s^n + b(n-1)*s^(n-1) + ... + b(1)*s + b(0)
   </pre>
   <br>
-  The order of the numerator cannot be higher than the denumerator one: <FONT FACE=Courier>m &lt;= n</FONT>.
+  The order of the numerator cannot be higher than the order of the denominator: <FONT FACE=Courier>m &lt;= n</FONT>.
   </p>
   <p>
   <h4>Discretisation</h4>
@@ -120,7 +120,18 @@ equation
   <li>Tustin (TU) if <pre><FONT FACE=Courier>alpha = 0.5</FONT></pre></li>
   </ul>
   </p>
-  </HTML>", revisions="<html>
+    <p>
+  The coefficients are given with the highest power of <FONT FACE=Courier>s</FONT> first: <FONT FACE=Courier>num = {a(m), ..., a(0)}</FONT>,
+  <FONT FACE=Courier>den = {b(n), ..., b(0)}</FONT>, with <FONT FACE=Courier>b(n)</FONT> different from zero. The denominator must have at least
+  degree 1 (<FONT FACE=Courier>size(den, 1)</FONT> &ge; 2).
+  </p>
+  <p>
+  Initialisation: with <FONT FACE=Courier>initOutput = true</FONT> the output starts at <FONT FACE=Courier>y_start</FONT>;
+  <FONT FACE=Courier>initSteadyState</FONT> and <FONT FACE=Courier>initSteadyOutput</FONT> start the block in steady state (constant input).
+  If none of the flags is set, no initial equation is given for the states, so the tool uses their
+  start values (zero).
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

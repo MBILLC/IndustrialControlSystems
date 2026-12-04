@@ -1,7 +1,7 @@
 within IndustrialControlSystems.MathOperations.RealType.Functions;
 partial function GeneralFunction "single output function"
-  input Real u[:];
-  output Real y;
+  input Real u[:] "Real input vector";
+  output Real y "Real result";
   annotation (Documentation(info="
   <HTML>
   <h4>Description</h4>
@@ -9,7 +9,7 @@ partial function GeneralFunction "single output function"
   This partial function defines the common interface for all real-valued mathematical
   functions used with the real-type <code>Expression</code> block in the
   IndustrialControlSystems library. Concrete functions that implement specific computations
-  (such as <code>Mean</code>) extend this class and provide an algorithm body.
+  (such as <code>Tests.MathOperations.Mean</code> in the separate Tests library) extend this class and provide an algorithm body.
   </p>
   <p>
   <b>Interface:</b>

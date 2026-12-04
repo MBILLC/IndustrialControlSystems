@@ -9,7 +9,7 @@ model ComplexPoles "Process with complex poles"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
-  parameter Real dy_start = 0 "Slope initial value"
+  parameter Real dy_start = 0 "Output value two samples before the first sample (not a slope)"
     annotation(Dialog(group = "Initial conditions"));
 protected
   discrete Real u_s "Input at the last sampling instant (u[n-1] at the next one)";
@@ -73,7 +73,13 @@ equation
   <li>Tustin (TU) if <pre><FONT FACE=Courier>alpha = 0.5</FONT></pre></li>
   </ul>
   </p>
-  </HTML>", revisions="<html>
+    <p>
+  Initialisation: the recursion needs two past outputs. The output before the first sample is
+  <FONT FACE=Courier>y_start</FONT>; the output two samples before is set to <FONT FACE=Courier>dy_start</FONT>, which is therefore a value of
+  <FONT FACE=Courier>y</FONT> and not a slope (unlike the continuous-time block). The two past inputs are set to the
+  initial input <FONT FACE=Courier>u</FONT>.
+  </p>
+</HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
 <p><ul>

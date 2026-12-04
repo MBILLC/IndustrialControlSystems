@@ -2,41 +2,41 @@ within IndustrialControlSystems.Applications.ControlProblems;
 model SmithPredictor "Smith predictor controller for delayed processes"
   extends Modelica.Icons.Example;
 
-  LinearSystems.Continuous.TransferFunction process(num={1}, den={0.2,1.2,1})
+  LinearSystems.Continuous.TransferFunction process(num={1}, den={0.2,1.2,1}) "Process without control (open-loop reference)"
     annotation (Placement(transformation(extent={{26,66},{50,94}})));
-  IndustrialControlSystems.LinearSystems.Continuous.Delay delay(T=8)
+  IndustrialControlSystems.LinearSystems.Continuous.Delay delay(T=8) "Dead time of the open-loop process"
     annotation (Placement(transformation(extent={{-16,70},{12,90}})));
-  Modelica.Blocks.Sources.Step SetPoint(height=1, startTime=2)
+  Modelica.Blocks.Sources.Step SetPoint(height=1, startTime=2) "Set point step"
     annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
   LinearSystems.Continuous.TransferFunction processSmith1(num={1}, den={0.2,1.2,
-        1}) annotation (Placement(transformation(extent={{26,26},{50,54}})));
-  IndustrialControlSystems.LinearSystems.Continuous.Delay delay1(T=8)
+        1}) "Process, scheme 1 (exact model)" annotation (Placement(transformation(extent={{26,26},{50,54}})));
+  IndustrialControlSystems.LinearSystems.Continuous.Delay delay1(T=8) "Dead time of the process, scheme 1"
     annotation (Placement(transformation(extent={{-16,30},{12,50}})));
   Controllers.PI Regulator1(Ti=1, Kp=2,
     AntiWindup=true,
     CSmin=0,
-    CSmax=2)
+    CSmax=2) "PI controller, scheme 1"
     annotation (Placement(transformation(extent={{-52,30},{-32,50}})));
   LinearSystems.Continuous.TransferFunction processModel1(num={1}, den={0.2,1.2,
-        1}) annotation (Placement(transformation(extent={{26,-14},{50,14}})));
-  IndustrialControlSystems.LinearSystems.Continuous.SmithDelay smithDelay1(T=8)
+        1}) "Process model without delay (exact), scheme 1" annotation (Placement(transformation(extent={{26,-14},{50,14}})));
+  IndustrialControlSystems.LinearSystems.Continuous.SmithDelay smithDelay1(T=8) "Smith predictor delay (1-e^(-sT)), scheme 1"
     annotation (Placement(transformation(extent={{-16,-14},{14,14}})));
-  Modelica.Blocks.Math.Add add1
+  Modelica.Blocks.Math.Add add1 "Process output plus predictor correction, scheme 1"
     annotation (Placement(transformation(extent={{70,10},{90,30}})));
   LinearSystems.Continuous.TransferFunction processSmith2(num={1}, den={0.2,1.2,
-        1}) annotation (Placement(transformation(extent={{26,-50},{50,-22}})));
-  IndustrialControlSystems.LinearSystems.Continuous.Delay delay2(T=8)
+        1}) "Process, scheme 2 (approximate model)" annotation (Placement(transformation(extent={{26,-50},{50,-22}})));
+  IndustrialControlSystems.LinearSystems.Continuous.Delay delay2(T=8) "Dead time of the process, scheme 2"
     annotation (Placement(transformation(extent={{-16,-46},{12,-26}})));
   Controllers.PI Regulator2(Ti=1, Kp=2,
     AntiWindup=true,
     CSmin=0,
-    CSmax=2)
+    CSmax=2) "PI controller, scheme 2"
     annotation (Placement(transformation(extent={{-52,-46},{-32,-26}})));
-  LinearSystems.Continuous.TransferFunction processModel2(num={1}, den={1.2,1})
+  LinearSystems.Continuous.TransferFunction processModel2(num={1}, den={1.2,1}) "First order approximation of the process model, scheme 2"
     annotation (Placement(transformation(extent={{26,-90},{50,-62}})));
-  IndustrialControlSystems.LinearSystems.Continuous.SmithDelay smithDelay2(T=8)
+  IndustrialControlSystems.LinearSystems.Continuous.SmithDelay smithDelay2(T=8) "Smith predictor delay (1-e^(-sT)), scheme 2"
     annotation (Placement(transformation(extent={{-16,-90},{14,-62}})));
-  Modelica.Blocks.Math.Add add2
+  Modelica.Blocks.Math.Add add2 "Process output plus predictor correction, scheme 2"
     annotation (Placement(transformation(extent={{70,-66},{90,-46}})));
 equation
   connect(delay.y, process.u) annotation (Line(

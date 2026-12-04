@@ -9,7 +9,7 @@ model NoDecoupledControl "Control scheme without decoupler"
     P11_den={5,1},
     P12_num={0.5},
     P21_num={0.5},
-    P21_den={3,1})
+    P21_den={3,1}) "2x2 process"
     annotation (Placement(transformation(extent={{40.0,0.0},{80.0,40.0}},rotation = 0.0,origin = {0.0,0.0})));
   Controllers.PI controller1(
     useBIAS=false,
@@ -17,7 +17,7 @@ model NoDecoupledControl "Control scheme without decoupler"
     Kp=5,
     AntiWindup=true,
     CSmin=-20,
-    CSmax=20)
+    CSmax=20) "PI controller of output y1"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
   Controllers.PI controller2(
     useBIAS=false,
@@ -25,17 +25,17 @@ model NoDecoupledControl "Control scheme without decoupler"
     Kp=2,
     AntiWindup=true,
     CSmin=-20,
-    CSmax=20)
+    CSmax=20) "PI controller of output y2"
     annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
   Modelica.Blocks.Sources.Step setPoint1(
     offset=0,
     height=10,
-    startTime=0)          annotation (Placement(transformation(extent={{-84,46},
+    startTime=0) "Set point of y1 (step at t = 0)"          annotation (Placement(transformation(extent={{-84,46},
             {-64,66}})));
   Modelica.Blocks.Sources.Step setPoint2(
     offset=0,
     height=10,
-    startTime=30)
+    startTime=30) "Set point of y2 (step at t = 30 s)"
               annotation (Placement(transformation(extent={{-84,-14},{-64,6}})));
 equation
   connect(process.y1, controller1.PV)

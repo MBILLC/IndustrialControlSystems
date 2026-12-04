@@ -3,13 +3,13 @@ function fCmplx "Function process with two complex poles"
   input Real alfa "Discretisation parameter";
   input Real u "Current input";
   input Real u_pre1 "Previous input";
-  input Real u_pre2 "ingresso a 2 passi precedente";
+  input Real u_pre2 "Input two samples ago";
   input Real y_pre1 "Previous output";
-  input Real y_pre2 "uscita a 2 passi precedente";
+  input Real y_pre2 "Output two samples ago";
   input Real Ts "Sampling time [s]";
   input Real mu "Gain";
-  input Real xi "Smorzamento";
-  input Real omegan "Natural pulse";
+  input Real xi "Damping coefficient";
+  input Real omegan "Natural frequency [rad/s]";
   output Real y "Output";
 protected
   Real A "Weighted step alfa*Ts";

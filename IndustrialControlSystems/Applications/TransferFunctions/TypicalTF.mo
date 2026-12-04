@@ -48,17 +48,17 @@ model TypicalTF
   parameter Real T2_FS = 1 "Second pole time constant"
     annotation(Dialog(group = "Fast-Slow system"));
 
-  LinearSystems.Continuous.FirstOrder firstOrder(tau=T_FO, mu=mu_FO)
+  LinearSystems.Continuous.FirstOrder firstOrder(tau=T_FO, mu=mu_FO) "First order process mu_FO/(1+s*T_FO)"
     annotation (Placement(transformation(extent={{-60,80},{-40,100}})));
-  LinearSystems.Continuous.FirstOrder firstOrder1(tau=T_FOD, mu=mu_FOD)
+  LinearSystems.Continuous.FirstOrder firstOrder1(tau=T_FOD, mu=mu_FOD) "Lag of the first order + delay process"
     annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
-  IndustrialControlSystems.LinearSystems.Continuous.Delay delay(T=delay_FOD)
+  IndustrialControlSystems.LinearSystems.Continuous.Delay delay(T=delay_FOD) "Delay of the first order + delay process"
     annotation (Placement(transformation(extent={{-20,40},{0,60}})));
-  LinearSystems.Continuous.Integrator integrator(mu=mu_i)
+  LinearSystems.Continuous.Integrator integrator(mu=mu_i) "Integrating process mu_i/s"
     annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-  LinearSystems.Continuous.Integrator integrator1(mu=mu_iD)
+  LinearSystems.Continuous.Integrator integrator1(mu=mu_iD) "Integrator of the integrator + delay process"
     annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
-  IndustrialControlSystems.LinearSystems.Continuous.Delay delay1(T=delay_iD)
+  IndustrialControlSystems.LinearSystems.Continuous.Delay delay1(T=delay_iD) "Delay of the integrator + delay process"
     annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
   Modelica.Blocks.Interfaces.RealInput FO_u "First Order input"
                                                   annotation (Placement(
@@ -112,16 +112,16 @@ model TypicalTF
   LinearSystems.Continuous.LeadLag leadLag(
     T1=Tau_OS,
     T2=T1_OS,
-    mu=mu_OS)
+    mu=mu_OS) "Lead-lag part of the overshooting process"
     annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
-  LinearSystems.Continuous.FirstOrder firstOrder2(tau=T2_OS, mu=1)
+  LinearSystems.Continuous.FirstOrder firstOrder2(tau=T2_OS, mu=1) "Second pole of the overshooting process"
     annotation (Placement(transformation(extent={{-20,-80},{0,-60}})));
   LinearSystems.Continuous.LeadLag leadLag1(
     T1=Tau_US,
     T2=T1_US,
-    mu=mu_US)
+    mu=mu_US) "Lead-lag part (negative zero) of the undershooting process"
     annotation (Placement(transformation(extent={{-60,-120},{-40,-100}})));
-  LinearSystems.Continuous.FirstOrder firstOrder3(           mu=1, tau=T2_US)
+  LinearSystems.Continuous.FirstOrder firstOrder3(           mu=1, tau=T2_US) "Second pole of the undershooting process"
     annotation (Placement(transformation(extent={{-20,-120},{0,-100}})));
   Modelica.Blocks.Interfaces.RealInput OS_u "OverShooting input"
                                                   annotation (Placement(
@@ -165,7 +165,7 @@ model TypicalTF
   LinearSystems.Continuous.ComplexPoles complexPoles(
     xi=xi,
     omegan=omega,
-    mu=mu)
+    mu=mu) "Process with complex poles"
     annotation (Placement(transformation(extent={{-60,-160},{-40,-140}})));
   Modelica.Blocks.Interfaces.RealInput FS_u "Fast Slow input"
                                                   annotation (Placement(
@@ -183,9 +183,9 @@ model TypicalTF
   LinearSystems.Continuous.LeadLag leadLag2(
     T1=Tau_FS,
     T2=T1_FS,
-    mu=mu_FS)
+    mu=mu_FS) "Lead-lag part of the fast-slow process"
     annotation (Placement(transformation(extent={{-60,-200},{-40,-180}})));
-  LinearSystems.Continuous.FirstOrder firstOrder4(           mu=1, tau=T2_FS)
+  LinearSystems.Continuous.FirstOrder firstOrder4(           mu=1, tau=T2_FS) "Fast pole of the fast-slow process"
     annotation (Placement(transformation(extent={{-20,-200},{0,-180}})));
 equation
   connect(firstOrder.u, FO_u)
@@ -356,9 +356,9 @@ equation
   <tr>
   <td colspan=2>
   <pre>
-  Y(s)     1
+  Y(s)    0.1
   ---- = -----
-  U(s)     5s  </pre>
+  U(s)     s  </pre>
   </td>
   </tr>
   </table><br/><br/>
@@ -369,9 +369,9 @@ equation
   <tr>
   <td colspan=2>
   <pre>
-  Y(s)     1     -2s
+  Y(s)    0.1    -2s
   ---- = ----- e
-  U(s)     5s  </pre>
+  U(s)     s  </pre>
   </td>
   </tr>
   </table><br/><br/>

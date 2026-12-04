@@ -1,6 +1,6 @@
 within IndustrialControlSystems.LinearSystems.Discrete;
 package Types "New types definition"
-  extends Modelica.Icons.Package;
+  extends Modelica.Icons.TypesPackage;
 
 
 annotation (Documentation(info="

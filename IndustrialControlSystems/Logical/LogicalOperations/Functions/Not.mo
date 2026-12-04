@@ -1,8 +1,8 @@
 within IndustrialControlSystems.Logical.LogicalOperations.Functions;
 function Not "Function NOT"
-  input Boolean u[:];
-  input Integer nOutput = 1;
-  output Boolean y[nOutput];
+  input Boolean u[:] "Boolean input vector";
+  input Integer nOutput = 1 "Size of the output vector (= size of u)";
+  output Boolean y[nOutput] "Element-wise negation of u";
 algorithm
   for i in 1:size(u,1) loop
     y[i] := not u[i];

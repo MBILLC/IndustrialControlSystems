@@ -1,16 +1,16 @@
 within IndustrialControlSystems.MathOperations.RealType.Functions;
 function f
   "Smooth step transition between two values, controlled by up/down signals"
-  input Boolean up;
-  input Boolean down;
-  input Real t;
-  input Real ts;
-  input Real td;
-  input Real alfa;
-  input Real m;
-  input Real yin;
-  input Real yfin;
-  output Real x;
+  input Boolean up "Rising transition started";
+  input Boolean down "Falling transition started (used only if up)";
+  input Real t "Current time [s]";
+  input Real ts "Start time of the rising transition [s]";
+  input Real td "Start time of the falling transition [s]";
+  input Real alfa "Parabolic junction parameter (0: pure ramp)";
+  input Real m "Slope of the ramps";
+  input Real yin "Low (initial) value";
+  input Real yfin "High (final) value";
+  output Real x "Output value";
 algorithm
   if
     (up == true and down==false) then

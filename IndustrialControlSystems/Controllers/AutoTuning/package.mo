@@ -21,13 +21,15 @@ info="
       amplitude are used to compute the PI gains for a specified phase margin.</li>
   <li><b>ATPIrelayNCmixedMode</b> &mdash; a mixed continuous/discrete-time version in which
       the PI controller itself is realised as a continuous-time equation system while the
-      auto-tuning state machine runs in discrete time. Handshaking between the two domains
-      is handled by reinitialising the integrator state at the start and end of the tuning
-      phase, resulting in bumpless transitions.</li>
+      auto-tuning state machine runs in discrete time. At the start of the tuning phase the
+      relay output starts from the current PI output; at the end the PI reset state is
+      reinitialised (<em>reinit</em>) to the last relay output.</li>
   </ul>
   Both controllers expose an ATreq boolean input that triggers the tuning procedure, and
   return to normal PI operation automatically once valid parameters have been computed.
-  Simulation examples are provided in <a href=\"modelica://Tests.Controllers.AutoTuning\">Tests.Controllers.AutoTuning</a>.
+  Simulation examples are provided in the separate <b>Tests</b> library (Tests.Controllers.AutoTuning) and in
+  <a href=\"modelica://IndustrialControlSystems.Applications.ControlProblems.ATProcessControl\">ATProcessControl</a> and
+  <a href=\"modelica://IndustrialControlSystems.Applications.ProcessControl.VelocityDriveControl_AutoTuning\">VelocityDriveControl_AutoTuning</a>.
   </p>
   </HTML>",
           revisions="<html>

@@ -118,7 +118,7 @@ model CascadeLevelControl "Cascade level control with PI controllers"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={26,30})));
-  inner Modelica.Fluid.System system
+  inner Modelica.Fluid.System system "System properties (ambient pressure, gravity)"
     annotation (Placement(transformation(extent={{114,0},{134,20}})));
   Modelica.Blocks.Continuous.FirstOrder actuator(
     k=1,
@@ -156,10 +156,10 @@ model CascadeLevelControl "Cascade level control with PI controllers"
     CSmax=CSmax_v,
     CS_start=CS_start_v,
     Kp=Kp_v,
-    Ti=Ti_v)
+    Ti=Ti_v) "Inner PI controller of the outlet flow rate"
     annotation (Placement(transformation(extent={{-44,-36},{-24,-16}})));
   Modelica.Fluid.Sensors.MassFlowRate   flowRateSensor(redeclare package Medium =
-        Modelica.Media.Water.ConstantPropertyLiquidWater)
+        Modelica.Media.Water.ConstantPropertyLiquidWater) "Outlet mass flow rate sensor"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=0,
         origin={98,-58})));

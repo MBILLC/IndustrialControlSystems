@@ -1,14 +1,14 @@
 within IndustrialControlSystems.Logical.Timers.Functions;
 function fallingEdge
   "logical function that senses a falling edge of set signal"
-  input Boolean S_old;
-  input Boolean S;
-  input Boolean R;
-  input Real s_time;
-  input Real t;
-  input Boolean Run_old;
-  output Real st_time;
-  output Boolean Run;
+  input Boolean S_old "Set signal at the previous sampling instant";
+  input Boolean S "Set signal at the current sampling instant";
+  input Boolean R "Reset signal";
+  input Real s_time "Previously recorded start time [s]";
+  input Real t "Current time [s]";
+  input Boolean Run_old "Run flag at the previous sampling instant";
+  output Real st_time "Start time, max(s_time, t at a falling edge) [s]";
+  output Boolean Run "True from a falling edge of S until reset";
 algorithm
   Run     := if ((S_old==true and S==false and R==false) or (Run_old==true and R==false)) then true else false;
   st_time := if (S_old==true and S==false and R==false) then t else 0.0;
