@@ -32,12 +32,20 @@ It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV a
 
 ## Releases
 
+- IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
 - IndustrialControlSystems v2.0.0 (2024-08-07)
 - IndustrialControlSystems v1.2.0 (2024-08-07)
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
+
+### Version 2.0.3 (2026-12-04)
+
+Documentation only; no model changes, the simulation results are those of 2.0.1.
+
+- The repository moved to [MBILLC/IndustrialControlSystems](https://github.com/MBILLC/IndustrialControlSystems). `UserGuide.Contacts` named the original repository `looms-polimi/IndustrialControlSystems`, which does not have the changes since 2.0.1, as where the library is available; it now names the MBILLC repository and the library site [industrialcontrol.modelbased.cloud](https://industrialcontrol.modelbased.cloud). The links to the previous repository in the README and the release notes point to MBILLC.
+- No conversion is needed from 2.0.2 (`noneFromVersion="2.0.2"`).
 
 ### Version 2.0.2 (2026-12-04)
 

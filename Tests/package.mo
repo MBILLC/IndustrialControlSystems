@@ -2,8 +2,8 @@ within ;
 package Tests "Verification tests for the IndustrialControlSystems library"
   extends Modelica.Icons.Package;
   annotation (
-    uses(IndustrialControlSystems(version="2.0.2"), Modelica(version="4.1.0")),
-    version="2.0.2",
+    uses(IndustrialControlSystems(version="2.0.3"), Modelica(version="4.1.0")),
+    version="2.0.3",
     Documentation(info="<html>
 <p>Test and example models for
 <a href=\"modelica://IndustrialControlSystems\">IndustrialControlSystems</a>.

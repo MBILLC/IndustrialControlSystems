@@ -11,6 +11,17 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
+<h4>Version 2.0.3 (2026-12-04)</h4>
+<p>Documentation only; no model changes, the simulation results are those of 2.0.1.</p>
+<ul>
+<li>The repository moved to <a href=\"https://github.com/MBILLC/IndustrialControlSystems\">MBILLC/IndustrialControlSystems</a>.
+<a href=\"modelica://IndustrialControlSystems.UserGuide.Contacts\">UserGuide.Contacts</a> named the original repository
+<code>looms-polimi/IndustrialControlSystems</code>, which does not have the changes since 2.0.1, as where the library is available;
+it now names the MBILLC repository and the library site <a href=\"https://industrialcontrol.modelbased.cloud\">industrialcontrol.modelbased.cloud</a>.
+The links to the previous repository in the release notes point to MBILLC.</li>
+<li>No conversion is needed from 2.0.2 (<code>noneFromVersion=\"2.0.2\"</code>).</li>
+</ul>
+
 <h4>Version 2.0.2 (2026-12-04)</h4>
 <p>License only; no model changes, the simulation results are those of 2.0.1.</p>
 <ul>
