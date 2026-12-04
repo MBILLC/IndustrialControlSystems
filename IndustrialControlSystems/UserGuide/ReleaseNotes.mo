@@ -11,6 +11,20 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
+<h4>Version 2.0.2 (2026-12-04)</h4>
+<p>License only; no model changes, the simulation results are those of 2.0.1.</p>
+<ul>
+<li>The library is licensed under the BSD 3-Clause License, which the Modelica Association now uses for its
+libraries instead of its own Modelica License. The documentation of every class of
+<code>IndustrialControlSystems</code> and <code>Tests</code> referred to the Modelica License; it now names the
+BSD 3-Clause License and links to the new license section
+<a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>, which holds the
+license text (the same as <code>LICENSE.md</code>).</li>
+<li>Two links in <code>Tests.Controllers.TestPI_tracking</code> and <code>TestPID_tracking</code> pointed to the
+old package name <code>ControlLibrary</code>; they point to <code>IndustrialControlSystems.Controllers</code>.</li>
+<li>No conversion is needed from 2.0.1 (<code>noneFromVersion=\"2.0.1\"</code>).</li>
+</ul>
+
 <h4>Version 2.0.1 (2026-12-04)</h4>
 <p>Version 2.0.1 collects the changes proposed to the upstream repository in
 <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a> to <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/6\">PR #6</a>, and the test library with the fixes it found in <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/8\">PR #8</a>. The issue links point to the issue tracker of the

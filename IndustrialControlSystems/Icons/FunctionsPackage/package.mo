@@ -34,7 +34,7 @@ partial package FunctionsPackage "Function package icon"
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2012, Marco Bonvini and Alberto Leva.<br/></dd>
-<dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <b>Modelica license</b>.</i><br/></dd>
+<dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>"));
 
 end FunctionsPackage;

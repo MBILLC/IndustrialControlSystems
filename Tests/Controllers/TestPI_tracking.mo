@@ -141,7 +141,7 @@ equation
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2012, Marco Bonvini and Alberto Leva.<br/></dd>
-<dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <b>Modelica license</b>.</i><br/></dd>
+<dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>", info="<HTML>
   <h4>Description</h4>
   <p>
@@ -171,7 +171,7 @@ equation
   <br>
   <img src=\"modelica://IndustrialControlSystems/Resources/Images/Controllers/Examples/PI_track_CS_Bump.png\"><br>
   The integrative effect, represented by the first order filter in the feedback path of the PID controller 
-  (see the PI block diagram <a href=\"modelica://ControlLibrary.Controllers.PI\">here</a>), is forced to follow 
+  (see the PI block diagram <a href=\"modelica://IndustrialControlSystems.Controllers.PI\">here</a>), is forced to follow 
   the tracking reference (FBout signal in the last figure). In the same figure there is a small variation of the CS
   when the automatic mode start again, because the PV is not exactly at the SP value and thus the proportional
   action introduce a little displacement (the blue line at t = 100).<br><br>

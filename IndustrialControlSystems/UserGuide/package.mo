@@ -22,7 +22,7 @@ package UserGuide "User's Guide "
   </ul>
   <p>
   The library was developed at the Politecnico di Milano, Dipartimento di Elettronica e
-  Informazione, and is released as free software under the Modelica license.
+  Informazione, and is free software under the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.
   </p>
   </HTML>"), preferredView=info);
 end UserGuide;
