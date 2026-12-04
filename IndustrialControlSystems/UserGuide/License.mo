@@ -1,8 +1,16 @@
 within IndustrialControlSystems.UserGuide;
-package License "License information"
+package License "License (BSD 3-Clause)"
   extends Modelica.Icons.Information;
   annotation (Documentation(info="<html>
-<p>Copyright 2012 Marco Bonvini and Alberto Leva</p>
+<h4>BSD 3-Clause License</h4>
+<p>The IndustrialControlSystems library and its test library <code>Tests</code> are licensed under the
+BSD 3-Clause License below. The same text is in the file <code>LICENSE.md</code> at the top of the
+repository. The documentation of every class refers to this section.</p>
+<p>Versions up to 2.0.1 referred in their class documentation to the Modelica License of the Modelica
+Association; since version 2.0.2 the library refers only to the BSD 3-Clause License, which the Modelica
+Association uses for its own libraries.</p>
+<hr>
+<p>Copyright 2010-2026 Marco Bonvini and Alberto Leva</p>
 
 <p>Redistribution and use in source and binary forms, with or without 
 modification, are permitted provided that the following conditions are 

@@ -32,15 +32,42 @@ It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV a
 
 ## Releases
 
-- IndustrialControlSystems v2.0.1 (unreleased): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
+- IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
+- IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
 - IndustrialControlSystems v2.0.0 (2024-08-07)
 - IndustrialControlSystems v1.2.0 (2024-08-07)
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 
-### Version 2.0.1 (unreleased)
+### Version 2.0.2 (2026-12-04)
+
+License only; no model changes, the simulation results are those of 2.0.1.
+
+- The library is licensed under the BSD 3-Clause License, which the Modelica Association now uses for its libraries instead of its own Modelica License. The documentation of every class of `IndustrialControlSystems` and `Tests` referred to the Modelica License; it now names the BSD 3-Clause License and links to the new license section `IndustrialControlSystems.UserGuide.License`, which holds the license text (the same as [LICENSE.md](LICENSE.md)).
+- The copyright notices of Marco Bonvini and Alberto Leva (in `LICENSE.md`, the license section and every class) cover 2010-2026.
+- Two links in `Tests.Controllers.TestPI_tracking` and `TestPID_tracking` pointed to the old package name `ControlLibrary`; they point to `IndustrialControlSystems.Controllers`.
+- No conversion is needed from 2.0.1 (`noneFromVersion="2.0.1"`).
+
+### Version 2.0.1 (2026-12-04)
 
 The changes proposed upstream in PRs [#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2) to [#6](https://github.com/looms-polimi/IndustrialControlSystems/pull/6), and the test library with the fixes it found in [#8](https://github.com/looms-polimi/IndustrialControlSystems/pull/8). Issue numbers refer to the [fork's issue tracker](https://github.com/hubertus65/IndustrialControlSystems/issues), where each fix was reviewed.
+
+#### Documentation pass ([#25](https://github.com/hubertus65/IndustrialControlSystems/pull/25))
+
+- Every class and component has a description string and every class a documentation text; wrong descriptions were corrected (for example `Blocks.P`, the relays, the timers, `FlipFlopSR`), Italian texts translated and broken links fixed.
+- `MathOperations.RealType` and `IntegerType` extend `Modelica.Icons.Package` instead of the type icons, whose `min` attribute hid the built-in `min()` in `toFixedPoint`: 30 models that OpenModelica refused now translate.
+
+#### Bug fixes of the documentation review ([#26](https://github.com/hubertus65/IndustrialControlSystems/pull/26))
+
+- `MathOperations.RealType.Pow`: the assertion was inverted and stopped any simulation with a non-zero base and an exponent ≤ 0.
+- Timers: `Timer_On`, `Timer_OffDelay` and its `_Fedge`/`_Redge` variants sample the input inside the `when` (edges between samples were missed), and the residual time `tr` follows IEC 61131-3: 0 once Q is true, PV minus the elapsed time while counting, PV while idle. `Timer_OffDelay` and `Timer_On_Redge` translate in OpenModelica.
+- Relay autotuners `ATPIrelayNCmixedMode` and `ATPIrelayNCdigital`: the return to PI at the end of tuning is bumpless (bias and proportional term included), the period check no longer divides by zero, and `ATPIrelayNCdigital` no longer keeps CS at 0 in OpenModelica.
+- `noiseGen` divides by 2³¹−1, so its noise is no longer biased.
+- `Discrete.ComplexPoles.dy_start` is the initial slope, as in the continuous block (no change when it is 0).
+- `fDerivator` asserts `alpha > 0` instead of dividing by zero.
+- New, with defaults that keep the old behaviour: `Continuous.LeadLag.initOutput` (`y_start` initialises the output instead of the internal state) and `FlipFlopSR.setDominant` (and the input of `Functions.SR`), set-dominant instead of reset-dominant.
+- `SmoothStepSignal.tin` is marked unused.
+- Tests: `Tests.Utilities.CheckRealWhile` is accepted by OpenModelica (337 of 337 models check), and `Tests.BugFixes` has a self-checking test for each fix. Regression references re-stored on Modelon Impact for `ATProcessControl`, `VelocityDriveControl_AutoTuning` and `SetPointGeneration`, whose results the fixes change.
 
 #### Compatibility and maintenance ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2))
 
@@ -106,3 +133,7 @@ Adds gain scheduling to the analog P and PI controllers and fixes some Modelica 
 Marco Bonvini and Alberto Leva
 
 Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit (Model Based Innovation LLC).
+
+## License
+
+IndustrialControlSystems and `Tests` are licensed under the BSD 3-Clause License: see [LICENSE.md](LICENSE.md) and, in the library, `IndustrialControlSystems.UserGuide.License`.
