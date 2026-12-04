@@ -6,7 +6,7 @@ model CheckRealWhileEnable "Tests.Utilities.CheckRealWhile: enabled and disabled
   Tests.Utilities.CheckRealWhile disabledBad(enable=false, actual=1, expected=0, absTol=1e-9,
     tStart=0.05, dt=0.1) "Disabled, mismatching signals: passes without checking";
   Boolean passed = enabledOk.passed and enabledOk.nChecked == 5 and disabledBad.passed
-    and disabledBad.nChecked == 0 and disabledBad.maxErr == 0
+    and disabledBad.nChecked == 0 and disabledBad.maxErr <= 0
     "true if the enabled check counted its 5 active instants and the disabled one checked nothing";
   annotation (
     experiment(StopTime=1, Interval=0.01, Tolerance=1e-6),

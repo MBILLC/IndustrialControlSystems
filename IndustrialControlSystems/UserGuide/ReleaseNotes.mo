@@ -11,10 +11,37 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
-<h4>Version 2.0.1 (unreleased)</h4>
+<h4>Version 2.0.1 (2026-12-04)</h4>
 <p>Version 2.0.1 collects the changes proposed to the upstream repository in
 <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a> to <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/6\">PR #6</a>, and the test library with the fixes it found in <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/8\">PR #8</a>. The issue links point to the issue tracker of the
 <a href=\"https://github.com/hubertus65/IndustrialControlSystems\">fork</a> where each fix was reviewed.</p>
+
+<h5>Documentation pass (<a href=\"https://github.com/hubertus65/IndustrialControlSystems/pull/25\">#25</a>)</h5>
+<ul>
+<li>Every class and component has a description string and every class a documentation text; wrong descriptions were corrected
+(for example <code>Blocks.P</code>, the relays, the timers, <code>FlipFlopSR</code>), Italian texts translated and broken links fixed.</li>
+<li><code>MathOperations.RealType</code> and <code>IntegerType</code> extend <code>Modelica.Icons.Package</code> instead of the type icons,
+whose <code>min</code> attribute hid the built-in <code>min()</code> in <code>toFixedPoint</code>: 30 models that OpenModelica refused now translate.</li>
+</ul>
+
+<h5>Bug fixes of the documentation review (<a href=\"https://github.com/hubertus65/IndustrialControlSystems/pull/26\">#26</a>)</h5>
+<ul>
+<li><code>MathOperations.RealType.Pow</code>: the assertion was inverted and stopped any simulation with a non-zero base and an exponent &le; 0.</li>
+<li>Timers: <code>Timer_On</code>, <code>Timer_OffDelay</code> and its <code>_Fedge</code>/<code>_Redge</code> variants sample the input inside the
+<code>when</code> (edges between samples were missed), and the residual time <code>tr</code> follows IEC 61131-3: 0 once Q is true,
+PV minus the elapsed time while counting, PV while idle. <code>Timer_OffDelay</code> and <code>Timer_On_Redge</code> translate in OpenModelica.</li>
+<li>Relay autotuners <code>ATPIrelayNCmixedMode</code> and <code>ATPIrelayNCdigital</code>: the return to PI at the end of tuning is bumpless
+(bias and proportional term included), the period check no longer divides by zero, and <code>ATPIrelayNCdigital</code> no longer keeps CS at 0 in OpenModelica.</li>
+<li><code>noiseGen</code> divides by 2<sup>31</sup>&minus;1, so its noise is no longer biased.</li>
+<li><code>Discrete.ComplexPoles.dy_start</code> is the initial slope, as in the continuous block (no change when it is 0).</li>
+<li><code>fDerivator</code> asserts <code>alpha &gt; 0</code> instead of dividing by zero.</li>
+<li>New, with defaults that keep the old behaviour: <code>Continuous.LeadLag.initOutput</code> (<code>y_start</code> initialises the output instead of
+the internal state) and <code>FlipFlopSR.setDominant</code> (and the input of <code>Functions.SR</code>), set-dominant instead of reset-dominant.</li>
+<li><code>SmoothStepSignal.tin</code> is marked unused.</li>
+<li>Tests: <code>Tests.Utilities.CheckRealWhile</code> is accepted by OpenModelica (337 of 337 models check), and <code>Tests.BugFixes</code> has a
+self-checking test for each fix. Regression references re-stored on Modelon Impact for <code>ATProcessControl</code>,
+<code>VelocityDriveControl_AutoTuning</code> and <code>SetPointGeneration</code>, whose results the fixes change.</li>
+</ul>
 
 <h5>Compatibility and maintenance (<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>)</h5>
 <ul>
