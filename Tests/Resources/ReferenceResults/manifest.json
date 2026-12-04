@@ -1,5 +1,919 @@
 [
   {
+    "name": "BugFixes_ATPIrelayNCdigitalBumpless",
+    "model": "Tests.BugFixes.ATPIrelayNCdigitalBumpless",
+    "variables": [
+      "dut.CS",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 1.2402964089997113,
+      "steps": 20807,
+      "rhs_evaluations": 45151,
+      "jacobian_evaluations": 3700,
+      "time_events": 3700,
+      "error_test_failures": 1516,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 21547,
+    "record": {
+      "schema": 1,
+      "record_id": "8a02299026fe722b962be96132f3fdf879369385bdb576b4aaad7d6359b0dbb2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:50:46",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d3b62f93b3948c7333734c9ad9fb0050",
+        "impact_fmu_id": "tests_bugfixes_atpirelayncdigitalbumpless_20261204_035044_677044b",
+        "model_description_sha256": "b1097ce302f1f4538b528040c0767999636e3d41843395235fe40a37ff6a99bb"
+      },
+      "experiment": {
+        "case_entry_sha256": "314281a0dd18651d6affe95176fa900b54d5905aa4c85d0947b6e47fdc49b586",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_atpirelayncdigitalbumpless_20261204_035043_2d094e5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "7c8ec93e5f463d3b598dca7fc38179bd5d1ea4cda4536caf14402daefb86010a"
+      },
+      "model": {
+        "class": "Tests.BugFixes.ATPIrelayNCdigitalBumpless",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 21547,
+        "file": "BugFixes_ATPIrelayNCdigitalBumpless.npz",
+        "format": "npz",
+        "sha256": "6230a2bef78c8fb1c27e4abddc6644dabb844fa9cd301318b6c8a6a91bedb8d0"
+      },
+      "run": {
+        "utc": "2026-12-04T03:50:50+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_ATPIrelayNCmixedModeBumpless",
+    "model": "Tests.BugFixes.ATPIrelayNCmixedModeBumpless",
+    "variables": [
+      "dut.CS",
+      "passed",
+      "plant.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 1.1585605180007406,
+      "steps": 24322,
+      "rhs_evaluations": 53210,
+      "jacobian_evaluations": 3700,
+      "time_events": 3700,
+      "error_test_failures": 3249,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 53029,
+    "record": {
+      "schema": 1,
+      "record_id": "bb535c1acdfb6e0b3a8617c677e962872d56570149e86298857ba349590246b5",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:50:53",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e5d53d7726484ea666e14e46b566284f",
+        "impact_fmu_id": "tests_bugfixes_atpirelayncmixedmodebumpless_20261204_035051_05872cc",
+        "model_description_sha256": "e9cb921fc5ecd4683e58f8adf0ab0002b689e4a2813bf5ed2b306a0409701e5e"
+      },
+      "experiment": {
+        "case_entry_sha256": "7eb232ba76d39e5aae6f637048550f5ba27ac04aff2ad26ddbf8fe918fc5bc5d",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_atpirelayncmixedmodebumpless_20261204_035050_fb42544",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "00d937c953e2f9443d6d5340fb42a2486cb17056cf9b963dd382f5e8d00e1e97"
+      },
+      "model": {
+        "class": "Tests.BugFixes.ATPIrelayNCmixedModeBumpless",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 53029,
+        "file": "BugFixes_ATPIrelayNCmixedModeBumpless.npz",
+        "format": "npz",
+        "sha256": "3627c5c255b8b3b9e091abd107b344d13def680d51661a96bfa707ce7e8215a4"
+      },
+      "run": {
+        "utc": "2026-12-04T03:50:57+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_CheckRealWhileEnable",
+    "model": "Tests.BugFixes.CheckRealWhileEnable",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.017884920991491526,
+      "steps": 112,
+      "rhs_evaluations": 160,
+      "jacobian_evaluations": 12,
+      "time_events": 11,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 801,
+    "record": {
+      "schema": 1,
+      "record_id": "f73b0f3505da061cf3a3fbbf48771ac90c8c5a43db26c7785d2e8f76f59f25a6",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:52:40",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3a8b649749e29692f1c703c1a132d743",
+        "impact_fmu_id": "tests_bugfixes_checkrealwhileenable_20261204_035238_8dddf5e",
+        "model_description_sha256": "4469c12478194368f9b04a51ebdc66f182a28ee708e5e0692070c2856629a859"
+      },
+      "experiment": {
+        "case_entry_sha256": "4abb2989182fd566e663c0b9633a67e198d6f91ec97d05d55461be924e19522f",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_checkrealwhileenable_20261204_035238_aebd66d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "822426c16f68d7356b08812315f8869351960cb9b46ec4dcacdd47e66babc139"
+      },
+      "model": {
+        "class": "Tests.BugFixes.CheckRealWhileEnable",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 801,
+        "file": "BugFixes_CheckRealWhileEnable.npz",
+        "format": "npz",
+        "sha256": "dffb350199328ff9f9360c7ec5c8e32e7abfcec507da3fddd151cc5de7400bb2"
+      },
+      "run": {
+        "utc": "2026-12-04T03:52:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_ComplexPolesDiscreteSlope",
+    "model": "Tests.BugFixes.ComplexPolesDiscreteSlope",
+    "variables": [
+      "cont.y",
+      "dig.y",
+      "passed",
+      "rest.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.586149787006434,
+      "steps": 23406,
+      "rhs_evaluations": 40039,
+      "jacobian_evaluations": 1800,
+      "time_events": 1800,
+      "error_test_failures": 1874,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 27026,
+    "record": {
+      "schema": 1,
+      "record_id": "bf0d61ae6723018cff2799420d10a00ede34db35f27cb323d0a1e6d59a5d6138",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:04",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ac2d5fbca581c95a1a816e3bb040c6b4",
+        "impact_fmu_id": "tests_bugfixes_complexpolesdiscreteslope_20261204_035102_285b6ba",
+        "model_description_sha256": "a8c5f370ea4db74123e8b7293e1c248a8a944afe6c86b3b589a8aa8fc5da0094"
+      },
+      "experiment": {
+        "case_entry_sha256": "b27585bb9015054e89ea3f65ec300fa0665f811c0341f647b2b93cf6372b6d9c",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_complexpolesdiscreteslope_20261204_035102_c60069f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "fb8adece907d23acd0fca2f9ab66057cb516b7b3e4578bcea6b69d4e15c582e2"
+      },
+      "model": {
+        "class": "Tests.BugFixes.ComplexPolesDiscreteSlope",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 27026,
+        "file": "BugFixes_ComplexPolesDiscreteSlope.npz",
+        "format": "npz",
+        "sha256": "742a9f503757f512b2b7cf172d1f5e66371a10b276bd9aae7b4d64107bf0947c"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:07+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_FlipFlopSRDominance",
+    "model": "Tests.BugFixes.FlipFlopSRDominance",
+    "variables": [
+      "ffReset.y1",
+      "ffReset.y2",
+      "ffSet.y1",
+      "ffSet.y2",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.02439108694670722,
+      "steps": 245,
+      "rhs_evaluations": 425,
+      "jacobian_evaluations": 45,
+      "time_events": 45,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1938,
+    "record": {
+      "schema": 1,
+      "record_id": "3f8c4b93134ad856de5ddd01ca3f530922aedba1d1d7b70700b60b9740873b16",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:10",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "4e2e5a3e24df7a372f7322403d8bff57",
+        "impact_fmu_id": "tests_bugfixes_flipflopsrdominance_20261204_035108_c8b9119",
+        "model_description_sha256": "085125f764f0f53fd90889a5a6d9149372fa5aa64b06ffc26f2e3f2f1e8c61cc"
+      },
+      "experiment": {
+        "case_entry_sha256": "83bf3c828a6ee7737836e5df7960d2b09aedb0e56593c9654e4f47a24d787d66",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_flipflopsrdominance_20261204_035107_e0343a0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "604166a8c05ed1a6c4a6baf5a4e7da60785510835313ee164fc445ace8c6e7c3"
+      },
+      "model": {
+        "class": "Tests.BugFixes.FlipFlopSRDominance",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1938,
+        "file": "BugFixes_FlipFlopSRDominance.npz",
+        "format": "npz",
+        "sha256": "7287baed9d82ab397881b7f75a0b71d1fc164a2c72a9df5d77b5457fceef022e"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:13+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_LeadLagInitOutput",
+    "model": "Tests.BugFixes.LeadLagInitOutput",
+    "variables": [
+      "llOut.y",
+      "llState.y",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.0502987609943375,
+      "steps": 1257,
+      "rhs_evaluations": 1930,
+      "jacobian_evaluations": 40,
+      "time_events": 40,
+      "error_test_failures": 95,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7693,
+    "record": {
+      "schema": 1,
+      "record_id": "3e1922aabdf5fbb6695d2447c7f40579ba493546144e9cada2feedce35bf64de",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:15",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d556a2aec884f46876a0ecc4df6a4331",
+        "impact_fmu_id": "tests_bugfixes_leadlaginitoutput_20261204_035113_19e8279",
+        "model_description_sha256": "656e4ee41fe543bc2e23ca2a89fe2b970baa914b4b324a334432b163388fab85"
+      },
+      "experiment": {
+        "case_entry_sha256": "395a1b56577ae425ce5d9515914bdc33ce54aca1b697b7f6c328056b1933c5d9",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_leadlaginitoutput_20261204_035113_119d900",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "fcc61281da3594cbc7841b34788a698fdda7b34459498bcb5c178ffcccf116ae"
+      },
+      "model": {
+        "class": "Tests.BugFixes.LeadLagInitOutput",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7693,
+        "file": "BugFixes_LeadLagInitOutput.npz",
+        "format": "npz",
+        "sha256": "3ed1e4a3a5b190af862fffaa205a369462ce262684e9d59c7220adb62b544c91"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:18+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_NoiseGenZeroMean",
+    "model": "Tests.BugFixes.NoiseGenZeroMean",
+    "variables": [
+      "noise.y",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 9.267746628960595,
+      "steps": 80072,
+      "rhs_evaluations": 240072,
+      "jacobian_evaluations": 40000,
+      "time_events": 40000,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 275903,
+    "record": {
+      "schema": 1,
+      "record_id": "b829de2151ad2a8b45e7a429958321cb2bd9df86fab233cc47614abdd16d5f1a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:21",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "37a10b90b8276aa5e44ccd1e58471db8",
+        "impact_fmu_id": "tests_bugfixes_noisegenzeromean_20261204_035119_74398c5",
+        "model_description_sha256": "2104ed9c923aa873e0885c3447f00eb6ff84612b6307218c8ecade91fd456cb7"
+      },
+      "experiment": {
+        "case_entry_sha256": "23230e7d2d1fbf493a11de04c00a529a6ef639a651171c174ca29da11a736d60",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_noisegenzeromean_20261204_035119_72ff6b0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "6fd668cd48c40f0ea4a222ad0f41c032f58d130e0aa5a0400891655e7ba05f99"
+      },
+      "model": {
+        "class": "Tests.BugFixes.NoiseGenZeroMean",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 275903,
+        "file": "BugFixes_NoiseGenZeroMean.npz",
+        "format": "npz",
+        "sha256": "511d1fef498bc1dfe6d52ab7d6019afe8634f204e74c66f62969c59196ff92ae"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:34+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_PowNonPositiveExponent",
+    "model": "Tests.BugFixes.PowNonPositiveExponent",
+    "variables": [
+      "dut.y",
+      "dutSampled.y",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.0266209359979257,
+      "steps": 240,
+      "rhs_evaluations": 400,
+      "jacobian_evaluations": 40,
+      "time_events": 40,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 2617,
+    "record": {
+      "schema": 1,
+      "record_id": "857252a6a7c68178bd1f60d2e3a0a9fd2b4b37e79a126840829ae490bb4ba06c",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:36",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "392adf49743f72e869b37bd51941b435",
+        "impact_fmu_id": "tests_bugfixes_pownonpositiveexponent_20261204_035134_61312bb",
+        "model_description_sha256": "95e93dce7c0025c971033ac0a3de3b07734c61fd235350781fad54c324a9f90a"
+      },
+      "experiment": {
+        "case_entry_sha256": "3ae555562bef76770994aef22afef8ba0e6f55e83d89fbe7f345dc082e64018b",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_pownonpositiveexponent_20261204_035134_c1f0be7",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "94cdcca780b1d4a705257ad2e37e12e719698fb22cda1c3743479bf185701f1b"
+      },
+      "model": {
+        "class": "Tests.BugFixes.PowNonPositiveExponent",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 2617,
+        "file": "BugFixes_PowNonPositiveExponent.npz",
+        "format": "npz",
+        "sha256": "7a72156ab48046de2736cc0c33e4856fb24c291d0470d6400ef565f91f7e3ac6"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:39+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_TimerOffDelayEdgeResidualTime",
+    "model": "Tests.BugFixes.TimerOffDelayEdgeResidualTime",
+    "variables": [
+      "fe.Q",
+      "passed",
+      "re.Q",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.7924154380452819,
+      "steps": 6187,
+      "rhs_evaluations": 14555,
+      "jacobian_evaluations": 2092,
+      "time_events": 2006,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 86,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 12275,
+    "record": {
+      "schema": 1,
+      "record_id": "251fad8ee5ee002918fa6f041dec8bbb225ab6b28b9920d352cb21acd632c6b4",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:42",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "cf7d682cb8ffd1c17c48605d93c84eca",
+        "impact_fmu_id": "tests_bugfixes_timeroffdelayedgeresidualtime_20261204_035140_2bbdd8c",
+        "model_description_sha256": "9b7cc5e47f9993d2a5c3ab2df52d6c26f92e12beb2311f3f429d368ade9d9502"
+      },
+      "experiment": {
+        "case_entry_sha256": "15f96fc2b9daf1be6efe9d7530fbc151392d0c6f5c0186b1a30ebdfcbaa5b282",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_timeroffdelayedgeresidualtime_20261204_035140_7bf5acd",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "d1cadffdbcf6ba6977dfd3426a2d369283f1e66a4733352ebb069e0ed2736194"
+      },
+      "model": {
+        "class": "Tests.BugFixes.TimerOffDelayEdgeResidualTime",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 12275,
+        "file": "BugFixes_TimerOffDelayEdgeResidualTime.npz",
+        "format": "npz",
+        "sha256": "b4bf4350ce441b049a91bafe882db31c6ae76f3503ac6d946a1a532881e7b2d7"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:46+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_TimerOffDelayResidualTime",
+    "model": "Tests.BugFixes.TimerOffDelayResidualTime",
+    "variables": [
+      "dut.Q",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.7169170270208269,
+      "steps": 6053,
+      "rhs_evaluations": 14249,
+      "jacobian_evaluations": 2049,
+      "time_events": 1967,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 82,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 11745,
+    "record": {
+      "schema": 1,
+      "record_id": "188a7bd8ffc1cfd7a4c73e813a30893bb09fff3f8831bd87c15313be4240fe06",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:49",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d3f3b4b1c9ca9527bdf8c76abc3fa3b3",
+        "impact_fmu_id": "tests_bugfixes_timeroffdelayresidualtime_20261204_035147_21900af",
+        "model_description_sha256": "5aad0ed21ebf0674b071d91ea28ddb4c6aa9b95e7ec38db1704aa2f12887a43f"
+      },
+      "experiment": {
+        "case_entry_sha256": "6ca39c450298c907dce09189bdaf3fdd3d83180a568f028253da8a2b2389fe4b",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_timeroffdelayresidualtime_20261204_035147_23b271c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "92d381c9116452f79d1e361808e0156e7ece3eb9cb3c04245b55351818006c61"
+      },
+      "model": {
+        "class": "Tests.BugFixes.TimerOffDelayResidualTime",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 11745,
+        "file": "BugFixes_TimerOffDelayResidualTime.npz",
+        "format": "npz",
+        "sha256": "b8354a370c19b1a39afc9bc5d34ee1d8e70de9b95dbb955b396f3b3c33ad159d"
+      },
+      "run": {
+        "utc": "2026-12-04T03:51:53+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_TimerOnEdgeBetweenSamples",
+    "model": "Tests.BugFixes.TimerOnEdgeBetweenSamples",
+    "variables": [
+      "on.Q",
+      "onR.Q",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.813332718971651,
+      "steps": 6184,
+      "rhs_evaluations": 14544,
+      "jacobian_evaluations": 2090,
+      "time_events": 2008,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 82,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v201-check'",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 12284,
+    "record": {
+      "schema": 1,
+      "record_id": "098275aca43d1d568d2ac39c216821367647f302cc0401e636a7ab46332c2945",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-04T03:51:56",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "bdfc9cfc075f650e95b8e4b855fcfc25",
+        "impact_fmu_id": "tests_bugfixes_timeronedgebetweensamples_20261204_035154_d0d4bf8",
+        "model_description_sha256": "b4c79d3f500330dc97387eebbe47ced8f568b9b2cfe88273b681161286126583"
+      },
+      "experiment": {
+        "case_entry_sha256": "cd64aa2cb4a5c7c0e2e38d91db6869eb3d416fc4ff51690b6e16ae1b50559366",
+        "descriptor": "impact workspace 'ics-v201-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_timeronedgebetweensamples_20261204_035154_e42ba5a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v201-check",
+        "definition_sha256": "80f1d8afe6f01417e59253b5009dbd3a4c40f5dfbadaa31922a48dd09f833b81"
+      },
+      "model": {
+        "class": "Tests.BugFixes.TimerOnEdgeBetweenSamples",
+        "libraries": [
+          {
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.1",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.1"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 12284,
+        "file": "BugFixes_TimerOnEdgeBetweenSamples.npz",
+        "format": "npz",
+        "sha256": "1ea2c21f392ff35a78ea52e5a8aebcdec6f66785ec91d47862c47f313a4f0090"
+      },
+      "run": {
+        "utc": "2026-12-04T03:52:00+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "Controllers_AutoTuning_Test_ATPIrelayNCdigital",
     "model": "Tests.Controllers.AutoTuning.Test_ATPIrelayNCdigital",
     "variables": [
@@ -24932,7 +25846,7 @@
       "linear_solver_type": "DENSE",
       "atol": 1e-08,
       "rtol": 1e-08,
-      "cpu_time": 0.12568904900399502,
+      "cpu_time": 0.13163345196517184,
       "steps": 1072,
       "rhs_evaluations": 3072,
       "jacobian_evaluations": 500,
@@ -24941,38 +25855,38 @@
       "convergence_failures": 0,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'industrialcontrol'",
+    "descriptor": "impact workspace 'ics-v201-check'",
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 12424,
+    "bytes": 12454,
     "record": {
       "schema": 1,
-      "record_id": "7c9c172dc8e3924891cca739c5ff00c88aeab0032f928c9f92ec43d6ef6fb45f",
+      "record_id": "151cd2e138bfb618c0cc0d76a0eca19dc80b44c010c7e0284068112b23cec8e3",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-11-18T21:47:56",
+        "generation_date": "2026-12-04T03:52:03",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "46f2a4ff388dc73affdbf4a62a1ce5ee",
-        "impact_fmu_id": "tests_mathoperations_setpointgeneration_20261118_214753_2a7642f",
-        "model_description_sha256": "b9df11d5278760bd0a94aecd0fe8f2de9323d5d0888623219b09c9f2380219fb"
+        "guid": "e2eee9b2804060a70403c9b3326ee987",
+        "impact_fmu_id": "tests_mathoperations_setpointgeneration_20261204_035201_e767ed3",
+        "model_description_sha256": "748aa0ca6a91a771f4cf4e11d75f3abdcfd9ca31f6d8f4720da0633e82059d56"
       },
       "experiment": {
         "case_entry_sha256": "67baf9e0f188086d1c07b7f4513f672e5cf060645b44e7751dfee3301bbb6d87",
-        "descriptor": "impact workspace 'industrialcontrol'",
+        "descriptor": "impact workspace 'ics-v201-check'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "tests_mathoperations_setpointgeneration_20261118_214753_3cb10a7",
+        "impact_experiment_id": "tests_mathoperations_setpointgeneration_20261204_035201_5eb6f91",
         "released": true,
         "rtol_factor": 1.0,
-        "workspace": "industrialcontrol",
+        "workspace": "ics-v201-check",
         "definition_sha256": "d9cd0e6e0c07570c328b2339d268818e32fa189c95282ff023fd7b6a70ec5b2b"
       },
       "model": {
         "class": "Tests.MathOperations.SetPointGeneration",
         "libraries": [
           {
-            "git_commit": "15f05ba30e05b2ad388b130b732e0e8057505349",
+            "git_commit": "2120e23f431783e9a8d5b855123fa9b2b4f2399e",
             "git_dirty": true,
             "name": "Tests",
             "uses": {
@@ -24984,16 +25898,16 @@
         ]
       },
       "result": {
-        "bytes": 12424,
+        "bytes": 12454,
         "file": "MathOperations_SetPointGeneration.npz",
         "format": "npz",
-        "sha256": "3839a951ce301e2b044b230ee7dbbe959136a4b48a64c87127972d20f7c30a5d"
+        "sha256": "a2f8ef1d9f785e54f5bb2d327a68bad75c08fa60897f558834d1bf2673e8ba29"
       },
       "run": {
-        "utc": "2026-11-18T21:47:57+00:00",
+        "utc": "2026-12-04T03:52:07+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "5e38acee2eb8de97938e7929a7975e37c4082b34",
+          "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
           "dirty": false
         }
       }

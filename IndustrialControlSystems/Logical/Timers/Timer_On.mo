@@ -8,8 +8,9 @@ initial equation
   startTime = 0;
   pre(Sd) = false;
 equation
-  Sd = S;
   when sample(0,Ts) then
+    // S is sampled here, so that pre(Sd) is S at the previous sample (edge detection)
+    Sd = S;
     startTime =
       IndustrialControlSystems.Logical.Timers.Functions.positiveEdge(
         pre(Sd),
@@ -42,7 +43,8 @@ equation
     The output ( <FONT FACE=Courier>Q</FONT> ) of the timer rises up when <FONT FACE=Courier>S</FONT> becomes true and remains high 
     for <FONT FACE=Courier>PV</FONT> seconds.<br>
     If the Set signal become false while counting, the timer stops and the output become false.<br>
-    If the Reset signal ( <FONT FACE=Courier>R</FONT> ) becomes true, the output becomes false and the timer stops.<br><br>
+    If the Reset signal ( <FONT FACE=Courier>R</FONT> ) becomes true, the output becomes false and the timer stops.<br>
+    The rising edge of <FONT FACE=Courier>S</FONT> is detected by comparing <FONT FACE=Courier>S</FONT> at two consecutive samples.<br><br>
     
     Images show:
     <ul>

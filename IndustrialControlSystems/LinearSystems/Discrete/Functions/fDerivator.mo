@@ -8,6 +8,8 @@ function fDerivator "Function derivator"
   input Real k "Gain";
   output Real y "Output";
 algorithm
+  assert(alpha > 0 and Ts > 0,
+    "fDerivator: alpha and Ts must be > 0 (a pure derivative has no Forward Euler (alpha = 0) realisation)");
   y := (k*(u - u_pre) + (alpha-1)*Ts*y_pre)/(alpha*Ts);
   annotation (Documentation(info="
   <HTML>
@@ -43,8 +45,10 @@ algorithm
     <tr><td>y</td><td>Current output sample y[n]</td></tr>
   </table>
     <p>
-  The recurrence divides by <em>alpha*Ts</em>, so <em>alpha</em> = 0 (Forward Euler) cannot be used.
-  The library calls this function with <em>alpha</em> = 1 (Backward Euler) only.
+  The recurrence divides by <em>alpha*Ts</em>. With <em>alpha</em> = 0 (Forward Euler) the discretised
+  derivative <em>y[n] = k*(u[n+1] - u[n])/Ts</em> would need the next input sample, so it is not causal and
+  cannot be realised; the function stops with an assertion if <em>alpha</em> &le; 0 or <em>Ts</em> &le; 0
+  (instead of dividing by zero). The library calls this function with <em>alpha</em> = 1 (Backward Euler) only.
   </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

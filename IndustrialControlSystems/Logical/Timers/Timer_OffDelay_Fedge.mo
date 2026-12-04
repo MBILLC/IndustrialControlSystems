@@ -24,7 +24,8 @@ equation
         time,
         startTime,
         run);
-    tr = if (not Q) and run then PV - (time - startTime) else PV;
+    // residual time: 0 once Q is true, PV - elapsed time while counting, PV while idle
+    tr = if Q then 0 else if run then PV - (time - startTime) else PV;
   end when;
 annotation(Icon(graphics={Line(
           points={{94,24},{72,24},{72,82},{52,82}},
@@ -52,6 +53,10 @@ info="
     If the Set signal become true while counting, the timer does not stop.<br>
     If the Reset signal ( <FONT FACE=Courier>R</FONT> ) is true, the output remains false and the timer stops.<br><br>
     
+    The residual time <FONT FACE=Courier>tr</FONT> is <FONT FACE=Courier>PV</FONT> minus the time elapsed since the falling edge of
+    <FONT FACE=Courier>S</FONT> while the timer is counting, <FONT FACE=Courier>0</FONT> once <FONT FACE=Courier>Q</FONT> is true, and
+    <FONT FACE=Courier>PV</FONT> while the timer is idle (as in <a href=\"modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay\">Timer_OffDelay</a>;
+    up to version 2.0.0 <FONT FACE=Courier>tr</FONT> was <FONT FACE=Courier>PV</FONT> while <FONT FACE=Courier>Q</FONT> was true).<br><br>
     Images show:
     <ul>
     <li>Set <FONT FACE=Courier>S</FONT> and Reset <FONT FACE=Courier>R</FONT> signals,</li>
