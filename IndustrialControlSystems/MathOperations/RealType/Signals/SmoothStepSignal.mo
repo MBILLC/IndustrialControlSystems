@@ -13,8 +13,9 @@ model SmoothStepSignal "Smooth step Set Point generator, driven by signals"
     annotation(Dialog(group = "Smooth step"));
   parameter Real m = 0.1 "Slope of the ramp"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real tin = 10 "Initial time"
-    annotation(Dialog(group = "Smooth step"));
+  parameter Real tin = 10
+    "Not used: the transition starts at the rising edge of ENup plus delay (kept for compatibility)"
+    annotation(Dialog(group = "Smooth step", enable = false));
   parameter Real delay = 0 "Delay"
     annotation(Dialog(group = "Smooth step"));
 protected
@@ -66,7 +67,8 @@ equation
     <p>
   The transition starts at the time of the last rising edge of <FONT FACE=Courier>ENup</FONT> plus <FONT FACE=Courier>delay</FONT>, and is computed
   with <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>.
-  The parameter <FONT FACE=Courier>tin</FONT> is not used by this block.
+  The parameter <FONT FACE=Courier>tin</FONT> is not used by this block (the start time comes from <FONT FACE=Courier>ENup</FONT>);
+  it is kept, greyed out in the parameter dialog, so that existing models that set it still load.
   </p>
   <p>
   With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition

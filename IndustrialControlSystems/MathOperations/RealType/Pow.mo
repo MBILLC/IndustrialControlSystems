@@ -15,7 +15,7 @@ equation
     U1fp = integer(Functions.toFixedPoint(u1,scaleFactor,MAX,MIN));
     U2fp = integer(Functions.toFixedPoint(u2,1,MAX,MIN));
 
-    assert(abs(u1) < Modelica.Constants.eps or u2>0,"division by zero");
+    assert(abs(u1) >= Modelica.Constants.eps or u2 > 0,"division by zero: u1 = 0 with u2 <= 0");
 
     // Math operation
     if Ts > 0 then
@@ -36,7 +36,7 @@ equation
     U2fp = 0;
     Yfp = 0;
 
-    assert(abs(u1) < Modelica.Constants.eps or u2>0,"division by zero");
+    assert(abs(u1) >= Modelica.Constants.eps or u2 > 0,"division by zero: u1 = 0 with u2 <= 0");
 
     // Math operation
     if Ts > 0 then
@@ -62,9 +62,8 @@ equation
     y = u1 ^ u2
   </pre>
   <br>
-  The intended restriction is that <FONT FACE=Courier>u1</FONT> cannot be zero when <FONT FACE=Courier>u2</FONT> is zero or negative.
-  Note that the assertion actually implemented, <FONT FACE=Courier>abs(u1) &lt; eps or u2 &gt; 0</FONT>, stops the
-  simulation whenever <FONT FACE=Courier>u1</FONT> is not zero and <FONT FACE=Courier>u2</FONT> &le; 0.
+  <FONT FACE=Courier>u1</FONT> cannot be zero when <FONT FACE=Courier>u2</FONT> is zero or negative: the assertion
+  <FONT FACE=Courier>abs(u1) &ge; eps or u2 &gt; 0</FONT> stops the simulation in that case (division by zero).
   A negative <FONT FACE=Courier>u1</FONT> with a non-integer <FONT FACE=Courier>u2</FONT> has no real result.
   </p>
   <h4>Fixed Point numbers</h4>

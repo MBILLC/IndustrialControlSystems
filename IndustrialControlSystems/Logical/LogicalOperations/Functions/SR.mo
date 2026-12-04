@@ -3,10 +3,12 @@ function SR "This function represents the behavious of the set-reset filp-flop"
     input Boolean s "Set signal";
     input Boolean r "Reset signal";
     input Boolean q_old "Previous output ";
+    input Boolean setDominant = false
+      "= true: S=R=true gives q = true (set dominant, IEC 61131-3 SR); = false: q = false (reset dominant, IEC 61131-3 RS)";
     output Boolean q "Output";
 algorithm
     q := if (s==true and r==false) then true else
-         if (s==true and r==true) then false else
+         if (s==true and r==true) then setDominant else
          if (s==false and r==true) then false else
          q_old;
   annotation (Documentation(info="
@@ -19,7 +21,9 @@ algorithm
   </p>
   <ul>
   <li>S=true, R=false &rarr; q = true (Set wins).</li>
-  <li>S=true, R=true &rarr; q = false (Reset dominant, forbidden state resolved to false).</li>
+  <li>S=true, R=true &rarr; q = <em>setDominant</em>: false by default (reset dominant, the
+  behaviour of the IEC 61131-3 <code>RS</code> block), true if <em>setDominant</em> = true (set dominant,
+  the IEC 61131-3 <code>SR</code> block).</li>
   <li>S=false, R=true &rarr; q = false (Reset).</li>
   <li>S=false, R=false &rarr; q = q_old (hold previous state).</li>
   </ul>

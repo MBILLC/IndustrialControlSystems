@@ -7,14 +7,22 @@ model LeadLag "Lead lag process: mu(1+T1*s)/(1+T2*s)"
     annotation(Dialog(group = "Block parameters"));
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real y_start = 0 "Initial value of the lag state dy (y(0) = mu*T1/T2*u(0) + y_start)"
+  parameter Boolean initOutput = false
+    "= true: y_start is the initial output y(0); = false: y_start is the initial lag state dy (as in previous versions)"
+    annotation(Evaluate = true, Dialog(group = "Initial conditions"));
+  parameter Real y_start = 0
+    "Initial output y(0) if initOutput, else initial value of the lag state dy (y(0) = mu*T1/T2*u(0) + y_start)"
     annotation(Dialog(group = "Initial conditions"));
   Real dy "Lag state variable (pole output)";
 protected
   parameter Real A = T1/T2 "Ratio T1/T2 for partial fraction";
   parameter Real B = 1 - A "Complement of A (= 1 - T1/T2)";
 initial equation
-  dy = y_start;
+  if initOutput then
+    y = y_start;
+  else
+    dy = y_start;
+  end if;
 equation
   assert(abs(A-1)>1e-8,"T1 must be != T2");
   dy + T2*der(dy) = mu*B*u;
@@ -55,10 +63,14 @@ equation
    y = mu*A*u + dy,   dy + T2*der(dy) = mu*(1 - A)*u,   A = T1/T2
   </pre>
   <p>
-  The parameter <FONT FACE=Courier>y_start</FONT> initialises the state <FONT FACE=Courier>dy</FONT> of the lag, not the output: at
+  Initialisation: with <FONT FACE=Courier>initOutput = true</FONT>, <FONT FACE=Courier>y_start</FONT> is the initial output,
+  <FONT FACE=Courier>y(0) = y_start</FONT>, as in the other blocks of this package and in <code>Modelica.Blocks.Continuous</code>.
+  With <FONT FACE=Courier>initOutput = false</FONT> (the default, kept so that existing models do not change),
+  <FONT FACE=Courier>y_start</FONT> initialises the state <FONT FACE=Courier>dy</FONT> of the lag, not the output: at
   <FONT FACE=Courier>t = 0</FONT> the output is <FONT FACE=Courier>y = mu*T1/T2*u + y_start</FONT>. To start with the output at a value
-  <FONT FACE=Courier>y0</FONT>, set <FONT FACE=Courier>y_start = y0 - mu*T1/T2*u(0)</FONT> (as done in
-  <a href=\"modelica://IndustrialControlSystems.Applications.ControlStrategies.LeadLagFilter\">LeadLagFilter</a>).
+  <FONT FACE=Courier>y0</FONT> in that mode, set <FONT FACE=Courier>y_start = y0 - mu*T1/T2*u(0)</FONT> (as done in
+  <a href=\"modelica://IndustrialControlSystems.Applications.ControlStrategies.LeadLagFilter\">LeadLagFilter</a>),
+  or set <FONT FACE=Courier>initOutput = true</FONT> and <FONT FACE=Courier>y_start = y0</FONT>.
   <FONT FACE=Courier>T1</FONT> must be different from <FONT FACE=Courier>T2</FONT> (assertion).
   </p>
 </HTML>", revisions="<html>
