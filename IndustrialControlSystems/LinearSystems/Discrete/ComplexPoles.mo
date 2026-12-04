@@ -9,7 +9,7 @@ model ComplexPoles "Process with complex poles"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
-  parameter Real dy_start = 0 "Output value two samples before the first sample (not a slope)"
+  parameter Real dy_start = 0 "Slope initial value (dy/dt of the output before the first sample)"
     annotation(Dialog(group = "Initial conditions"));
 protected
   discrete Real u_s "Input at the last sampling instant (u[n-1] at the next one)";
@@ -17,7 +17,7 @@ protected
   Real y_pre1 "Output sample one step ago y[n-1]";
 initial equation
   pre(y) = y_start;
-  pre(y_pre1) = dy_start;
+  pre(y_pre1) = y_start - dy_start*Ts;
   pre(u_s) = u;
   pre(u_pre1) = u;
 equation
@@ -75,9 +75,10 @@ equation
   </p>
     <p>
   Initialisation: the recursion needs two past outputs. The output before the first sample is
-  <FONT FACE=Courier>y_start</FONT>; the output two samples before is set to <FONT FACE=Courier>dy_start</FONT>, which is therefore a value of
-  <FONT FACE=Courier>y</FONT> and not a slope (unlike the continuous-time block). The two past inputs are set to the
-  initial input <FONT FACE=Courier>u</FONT>.
+  <FONT FACE=Courier>y_start</FONT>; <FONT FACE=Courier>dy_start</FONT> is the initial slope of the output, as in the continuous-time block,
+  so the output two samples before is set to <FONT FACE=Courier>y_start - dy_start*Ts</FONT>. The two past inputs are set to the
+  initial input <FONT FACE=Courier>u</FONT>. (Up to version 2.0.0 the output two samples before was set to
+  <FONT FACE=Courier>dy_start</FONT> itself; results are unchanged when <FONT FACE=Courier>y_start = dy_start = 0</FONT>.)
   </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

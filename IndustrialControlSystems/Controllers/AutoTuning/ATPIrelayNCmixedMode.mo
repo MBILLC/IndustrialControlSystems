@@ -79,7 +79,7 @@ algorithm
   // Auto Tuning init mode
   when AT and iMode==1 and sample(0,Ts) then
        iMode        := 2;          // set next mode to AT run
-       CSat         := pre(CSpi);
+       CSat         := pre(CS);    // bumpless: start the relay from the last control signal (bias included)
        UP           := false;
        period       := 0;
        wox          := 0;
@@ -135,7 +135,7 @@ algorithm
            // if the number of induced oscillations is higher than the minimum
            // required number, then compute the controller parameters
            if period>0 and nOx>=nOxMin
-              and abs(period-pre(period))/period < permOxPeriodPerc/100 then
+              and abs(period-pre(period)) < permOxPeriodPerc/100*period then
               AT     := false;
               wox    := 2*Modelica.Constants.pi/period;
               Pox    := Modelica.Constants.pi^2*(rPVmax-rPVmin)/8/(rCSmax-rCSmin);
@@ -151,9 +151,10 @@ algorithm
   end when;
 equation
   // This reinit statement concerns the auto-tuning mode but cannot belong
-  // to an algorithm section
+  // to an algorithm section. Bumpless return to PI: the reset state is set so that
+  // CS = linFBout + K*(SP-PV) + bias equals the last relay output CSat.
   when (iMode==1 or iMode==2) and not AT and sample(0,Ts) then
-    reinit(linFBout,CSat);
+    reinit(linFBout,CSat - bias - K*(SP-PV));
   end when;
 
 
@@ -272,6 +273,12 @@ equation
   equations or the algorithm, depending on the mode, and (b) initialising the algorithm output to the last equation output. 
   Analogously, manage the autotuning termination by resetting the above flag, and reinitialising the equation-based controller state 
   to match the last algorithm output.
+  <br><br>
+  In this block the relay starts from the last control signal, bias included (<code>CSat := pre(CS)</code>), and at the end of
+  the tuning the PI reset state is reinitialised to <code>CSat - bias - K*(SP - PV)</code>, with the new gain <code>K</code>,
+  so that the control signal is continuous in both transitions. (Up to version 2.0.0 the relay started from the PI output
+  without the bias and the reset state was reinitialised to <code>CSat</code>, so the control signal jumped by
+  <code>-bias</code> at the start and by <code>K*(SP - PV) + bias</code> at the end of the tuning.)
 
   The only (small) disadvantage of such a solution is that the equation-based controller stays in place during the autotuning phase. 
   However the resulting overhead is generally very limited, given the invariantly simple structure of the controller, while there is 

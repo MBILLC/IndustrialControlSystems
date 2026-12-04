@@ -2,13 +2,15 @@ within IndustrialControlSystems.Logical.LogicalOperations;
 model FlipFlopSR "Model of a Set-reset Flip Flop"
   extends Interfaces.LogicalBlock2x2;
   parameter Boolean q_start = false "Output initial value";
+  parameter Boolean setDominant = false
+    "= true: S=R=true sets Q (IEC 61131-3 SR); = false: S=R=true resets Q (reset dominant, as in previous versions)";
 initial equation
   y1 = q_start;
   y2 = not q_start;
 equation
 
   when sample(0,Ts) then
-      y1 = Functions.SR(u1,u2,pre(y1));
+      y1 = Functions.SR(u1,u2,pre(y1),setDominant);
       y2 = not y1;
   end when;
 
@@ -54,13 +56,15 @@ info="
   <tr>  <td>0</td><td>0</td><td>Q<sup>OLD</sup></td>  </tr>
   <tr>  <td>0</td><td>1</td><td>0</td>  </tr>
   <tr>  <td>1</td><td>0</td><td>1</td>  </tr>
-  <tr>  <td>1</td><td>1</td><td>0</td>  </tr>
+  <tr>  <td>1</td><td>1</td><td>0 (1 if <FONT FACE=Courier>setDominant</FONT>)</td>  </tr>
   </table><br>
   </p>
   
     <p>
-  Reset is dominant: when <FONT FACE=Courier>S</FONT> and <FONT FACE=Courier>R</FONT> are both true
-  the output <FONT FACE=Courier>Q</FONT> becomes 0 (see <a href=\"modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.SR\">Functions.SR</a>).
+  By default reset is dominant: when <FONT FACE=Courier>S</FONT> and <FONT FACE=Courier>R</FONT> are both true
+  the output <FONT FACE=Courier>Q</FONT> becomes 0 (the behaviour of the IEC 61131-3 <code>RS</code> block, and of previous
+  versions of this block). With <FONT FACE=Courier>setDominant = true</FONT> set is dominant and <FONT FACE=Courier>Q</FONT> becomes 1
+  (the IEC 61131-3 <code>SR</code> block). See <a href=\"modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.SR\">Functions.SR</a>.
   The output <FONT FACE=Courier>y2</FONT> is always <FONT FACE=Courier>not y1</FONT>.
   </p>
   <p>

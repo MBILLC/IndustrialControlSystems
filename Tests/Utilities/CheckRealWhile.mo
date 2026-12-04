@@ -20,19 +20,15 @@ block CheckRealWhile
     "Largest |error|/(absTol + relTol*|expected|) at an active check instant; passed if <= 1";
   discrete Integer nChecked(start=0, fixed=true) "Number of active check instants";
 equation
-  if enable then
-    when sample(tStart, dt) then
-      maxErr = if active then max(pre(maxErr), abs(actual - expected)) else pre(maxErr);
-      maxRatio = if active then max(pre(maxRatio), abs(actual - expected)/(absTol + relTol*abs(expected))) else pre(maxRatio);
-      nChecked = if active then pre(nChecked) + 1 else pre(nChecked);
-    end when;
-    passed = maxRatio <= 1 and nChecked > 0;
-  else
-    maxErr = 0;
-    maxRatio = 0;
-    nChecked = 0;
-    passed = true;
-  end if;
+  // No when-clause inside an if-equation (OpenModelica rejects that): with enable = false
+  // (evaluated) the when-condition is constant false, so the variables keep their start
+  // values 0 and passed = true, as before.
+  when enable and sample(tStart, dt) then
+    maxErr = if active then max(pre(maxErr), abs(actual - expected)) else pre(maxErr);
+    maxRatio = if active then max(pre(maxRatio), abs(actual - expected)/(absTol + relTol*abs(expected))) else pre(maxRatio);
+    nChecked = if active then pre(nChecked) + 1 else pre(nChecked);
+  end when;
+  passed = not enable or (maxRatio <= 1 and nChecked > 0);
   when terminal() then
     assert(not enable or (passed and nChecked > 0), name + ": check failed, max |error| = " + String(maxErr)
       + ", max error/tolerance = " + String(maxRatio) + ", active checks = " + String(nChecked),
