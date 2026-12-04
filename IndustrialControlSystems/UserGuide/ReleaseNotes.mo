@@ -11,6 +11,17 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
+<h4>Version 2.0.3 (2026-12-04)</h4>
+<p>Documentation only; no model changes, the simulation results are those of 2.0.1.</p>
+<ul>
+<li>The repository moved to <a href=\"https://github.com/MBILLC/IndustrialControlSystems\">MBILLC/IndustrialControlSystems</a>.
+<a href=\"modelica://IndustrialControlSystems.UserGuide.Contacts\">UserGuide.Contacts</a> named the original repository
+<code>looms-polimi/IndustrialControlSystems</code>, which does not have the changes since 2.0.1, as where the library is available;
+it now names the MBILLC repository and the library site <a href=\"https://industrialcontrol.modelbased.cloud\">industrialcontrol.modelbased.cloud</a>.
+The links to the previous repository in the release notes point to MBILLC.</li>
+<li>No conversion is needed from 2.0.2 (<code>noneFromVersion=\"2.0.2\"</code>).</li>
+</ul>
+
 <h4>Version 2.0.2 (2026-12-04)</h4>
 <p>License only; no model changes, the simulation results are those of 2.0.1.</p>
 <ul>
@@ -29,9 +40,9 @@ old package name <code>ControlLibrary</code>; they point to <code>IndustrialCont
 <h4>Version 2.0.1 (2026-12-04)</h4>
 <p>Version 2.0.1 collects the changes proposed to the upstream repository in
 <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a> to <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/6\">PR #6</a>, and the test library with the fixes it found in <a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/8\">PR #8</a>. The issue links point to the issue tracker of the
-<a href=\"https://github.com/hubertus65/IndustrialControlSystems\">fork</a> where each fix was reviewed.</p>
+<a href=\"https://github.com/MBILLC/IndustrialControlSystems\">fork</a> where each fix was reviewed.</p>
 
-<h5>Documentation pass (<a href=\"https://github.com/hubertus65/IndustrialControlSystems/pull/25\">#25</a>)</h5>
+<h5>Documentation pass (<a href=\"https://github.com/MBILLC/IndustrialControlSystems/pull/25\">#25</a>)</h5>
 <ul>
 <li>Every class and component has a description string and every class a documentation text; wrong descriptions were corrected
 (for example <code>Blocks.P</code>, the relays, the timers, <code>FlipFlopSR</code>), Italian texts translated and broken links fixed.</li>
@@ -39,7 +50,7 @@ old package name <code>ControlLibrary</code>; they point to <code>IndustrialCont
 whose <code>min</code> attribute hid the built-in <code>min()</code> in <code>toFixedPoint</code>: 30 models that OpenModelica refused now translate.</li>
 </ul>
 
-<h5>Bug fixes of the documentation review (<a href=\"https://github.com/hubertus65/IndustrialControlSystems/pull/26\">#26</a>)</h5>
+<h5>Bug fixes of the documentation review (<a href=\"https://github.com/MBILLC/IndustrialControlSystems/pull/26\">#26</a>)</h5>
 <ul>
 <li><code>MathOperations.RealType.Pow</code>: the assertion was inverted and stopped any simulation with a non-zero base and an exponent &le; 0.</li>
 <li>Timers: <code>Timer_On</code>, <code>Timer_OffDelay</code> and its <code>_Fedge</code>/<code>_Redge</code> variants sample the input inside the
@@ -88,21 +99,21 @@ Before, it implemented only the scaled filtered derivative <code>Kp*sTd/(1+sTd/N
 no output for a constant error. <code>CS_start</code> is now the initial output (saturated if
 <code>AntiWindup = true</code>); before, it initialised the derivative filter state.
 <b>Results of all models using <code>PD</code> change.</b>
-(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/hubertus65/IndustrialControlSystems/issues/4\">issue 4</a>)</li>
+(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/MBILLC/IndustrialControlSystems/issues/4\">issue 4</a>)</li>
 <li><code>Controllers.I</code>, continuous time: with <code>useBIAS = true</code> the integrator ramped at
 <code>Bias/eps</code> whenever the output was not saturated, because of an error in the anti-windup term.
-Models without bias are not affected. (<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/hubertus65/IndustrialControlSystems/issues/3\">issue 3</a>)</li>
+Models without bias are not affected. (<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/MBILLC/IndustrialControlSystems/issues/3\">issue 3</a>)</li>
 <li><code>Controllers.P</code>, <code>PI</code>, <code>I</code>: with <code>useGS = true</code> the sampled
 versions (<code>Ts &gt; 0</code>) ignored the gain-scheduling inputs and used the parameters; they now use
 the scheduled values, read at each sampling instant. A continuous <code>PI</code> with a gain schedule now
 starts at <code>CS_start</code>. Models without <code>useGS</code> are not affected.
-(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/hubertus65/IndustrialControlSystems/issues/5\">issue 5</a>)</li>
+(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/MBILLC/IndustrialControlSystems/issues/5\">issue 5</a>)</li>
 <li>Tracking mode (<code>useTS = true</code>, <code>TS = true</code>): all controllers now output
 <code>CS = TR</code> (saturated if <code>AntiWindup = true</code>) without adding the bias, as documented.
 Before, the continuous <code>PI</code>, <code>I</code> (without anti-windup) and <code>PID</code> (both
 versions) added the bias. In <code>I</code> the integrator state follows <code>TR - Bias</code>, so the
 return to automatic mode is bumpless. Models without <code>useBIAS</code> are not affected.
-(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/hubertus65/IndustrialControlSystems/issues/6\">issue 6</a>)</li>
+(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/2\">PR #2</a>, <a href=\"https://github.com/MBILLC/IndustrialControlSystems/issues/6\">issue 6</a>)</li>
 <li>Bumpless transfer from tracking to automatic mode: in <code>PI</code>, <code>PID</code>,
 <code>AutoTuning.ATPIrelayNCdigital</code> and <code>AutoTuning.ATPIrelayNCmixedMode</code> the integral
 (reset) state now follows <code>TR - Bias - P</code> (and <code>- D</code> in <code>PID</code>) while tracking,
@@ -119,7 +130,7 @@ Results change only for models that use tracking mode. (<a href=\"https://github
 <code>D</code> initialised its filtered error with <code>CS_start - Bias</code>. As in <code>PD</code>, the
 sampled versions set the state one sample before t = 0. Results change only at the start of the simulation,
 and only for these configurations.
-(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/5\">PR #5</a>, <a href=\"https://github.com/hubertus65/IndustrialControlSystems/issues/15\">issue 15</a>)</li>
+(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/5\">PR #5</a>, <a href=\"https://github.com/MBILLC/IndustrialControlSystems/issues/15\">issue 15</a>)</li>
 <li><code>Controllers.PID</code> now starts at <code>CS_start</code> (saturated if <code>AntiWindup = true</code>),
 like the other controllers. Before, it ignored <code>CS_start</code>: the integral and derivative filter states
 started at zero, so the output started at <code>Kp*(b*SP - PV) + Bias</code> plus a derivative kick of
@@ -127,7 +138,7 @@ started at zero, so the output started at <code>Kp*(b*SP - PV) + Bias</code> plu
 state (no kick for a constant error) and the integral state at <code>CS_start - Bias - Kp*(b*SP - PV)</code>.
 <b>The start-up of all models using <code>PID</code> with a nonzero initial error, bias or <code>CS_start</code>
 changes</b>; the closed-loop steady state does not.
-(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/6\">PR #6</a>, <a href=\"https://github.com/hubertus65/IndustrialControlSystems/issues/17\">issue 17</a>)</li>
+(<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/6\">PR #6</a>, <a href=\"https://github.com/MBILLC/IndustrialControlSystems/issues/17\">issue 17</a>)</li>
 </ul>
 
 <h5>Bug fixes found by the self-checking tests (<a href=\"https://github.com/looms-polimi/IndustrialControlSystems/pull/8\">PR #8</a>)</h5>

@@ -32,12 +32,20 @@ It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV a
 
 ## Releases
 
+- IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
 - IndustrialControlSystems v2.0.0 (2024-08-07)
 - IndustrialControlSystems v1.2.0 (2024-08-07)
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
+
+### Version 2.0.3 (2026-12-04)
+
+Documentation only; no model changes, the simulation results are those of 2.0.1.
+
+- The repository moved to [MBILLC/IndustrialControlSystems](https://github.com/MBILLC/IndustrialControlSystems). `UserGuide.Contacts` named the original repository `looms-polimi/IndustrialControlSystems`, which does not have the changes since 2.0.1, as where the library is available; it now names the MBILLC repository and the library site [industrialcontrol.modelbased.cloud](https://industrialcontrol.modelbased.cloud). The links to the previous repository in the README and the release notes point to MBILLC.
+- No conversion is needed from 2.0.2 (`noneFromVersion="2.0.2"`).
 
 ### Version 2.0.2 (2026-12-04)
 
@@ -50,14 +58,14 @@ License only; no model changes, the simulation results are those of 2.0.1.
 
 ### Version 2.0.1 (2026-12-04)
 
-The changes proposed upstream in PRs [#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2) to [#6](https://github.com/looms-polimi/IndustrialControlSystems/pull/6), and the test library with the fixes it found in [#8](https://github.com/looms-polimi/IndustrialControlSystems/pull/8). Issue numbers refer to the [fork's issue tracker](https://github.com/hubertus65/IndustrialControlSystems/issues), where each fix was reviewed.
+The changes proposed upstream in PRs [#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2) to [#6](https://github.com/looms-polimi/IndustrialControlSystems/pull/6), and the test library with the fixes it found in [#8](https://github.com/looms-polimi/IndustrialControlSystems/pull/8). Issue numbers refer to the [fork's issue tracker](https://github.com/MBILLC/IndustrialControlSystems/issues), where each fix was reviewed.
 
-#### Documentation pass ([#25](https://github.com/hubertus65/IndustrialControlSystems/pull/25))
+#### Documentation pass ([#25](https://github.com/MBILLC/IndustrialControlSystems/pull/25))
 
 - Every class and component has a description string and every class a documentation text; wrong descriptions were corrected (for example `Blocks.P`, the relays, the timers, `FlipFlopSR`), Italian texts translated and broken links fixed.
 - `MathOperations.RealType` and `IntegerType` extend `Modelica.Icons.Package` instead of the type icons, whose `min` attribute hid the built-in `min()` in `toFixedPoint`: 30 models that OpenModelica refused now translate.
 
-#### Bug fixes of the documentation review ([#26](https://github.com/hubertus65/IndustrialControlSystems/pull/26))
+#### Bug fixes of the documentation review ([#26](https://github.com/MBILLC/IndustrialControlSystems/pull/26))
 
 - `MathOperations.RealType.Pow`: the assertion was inverted and stopped any simulation with a non-zero base and an exponent ≤ 0.
 - Timers: `Timer_On`, `Timer_OffDelay` and its `_Fedge`/`_Redge` variants sample the input inside the `when` (edges between samples were missed), and the residual time `tr` follows IEC 61131-3: 0 once Q is true, PV minus the elapsed time while counting, PV while idle. `Timer_OffDelay` and `Timer_On_Redge` translate in OpenModelica.
@@ -87,13 +95,13 @@ The changes proposed upstream in PRs [#2](https://github.com/looms-polimi/Indust
 
 Each fix changes results only for the configurations listed. Regenerate the reference results of models that use them.
 
-- `Controllers.PD` now has proportional action, and `CS_start` is its initial output. **Results of all models using `PD` change.** ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 4](https://github.com/hubertus65/IndustrialControlSystems/issues/4))
-- Continuous `Controllers.I` with `useBIAS = true` no longer ramps at `Bias/eps`. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 3](https://github.com/hubertus65/IndustrialControlSystems/issues/3))
-- Gain scheduling (`useGS`) now works in the sampled versions (`Ts > 0`) of `P`, `PI` and `I`. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 5](https://github.com/hubertus65/IndustrialControlSystems/issues/5))
-- Tracking mode outputs `CS = TR` without the bias in all controllers. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 6](https://github.com/hubertus65/IndustrialControlSystems/issues/6))
+- `Controllers.PD` now has proportional action, and `CS_start` is its initial output. **Results of all models using `PD` change.** ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 4](https://github.com/MBILLC/IndustrialControlSystems/issues/4))
+- Continuous `Controllers.I` with `useBIAS = true` no longer ramps at `Bias/eps`. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 3](https://github.com/MBILLC/IndustrialControlSystems/issues/3))
+- Gain scheduling (`useGS`) now works in the sampled versions (`Ts > 0`) of `P`, `PI` and `I`. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 5](https://github.com/MBILLC/IndustrialControlSystems/issues/5))
+- Tracking mode outputs `CS = TR` without the bias in all controllers. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2), [issue 6](https://github.com/MBILLC/IndustrialControlSystems/issues/6))
 - Bumpless return from tracking to automatic mode in `PI`, `PID`, `I` and the PI autotuners. `P`, `PD` and `D` have no integral state and still step. ([#2](https://github.com/looms-polimi/IndustrialControlSystems/pull/2))
-- `I`, `PI` and `D` start at `CS_start` in every configuration (with anti-windup, sampled `I`, `D`). ([#5](https://github.com/looms-polimi/IndustrialControlSystems/pull/5), [issue 15](https://github.com/hubertus65/IndustrialControlSystems/issues/15))
-- `PID` starts at `CS_start`, without a derivative kick. **The start-up of all models using `PID` with a nonzero initial error, bias or `CS_start` changes**; the closed-loop steady state does not. ([#6](https://github.com/looms-polimi/IndustrialControlSystems/pull/6), [issue 17](https://github.com/hubertus65/IndustrialControlSystems/issues/17))
+- `I`, `PI` and `D` start at `CS_start` in every configuration (with anti-windup, sampled `I`, `D`). ([#5](https://github.com/looms-polimi/IndustrialControlSystems/pull/5), [issue 15](https://github.com/MBILLC/IndustrialControlSystems/issues/15))
+- `PID` starts at `CS_start`, without a derivative kick. **The start-up of all models using `PID` with a nonzero initial error, bias or `CS_start` changes**; the closed-loop steady state does not. ([#6](https://github.com/looms-polimi/IndustrialControlSystems/pull/6), [issue 17](https://github.com/MBILLC/IndustrialControlSystems/issues/17))
 
 #### Bug fixes found by the self-checking tests ([#8](https://github.com/looms-polimi/IndustrialControlSystems/pull/8))
 
