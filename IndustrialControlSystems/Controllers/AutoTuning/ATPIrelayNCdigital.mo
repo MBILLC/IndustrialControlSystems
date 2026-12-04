@@ -35,6 +35,7 @@ protected
   discrete Real CSp "Proportional part of control signal";
   discrete Real CSi "Integral part of control signal";
   discrete Integer nOx "Number of oscillations counted";
+  discrete Real cs(start=0, fixed=true) "Internal control signal";
 algorithm
   // the sampling time must be greater than zero
   assert(Ts>0,"This is a discrete time controller, Ts MUST be >0");
@@ -63,15 +64,15 @@ algorithm
     if iMode==0 then          // PI
         CSp := K*e;
         CSi := pre(CSi) + K*Ts/TI*e;
-        CS  := if ts then tr else CSp + CSi + bias;
-        if AntiWindup and CS>CSmax then
-           CS:=CSmax;
+        cs  := if ts then tr else CSp + CSi + bias;
+        if AntiWindup and cs>CSmax then
+           cs:=CSmax;
         end if;
-        if AntiWindup and CS<CSmin then
-           CS:=CSmin;
+        if AntiWindup and cs<CSmin then
+           cs:=CSmin;
         end if;
         // bumpless transfer: also in tracking mode, CSi is reset so that CSp + CSi + bias = CS (= TR)
-        CSi := CS - CSp - bias;
+        CSi := cs - CSp - bias;
     end if;
     // AutoTuning PHASE
     if iMode==1 then          // AT
@@ -81,8 +82,8 @@ algorithm
            Pox          := 0;
            rPVmax       := PV;
            rPVmin       := PV;
-           rCSmax       := CS;
-           rCSmin       := CS;
+           rCSmax       := cs;
+           rCSmin       := cs;
            lastToggleUp := time;
            nOx          := 0;
         end if;
@@ -95,9 +96,9 @@ algorithm
            UP    := false;
         end if;
         if UP==true then
-           CS := CS + slope*Ts;
+           cs := cs + slope*Ts;
         else
-           CS := CS - slope*Ts;
+           cs := cs - slope*Ts;
         end if;
 
         // record relay id max and min for PV and CS
@@ -107,11 +108,11 @@ algorithm
         if PV<rPVmin then
            rPVmin := PV;
         end if;
-        if CS>rCSmax then
-           rCSmax := CS;
+        if cs>rCSmax then
+           rCSmax := cs;
         end if;
-        if CS<rCSmin then
-           rCSmin := CS;
+        if cs<rCSmin then
+           rCSmin := cs;
         end if;
 
         // toggled up, compute ox data and tune if perm
@@ -123,21 +124,26 @@ algorithm
            // if the number of induced oscillations is higher than the minimum
            // required number, then compute the controller parameters
            if period>0 and nOx>=nOxMin
-              and abs(period-pre(period))/period < permOxPeriodPerc/100 then
+              and abs(period-pre(period)) < permOxPeriodPerc/100*period then
               iMode  := 0;
               wox    := 2*Modelica.Constants.pi/period;
               Pox    := Modelica.Constants.pi^2*(rPVmax-rPVmin)/8/(rCSmax-rCSmin);
               TI     := tan(pm/180*Modelica.Constants.pi)/wox;
               K      := tan(pm/180*Modelica.Constants.pi)/(Pox*sqrt(1+(tan(pm/180*Modelica.Constants.pi))^2));
-              CSi    := CS-K*Ts/TI*e;
+              // bumpless return to PI: at the next sample CSp + CSi + bias = CS
+              // if the error does not change (new K and TI)
+              CSi    := cs - bias - K*e - K*Ts/TI*e;
            end if;
            rPVmax       := PV;
            rPVmin       := PV;
-           rCSmax       := CS;
-           rCSmin       := CS;
+           rCSmax       := cs;
+           rCSmin       := cs;
            nOx          := nOx+1;
         end if;
    end if;
+
+   // Output assignment (the internal cs is assigned first, then copied to the output)
+   CS := cs;
 end when;
 
   annotation (Icon(graphics={
@@ -236,7 +242,12 @@ end when;
   K      := tan(pm/180*pi)/(Pox*sqrt(1+(tan(pm/180*pi))^2))
   </pre>
   to tune the regulator, and finally switch back to PI mode.</li>
-  </ul><br><br>
+  </ul>
+  The relay starts from the last control signal. On the return to PI mode the integral part is set to
+  <code>CSi := CS - bias - K*e - K*Ts/TI*e</code>, with the new <code>K</code> and <code>TI</code>, so that the next PI output
+  <code>K*e + CSi + K*Ts/TI*e + bias</code> equals the last relay output if the error does not change (bumpless). Up to
+  version 2.0.0 the bias and the proportional part were not subtracted, so the control signal jumped by about
+  <code>K*e + bias</code> at the end of the tuning.<br><br>
   It is worth noticing that any industrial realisation would be more articulated than those illustrated in the following.
   For example, some logic would need introducing to abort the procedure in the case of unexpected and/or possibly harmful 
   system behaviours, a confirmation should be requested to the operator in order to accept or decline the proposed

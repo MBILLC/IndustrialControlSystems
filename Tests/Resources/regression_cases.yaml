@@ -12,6 +12,127 @@ tolerance: 1.0e-3
 timeout_seconds: 600
 
 cases:
+  - name: BugFixes_ATPIrelayNCdigitalBumpless
+    # 1 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.ATPIrelayNCdigitalBumpless
+    start_time: 0.0
+    final_time: 200.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, dut.CS, passed]
+
+  - name: BugFixes_ATPIrelayNCmixedModeBumpless
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.ATPIrelayNCmixedModeBumpless
+    start_time: 0.0
+    final_time: 200.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, dut.CS, plant.y, passed]
+
+  - name: BugFixes_CheckRealWhileEnable
+    # 0 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.CheckRealWhileEnable
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: BugFixes_ComplexPolesDiscreteSlope
+    # 3 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.ComplexPolesDiscreteSlope
+    start_time: 0.0
+    final_time: 15.0
+    ncp: 1500
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, cont.y, dig.y, rest.y, passed]
+
+  - name: BugFixes_FlipFlopSRDominance
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.FlipFlopSRDominance
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, ffReset.y*, ffSet.y*, passed]
+
+  - name: BugFixes_LeadLagInitOutput
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.LeadLagInitOutput
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 400
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, llOut.y, llState.y, passed]
+
+  - name: BugFixes_NoiseGenZeroMean
+    # 1 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.NoiseGenZeroMean
+    start_time: 0.0
+    final_time: 200.0
+    ncp: 2000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, noise.y, passed]
+
+  - name: BugFixes_PowNonPositiveExponent
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.PowNonPositiveExponent
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, dut.y, dutSampled.y, passed]
+
+  - name: BugFixes_TimerOffDelayEdgeResidualTime
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.TimerOffDelayEdgeResidualTime
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, fe.Q, re.Q, passed]
+
+  - name: BugFixes_TimerOffDelayResidualTime
+    # 1 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.TimerOffDelayResidualTime
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, dut.Q, passed]
+
+  - name: BugFixes_TimerOnEdgeBetweenSamples
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.TimerOnEdgeBetweenSamples
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, on.Q, onR.Q, passed]
+
   - name: Controllers_AutoTuning_Test_ATPIrelayNCdigital
     # 6 library component(s)
     enabled: true
