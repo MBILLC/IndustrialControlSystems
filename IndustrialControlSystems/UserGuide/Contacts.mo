@@ -14,9 +14,13 @@ The library was first published by Politecnico di Milano at
 which does not have the changes since version 2.0.1.
 </p>
 <p>
-<strong>Main Authors:</strong><br>
+<strong>  Copyright &copy; 2010-2026, The IndustrialControlSystems Authors:</strong><br>
+<strong> Original Authors </strong><br>
 Marco Bonvini &lt;<a href=\"mailto:bonvini.m@gmail.com\">bonvini.m@gmail.com</a>&gt;<br>
-Alberto Leva &lt;<a href=\"mailto:alberto.leva@polimi.it\">alberto.leva@polimi.it</a>&gt;
+Alberto Leva (Politecnico di Milano) &lt;<a href=\"mailto:alberto.leva@polimi.it\">alberto.leva@polimi.it</a>&gt;
+<strong>Contributor since 2025</strong><br>
+Hubertus Tummescheit &lt;<a href=\"mailto:hubertus.tummescheit@gmail.com\">hubertus.tummescheit@modelbased.cloud</a>&gt;<br>
+Model Based Innovation LLC
 </p>
 <p>
 <strong>Maintenance:</strong><br>
@@ -26,8 +30,7 @@ Dipartimento di Elettronica, Informazione e Bioingegneria<br>
 Via Ponzio 34/5<br>
 20133 Milano - ITALIA -<br>
 <br>
-Hubertus Tummescheit &lt;<a href=\"mailto:hubertus.tummescheit@gmail.com\">hubertus.tummescheit@gmail.com</a>&gt;<br>
-Model Based Innovation LLC
+
 </p>
 </html>"));
 end Contacts;
