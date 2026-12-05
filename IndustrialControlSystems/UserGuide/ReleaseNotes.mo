@@ -19,6 +19,9 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <code>looms-polimi/IndustrialControlSystems</code>, which does not have the changes since 2.0.1, as where the library is available;
 it now names the MBILLC repository and the library site <a href=\"https://industrialcontrol.modelbased.cloud\">industrialcontrol.modelbased.cloud</a>.
 The links to the previous repository in the release notes point to MBILLC.</li>
+<li>UserGuide.Contacts gives the copyright line, at the original authors' request:
+Copyright &copy; 2010-2026, The IndustrialControlSystems Authors: the original authors Marco Bonvini and
+Alberto Leva (Politecnico di Milano), and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.</li>
 <li>No conversion is needed from 2.0.2 (<code>noneFromVersion=\"2.0.2\"</code>).</li>
 </ul>
 
