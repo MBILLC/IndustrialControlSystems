@@ -1,6 +1,7 @@
 BSD 3-Clause License
 
-Copyright (c) 2010-2026, Marco Bonvini, Alberto Leva
+Copyright (c) 2010-2026, Marco Bonvini, Alberto Leva (Politecnico di Milano)
+Copyright (c) 2025-2026, Hubertus Tummescheit (Model Based Innovation LLC), contributor since 2025
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
