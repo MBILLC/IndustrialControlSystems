@@ -11,10 +11,22 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
-<h4>Next version (unreleased)</h4>
+<h4>Version 2.0.4 (2026-12-18)</h4>
+<p>Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.</p>
 <ul>
+<li>The library ships a skill for Claude Code, Anthropic's coding agent, in
+<code>IndustrialControlSystems/Resources/skills/industrial-control-systems</code>: how to choose, configure and wire the blocks
+(continuous or sampled by <code>Ts</code> and the defaults per package, saturation and anti-windup, where the output starts,
+tracking and bias, digital PIDs, relay autotuners, logic, timers and fixed-point math) and the failure signatures of a loop
+built from them. Its script <code>scripts/find_examples.py</code> lists the models of the library and of <code>Tests</code>
+that use a class. Install it by copying or linking the folder into <code>~/.claude/skills/</code> (see the README).</li>
+<li>The documentation of <code>Logical.Timers.Interfaces.BaseResidualTimer</code> said that the delay timers set
+<code>tr</code> = <code>PV</code> when <code>Q</code> is true; they set <code>tr</code> = 0 when <code>Q</code> is true and
+<code>tr</code> = <code>PV</code> while idle, as the code of <code>Timer_OffDelay</code>, <code>Timer_OffDelay_Fedge</code>
+and <code>Timer_OffDelay_Redge</code> does.</li>
 <li>The copyright notice in <code>LICENSE.md</code> and <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>
 names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.</li>
+<li>No conversion is needed from 2.0.3 (<code>noneFromVersion=\"2.0.3\"</code>).</li>
 </ul>
 
 <h4>Version 2.0.3 (2026-12-04)</h4>

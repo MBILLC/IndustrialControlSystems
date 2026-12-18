@@ -30,8 +30,23 @@ python3 IndustrialControlSystems/Resources/Testing/export_references.py
 
 It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV and MAT (dsres) files in the MSL `ReferenceResults` layout, with a `conf-openmodelica.json`, to `IndustrialControlSystems/Resources/Testing/Export/` (git-ignored, about 150 MB). `IndustrialControlSystems/Resources/Testing/README.md` explains the output.
 
+## Using the Claude skill
+
+Since version 2.0.4 the library ships a skill for Claude Code, Anthropic's coding agent, in `IndustrialControlSystems/Resources/skills/industrial-control-systems`. It helps a person, or an agent, use the library: which block fits, how its parameters and defaults behave (continuous or sampled by `Ts`, saturation only with `AntiWindup=true`, where the output starts at t = 0, tracking and bias, digital PIDs, relay autotuners, logic, timers, fixed-point math), and what a misbehaving loop's symptoms point to. Its script `scripts/find_examples.py` lists the models of the library and of `Tests` that use a class.
+
+Claude Code does not find a skill inside a library. Install it by copying or linking the folder into your skills folder, from the root of this repository:
+
+```
+cp -r IndustrialControlSystems/Resources/skills/industrial-control-systems ~/.claude/skills/
+```
+
+or, to follow updates of your checkout, `ln -s "$PWD/IndustrialControlSystems/Resources/skills/industrial-control-systems" ~/.claude/skills/industrial-control-systems`.
+
+Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.claude/skills/industrial-control-systems/scripts/find_examples.py <checkout>/IndustrialControlSystems <checkout>/Tests Controllers.PI --mods`).
+
 ## Releases
 
+- IndustrialControlSystems v2.0.4 (2026-12-18): a Claude skill in `Resources/skills`, one documentation fix; no model changes
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
@@ -39,6 +54,15 @@ It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV a
 - IndustrialControlSystems v1.2.0 (2024-08-07)
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
+
+### Version 2.0.4 (2026-12-18)
+
+Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.
+
+- The library ships a skill for Claude Code in `IndustrialControlSystems/Resources/skills/industrial-control-systems` (see "Using the Claude skill" above).
+- The documentation of `Logical.Timers.Interfaces.BaseResidualTimer` said that the delay timers set `tr = PV` when `Q` is true; they set `tr = 0` when `Q` is true and `tr = PV` while idle, as the code does.
+- The copyright notice in `LICENSE.md` and `UserGuide.License` names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.
+- No conversion is needed from 2.0.3 (`noneFromVersion="2.0.3"`).
 
 ### Version 2.0.3 (2026-12-04)
 
