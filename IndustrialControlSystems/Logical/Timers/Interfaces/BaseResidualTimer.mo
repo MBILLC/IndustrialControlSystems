@@ -19,7 +19,7 @@ partial model BaseResidualTimer
   <em>BaseTimer</em>. While the timer is timing, the concrete blocks compute <em>tr</em> as
   <em>PV</em> minus the time elapsed since the timer was started. Outside the timing interval
   the value differs between the blocks: the ON timers set <em>tr</em> = 0 when <em>Q</em> is
-  false, the delay timers set <em>tr</em> = <em>PV</em> when <em>Q</em> is true.
+  false; the delay timers set <em>tr</em> = 0 when <em>Q</em> is true and <em>tr</em> = <em>PV</em> while idle.
   </p>
   </HTML>", revisions="<html>
 <dl><dt>First release of the Industrial Control Systems: April-May 2012</dt>

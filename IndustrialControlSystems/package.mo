@@ -44,11 +44,12 @@ package IndustrialControlSystems "Modelica Industrial Control Systems Library"
 </ul>
 </html>"),
     uses(Modelica(version="4.1.0")),
-    version="2.0.3",
+    version="2.0.4",
     conversion(from(
 	  version={"1.2.0","1.1.0"},
 	  script="modelica://IndustrialControlSystems/Resources/Scripts/Conversion/ConvertFromIndustrialControlSystems_1.2.0.mos"),
 	  noneFromVersion="2.0.0",
 	  noneFromVersion="2.0.1",
-	  noneFromVersion="2.0.2"));
+	  noneFromVersion="2.0.2",
+	  noneFromVersion="2.0.3"));
 end IndustrialControlSystems;

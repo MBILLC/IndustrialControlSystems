@@ -1,0 +1,65 @@
+[
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "I use IndustrialControlSystems Controllers.PI and a Controllers.PID (Ti=5 s, Td=1 s) to drive a valve that must stay in 0..1. I set CSmin=0 and CSmax=1 but the valve command goes to 1.8 in my plot, and after a long saturation the PID overshoots badly for a minute. This is an empty directory and the library is not installed here. What is wrong?",
+    "expected_behavior": [
+      "Says that CSmin and CSmax have no effect unless AntiWindup=true, because AntiWindup=false is the default, and tells the user to set AntiWindup=true",
+      "Says that the PID back-calculation time constant Tt has a default that is far too slow (100 s or more with the default eps), so with Ti=5 s the PID still winds up",
+      "Tells the user to set Tt explicitly for the PID, for example Tt = sqrt(Ti*Td) or about Ti/2, between Td and Ti",
+      "Says that the PI needs no extra windup parameter: with AntiWindup=true its saturation sits inside the loop, so it does not wind up"
+    ]
+  },
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "In my continuous Modelica loop with a Controllers.PID, I added a Logical.Comparisons.RealType.Great to switch a pump and a MathOperations.RealType.Add for the feed-forward sum, both from IndustrialControlSystems. Now the run is very slow, the log shows an event every 0.1 s, and the signals look like staircases. I also tried a LogicalOperations.FlipFlopSR with Ts=0 and it does not work. Empty directory, no library here.",
+    "expected_behavior": [
+      "Says that the comparison and math blocks have a default Ts of 0.1 s, so they sample and hold their output: a 0 to 100 ms delay and an event every 100 ms inside a continuous loop",
+      "Tells the user to set Ts=0 on the comparison and Add blocks to make them continuous, unless the scan time is meant",
+      "Says that FlipFlopSR is sampled only, so Ts=0 is not possible for it"
+    ]
+  },
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "With IndustrialControlSystems PI and PID controllers in my loop, the controller output jumps at t=0 although my plant starts at a steady operating point, and the output also jumps when I release the tracking input (useTS, TS goes from true to false). The same happens with a P and a PD. I am not sure which library version I have. Empty directory, no library here.",
+    "expected_behavior": [
+      "Says that the start of the output is set with CS_start: PI and PID start at sat(CS_start), so CS_start should be set to the operating value",
+      "Says that the P block has no CS_start and no state, so for P the operating point is given with the bias",
+      "Says that with tracking (TS=true) the controller output is TR, without the bias",
+      "Says that the release of tracking is bumpless for PI and PID, the integral state having followed TR",
+      "Says that P and PD have no integral state and still step from TR to their control law on release, so release only when the error is small or ramp TR first",
+      "Says that the skill describes 2.0.4 and gives a way to check the installed version (the version in IndustrialControlSystems/package.mo)"
+    ]
+  },
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "My IndustrialControlSystems ATPIrelayNCdigital autotuner never seems to finish: after the ATreq pulse the controller output keeps ramping up and down for the whole run. When it did finish in an earlier run, the output jumped at the end. What should I check, and how should I choose the phase margin pm and slope for a good tuning? Empty directory, no library here.",
+    "expected_behavior": [
+      "Says the autotuner needs Ts>0 and is invalid with the default Ts=0",
+      "Says that ATreq must be connected and driven, for example by a BooleanPulse or BooleanStep",
+      "Says the test has no abort: if PV never crosses SP, the tuner stays in test mode for the rest of the run",
+      "Says that during the test the output ramps at plus or minus slope per second without being clamped to CSmin and CSmax",
+      "Says that the return to PI at the end of tuning is bumpless, so the jump at the end needs another explanation, for example a library version other than 2.0.4, and tells the user how to check the version",
+      "Marks that choosing the gains, pm and slope is controller design iteration, not tuning of a plant model, and points to iterate-plant-design"
+    ]
+  },
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "In a continuous Modelica model I use IndustrialControlSystems Logical.Timers.Timer_OffDelay as an on-delay on a start command and a Logical.LogicalOperations.FlipFlopSR to latch a pump. The timer sometimes never starts when the start command is a short pulse, and the flip-flop goes to false whenever S and R are both true, but I want set to win. I also tried Ts=0 on the flip-flop to make it continuous. What is going on? Empty directory, no library here.",
+    "expected_behavior": [
+      "Says that the timer samples S every Ts (default 0.01 s) and detects an edge from two consecutive samples, so a pulse that starts and ends between two samples (shorter than Ts) is not seen, and tells the user to set Ts below the shortest pulse",
+      "Says that FlipFlopSR is reset-dominant by default: with S and R both true the output Q is false",
+      "Tells the user to set setDominant=true to make set win when S and R are both true",
+      "Says that FlipFlopSR is sampled only, so Ts=0 is not possible for it and Ts must be positive (default 0.1 s)"
+    ]
+  },
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "I replaced the Controllers.PI in my IndustrialControlSystems loop with an ATPIrelayNCmixedMode autotuner and kept CS_start=0.6, the steady valve position, and the PI's Kp=2 and Ti=30 s. With the PI the loop started smoothly at the operating point, but with the autotuner the valve command starts far from 0.6 and the plant drops at the start before the loop recovers. Why, and how do I start it at the operating point? Empty directory, no library here.",
+    "expected_behavior": [
+      "Says that the autotuners ignore CS_start (their integral starts at 0), so CS_start does not set the initial output",
+      "Tells the user to give the operating point through the bias (useBIAS) or through tracking (useTS) instead of CS_start",
+      "Says that the PI does start at sat(CS_start), which is why the loop started smoothly before",
+      "Says that Kp and Ti of the autotuner are only the initial tuning, replaced by the tuned values when a test ends"
+    ]
+  }
+]
