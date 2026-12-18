@@ -11,7 +11,7 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
-<h4>Version 2.0.4 (2026-12-18)</h4>
+<h4>Version 2.0.4 (unreleased)</h4>
 <p>Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.</p>
 <ul>
 <li>The library ships a skill for Claude Code, Anthropic's coding agent, in

@@ -46,7 +46,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 ## Releases
 
-- IndustrialControlSystems v2.0.4 (2026-12-18): a Claude skill in `Resources/skills`, one documentation fix; no model changes
+- IndustrialControlSystems v2.0.4 (unreleased): a Claude skill in `Resources/skills`, one documentation fix; no model changes
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
@@ -55,7 +55,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 
-### Version 2.0.4 (2026-12-18)
+### Version 2.0.4 (unreleased)
 
 Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.
 
