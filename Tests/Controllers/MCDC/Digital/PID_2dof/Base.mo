@@ -181,5 +181,10 @@ and [24.02, 26.02] (falling); F_dec on [10.02, 12.02] (rising) and [17.52, 19.52
 
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkStart</code>: Output before the first set-point step: 0</li><li><code>chkRef</code>: Automatic mode without limits: control signal = continuous ideal + bias, within 0.05 + 5 %, except in the 2 s after a set-point step (the discretised derivative filter decays differently)</li><li><code>chkTrack</code>: Tracking (and not manual): control signal = TR (limited if AntiWindup), from the second sample</li><li><code>chkMan</code>: Manual (MAN on [6.52, 7.52]): control signal rises by CSinc = 0.01 per sample, also while TS or F_inc</li><li><code>chkFrozen</code>: F_inc while the signal rises, F_dec while it falls: the control signal is held</li><li><code>incPasses</code>: F_dec while the signal rises: the rise passes</li><li><code>decPasses</code>: F_inc while the signal falls: the fall passes</li><li><code>limits</code>: AntiWindup: the control signal stays in [CSmin, CSmax]</li><li><code>recovers</code>: AntiWindup: the control signal leaves CSmax within 3 s of the set-point reversal</li><li><code>exceedsMax</code>: No anti-windup: above CSmax</li><li><code>exceedsMin</code>: No anti-windup: below CSmin</li><li><code>satHigh</code>: AntiWindup: satHI occurs</li><li><code>satNone</code>: No anti-windup: satHI, satLOW stay false</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"pid-2dof.incremental-law/starts-at-zero",
+                "pid-2dof.incremental-law/within-band-of-continuous-ideal",
+                "pid-2dof.output-limits/not-applied-without-antiwindup"}));
 end Base;

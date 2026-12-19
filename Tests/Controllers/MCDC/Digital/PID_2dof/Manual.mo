@@ -4,5 +4,10 @@ model Manual "Digital.PID_2dof: manual inputs on"
   annotation (experiment(StopTime=40, Interval=0.01, Tolerance=1e-6), Documentation(info="<html>
 <p>Digital.PID_2dof: manual inputs on. Configuration: <code>useMAN=true</code>.</p>
 <p>MC/DC role: pairs with Base for useMAN (`not man` in the mode decision; CS += CSinc per sample).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"pid-2dof.incremental-law/starts-at-zero",
+                "pid-2dof.manual/increments-by-csinc",
+                "pid-2dof.output-limits/not-applied-without-antiwindup"}));
 end Manual;

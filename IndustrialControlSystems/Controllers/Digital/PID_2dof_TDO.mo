@@ -196,5 +196,112 @@ algorithm
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "pid-2dof-tdo.incremental-law",
+          provides = {"CS",
+                      "satHI",
+                      "satLOW"},
+          domain = "Ts = 0.05 s (sampled only); Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5; open loop, PV = 0, set point 0 -> 1 -> -1.5 -> 0 (steps at 1.02, 15.02, 30.02 s)",
+          claims = {
+            __CMP_Claim(
+              id = "pid-2dof-tdo.incremental-law/within-band-of-continuous-ideal",
+              referent = "closed-form",
+              statement = "in automatic mode without limits the control signal (before the time-division output) stays within 0.05 + 5 % of the continuous ideal law Kp*(b*SP - PV + (SP - PV)/(s*Ti) + s*Td/(1 + s*Td/N)*(c*SP - PV)) + bias (realised by an MSL 4.1.0 TransferFunction) outside the 2 s after each set-point step, with and without the derivative path and with a bias",
+              tolerance = "chkRef absTol 0.05, relTol 0.05; report sec 3.2",
+              evidence = "report sec 3.2; Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO"),
+            __CMP_Claim(
+              id = "pid-2dof-tdo.incremental-law/starts-at-zero",
+              referent = "closed-form",
+              statement = "before the first set-point step the control signal (before the time-division output) is 0 whatever CS_start: the velocity form starts from cs = 0",
+              tolerance = "chkStart absTol 1e-3; report sec 3.2",
+              evidence = "report sec 3.2; Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base; 10 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
+          }),
+        __CMP_Effect(
+          id = "pid-2dof-tdo.tracking",
+          provides = {"CS",
+                      "satHI",
+                      "satLOW"},
+          domain = "useTS = true; TS true; Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "pid-2dof-tdo.tracking/cs-equals-tr",
+              referent = "closed-form",
+              statement = "while TS is true and manual is off the control signal (before the time-division output) equals TR (limited with AntiWindup) from the second sample, also with a bias",
+              tolerance = "chkTrack absTol 1e-6; report sec 3.2",
+              evidence = "report sec 3.2; 4 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
+          }),
+        __CMP_Effect(
+          id = "pid-2dof-tdo.manual",
+          provides = {"CS",
+                      "satHI",
+                      "satLOW"},
+          domain = "useMAN = true; MAN true; CSinc = 0.01; Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "pid-2dof-tdo.manual/increments-by-csinc",
+              referent = "closed-form",
+              statement = "while MAN is true the control signal (before the time-division output) rises by CSinc per sample, with priority over tracking and over the forbid inputs",
+              tolerance = "chkMan absTol 0.02; report sec 3.2",
+              evidence = "report sec 3.2; 3 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
+          }),
+        __CMP_Effect(
+          id = "pid-2dof-tdo.forbid",
+          provides = {"CS",
+                      "satHI",
+                      "satLOW"},
+          domain = "useForbid = true; manual off; Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "pid-2dof-tdo.forbid/blocks-only-the-forbidden-direction",
+              referent = "closed-form",
+              statement = "Finc holds the control signal (before the time-division output) while it would rise and Fdec while it would fall; the opposite direction passes",
+              tolerance = "chkFrozen absTol 1e-6; incPasses (Witness); decPasses (Witness); report sec 3.2",
+              evidence = "report sec 3.2; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
+          }),
+        __CMP_Effect(
+          id = "pid-2dof-tdo.output-limits",
+          provides = {"CS",
+                      "satHI",
+                      "satLOW"},
+          domain = "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, false does not; Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "pid-2dof-tdo.output-limits/clamped-and-recovers",
+              referent = "closed-form",
+              statement = "with AntiWindup = true the control signal (before the time-division output) stays within [CSmin, CSmax], leaves CSmax within 3 s of the set-point reversal, and satHI is raised",
+              tolerance = "limits (Never); recovers (Witness); satHigh (Witness); report sec 3.2",
+              domain = "AntiWindup = true",
+              evidence = "report sec 3.2; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO"),
+            __CMP_Claim(
+              id = "pid-2dof-tdo.output-limits/not-applied-without-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = false the limits are not applied (the control signal (before the time-division output) goes above CSmax and below CSmin) and satHI and satLOW stay false",
+              tolerance = "exceedsMax (Witness); exceedsMin (Witness); satNone (Never); report sec 3.2",
+              domain = "AntiWindup = false",
+              evidence = "report sec 3.2; Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base; 8 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
+          }),
+        __CMP_Effect(
+          id = "pid-2dof-tdo.time-division-output",
+          provides = {"CS"},
+          domain = "Ts = 0.05 s; TDsteps = 100",
+          claims = {
+            __CMP_Claim(
+              id = "pid-2dof-tdo.time-division-output/pwm-of-the-control-signal",
+              referent = "closed-form",
+              statement = "CS takes only the values CSmin and CSmax, and its mean over each 1 s window equals the limited control signal",
+              tolerance = "pwmLevels (Never); pwmMean absTol 0.02; report sec 3.2",
+              evidence = "report sec 3.2; Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base; 10 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
+          })
+      },
+      limitations = {"sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts > 0",
+                      "ignores CS_start: the output starts from 0 and moves by increments",
+                      "verified only as an approximation band around the continuous law at Ts = 0.05 s",
+                      "CSmin and CSmax are not applied unless AntiWindup = true",
+                      "samples at Ts/TDsteps: slow to simulate; PID_2dof_TDO_FullyEventBased gives the same PWM with fewer events"}));
 end PID_2dof_TDO;
