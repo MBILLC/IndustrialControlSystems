@@ -4,5 +4,9 @@ model InitOutput "DiscreteTransferFunction: output initialised to y_start = 0.5"
   annotation (experiment(StopTime=10, Interval=0.005, Tolerance=1e-8), Documentation(info="<html>
 <p>DiscreteTransferFunction: output initialised to y_start = 0.5. Configuration: <code>initOutput=true</code>.</p>
 <p>MC/DC role: pairs with Base for initOutput.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"tf-discrete.initialisation/start-values",
+                "tf-discrete.response/within-band-of-continuous"}));
 end InitOutput;

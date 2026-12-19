@@ -61,5 +61,23 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "delay-discrete.one-sample",
+          provides = {"y"},
+          domain = "Ts as in the test; ramp input, continuous or held",
+          claims = {
+            __CMP_Claim(
+              id = "delay-discrete.one-sample/z-inverse",
+              referent = "closed-form",
+              statement = "Y(z) = z^-1 U(z): on [k Ts, (k+1) Ts) y is the input sampled at (k-1) Ts, for a continuous input and for one held by a ZeroOrderHold offset by half a period",
+              tolerance = "chk_disc absTol 1e-9; chk_cont absTol 1e-9; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.DiscreteDelay")
+          })
+      }));
 end Delay;

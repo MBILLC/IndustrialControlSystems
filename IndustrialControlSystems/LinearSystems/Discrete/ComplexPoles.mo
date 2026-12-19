@@ -96,5 +96,23 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "complexpoles-discrete.equilibrium",
+          provides = {"y"},
+          domain = "started at equilibrium with zero slope",
+          claims = {
+            __CMP_Claim(
+              id = "complexpoles-discrete.equilibrium/stays-at-y-start",
+              referent = "closed-form",
+              statement = "started at equilibrium with zero initial slope y stays at y_start",
+              tolerance = "chkRest absTol 1e-9; report sec 3.6",
+              evidence = "report sec 3.6; Tests.BugFixes.ComplexPolesDiscreteSlope")
+          })
+      }));
 end ComplexPoles;

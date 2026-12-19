@@ -61,5 +61,8 @@ mu(1+sT1)(1+sT2)/(s(1+sT3)) with T1=2, T2=0.03, T3=0.5 and Ts=0.01. Each row is 
 <p>Checks start at t = 1 s, every 5 samples, just after a sampling instant, with tolerance
 0.02 + 0.02*|expected| (the output is a ramp of slope mu, about 10 at the end).</p>
 <p>The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"tpz-discrete.response/within-band-of-continuous"}));
 end TwoPolesTwoZeroesDiscrete;

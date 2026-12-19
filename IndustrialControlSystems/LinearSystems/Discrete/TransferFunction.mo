@@ -147,5 +147,35 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "tf-discrete.response",
+          provides = {"y"},
+          domain = "Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step",
+          claims = {
+            __CMP_Claim(
+              id = "tf-discrete.response/within-band-of-continuous",
+              referent = "closed-form",
+              statement = "the sampled y stays within 0.02 + 2 % of the MSL 4.1.0 continuous TransferFunction with the same coefficients away from t = 0 and the input step, for BE, FE and Tustin: an approximation band",
+              tolerance = "chkY absTol 0.02, relTol 0.02; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction")
+          }),
+        __CMP_Effect(
+          id = "tf-discrete.initialisation",
+          provides = {"y"},
+          domain = "initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s",
+          claims = {
+            __CMP_Claim(
+              id = "tf-discrete.initialisation/start-values",
+              referent = "closed-form",
+              statement = "the start value is 0 without an init flag (1.5 biproper), y_start with initOutput, and the steady state for u = 1 with initSteadyState or initSteadyOutput",
+              tolerance = "chkStart absTol 0.02; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction")
+          })
+      }));
 end TransferFunction;
