@@ -56,8 +56,8 @@ info="
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "afb8e26b02cd2fbdcbc032d7a48d8d27f732b4f434baf1eb06b80b475021e601",
       effects = {
         __CMP_Effect(
           id = "and-gate.continuous",

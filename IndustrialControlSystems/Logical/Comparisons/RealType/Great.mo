@@ -48,8 +48,8 @@ info="
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "f4fd18ef1e3253330bb557ca48e0a5b84a6e137a2af54d1301c30a1b77684ce0",
       effects = {
         __CMP_Effect(
           id = "real-great.continuous",

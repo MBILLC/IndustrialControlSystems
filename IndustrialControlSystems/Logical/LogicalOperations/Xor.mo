@@ -55,8 +55,8 @@ info="
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "cea20c1b9d3b48b2119ebdc9a04ab40bc82ccd540877323da6ae3cf3549bb852",
       effects = {
         __CMP_Effect(
           id = "xor-gate.continuous",

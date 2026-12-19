@@ -55,8 +55,8 @@ info="
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "d30ef049f4f849c80cc321e545905c9669bca0d98d472e955736c687ab5d3470",
       effects = {
         __CMP_Effect(
           id = "xnor-gate.continuous",
