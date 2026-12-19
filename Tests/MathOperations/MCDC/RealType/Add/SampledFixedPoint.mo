@@ -4,5 +4,8 @@ model SampledFixedPoint "RealType.Add: fixed point, sampled"
   annotation (experiment(StopTime=4.5, Interval=0.005, Tolerance=1e-6), Documentation(info="<html>
 <p>RealType.Add: fixed point, sampled. Configuration: <code>FixedPoint=true, Ts=0.1</code>.</p>
 <p>MC/DC role: pairs with FixedPoint for `Ts > 0` in the fixed-point branch.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-add.fixed-point/quantised-and-saturated"}));
 end SampledFixedPoint;

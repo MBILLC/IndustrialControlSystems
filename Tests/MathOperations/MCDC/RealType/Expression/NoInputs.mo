@@ -4,5 +4,8 @@ model NoInputs "RealType.Expression: inputs disabled"
   annotation (experiment(StopTime=4.5, Interval=0.005, Tolerance=1e-6), Documentation(info="<html>
 <p>RealType.Expression: inputs disabled. Configuration: <code>useInputs=false</code>.</p>
 <p>MC/DC role: pairs with Base for useInputs.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-expression.continuous/operation"}));
 end NoInputs;
