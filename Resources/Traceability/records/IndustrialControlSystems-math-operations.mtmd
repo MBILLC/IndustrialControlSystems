@@ -1,0 +1,896 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-math-operations" GUID="7404ff91-e7b3-40f9-b846-8b408ef0db46">
+  <mtmd:GeneralInformation>
+    <stc:Resource kind="document" type="text/markdown" id="gi-math-operations" description="generated: family math-operations: Add, Sub, Mult, Div, Pow, Mod and user Expression blocks on Real (optionally fixed-point, Nbit, scaleFactor) and Integer signals, and toFixedPoint." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-math-operations" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- IndustrialControlSystems.MathOperations.RealType.Add / real-add.continuous: valid over Ts = 0; floating point
+- IndustrialControlSystems.MathOperations.RealType.Add / real-add.sampled: valid over Ts = 0.1 s; floating point
+- IndustrialControlSystems.MathOperations.RealType.Add / real-add.fixed-point: valid over FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s
+- IndustrialControlSystems.MathOperations.RealType.Add: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.RealType.Div / real-div.continuous: valid over Ts = 0; floating point
+- IndustrialControlSystems.MathOperations.RealType.Div / real-div.sampled: valid over Ts = 0.1 s; floating point
+- IndustrialControlSystems.MathOperations.RealType.Div / real-div.fixed-point: valid over FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s
+- IndustrialControlSystems.MathOperations.RealType.Div: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.RealType.Expression / real-expression.continuous: valid over Ts = 0; floating point
+- IndustrialControlSystems.MathOperations.RealType.Expression / real-expression.sampled: valid over Ts = 0.1 s; floating point
+- IndustrialControlSystems.MathOperations.RealType.Expression / real-expression.fixed-point: valid over FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s
+- IndustrialControlSystems.MathOperations.RealType.Expression: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.RealType.Mult / real-mult.continuous: valid over Ts = 0; floating point
+- IndustrialControlSystems.MathOperations.RealType.Mult / real-mult.sampled: valid over Ts = 0.1 s; floating point
+- IndustrialControlSystems.MathOperations.RealType.Mult / real-mult.fixed-point: valid over FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s
+- IndustrialControlSystems.MathOperations.RealType.Mult: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.RealType.Pow / real-pow.continuous: valid over Ts = 0; floating point
+- IndustrialControlSystems.MathOperations.RealType.Pow / real-pow.continuous/non-positive-exponent: valid over base &gt;= eps; Ts = 0 and Ts &gt; 0
+- IndustrialControlSystems.MathOperations.RealType.Pow / real-pow.sampled: valid over Ts = 0.1 s; floating point
+- IndustrialControlSystems.MathOperations.RealType.Pow / real-pow.fixed-point: valid over FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s
+- IndustrialControlSystems.MathOperations.RealType.Pow: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.RealType.Pow: a base below Modelica.Constants.eps with an exponent &lt;= 0 stops the run (assert)
+- IndustrialControlSystems.MathOperations.RealType.Sub / real-sub.continuous: valid over Ts = 0; floating point
+- IndustrialControlSystems.MathOperations.RealType.Sub / real-sub.sampled: valid over Ts = 0.1 s; floating point
+- IndustrialControlSystems.MathOperations.RealType.Sub / real-sub.fixed-point: valid over FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s
+- IndustrialControlSystems.MathOperations.RealType.Sub: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.IntegerType.Add / int-add.continuous: valid over Ts = 0; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Add / int-add.sampled: valid over Ts = 0.1 s; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Add: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.IntegerType.Div / int-div.continuous: valid over Ts = 0; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Div / int-div.sampled: valid over Ts = 0.1 s; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Div: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.IntegerType.Expression / int-expression.continuous: valid over Ts = 0
+- IndustrialControlSystems.MathOperations.IntegerType.Expression / int-expression.sampled: valid over Ts = 0.1 s
+- Mod / int-mod.continuous: valid over Ts = 0; operands of both signs and zero (six segments)
+- Mod / int-mod.sampled: valid over Ts = 0.1 s; operands of both signs and zero (six segments)
+- Mod: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.IntegerType.Mult / int-mult.continuous: valid over Ts = 0; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Mult / int-mult.sampled: valid over Ts = 0.1 s; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Mult: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.IntegerType.Pow / int-pow.continuous: valid over Ts = 0; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Pow / int-pow.sampled: valid over Ts = 0.1 s; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Pow: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.MathOperations.IntegerType.Sub / int-sub.continuous: valid over Ts = 0; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Sub / int-sub.sampled: valid over Ts = 0.1 s; operands of both signs and zero (six segments)
+- IndustrialControlSystems.MathOperations.IntegerType.Sub: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">math-operations</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-math-operations</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-math-operations" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Add" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Add" source="modelica://IndustrialControlSystems.MathOperations.RealType.Add"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Div" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Div" source="modelica://IndustrialControlSystems.MathOperations.RealType.Div"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Expression" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Expression" source="modelica://IndustrialControlSystems.MathOperations.RealType.Expression"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Mult" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Mult" source="modelica://IndustrialControlSystems.MathOperations.RealType.Mult"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Pow" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Pow" source="modelica://IndustrialControlSystems.MathOperations.RealType.Pow"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Sub" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Sub" source="modelica://IndustrialControlSystems.MathOperations.RealType.Sub"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-toFixedPoint" description="generated: the documentation of toFixedPoint" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.toFixedPoint"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Add" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Add" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Add"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Div" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Div" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Div"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Expression" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Expression" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Expression"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Mod" description="generated: the documentation of Mod" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Mod"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Mult" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Mult" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Mult"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Pow" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Pow" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Pow"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Sub" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Sub" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Sub"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Add" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Add" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Div" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Div" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Expression" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Expression" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Mult" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Mult" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Pow" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Pow" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Sub" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Sub" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Add" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Add" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Div" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Div" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Expression" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Expression" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Mult" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Mult" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Pow" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Pow" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Sub" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Sub" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Mod" xlink:type="simple" xlink:href="#doc-Mod" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-toFixedPoint" xlink:type="simple" xlink:href="#doc-toFixedPoint" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-math-operations.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.IntegerType.Add" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Add" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.IntegerType.Div" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Div" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.IntegerType.Expression" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Expression" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.IntegerType.Mult" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Mult" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.IntegerType.Pow" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Pow" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.IntegerType.Sub" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Sub" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.RealType.Add" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Add" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.RealType.Div" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Div" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.RealType.Expression" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Expression" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.RealType.Mult" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Mult" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.RealType.Pow" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Pow" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.MathOperations.RealType.Sub" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Sub" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Mod" xlink:type="simple" xlink:href="#model-Mod" description="generated: the classes whose effects are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
+          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-add.continuous" description="generated: effect real-add.continuous on IndustrialControlSystems.MathOperations.RealType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Add shall provide y over the domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-add.sampled" description="generated: effect real-add.sampled on IndustrialControlSystems.MathOperations.RealType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Add shall provide y over the domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-add.fixed-point" description="generated: effect real-add.fixed-point on IndustrialControlSystems.MathOperations.RealType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Add shall provide y over the domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-div.continuous" description="generated: effect real-div.continuous on IndustrialControlSystems.MathOperations.RealType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Div shall provide y over the domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-div.sampled" description="generated: effect real-div.sampled on IndustrialControlSystems.MathOperations.RealType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Div shall provide y over the domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-div.fixed-point" description="generated: effect real-div.fixed-point on IndustrialControlSystems.MathOperations.RealType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Div shall provide y over the domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-expression.continuous" description="generated: effect real-expression.continuous on IndustrialControlSystems.MathOperations.RealType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Expression shall provide y over the domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-expression.sampled" description="generated: effect real-expression.sampled on IndustrialControlSystems.MathOperations.RealType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Expression shall provide y over the domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-expression.fixed-point" description="generated: effect real-expression.fixed-point on IndustrialControlSystems.MathOperations.RealType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Expression shall provide y over the domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-mult.continuous" description="generated: effect real-mult.continuous on IndustrialControlSystems.MathOperations.RealType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Mult shall provide y over the domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-mult.sampled" description="generated: effect real-mult.sampled on IndustrialControlSystems.MathOperations.RealType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Mult shall provide y over the domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-mult.fixed-point" description="generated: effect real-mult.fixed-point on IndustrialControlSystems.MathOperations.RealType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Mult shall provide y over the domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-pow.continuous" description="generated: effect real-pow.continuous on IndustrialControlSystems.MathOperations.RealType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Pow shall provide y over the domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-pow.sampled" description="generated: effect real-pow.sampled on IndustrialControlSystems.MathOperations.RealType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Pow shall provide y over the domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-pow.fixed-point" description="generated: effect real-pow.fixed-point on IndustrialControlSystems.MathOperations.RealType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Pow shall provide y over the domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-sub.continuous" description="generated: effect real-sub.continuous on IndustrialControlSystems.MathOperations.RealType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Sub shall provide y over the domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-sub.sampled" description="generated: effect real-sub.sampled on IndustrialControlSystems.MathOperations.RealType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Sub shall provide y over the domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-sub.fixed-point" description="generated: effect real-sub.fixed-point on IndustrialControlSystems.MathOperations.RealType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Sub shall provide y over the domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-add.continuous" description="generated: effect int-add.continuous on IndustrialControlSystems.MathOperations.IntegerType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Add shall provide y over the domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-add.sampled" description="generated: effect int-add.sampled on IndustrialControlSystems.MathOperations.IntegerType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Add shall provide y over the domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-div.continuous" description="generated: effect int-div.continuous on IndustrialControlSystems.MathOperations.IntegerType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Div shall provide y over the domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-div.sampled" description="generated: effect int-div.sampled on IndustrialControlSystems.MathOperations.IntegerType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Div shall provide y over the domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-expression.continuous" description="generated: effect int-expression.continuous on IndustrialControlSystems.MathOperations.IntegerType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Expression shall provide y over the domain: Ts = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-expression.sampled" description="generated: effect int-expression.sampled on IndustrialControlSystems.MathOperations.IntegerType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Expression shall provide y over the domain: Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-mod.continuous" description="generated: effect int-mod.continuous on Mod">
+          <stc:Content>Mod shall provide y over the domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-mod.sampled" description="generated: effect int-mod.sampled on Mod">
+          <stc:Content>Mod shall provide y over the domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-mult.continuous" description="generated: effect int-mult.continuous on IndustrialControlSystems.MathOperations.IntegerType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Mult shall provide y over the domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-mult.sampled" description="generated: effect int-mult.sampled on IndustrialControlSystems.MathOperations.IntegerType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Mult shall provide y over the domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-pow.continuous" description="generated: effect int-pow.continuous on IndustrialControlSystems.MathOperations.IntegerType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Pow shall provide y over the domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-pow.sampled" description="generated: effect int-pow.sampled on IndustrialControlSystems.MathOperations.IntegerType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Pow shall provide y over the domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-sub.continuous" description="generated: effect int-sub.continuous on IndustrialControlSystems.MathOperations.IntegerType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Sub shall provide y over the domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-sub.sampled" description="generated: effect int-sub.sampled on IndustrialControlSystems.MathOperations.IntegerType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Sub shall provide y over the domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-add.continuous" xlink:type="simple" xlink:href="#req-int-add.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-add.sampled" xlink:type="simple" xlink:href="#req-int-add.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-div.continuous" xlink:type="simple" xlink:href="#req-int-div.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-div.sampled" xlink:type="simple" xlink:href="#req-int-div.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-expression.continuous" xlink:type="simple" xlink:href="#req-int-expression.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-expression.sampled" xlink:type="simple" xlink:href="#req-int-expression.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-mod.continuous" xlink:type="simple" xlink:href="#req-int-mod.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-mod.sampled" xlink:type="simple" xlink:href="#req-int-mod.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-mult.continuous" xlink:type="simple" xlink:href="#req-int-mult.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-mult.sampled" xlink:type="simple" xlink:href="#req-int-mult.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-pow.continuous" xlink:type="simple" xlink:href="#req-int-pow.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-pow.sampled" xlink:type="simple" xlink:href="#req-int-pow.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-sub.continuous" xlink:type="simple" xlink:href="#req-int-sub.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-int-sub.sampled" xlink:type="simple" xlink:href="#req-int-sub.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-add.continuous" xlink:type="simple" xlink:href="#req-real-add.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-add.fixed-point" xlink:type="simple" xlink:href="#req-real-add.fixed-point" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-add.sampled" xlink:type="simple" xlink:href="#req-real-add.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-div.continuous" xlink:type="simple" xlink:href="#req-real-div.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-div.fixed-point" xlink:type="simple" xlink:href="#req-real-div.fixed-point" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-div.sampled" xlink:type="simple" xlink:href="#req-real-div.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-expression.continuous" xlink:type="simple" xlink:href="#req-real-expression.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-expression.fixed-point" xlink:type="simple" xlink:href="#req-real-expression.fixed-point" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-expression.sampled" xlink:type="simple" xlink:href="#req-real-expression.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-mult.continuous" xlink:type="simple" xlink:href="#req-real-mult.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-mult.fixed-point" xlink:type="simple" xlink:href="#req-real-mult.fixed-point" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-mult.sampled" xlink:type="simple" xlink:href="#req-real-mult.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-pow.continuous" xlink:type="simple" xlink:href="#req-real-pow.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-pow.fixed-point" xlink:type="simple" xlink:href="#req-real-pow.fixed-point" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-pow.sampled" xlink:type="simple" xlink:href="#req-real-pow.sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-sub.continuous" xlink:type="simple" xlink:href="#req-real-sub.continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-sub.fixed-point" xlink:type="simple" xlink:href="#req-real-sub.fixed-point" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-real-sub.sampled" xlink:type="simple" xlink:href="#req-real-sub.sampled" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.RealType.Add" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.RealType.Add" source="modelica://IndustrialControlSystems.MathOperations.RealType.Add"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.RealType.Div" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.RealType.Div" source="modelica://IndustrialControlSystems.MathOperations.RealType.Div"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.RealType.Expression" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.RealType.Expression" source="modelica://IndustrialControlSystems.MathOperations.RealType.Expression"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.RealType.Mult" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.RealType.Mult" source="modelica://IndustrialControlSystems.MathOperations.RealType.Mult"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.RealType.Pow" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.RealType.Pow" source="modelica://IndustrialControlSystems.MathOperations.RealType.Pow"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.RealType.Sub" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.RealType.Sub" source="modelica://IndustrialControlSystems.MathOperations.RealType.Sub"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.IntegerType.Add" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.IntegerType.Add" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Add"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.IntegerType.Div" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.IntegerType.Div" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Div"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.IntegerType.Expression" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.IntegerType.Expression" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Expression"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Mod" description="generated: parameter declarations of Mod" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Mod"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.IntegerType.Mult" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.IntegerType.Mult" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Mult"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.IntegerType.Pow" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.IntegerType.Pow" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Pow"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.MathOperations.IntegerType.Sub" description="generated: parameter declarations of IndustrialControlSystems.MathOperations.IntegerType.Sub" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Sub"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-add.continuous" xlink:type="simple" xlink:href="#req-int-add.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-add.sampled" xlink:type="simple" xlink:href="#req-int-add.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-div.continuous" xlink:type="simple" xlink:href="#req-int-div.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-div.sampled" xlink:type="simple" xlink:href="#req-int-div.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-expression.continuous" xlink:type="simple" xlink:href="#req-int-expression.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-expression.sampled" xlink:type="simple" xlink:href="#req-int-expression.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-mod.continuous" xlink:type="simple" xlink:href="#req-int-mod.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-mod.sampled" xlink:type="simple" xlink:href="#req-int-mod.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-mult.continuous" xlink:type="simple" xlink:href="#req-int-mult.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-mult.sampled" xlink:type="simple" xlink:href="#req-int-mult.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-pow.continuous" xlink:type="simple" xlink:href="#req-int-pow.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-pow.sampled" xlink:type="simple" xlink:href="#req-int-pow.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-sub.continuous" xlink:type="simple" xlink:href="#req-int-sub.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-sub.sampled" xlink:type="simple" xlink:href="#req-int-sub.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-add.continuous" xlink:type="simple" xlink:href="#req-real-add.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-add.fixed-point" xlink:type="simple" xlink:href="#req-real-add.fixed-point" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-add.sampled" xlink:type="simple" xlink:href="#req-real-add.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-div.continuous" xlink:type="simple" xlink:href="#req-real-div.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-div.fixed-point" xlink:type="simple" xlink:href="#req-real-div.fixed-point" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-div.sampled" xlink:type="simple" xlink:href="#req-real-div.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-expression.continuous" xlink:type="simple" xlink:href="#req-real-expression.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-expression.fixed-point" xlink:type="simple" xlink:href="#req-real-expression.fixed-point" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-expression.sampled" xlink:type="simple" xlink:href="#req-real-expression.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-mult.continuous" xlink:type="simple" xlink:href="#req-real-mult.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-mult.fixed-point" xlink:type="simple" xlink:href="#req-real-mult.fixed-point" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-mult.sampled" xlink:type="simple" xlink:href="#req-real-mult.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-pow.continuous" xlink:type="simple" xlink:href="#req-real-pow.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-pow.fixed-point" xlink:type="simple" xlink:href="#req-real-pow.fixed-point" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-pow.sampled" xlink:type="simple" xlink:href="#req-real-pow.sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-sub.continuous" xlink:type="simple" xlink:href="#req-real-sub.continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-sub.fixed-point" xlink:type="simple" xlink:href="#req-real-sub.fixed-point" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-real-sub.sampled" xlink:type="simple" xlink:href="#req-real-sub.sampled" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-add.continuous-operation" description="generated: test-case requirement met by claim real-add.continuous/operation">
+          <stc:Content>real-add.continuous/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-add.sampled-operation" description="generated: test-case requirement met by claim real-add.sampled/operation">
+          <stc:Content>real-add.sampled/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-add.fixed-point-quantised-and-saturated" description="generated: test-case requirement met by claim real-add.fixed-point/quantised-and-saturated">
+          <stc:Content>real-add.fixed-point/quantised-and-saturated: accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-div.continuous-operation" description="generated: test-case requirement met by claim real-div.continuous/operation">
+          <stc:Content>real-div.continuous/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-div.sampled-operation" description="generated: test-case requirement met by claim real-div.sampled/operation">
+          <stc:Content>real-div.sampled/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-div.fixed-point-quantised-and-saturated" description="generated: test-case requirement met by claim real-div.fixed-point/quantised-and-saturated">
+          <stc:Content>real-div.fixed-point/quantised-and-saturated: accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-expression.continuous-operation" description="generated: test-case requirement met by claim real-expression.continuous/operation">
+          <stc:Content>real-expression.continuous/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-expression.sampled-operation" description="generated: test-case requirement met by claim real-expression.sampled/operation">
+          <stc:Content>real-expression.sampled/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-expression.fixed-point-quantised-and-saturated" description="generated: test-case requirement met by claim real-expression.fixed-point/quantised-and-saturated">
+          <stc:Content>real-expression.fixed-point/quantised-and-saturated: accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-mult.continuous-operation" description="generated: test-case requirement met by claim real-mult.continuous/operation">
+          <stc:Content>real-mult.continuous/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-mult.sampled-operation" description="generated: test-case requirement met by claim real-mult.sampled/operation">
+          <stc:Content>real-mult.sampled/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-mult.fixed-point-quantised-and-saturated" description="generated: test-case requirement met by claim real-mult.fixed-point/quantised-and-saturated">
+          <stc:Content>real-mult.fixed-point/quantised-and-saturated: accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-pow.continuous-operation" description="generated: test-case requirement met by claim real-pow.continuous/operation">
+          <stc:Content>real-pow.continuous/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-pow.continuous-non-positive-exponent" description="generated: test-case requirement met by claim real-pow.continuous/non-positive-exponent">
+          <stc:Content>real-pow.continuous/non-positive-exponent: accepted at chk absTol 1e-9, relTol 1e-9; chkSampled absTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-pow.sampled-operation" description="generated: test-case requirement met by claim real-pow.sampled/operation">
+          <stc:Content>real-pow.sampled/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-pow.fixed-point-quantised-and-saturated" description="generated: test-case requirement met by claim real-pow.fixed-point/quantised-and-saturated">
+          <stc:Content>real-pow.fixed-point/quantised-and-saturated: accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-sub.continuous-operation" description="generated: test-case requirement met by claim real-sub.continuous/operation">
+          <stc:Content>real-sub.continuous/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-sub.sampled-operation" description="generated: test-case requirement met by claim real-sub.sampled/operation">
+          <stc:Content>real-sub.sampled/operation: accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-sub.fixed-point-quantised-and-saturated" description="generated: test-case requirement met by claim real-sub.fixed-point/quantised-and-saturated">
+          <stc:Content>real-sub.fixed-point/quantised-and-saturated: accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-add.continuous-operation" description="generated: test-case requirement met by claim int-add.continuous/operation">
+          <stc:Content>int-add.continuous/operation: accepted at chk_add_c (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-add.sampled-operation" description="generated: test-case requirement met by claim int-add.sampled/operation">
+          <stc:Content>int-add.sampled/operation: accepted at chk_add_s (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-div.continuous-operation" description="generated: test-case requirement met by claim int-div.continuous/operation">
+          <stc:Content>int-div.continuous/operation: accepted at chk_div_c (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-div.sampled-operation" description="generated: test-case requirement met by claim int-div.sampled/operation">
+          <stc:Content>int-div.sampled/operation: accepted at chk_div_s (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-expression.continuous-operation" description="generated: test-case requirement met by claim int-expression.continuous/operation">
+          <stc:Content>int-expression.continuous/operation: accepted at chkY absTol 0.5; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-expression.sampled-operation" description="generated: test-case requirement met by claim int-expression.sampled/operation">
+          <stc:Content>int-expression.sampled/operation: accepted at chkY absTol 0.5; report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-mod.continuous-operation" description="generated: test-case requirement met by claim int-mod.continuous/operation">
+          <stc:Content>int-mod.continuous/operation: accepted at chk_mod_c (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-mod.sampled-operation" description="generated: test-case requirement met by claim int-mod.sampled/operation">
+          <stc:Content>int-mod.sampled/operation: accepted at chk_mod_s (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-mult.continuous-operation" description="generated: test-case requirement met by claim int-mult.continuous/operation">
+          <stc:Content>int-mult.continuous/operation: accepted at chk_mult_c (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-mult.sampled-operation" description="generated: test-case requirement met by claim int-mult.sampled/operation">
+          <stc:Content>int-mult.sampled/operation: accepted at chk_mult_s (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-pow.continuous-operation" description="generated: test-case requirement met by claim int-pow.continuous/operation">
+          <stc:Content>int-pow.continuous/operation: accepted at chk_pow_c (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-pow.sampled-operation" description="generated: test-case requirement met by claim int-pow.sampled/operation">
+          <stc:Content>int-pow.sampled/operation: accepted at chk_pow_s (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-sub.continuous-operation" description="generated: test-case requirement met by claim int-sub.continuous/operation">
+          <stc:Content>int-sub.continuous/operation: accepted at chk_sub_c (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-int-sub.sampled-operation" description="generated: test-case requirement met by claim int-sub.sampled/operation">
+          <stc:Content>int-sub.sampled/operation: accepted at chk_sub_s (exact); report sec 3.9</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-add.continuous" xlink:type="simple" xlink:href="#req-int-add.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-add.sampled" xlink:type="simple" xlink:href="#req-int-add.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-div.continuous" xlink:type="simple" xlink:href="#req-int-div.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-div.sampled" xlink:type="simple" xlink:href="#req-int-div.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-expression.continuous" xlink:type="simple" xlink:href="#req-int-expression.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-expression.sampled" xlink:type="simple" xlink:href="#req-int-expression.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-mod.continuous" xlink:type="simple" xlink:href="#req-int-mod.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-mod.sampled" xlink:type="simple" xlink:href="#req-int-mod.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-mult.continuous" xlink:type="simple" xlink:href="#req-int-mult.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-mult.sampled" xlink:type="simple" xlink:href="#req-int-mult.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-pow.continuous" xlink:type="simple" xlink:href="#req-int-pow.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-pow.sampled" xlink:type="simple" xlink:href="#req-int-pow.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-sub.continuous" xlink:type="simple" xlink:href="#req-int-sub.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-int-sub.sampled" xlink:type="simple" xlink:href="#req-int-sub.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-add.continuous" xlink:type="simple" xlink:href="#req-real-add.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-add.fixed-point" xlink:type="simple" xlink:href="#req-real-add.fixed-point" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-add.sampled" xlink:type="simple" xlink:href="#req-real-add.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-div.continuous" xlink:type="simple" xlink:href="#req-real-div.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-div.fixed-point" xlink:type="simple" xlink:href="#req-real-div.fixed-point" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-div.sampled" xlink:type="simple" xlink:href="#req-real-div.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-expression.continuous" xlink:type="simple" xlink:href="#req-real-expression.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-expression.fixed-point" xlink:type="simple" xlink:href="#req-real-expression.fixed-point" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-expression.sampled" xlink:type="simple" xlink:href="#req-real-expression.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-mult.continuous" xlink:type="simple" xlink:href="#req-real-mult.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-mult.fixed-point" xlink:type="simple" xlink:href="#req-real-mult.fixed-point" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-mult.sampled" xlink:type="simple" xlink:href="#req-real-mult.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-pow.continuous" xlink:type="simple" xlink:href="#req-real-pow.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-pow.fixed-point" xlink:type="simple" xlink:href="#req-real-pow.fixed-point" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-pow.sampled" xlink:type="simple" xlink:href="#req-real-pow.sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-sub.continuous" xlink:type="simple" xlink:href="#req-real-sub.continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-sub.fixed-point" xlink:type="simple" xlink:href="#req-real-sub.fixed-point" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-real-sub.sampled" xlink:type="simple" xlink:href="#req-real-sub.sampled" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-math-operations.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-add.continuous" description="generated: effect real-add.continuous on IndustrialControlSystems.MathOperations.RealType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Add offers y; validity domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-add.sampled" description="generated: effect real-add.sampled on IndustrialControlSystems.MathOperations.RealType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Add offers y; validity domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-add.fixed-point" description="generated: effect real-add.fixed-point on IndustrialControlSystems.MathOperations.RealType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Add offers y; validity domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-div.continuous" description="generated: effect real-div.continuous on IndustrialControlSystems.MathOperations.RealType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Div offers y; validity domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-div.sampled" description="generated: effect real-div.sampled on IndustrialControlSystems.MathOperations.RealType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Div offers y; validity domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-div.fixed-point" description="generated: effect real-div.fixed-point on IndustrialControlSystems.MathOperations.RealType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Div offers y; validity domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-expression.continuous" description="generated: effect real-expression.continuous on IndustrialControlSystems.MathOperations.RealType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Expression offers y; validity domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-expression.sampled" description="generated: effect real-expression.sampled on IndustrialControlSystems.MathOperations.RealType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Expression offers y; validity domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-expression.fixed-point" description="generated: effect real-expression.fixed-point on IndustrialControlSystems.MathOperations.RealType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Expression offers y; validity domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-mult.continuous" description="generated: effect real-mult.continuous on IndustrialControlSystems.MathOperations.RealType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Mult offers y; validity domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-mult.sampled" description="generated: effect real-mult.sampled on IndustrialControlSystems.MathOperations.RealType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Mult offers y; validity domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-mult.fixed-point" description="generated: effect real-mult.fixed-point on IndustrialControlSystems.MathOperations.RealType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Mult offers y; validity domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-pow.continuous" description="generated: effect real-pow.continuous on IndustrialControlSystems.MathOperations.RealType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Pow offers y; validity domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-pow.sampled" description="generated: effect real-pow.sampled on IndustrialControlSystems.MathOperations.RealType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Pow offers y; validity domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-pow.fixed-point" description="generated: effect real-pow.fixed-point on IndustrialControlSystems.MathOperations.RealType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Pow offers y; validity domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-sub.continuous" description="generated: effect real-sub.continuous on IndustrialControlSystems.MathOperations.RealType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Sub offers y; validity domain: Ts = 0; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-sub.sampled" description="generated: effect real-sub.sampled on IndustrialControlSystems.MathOperations.RealType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Sub offers y; validity domain: Ts = 0.1 s; floating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-sub.fixed-point" description="generated: effect real-sub.fixed-point on IndustrialControlSystems.MathOperations.RealType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.RealType.Sub offers y; validity domain: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-add.continuous" description="generated: effect int-add.continuous on IndustrialControlSystems.MathOperations.IntegerType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Add offers y; validity domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-add.sampled" description="generated: effect int-add.sampled on IndustrialControlSystems.MathOperations.IntegerType.Add">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Add offers y; validity domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-div.continuous" description="generated: effect int-div.continuous on IndustrialControlSystems.MathOperations.IntegerType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Div offers y; validity domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-div.sampled" description="generated: effect int-div.sampled on IndustrialControlSystems.MathOperations.IntegerType.Div">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Div offers y; validity domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-expression.continuous" description="generated: effect int-expression.continuous on IndustrialControlSystems.MathOperations.IntegerType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Expression offers y; validity domain: Ts = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-expression.sampled" description="generated: effect int-expression.sampled on IndustrialControlSystems.MathOperations.IntegerType.Expression">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Expression offers y; validity domain: Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-mod.continuous" description="generated: effect int-mod.continuous on Mod">
+          <stc:Content>Mod offers y; validity domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-mod.sampled" description="generated: effect int-mod.sampled on Mod">
+          <stc:Content>Mod offers y; validity domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-mult.continuous" description="generated: effect int-mult.continuous on IndustrialControlSystems.MathOperations.IntegerType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Mult offers y; validity domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-mult.sampled" description="generated: effect int-mult.sampled on IndustrialControlSystems.MathOperations.IntegerType.Mult">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Mult offers y; validity domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-pow.continuous" description="generated: effect int-pow.continuous on IndustrialControlSystems.MathOperations.IntegerType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Pow offers y; validity domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-pow.sampled" description="generated: effect int-pow.sampled on IndustrialControlSystems.MathOperations.IntegerType.Pow">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Pow offers y; validity domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-sub.continuous" description="generated: effect int-sub.continuous on IndustrialControlSystems.MathOperations.IntegerType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Sub offers y; validity domain: Ts = 0; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-sub.sampled" description="generated: effect int-sub.sampled on IndustrialControlSystems.MathOperations.IntegerType.Sub">
+          <stc:Content>IndustrialControlSystems.MathOperations.IntegerType.Sub offers y; validity domain: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-add.continuous-operation" description="generated: claim real-add.continuous/operation">
+          <stc:Content>y is u1 + u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0; floating point; evidence report sec 3.9; Tests.MathOperations.MCDC.RealType.Add.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-add.sampled-operation" description="generated: claim real-add.sampled/operation">
+          <stc:Content>y is u1 + u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0.1 s; floating point; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Add</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-add.fixed-point-quantised-and-saturated" description="generated: claim real-add.fixed-point/quantised-and-saturated">
+          <stc:Content>y is u1 + u2 limited to the representable range and within the quantisation, and reaches a limit in the saturating phases -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9; domain FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s; evidence report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Add</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-div.continuous-operation" description="generated: claim real-div.continuous/operation">
+          <stc:Content>y is u1/u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0; floating point; evidence report sec 3.9; Tests.MathOperations.MCDC.RealType.Div.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-div.sampled-operation" description="generated: claim real-div.sampled/operation">
+          <stc:Content>y is u1/u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0.1 s; floating point; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Div</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-div.fixed-point-quantised-and-saturated" description="generated: claim real-div.fixed-point/quantised-and-saturated">
+          <stc:Content>y is u1/u2 limited to the representable range and within the quantisation, and reaches a limit in the saturating phases -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9; domain FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s; evidence report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Div</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-expression.continuous-operation" description="generated: claim real-expression.continuous/operation">
+          <stc:Content>y is the user function (here the sum of the inputs, 0 without inputs) -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0; floating point; evidence report sec 3.9; Tests.MathOperations.MCDC.RealType.Expression.Base; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Expression</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-expression.sampled-operation" description="generated: claim real-expression.sampled/operation">
+          <stc:Content>y is the user function (here the sum of the inputs, 0 without inputs) -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0.1 s; floating point; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Expression</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-expression.fixed-point-quantised-and-saturated" description="generated: claim real-expression.fixed-point/quantised-and-saturated">
+          <stc:Content>y is the user function (here the sum of the inputs, 0 without inputs) limited to the representable range and within the quantisation, and reaches a limit in the saturating phases -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9; domain FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s; evidence report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Expression</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-mult.continuous-operation" description="generated: claim real-mult.continuous/operation">
+          <stc:Content>y is u1*u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0; floating point; evidence report sec 3.9; Tests.MathOperations.MCDC.RealType.Mult.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-mult.sampled-operation" description="generated: claim real-mult.sampled/operation">
+          <stc:Content>y is u1*u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0.1 s; floating point; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Mult</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-mult.fixed-point-quantised-and-saturated" description="generated: claim real-mult.fixed-point/quantised-and-saturated">
+          <stc:Content>y is u1*u2 limited to the representable range and within the quantisation, and reaches a limit in the saturating phases -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9; domain FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s; evidence report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Mult</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-pow.continuous-operation" description="generated: claim real-pow.continuous/operation">
+          <stc:Content>y is u1^u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0; floating point; evidence report sec 3.9; Tests.MathOperations.MCDC.RealType.Pow.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-pow.continuous-non-positive-exponent" description="generated: claim real-pow.continuous/non-positive-exponent">
+          <stc:Content>a base away from 0 with a non-positive exponent is computed, continuous and sampled (2^(t - 1), 0.5^(-2) = 4) -- referent closed-form, accepted at chk absTol 1e-9, relTol 1e-9; chkSampled absTol 1e-9; report sec 3.9; domain base &gt;= eps; Ts = 0 and Ts &gt; 0; evidence report sec 3.9; Tests.BugFixes.PowNonPositiveExponent</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-pow.sampled-operation" description="generated: claim real-pow.sampled/operation">
+          <stc:Content>y is u1^u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0.1 s; floating point; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Pow</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-pow.fixed-point-quantised-and-saturated" description="generated: claim real-pow.fixed-point/quantised-and-saturated">
+          <stc:Content>y is u1^u2 limited to the representable range and within the quantisation, and reaches a limit in the saturating phases -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9; domain FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s; evidence report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Pow</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-sub.continuous-operation" description="generated: claim real-sub.continuous/operation">
+          <stc:Content>y is u1 - u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0; floating point; evidence report sec 3.9; Tests.MathOperations.MCDC.RealType.Sub.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-sub.sampled-operation" description="generated: claim real-sub.sampled/operation">
+          <stc:Content>y is u1 - u2 -- referent closed-form, accepted at chkY absTol 1e-9, relTol 1e-9; report sec 3.9; domain Ts = 0.1 s; floating point; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Sub</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-real-sub.fixed-point-quantised-and-saturated" description="generated: claim real-sub.fixed-point/quantised-and-saturated">
+          <stc:Content>y is u1 - u2 limited to the representable range and within the quantisation, and reaches a limit in the saturating phases -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9; domain FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s; evidence report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Sub</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-add.continuous-operation" description="generated: claim int-add.continuous/operation">
+          <stc:Content>y is a + b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_add_c (exact); report sec 3.9; domain Ts = 0; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-add.sampled-operation" description="generated: claim int-add.sampled/operation">
+          <stc:Content>y is a + b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_add_s (exact); report sec 3.9; domain Ts = 0.1 s; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-div.continuous-operation" description="generated: claim int-div.continuous/operation">
+          <stc:Content>y is div(a, b), truncated toward zero, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_div_c (exact); report sec 3.9; domain Ts = 0; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-div.sampled-operation" description="generated: claim int-div.sampled/operation">
+          <stc:Content>y is div(a, b), truncated toward zero, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_div_s (exact); report sec 3.9; domain Ts = 0.1 s; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-expression.continuous-operation" description="generated: claim int-expression.continuous/operation">
+          <stc:Content>y is the user function (here the sum of the squares of the inputs) -- referent closed-form, accepted at chkY absTol 0.5; report sec 3.9; domain Ts = 0; evidence report sec 3.9; Tests.MathOperations.MCDC.IntegerType.Expression.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-expression.sampled-operation" description="generated: claim int-expression.sampled/operation">
+          <stc:Content>y is the user function (here the sum of the squares of the inputs) -- referent closed-form, accepted at chkY absTol 0.5; report sec 3.9; domain Ts = 0.1 s; evidence report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.IntegerType.Expression</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-mod.continuous-operation" description="generated: claim int-mod.continuous/operation">
+          <stc:Content>y is mod(a, b) = a - floor(a/b)*b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_mod_c (exact); report sec 3.9; domain Ts = 0; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-mod.sampled-operation" description="generated: claim int-mod.sampled/operation">
+          <stc:Content>y is mod(a, b) = a - floor(a/b)*b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_mod_s (exact); report sec 3.9; domain Ts = 0.1 s; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-mult.continuous-operation" description="generated: claim int-mult.continuous/operation">
+          <stc:Content>y is a*b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_mult_c (exact); report sec 3.9; domain Ts = 0; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-mult.sampled-operation" description="generated: claim int-mult.sampled/operation">
+          <stc:Content>y is a*b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_mult_s (exact); report sec 3.9; domain Ts = 0.1 s; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-pow.continuous-operation" description="generated: claim int-pow.continuous/operation">
+          <stc:Content>y is a^b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_pow_c (exact); report sec 3.9; domain Ts = 0; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-pow.sampled-operation" description="generated: claim int-pow.sampled/operation">
+          <stc:Content>y is a^b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_pow_s (exact); report sec 3.9; domain Ts = 0.1 s; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-sub.continuous-operation" description="generated: claim int-sub.continuous/operation">
+          <stc:Content>y is a - b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_sub_c (exact); report sec 3.9; domain Ts = 0; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-int-sub.sampled-operation" description="generated: claim int-sub.sampled/operation">
+          <stc:Content>y is a - b, with the expected values computed outside Modelica -- referent closed-form, accepted at chk_sub_s (exact); report sec 3.9; domain Ts = 0.1 s; operands of both signs and zero (six segments); evidence report sec 3.9; Tests.MathOperations.IntegerOperations</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-int-add.continuous" xlink:type="simple" xlink:href="#eff-int-add.continuous" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-math-operations.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-add.continuous" xlink:type="simple" xlink:href="#eff-int-add.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-add.sampled" xlink:type="simple" xlink:href="#eff-int-add.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-div.continuous" xlink:type="simple" xlink:href="#eff-int-div.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-div.sampled" xlink:type="simple" xlink:href="#eff-int-div.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-expression.continuous" xlink:type="simple" xlink:href="#eff-int-expression.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-expression.sampled" xlink:type="simple" xlink:href="#eff-int-expression.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-mod.continuous" xlink:type="simple" xlink:href="#eff-int-mod.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-mod.sampled" xlink:type="simple" xlink:href="#eff-int-mod.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-mult.continuous" xlink:type="simple" xlink:href="#eff-int-mult.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-mult.sampled" xlink:type="simple" xlink:href="#eff-int-mult.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-pow.continuous" xlink:type="simple" xlink:href="#eff-int-pow.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-pow.sampled" xlink:type="simple" xlink:href="#eff-int-pow.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-sub.continuous" xlink:type="simple" xlink:href="#eff-int-sub.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-sub.sampled" xlink:type="simple" xlink:href="#eff-int-sub.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-add.continuous" xlink:type="simple" xlink:href="#eff-real-add.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-add.fixed-point" xlink:type="simple" xlink:href="#eff-real-add.fixed-point" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-add.sampled" xlink:type="simple" xlink:href="#eff-real-add.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-div.continuous" xlink:type="simple" xlink:href="#eff-real-div.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-div.fixed-point" xlink:type="simple" xlink:href="#eff-real-div.fixed-point" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-div.sampled" xlink:type="simple" xlink:href="#eff-real-div.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-expression.continuous" xlink:type="simple" xlink:href="#eff-real-expression.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-expression.fixed-point" xlink:type="simple" xlink:href="#eff-real-expression.fixed-point" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-expression.sampled" xlink:type="simple" xlink:href="#eff-real-expression.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-mult.continuous" xlink:type="simple" xlink:href="#eff-real-mult.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-mult.fixed-point" xlink:type="simple" xlink:href="#eff-real-mult.fixed-point" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-mult.sampled" xlink:type="simple" xlink:href="#eff-real-mult.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-pow.continuous" xlink:type="simple" xlink:href="#eff-real-pow.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-pow.fixed-point" xlink:type="simple" xlink:href="#eff-real-pow.fixed-point" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-pow.sampled" xlink:type="simple" xlink:href="#eff-real-pow.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-sub.continuous" xlink:type="simple" xlink:href="#eff-real-sub.continuous" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-sub.fixed-point" xlink:type="simple" xlink:href="#eff-real-sub.fixed-point" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-sub.sampled" xlink:type="simple" xlink:href="#eff-real-sub.sampled" description="generated: the effects the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.RealType.Add" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Add"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.RealType.Div" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Div"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.RealType.Expression" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Expression"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.RealType.Mult" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Mult"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.RealType.Pow" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Pow"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.RealType.Sub" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Sub"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.IntegerType.Add" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Add"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.IntegerType.Div" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Div"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.IntegerType.Expression" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Expression"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Mod" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Mod"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.IntegerType.Mult" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Mult"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.IntegerType.Pow" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Pow"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.MathOperations.IntegerType.Sub" description="generated" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Sub"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-add.continuous-operation" xlink:type="simple" xlink:href="#claim-int-add.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-add.sampled-operation" xlink:type="simple" xlink:href="#claim-int-add.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-div.continuous-operation" xlink:type="simple" xlink:href="#claim-int-div.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-div.sampled-operation" xlink:type="simple" xlink:href="#claim-int-div.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-expression.continuous-operation" xlink:type="simple" xlink:href="#claim-int-expression.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-expression.sampled-operation" xlink:type="simple" xlink:href="#claim-int-expression.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-mod.continuous-operation" xlink:type="simple" xlink:href="#claim-int-mod.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-mod.sampled-operation" xlink:type="simple" xlink:href="#claim-int-mod.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-mult.continuous-operation" xlink:type="simple" xlink:href="#claim-int-mult.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-mult.sampled-operation" xlink:type="simple" xlink:href="#claim-int-mult.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-pow.continuous-operation" xlink:type="simple" xlink:href="#claim-int-pow.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-pow.sampled-operation" xlink:type="simple" xlink:href="#claim-int-pow.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-sub.continuous-operation" xlink:type="simple" xlink:href="#claim-int-sub.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-int-sub.sampled-operation" xlink:type="simple" xlink:href="#claim-int-sub.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-add.continuous-operation" xlink:type="simple" xlink:href="#claim-real-add.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-add.fixed-point-quantised-and-saturated" xlink:type="simple" xlink:href="#claim-real-add.fixed-point-quantised-and-saturated" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-add.sampled-operation" xlink:type="simple" xlink:href="#claim-real-add.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-div.continuous-operation" xlink:type="simple" xlink:href="#claim-real-div.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-div.fixed-point-quantised-and-saturated" xlink:type="simple" xlink:href="#claim-real-div.fixed-point-quantised-and-saturated" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-div.sampled-operation" xlink:type="simple" xlink:href="#claim-real-div.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-expression.continuous-operation" xlink:type="simple" xlink:href="#claim-real-expression.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-expression.fixed-point-quantised-and-saturated" xlink:type="simple" xlink:href="#claim-real-expression.fixed-point-quantised-and-saturated" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-expression.sampled-operation" xlink:type="simple" xlink:href="#claim-real-expression.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-mult.continuous-operation" xlink:type="simple" xlink:href="#claim-real-mult.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-mult.fixed-point-quantised-and-saturated" xlink:type="simple" xlink:href="#claim-real-mult.fixed-point-quantised-and-saturated" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-mult.sampled-operation" xlink:type="simple" xlink:href="#claim-real-mult.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-pow.continuous-non-positive-exponent" xlink:type="simple" xlink:href="#claim-real-pow.continuous-non-positive-exponent" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-pow.continuous-operation" xlink:type="simple" xlink:href="#claim-real-pow.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-pow.fixed-point-quantised-and-saturated" xlink:type="simple" xlink:href="#claim-real-pow.fixed-point-quantised-and-saturated" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-pow.sampled-operation" xlink:type="simple" xlink:href="#claim-real-pow.sampled-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-sub.continuous-operation" xlink:type="simple" xlink:href="#claim-real-sub.continuous-operation" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-sub.fixed-point-quantised-and-saturated" xlink:type="simple" xlink:href="#claim-real-sub.fixed-point-quantised-and-saturated" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-real-sub.sampled-operation" xlink:type="simple" xlink:href="#claim-real-sub.sampled-operation" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Tests.MathOperations.MCDC.RealType.Add.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Sampled" description="generated" source="modelica://Tests.MathOperations.MCDC.RealType.Add.Sampled"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FixedPoint" description="generated" source="modelica://Tests.MathOperations.MCDC.RealType.Add.FixedPoint"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledFixedPoint" description="generated" source="modelica://Tests.MathOperations.MCDC.RealType.Add.SampledFixedPoint"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-NoInputs" description="generated" source="modelica://Tests.MathOperations.MCDC.RealType.Expression.NoInputs"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-PowNonPositiveExponent" description="generated" source="modelica://Tests.BugFixes.PowNonPositiveExponent"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-IntegerOperations" description="generated" source="modelica://Tests.MathOperations.IntegerOperations"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.IntegerType.Add" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Add" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.IntegerType.Div" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Div" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.IntegerType.Expression" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Expression" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.IntegerType.Mult" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Mult" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.IntegerType.Pow" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Pow" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.IntegerType.Sub" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.IntegerType.Sub" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.RealType.Add" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Add" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.RealType.Div" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Div" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.RealType.Expression" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Expression" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.RealType.Mult" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Mult" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.RealType.Pow" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Pow" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.MathOperations.RealType.Sub" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.MathOperations.RealType.Sub" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Mod" xlink:type="simple" xlink:href="#model-Mod" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FixedPoint" xlink:type="simple" xlink:href="#test-FixedPoint" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-IntegerOperations" xlink:type="simple" xlink:href="#test-IntegerOperations" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-NoInputs" xlink:type="simple" xlink:href="#test-NoInputs" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-PowNonPositiveExponent" xlink:type="simple" xlink:href="#test-PowNonPositiveExponent" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Sampled" xlink:type="simple" xlink:href="#test-Sampled" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledFixedPoint" xlink:type="simple" xlink:href="#test-SampledFixedPoint" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.9" description="generated: report section 3.9: Arithmetic and fixed point" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-3.9"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family math-operations: 13 class(es) with records of 14, 32 effect(s), 33 claim(s) -- referents closed-form 33; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems-math-operations.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-math-operations.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

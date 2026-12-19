@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Controllers.PID">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Integral + Derivative two degree of freedom controller -- effects and offered quantities: pid-controller.initialisation: CS; pid-controller.continuous-law: CS; pid-controller.sampled-law: CS; pid-controller.output-limits: CS; pid-controller.tracking: CS; pid-controller.saturation-flags: satHI, satLOW</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.initialisation/cs-start: CS_start = 0; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.continuous-law: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.sampled-law: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.output-limits: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not; Tt = sqrt(Ti*Td) set explicitly in the test</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.output-limits/clamped-and-recovers: AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; Tt = sqrt(Ti*Td)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.tracking: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.tracking/bias-not-added: useTS = true; useBIAS = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.saturation-flags: useSAT = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">CSmin and CSmax are not applied unless AntiWindup = true (default false)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">useGS has no effect: this class has no gain-scheduling inputs</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">default back-calculation time Tt = max(1e3*eps, sqrt(Ti*Td)) is at least 100 s with eps = 0.1, so the default PID still winds up: set Tt explicitly (only Tt = sqrt(Ti*Td) is verified)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">c = 1 (default) puts the derivative on the error: a set-point step gives a kick of Kp*N*c*dSP; use c = 0 for derivative on measurement</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-pid-controllers.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.initialisation/cs-start: report sec 3.1; Tests.Controllers.MCDC.PID.Base; 19 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.continuous-law/ideal-transfer-function: report sec 3.1; Tests.Controllers.MCDC.PID.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.sampled-law/within-band-of-continuous-ideal: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.output-limits/clamped-and-recovers: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.output-limits/not-applied-without-antiwindup: report sec 3.1; Tests.Controllers.MCDC.PID.Base; 13 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.tracking/cs-equals-tr: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.tracking/bias-not-added: report sec 3.1; Tests.Controllers.TestTracking_bias</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

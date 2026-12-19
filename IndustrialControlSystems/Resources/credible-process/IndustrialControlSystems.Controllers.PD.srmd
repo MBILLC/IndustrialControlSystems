@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Controllers.PD">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Derivative controller -- effects and offered quantities: pd-controller.initialisation: CS; pd-controller.continuous-law: CS; pd-controller.sampled-law: CS; pd-controller.output-limits: CS; pd-controller.tracking: CS; pd-controller.saturation-flags: satHI, satLOW</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.initialisation/cs-start: CS_start = 0; Kp = 2, Td = 1 s, N = 5</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.continuous-law: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.sampled-law: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.output-limits: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.output-limits/clamped-and-recovers: AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.tracking: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pd-controller.saturation-flags: useSAT = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">CSmin and CSmax are not applied unless AntiWindup = true (default false)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">useGS has no effect: this class has no gain-scheduling inputs</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">no integral state: on release from tracking CS steps from TR to the control law</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-pid-controllers.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.initialisation/cs-start: report sec 3.1; Tests.Controllers.MCDC.PD.Base; 17 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.continuous-law/ideal-transfer-function: report sec 3.1; Tests.Controllers.MCDC.PD.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.sampled-law/within-band-of-continuous-ideal: report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.output-limits/clamped-and-recovers: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.output-limits/not-applied-without-antiwindup: report sec 3.1; Tests.Controllers.MCDC.PD.Base; 11 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.tracking/cs-equals-tr: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>
