@@ -30,6 +30,10 @@ python3 IndustrialControlSystems/Resources/Testing/export_references.py
 
 It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV and MAT (dsres) files in the MSL `ReferenceResults` layout, with a `conf-openmodelica.json`, to `IndustrialControlSystems/Resources/Testing/Export/` (git-ignored, about 150 MB). `IndustrialControlSystems/Resources/Testing/README.md` explains the output.
 
+### Continuous integration
+
+`.github/workflows/regression.yml` runs both regression suites on a Modelon Impact server: on every push to `master` that touches the libraries (the `Applications` examples only, since the 313 `Tests` cases take hours), and by hand from the Actions tab or with `gh workflow run regression.yml -f config=applications|tests|both [-f case=<case name>]`. Each run imports the checked-out commit into a throwaway Impact workspace, compares against the stored references, uploads the reports as `reports/<list>/`, and deletes the workspace. It needs three repository secrets: `IMPACT_API_KEY` (the Impact API key), `MODCHECK_READ_TOKEN` (read access to the private MBILLC/ModCheck) and `MODELON_AUTO_TOKEN` (read access to MBILLC/modelon-auto, which starts a stopped Impact server; optional if the server is already running).
+
 ## Using the Claude skill
 
 Since version 2.0.4 the library ships a skill for Claude Code, Anthropic's coding agent, in `IndustrialControlSystems/Resources/skills/industrial-control-systems`. It helps a person, or an agent, use the library: which block fits, how its parameters and defaults behave (continuous or sampled by `Ts`, saturation only with `AntiWindup=true`, where the output starts at t = 0, tracking and bias, digital PIDs, relay autotuners, logic, timers, fixed-point math), and what a misbehaving loop's symptoms point to. Its script `scripts/find_examples.py` lists the models of the library and of `Tests` that use a class.
