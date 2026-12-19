@@ -836,6 +836,8 @@ def _existing(text, field):
 
 def evidence_block(qname, c, text):
     upd = _existing(text, "updated") or UNSET_TIME
+    if STAMP_TIME and c.get("passed_all"):
+        upd = STAMP_TIME
     h = _existing(text, "semanticHash") or UNSET_HASH
     effs = []
     for e in c["effects"].values():
@@ -881,10 +883,38 @@ def put(path, block, dry):
     return new != text
 
 
+def _arg(name):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+
+
+def apply_results(path, when):
+    """Keep only the claims whose checks ran and passed (the report's ics_claim_results.json); a class
+    whose every claim passed gets updated = when. Returns the failing claims."""
+    res = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    failing = sorted(c for c in CLAIM_TESTS if not res.get(c, {}).get("ok"))
+    for qname, c in CLASSES.items():
+        for e in c["effects"].values():
+            for cid in [x for x in e["claims"] if x in failing]:
+                del e["claims"][cid]
+        c["passed_all"] = all(res.get(cid, {}).get("ok") for e in c["effects"].values() for cid in e["claims"])
+    for cid in failing:
+        del CLAIM_TESTS[cid]
+    global STAMP_TIME
+    STAMP_TIME = when
+    return failing
+
+
+STAMP_TIME = None
+
+
 def main():
     dry = "--dry-run" in sys.argv
     for fam in FAMILIES:
         fam()
+    failing = []
+    if _arg("--results"):
+        failing = apply_results(_arg("--results"), _arg("--updated"))
+        print(f"{len(failing)} failing claim(s) left out of the records: {failing}")
     empty = [c for c, t in CLAIM_TESTS.items() if not t]
     if empty:
         raise SystemExit(f"claims without an establishing test: {empty}")
@@ -896,6 +926,9 @@ def main():
             by_test.setdefault(t, []).append(cid)
     changed = 0
     for qname, c in sorted(CLASSES.items()):
+        if not any(e["claims"] for e in c["effects"].values()):
+            print(f"  {qname}: no claim left, record not written (remove it by hand if one exists)")
+            continue
         f = _class_file(qname)
         if not f.exists():
             raise SystemExit(f"no file for {qname}: {f}")

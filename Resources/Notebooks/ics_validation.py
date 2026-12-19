@@ -16,12 +16,11 @@ held. The claim -> (test, checks) map is ics_claims.json, written together with 
 by Resources/Traceability/pilot/write_annotations.py; each section first confirms that the map agrees
 with the __CMP_Establishes records in the test models, so the report and the records cannot drift.
 """
-import fcntl
+import hashlib
 import json
 import os
 import pathlib
 import re
-from contextlib import contextmanager
 
 from credible_process import report as _kit
 _kit.configure(globals())        # credible-process.yaml above this file; binds this module
@@ -33,8 +32,13 @@ _HERE = pathlib.Path(__file__).resolve().parent
 _ROOT = _HERE.parents[1]
 _CLAIMS = json.loads((_HERE / "ics_claims.json").read_text(encoding="utf-8"))["claims"]
 _RESULTS_FILE = _HERE / "ics_claim_results.json"
-# The Impact server is shared with other report runs; each run holds this lock only while it runs.
-_LOCK = pathlib.Path(os.environ.get("ICS_IMPACT_LOCK", "~/.impact/overnight.lock")).expanduser()
+# The Impact server is shared with other report runs: the kit holds CREDIBLE_IMPACT_LOCK around each
+# Impact call and pauses after releasing it, so the users take turns run by run.
+if pathlib.Path("~/.impact").expanduser().is_dir():
+    os.environ.setdefault("CREDIBLE_IMPACT_LOCK", str(pathlib.Path("~/.impact/overnight.lock").expanduser()))
+# Final values of every test run, keyed by the source of both libraries: a kernel restarted on an
+# unchanged tree reads them back instead of re-running (any .mo change invalidates all of them).
+_RUN_CACHE = _HERE / ".ics_run_cache.json"
 _FILTER = ["time", "passed", "*.passed", "*.enable", "*.nChecked", "*.maxRatio"]
 _RUNS = {}
 
@@ -52,17 +56,30 @@ SECTION_OF = {
 }
 
 
-@contextmanager
-def _impact_lock():
-    if not _LOCK.parent.is_dir():           # on the Impact JupyterHub: nothing to share with
-        yield
-        return
-    with open(_LOCK, "a") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(fh, fcntl.LOCK_UN)
+def _source_stamp():
+    h = hashlib.sha256()
+    for lib in ("IndustrialControlSystems", "Tests"):
+        for f in sorted((_ROOT / lib).rglob("*.mo")):
+            h.update(f.relative_to(_ROOT).as_posix().encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+_STAMP = _source_stamp()
+
+
+def _cache_load():
+    try:
+        c = json.loads(_RUN_CACHE.read_text(encoding="utf-8"))
+        return c["runs"] if c.get("stamp") == _STAMP else {}
+    except Exception:
+        return {}
+
+
+def _cache_store(test, res):
+    runs = _cache_load()
+    runs[test] = res
+    _RUN_CACHE.write_text(json.dumps({"stamp": _STAMP, "runs": runs}) + "\n", encoding="utf-8")
 
 
 def _test_file(test):
@@ -80,14 +97,18 @@ def _run_test(test):
     """Run one establishing test (cached for the session); {variable: final value} or {'error': text}."""
     if test in _RUNS:
         return _RUNS[test]
+    cached = _cache_load().get(test)
+    if cached is not None and "error" not in cached:
+        _RUNS[test] = cached
+        return cached
     tol = mo_experiment(test).get("Tolerance", 1e-6)
     try:
-        with _impact_lock():
-            r = run(test, ncp=200, rtol=tol/100, filt=_FILTER, name=test)
+        r = run(test, ncp=200, rtol=tol/100, filt=_FILTER, name=test)
         res = {k: float(v[-1]) for k, v in r.items() if k != "time" and len(v)}
     except Exception as e:                  # a run that fails is a failed check, recorded with its cause
         res = {"error": f"{type(e).__name__}: {e}"[:400]}
     _RUNS[test] = res
+    _cache_store(test, res)
     return res
 
 
