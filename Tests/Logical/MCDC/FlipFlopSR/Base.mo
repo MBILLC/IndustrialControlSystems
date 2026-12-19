@@ -39,5 +39,8 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.Logical.LogicalOperations.FlipFlopSR\">FlipFlopSR</a> (Ts = 0.1): set alone, hold, reset alone, set and reset together (reset wins), set again after the reset. The expected state <code>q</code> is stated independently.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkQ</code>: y1 follows the set-reset logic (reset dominant), from q_start until the first edge</li><li><code>complement</code>: y2 = not y1 always</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"flipflop-sr.logic/reset-dominant"}));
 end Base;

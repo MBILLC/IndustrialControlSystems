@@ -4,5 +4,8 @@ model Sampled "And: sampled (Ts = 0.1)"
   annotation (experiment(StopTime=8.5, Interval=0.005, Tolerance=1e-6), Documentation(info="<html>
 <p>And: sampled (Ts = 0.1). Configuration: <code>Ts=0.1</code>.</p>
 <p>MC/DC role: pairs with Base for `Ts > 0`.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"and-gate.sampled/truth-table"}));
 end Sampled;

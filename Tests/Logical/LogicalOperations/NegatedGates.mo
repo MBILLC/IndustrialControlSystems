@@ -120,5 +120,13 @@ Three Boolean pulses with periods 1, 2 and 4 s run through all 8 input combinati
 the expected outputs use the Modelica operators <code>and</code>, <code>or</code>, <code>not</code> and
 <code>==</code> (3-input XNOR = even number of true inputs). Checks are at t = 0.3 + 0.5k s.</p>
 <p>The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"nand-gate.continuous/truth-table",
+                "nand-gate.sampled/truth-table",
+                "nor-gate.continuous/truth-table",
+                "nor-gate.sampled/truth-table",
+                "xnor-gate.continuous/truth-table",
+                "xnor-gate.sampled/truth-table"}));
 end NegatedGates;

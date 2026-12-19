@@ -45,5 +45,36 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "integer-less.continuous",
+          provides = {"y"},
+          domain = "Ts = 0",
+          claims = {
+            __CMP_Claim(
+              id = "integer-less.continuous/comparison",
+              referent = "closed-form",
+              statement = "y is the Less comparison of u1 and u2, for inputs below, equal to and above each other",
+              tolerance = "chk_less_c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.IntegerComparisons")
+          }),
+        __CMP_Effect(
+          id = "integer-less.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "integer-less.sampled/comparison",
+              referent = "closed-form",
+              statement = "y is the Less comparison of u1 and u2, for inputs below, equal to and above each other",
+              tolerance = "chk_less_s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.IntegerComparisons")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Less;

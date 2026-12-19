@@ -88,5 +88,33 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "flipflop-sr.logic",
+          provides = {"y1",
+                      "y2"},
+          domain = "Ts = 0.1 s (sampled only); q_start false and true",
+          claims = {
+            __CMP_Claim(
+              id = "flipflop-sr.logic/reset-dominant",
+              referent = "closed-form",
+              statement = "y1 follows the set-reset logic, reset-dominant by default, from q_start until the first edge, and y2 = not y1",
+              tolerance = "chkQ absTol 0.5; complement (Never); chkReset (exact); chkNot (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.MCDC.FlipFlopSR.Base; Tests.BugFixes.FlipFlopSRDominance; 1 MC/DC variant(s) of Tests.Logical.MCDC.FlipFlopSR"),
+            __CMP_Claim(
+              id = "flipflop-sr.logic/set-dominant",
+              referent = "closed-form",
+              statement = "with setDominant = true S = R = true keeps y1 set (IEC SR)",
+              tolerance = "chkSet (exact); report sec 3.8",
+              domain = "setDominant = true",
+              evidence = "report sec 3.8; Tests.BugFixes.FlipFlopSRDominance")
+          })
+      },
+      limitations = {"sampled only: Ts = 0 is not supported",
+                      "reset-dominant by default (IEC RS); setDominant = true gives the IEC SR"}));
 end FlipFlopSR;
