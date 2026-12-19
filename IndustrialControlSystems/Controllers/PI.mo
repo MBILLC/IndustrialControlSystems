@@ -173,8 +173,8 @@ equation
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "df52707d25ae8693674d937b7eb8e0f54c8ce7e9fae57ee7385251b95845017c",
       effects = {
         __CMP_Effect(
           id = "pi-controller.initialisation",
