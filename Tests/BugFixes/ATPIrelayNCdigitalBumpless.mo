@@ -32,5 +32,8 @@ at <code>t = 60 s</code>. Between the controller samples (every 0.1 s, offset 0.
 recorded from <code>t = 30 s</code>; it must stay below 0.05 (the relay ramp is 0.002 per sample), also
 at the start and the end of the tuning. Up to version 2.0.0, CS jumped by about <code>K*(SP - PV) + bias</code>
 at the end of the tuning, and the oscillation test divided by the measured period, which is 0 at the first relay step.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"at-digital.relay-tuning/bumpless-return-to-pi"}));
 end ATPIrelayNCdigitalBumpless;
