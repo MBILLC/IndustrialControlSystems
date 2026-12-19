@@ -1,0 +1,3494 @@
+{
+ "generated_by": "Resources/Traceability/pilot/write_annotations.py",
+ "claims": {
+  "and-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.And.Base": [
+     "chkY"
+    ],
+    "Tests.Logical.MCDC.And.TwoInputs": [
+     "chkY"
+    ]
+   }
+  },
+  "and-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.And.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "at-digital.pi-mode/bias-added": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias": [
+     "biasStep"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias": [
+     "biasStep"
+    ]
+   }
+  },
+  "at-digital.pi-mode/clamped-and-recovers": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "at-digital.pi-mode/not-applied-without-antiwindup": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base": [
+     "exceedsMax"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias": [
+     "exceedsMax"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking": [
+     "exceedsMax"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias": [
+     "exceedsMax"
+    ]
+   }
+  },
+  "at-digital.pi-mode/tracking-cs-equals-tr": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "at-digital.relay-tuning/bumpless-return-to-pi": {
+   "section": "3.3",
+   "tests": {
+    "Tests.BugFixes.ATPIrelayNCdigitalBumpless": [
+     "passed"
+    ]
+   }
+  },
+  "at-digital.relay-tuning/within-20pct-of-exact-crossover-design": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.AntiWindup": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ]
+   }
+  },
+  "at-mixed.pi-mode/bias-added": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Bias": [
+     "biasStep"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias": [
+     "biasStep"
+    ]
+   }
+  },
+  "at-mixed.pi-mode/clamped-and-recovers": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "at-mixed.pi-mode/not-applied-without-antiwindup": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base": [
+     "exceedsMax"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Bias": [
+     "exceedsMax"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Tracking": [
+     "exceedsMax"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias": [
+     "exceedsMax"
+    ]
+   }
+  },
+  "at-mixed.pi-mode/tracking-cs-equals-tr": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "at-mixed.relay-tuning/bumpless-return-to-pi": {
+   "section": "3.3",
+   "tests": {
+    "Tests.BugFixes.ATPIrelayNCmixedModeBumpless": [
+     "passed"
+    ]
+   }
+  },
+  "at-mixed.relay-tuning/within-20pct-of-exact-crossover-design": {
+   "section": "3.3",
+   "tests": {
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.AntiWindup": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Bias": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Tracking": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingAntiWindup": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ],
+    "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias": [
+     "tuned",
+     "chkK",
+     "chkTI"
+    ]
+   }
+  },
+  "blk-complexpoles.law/matches-msl-reference": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.Base": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "blk-complexpoles.output-limits/clamped-and-recovers": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "blk-complexpoles.output-limits/not-applied-without-antiwindup": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "blk-complexpoles.tracking/y-equals-tr": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.TrackingAntiWindup": [
+     "chkTrack"
+    ]
+   }
+  },
+  "blk-fo.law/matches-msl-reference": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.FO.Base": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "blk-fo.output-limits/clamped-and-recovers": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.FO.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.Blocks.FO.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "blk-fo.output-limits/not-applied-without-antiwindup": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.FO.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.Blocks.FO.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "blk-fo.tracking/y-equals-tr": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.FO.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Blocks.FO.TrackingAntiWindup": [
+     "chkTrack"
+    ]
+   }
+  },
+  "blk-i.law/matches-msl-reference": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.I.Base": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "blk-i.output-limits/clamped-and-recovers": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.I.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.Blocks.I.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "blk-i.output-limits/not-applied-without-antiwindup": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.I.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.Blocks.I.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "blk-i.tracking/y-equals-tr": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.I.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Blocks.I.TrackingAntiWindup": [
+     "chkTrack"
+    ]
+   }
+  },
+  "blk-leadlag.law/matches-msl-reference": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.Base": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "blk-leadlag.output-limits/clamped-and-recovers": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "blk-leadlag.output-limits/not-applied-without-antiwindup": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "blk-leadlag.tracking/y-equals-tr": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.TrackingAntiWindup": [
+     "chkTrack"
+    ]
+   }
+  },
+  "blk-p.law/matches-msl-reference": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.P.Base": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "blk-p.output-limits/clamped-and-recovers": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.P.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.Blocks.P.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "blk-p.output-limits/not-applied-without-antiwindup": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.P.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.Blocks.P.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "blk-p.tracking/y-equals-tr": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Blocks.P.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Blocks.P.TrackingAntiWindup": [
+     "chkTrack"
+    ]
+   }
+  },
+  "complexpoles-discrete.equilibrium/stays-at-y-start": {
+   "section": "3.6",
+   "tests": {
+    "Tests.BugFixes.ComplexPolesDiscreteSlope": [
+     "chkRest"
+    ]
+   }
+  },
+  "counter.count/up-down-preset-reset-wrap": {
+   "section": "3.7",
+   "tests": {
+    "Tests.Logical.MCDC.Counter": [
+     "chkCV",
+     "chkQ"
+    ]
+   }
+  },
+  "d-controller.continuous-law/ideal-transfer-function": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.D.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.D.Saturation": [
+     "chkRef"
+    ]
+   }
+  },
+  "d-controller.initialisation/cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.Sampled": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledForwardEuler": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledSaturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledSaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTrackingBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTustin": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.Saturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.SaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.D.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "d-controller.initialisation/nonzero-cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestInit_CSstart": [
+     "chkDc",
+     "chkDdAW"
+    ]
+   }
+  },
+  "d-controller.output-limits/clamped-and-recovers": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.D.SampledAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.D.SampledSaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.D.SaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.D.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "d-controller.output-limits/not-applied-without-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.Bias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.Sampled": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.SampledBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.SampledForwardEuler": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.SampledSaturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTustin": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.Saturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.D.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "d-controller.sampled-law/within-band-of-continuous-ideal": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.Sampled": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.D.SampledBias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.D.SampledForwardEuler": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.D.SampledSaturation": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTustin": [
+     "chkRef"
+    ]
+   }
+  },
+  "d-controller.saturation-flags/only-with-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.SampledSaturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.D.SampledSaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.D.Saturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.D.SaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ]
+   }
+  },
+  "d-controller.tracking/cs-equals-tr": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.D.SampledTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.D.SampledTrackingBias": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.D.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.D.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.D.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "delay-continuous.response/closed-form": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ContinuousClosedForms": [
+     "chk_del"
+    ]
+   }
+  },
+  "delay-discrete.one-sample/z-inverse": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.DiscreteDelay": [
+     "chk_disc",
+     "chk_cont"
+    ]
+   }
+  },
+  "flipflop-sr.logic/reset-dominant": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.FlipFlopSR.Base": [
+     "chkQ",
+     "complement"
+    ],
+    "Tests.Logical.MCDC.FlipFlopSR.InitTrue": [
+     "chkQ",
+     "complement"
+    ],
+    "Tests.BugFixes.FlipFlopSRDominance": [
+     "chkReset",
+     "chkNot"
+    ]
+   }
+  },
+  "flipflop-sr.logic/set-dominant": {
+   "section": "3.8",
+   "tests": {
+    "Tests.BugFixes.FlipFlopSRDominance": [
+     "chkSet"
+    ]
+   }
+  },
+  "fo-continuous.response/closed-form": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ContinuousClosedForms": [
+     "chk_fo"
+    ]
+   }
+  },
+  "fo-discrete.recurrence/closed-form-step-response": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.DiscreteClosedForms": [
+     "chk_fo_BE",
+     "chk_fo_FE",
+     "chk_fo_TU"
+    ]
+   }
+  },
+  "i-controller.bias/disturbance-feedforward": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestI_bias": [
+     "chkBias",
+     "chkCtrl",
+     "chkNoCtrl",
+     "disturbed"
+    ]
+   }
+  },
+  "i-controller.bias/no-drift-at-zero-error": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestI_biasNoDrift": [
+     "chkIc",
+     "chkIcAW",
+     "chkId"
+    ]
+   }
+  },
+  "i-controller.continuous-law/ideal-transfer-function": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.Saturation": [
+     "chkRef"
+    ]
+   }
+  },
+  "i-controller.gain-scheduling/scheduled-gains-used": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.GainScheduling": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.SampledGainScheduling": [
+     "chkRef"
+    ],
+    "Tests.Controllers.TestGainScheduling": [
+     "chkIc",
+     "chkId"
+    ]
+   }
+  },
+  "i-controller.initialisation/cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.GainScheduling": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.Sampled": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledForwardEuler": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledGainScheduling": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledSaturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledSaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTrackingBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTustin": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.Saturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.SaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.I.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "i-controller.initialisation/nonzero-cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestInit_CSstart": [
+     "chkIcAW",
+     "chkId"
+    ]
+   }
+  },
+  "i-controller.output-limits/clamped-and-recovers": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.I.SampledAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.I.SampledSaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.I.SaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.I.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "i-controller.output-limits/not-applied-without-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.Bias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.GainScheduling": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.Sampled": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledForwardEuler": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledGainScheduling": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledSaturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTustin": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.Saturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.I.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "i-controller.sampled-law/within-band-of-continuous-ideal": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.Sampled": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.SampledBias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.SampledForwardEuler": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.SampledSaturation": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTustin": [
+     "chkRef"
+    ]
+   }
+  },
+  "i-controller.saturation-flags/only-with-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.SampledSaturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.I.SampledSaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.I.Saturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.I.SaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ]
+   }
+  },
+  "i-controller.tracking/bias-not-added": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestTracking_bias": [
+     "chkIc",
+     "chkId"
+    ]
+   }
+  },
+  "i-controller.tracking/bumpless-release": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestI_tracking": [
+     "chkTrack",
+     "chkRelease",
+     "chkPV",
+     "chkPVtrack"
+    ]
+   }
+  },
+  "i-controller.tracking/cs-equals-tr": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.I.SampledTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.I.SampledTrackingBias": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.I.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.I.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.I.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "int-add.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_add_c"
+    ]
+   }
+  },
+  "int-add.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_add_s"
+    ]
+   }
+  },
+  "int-continuous.response/closed-form": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ContinuousClosedForms": [
+     "chk_int"
+    ]
+   }
+  },
+  "int-discrete.recurrence/closed-form-step-response": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.DiscreteClosedForms": [
+     "chk_int_BE",
+     "chk_int_FE",
+     "chk_int_TU"
+    ]
+   }
+  },
+  "int-div.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_div_c"
+    ]
+   }
+  },
+  "int-div.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_div_s"
+    ]
+   }
+  },
+  "int-expression.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.IntegerType.Expression.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "int-expression.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.IntegerType.Expression.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "int-mod.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_mod_c"
+    ]
+   }
+  },
+  "int-mod.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_mod_s"
+    ]
+   }
+  },
+  "int-mult.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_mult_c"
+    ]
+   }
+  },
+  "int-mult.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_mult_s"
+    ]
+   }
+  },
+  "int-pow.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_pow_c"
+    ]
+   }
+  },
+  "int-pow.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_pow_s"
+    ]
+   }
+  },
+  "int-sub.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_sub_c"
+    ]
+   }
+  },
+  "int-sub.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.IntegerOperations": [
+     "chk_sub_s"
+    ]
+   }
+  },
+  "integer-equal.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_equal_c"
+    ]
+   }
+  },
+  "integer-equal.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_equal_s"
+    ]
+   }
+  },
+  "integer-great.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_great_c"
+    ]
+   }
+  },
+  "integer-great.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_great_s"
+    ]
+   }
+  },
+  "integer-greateq.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_greateq_c"
+    ]
+   }
+  },
+  "integer-greateq.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_greateq_s"
+    ]
+   }
+  },
+  "integer-less.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_less_c"
+    ]
+   }
+  },
+  "integer-less.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_less_s"
+    ]
+   }
+  },
+  "integer-lesseq.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_lesseq_c"
+    ]
+   }
+  },
+  "integer-lesseq.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_lesseq_s"
+    ]
+   }
+  },
+  "integer-notequal.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_notequal_c"
+    ]
+   }
+  },
+  "integer-notequal.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.IntegerComparisons": [
+     "chk_notequal_s"
+    ]
+   }
+  },
+  "leadlag-continuous.response/closed-form": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ContinuousClosedForms": [
+     "chk_ll"
+    ]
+   }
+  },
+  "leadlag-continuous.response/init-output": {
+   "section": "3.5",
+   "tests": {
+    "Tests.BugFixes.LeadLagInitOutput": [
+     "chkOut",
+     "chkState"
+    ]
+   }
+  },
+  "leadlag-discrete.recurrence/closed-form-step-response": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.DiscreteClosedForms": [
+     "chk_ll_BE",
+     "chk_ll_FE",
+     "chk_ll_TU"
+    ]
+   }
+  },
+  "multidelay-discrete.n-samples/z-inverse-n": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.DiscreteDelay": [
+     "chk_multi"
+    ]
+   }
+  },
+  "nand-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.LogicalOperations.NegatedGates": [
+     "chk_nand3c",
+     "chk_nand2c"
+    ]
+   }
+  },
+  "nand-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.LogicalOperations.NegatedGates": [
+     "chk_nand3s"
+    ]
+   }
+  },
+  "noisegen.statistics/zero-mean-bounded": {
+   "section": "3.10",
+   "tests": {
+    "Tests.BugFixes.NoiseGenZeroMean": [
+     "passed"
+    ]
+   }
+  },
+  "nor-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.LogicalOperations.NegatedGates": [
+     "chk_nor3c",
+     "chk_nor2c"
+    ]
+   }
+  },
+  "nor-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.LogicalOperations.NegatedGates": [
+     "chk_nor3s"
+    ]
+   }
+  },
+  "not-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.Not.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "not-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.Not.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "or-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.Or.Base": [
+     "chkY"
+    ],
+    "Tests.Logical.MCDC.Or.TwoInputs": [
+     "chkY"
+    ]
+   }
+  },
+  "or-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.Or.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "p-controller.continuous-law/ideal-transfer-function": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.Base": [
+     "chkRef",
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.P.Bias": [
+     "chkRef",
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.P.Saturation": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "p-controller.gain-scheduling/scheduled-gains-used": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.GainScheduling": [
+     "chkRef",
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.P.SampledGainScheduling": [
+     "chkRef",
+     "chkStart"
+    ],
+    "Tests.Controllers.TestGainScheduling": [
+     "chkPc",
+     "chkPd"
+    ]
+   }
+  },
+  "p-controller.output-limits/clamped-and-recovers": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.P.SampledAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.P.SampledSaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.P.SampledTrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.P.SaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.P.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "p-controller.output-limits/not-applied-without-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.Bias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.GainScheduling": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.Sampled": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.SampledBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.SampledGainScheduling": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.SampledSaturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.SampledTracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.SampledTrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.Saturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.P.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "p-controller.sampled-law/within-band-of-continuous-ideal": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.Sampled": [
+     "chkRef",
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.P.SampledBias": [
+     "chkRef",
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.P.SampledSaturation": [
+     "chkRef",
+     "chkStart"
+    ]
+   }
+  },
+  "p-controller.saturation-flags/only-with-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.SampledSaturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.P.SampledSaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.P.Saturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.P.SaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ]
+   }
+  },
+  "p-controller.tracking/cs-equals-tr": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.P.SampledTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.P.SampledTrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.P.SampledTrackingBias": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.P.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.P.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.P.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "pd-controller.continuous-law/ideal-transfer-function": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PD.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PD.Saturation": [
+     "chkRef"
+    ]
+   }
+  },
+  "pd-controller.initialisation/cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.Sampled": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledForwardEuler": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledSaturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledSaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTrackingBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTustin": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.Saturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.SaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PD.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "pd-controller.output-limits/clamped-and-recovers": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledSaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PD.SaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PD.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "pd-controller.output-limits/not-applied-without-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.Bias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.Sampled": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledForwardEuler": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledSaturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTustin": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.Saturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PD.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "pd-controller.sampled-law/within-band-of-continuous-ideal": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.Sampled": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledBias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledForwardEuler": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledSaturation": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTustin": [
+     "chkRef"
+    ]
+   }
+  },
+  "pd-controller.saturation-flags/only-with-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.SampledSaturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledSaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PD.Saturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PD.SaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ]
+   }
+  },
+  "pd-controller.tracking/cs-equals-tr": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PD.SampledTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PD.SampledTrackingBias": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PD.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PD.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PD.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "pi-controller.continuous-law/ideal-transfer-function": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.InitFromFBstart": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.Saturation": [
+     "chkRef"
+    ]
+   }
+  },
+  "pi-controller.gain-scheduling/scheduled-gains-used": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.GainScheduling": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledGainScheduling": [
+     "chkRef"
+    ],
+    "Tests.Controllers.TestGainScheduling": [
+     "chkPIc",
+     "chkPId"
+    ]
+   }
+  },
+  "pi-controller.initialisation/cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.GainScheduling": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.InitFromFBstart": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.Sampled": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledForwardEuler": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledGainScheduling": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledInitFromFBstart": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledSaturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledSaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTrackingBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTustin": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.Saturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.SaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PI.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "pi-controller.initialisation/nonzero-cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestInit_CSstart": [
+     "chkPIcAW",
+     "chkPIdAW"
+    ]
+   }
+  },
+  "pi-controller.output-limits/clamped-and-recovers": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledSaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PI.SaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PI.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "pi-controller.output-limits/not-applied-without-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.Bias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.GainScheduling": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.InitFromFBstart": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.Sampled": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledForwardEuler": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledGainScheduling": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledInitFromFBstart": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledSaturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTustin": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.Saturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PI.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "pi-controller.sampled-law/within-band-of-continuous-ideal": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.Sampled": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledBias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledForwardEuler": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledInitFromFBstart": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledSaturation": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTustin": [
+     "chkRef"
+    ]
+   }
+  },
+  "pi-controller.saturation-flags/only-with-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.SampledSaturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledSaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PI.Saturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PI.SaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ]
+   }
+  },
+  "pi-controller.tracking/bias-not-added": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestTracking_bias": [
+     "chkPIc",
+     "chkPId"
+    ]
+   }
+  },
+  "pi-controller.tracking/cs-equals-tr": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PI.SampledTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PI.SampledTrackingBias": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PI.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PI.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PI.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.forbid/blocks-only-the-forbidden-direction": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid": [
+     "chkFrozen",
+     "incPasses",
+     "decPasses"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual": [
+     "chkFrozen"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.incremental-law/starts-at-zero": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.incremental-law/within-band-of-continuous-ideal": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative": [
+     "chkRef"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.manual/increments-by-csinc": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual": [
+     "chkMan"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual": [
+     "chkMan"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking": [
+     "chkMan"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.output-limits/clamped-and-recovers": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.AntiWindup": [
+     "limits",
+     "recovers",
+     "satHigh"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup": [
+     "limits",
+     "recovers",
+     "satHigh"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.output-limits/not-applied-without-antiwindup": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.time-division-output/pwm-of-the-control-signal": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.AntiWindup": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias": [
+     "pwmLevels",
+     "pwmMean"
+    ]
+   }
+  },
+  "pid-2dof-tdo-feb.tracking/cs-equals-tr": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "pid-2dof-tdo.forbid/blocks-only-the-forbidden-direction": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid": [
+     "chkFrozen",
+     "incPasses",
+     "decPasses"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual": [
+     "chkFrozen"
+    ]
+   }
+  },
+  "pid-2dof-tdo.incremental-law/starts-at-zero": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "pid-2dof-tdo.incremental-law/within-band-of-continuous-ideal": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative": [
+     "chkRef"
+    ]
+   }
+  },
+  "pid-2dof-tdo.manual/increments-by-csinc": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual": [
+     "chkMan"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual": [
+     "chkMan"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking": [
+     "chkMan"
+    ]
+   }
+  },
+  "pid-2dof-tdo.output-limits/clamped-and-recovers": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.AntiWindup": [
+     "limits",
+     "recovers",
+     "satHigh"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup": [
+     "limits",
+     "recovers",
+     "satHigh"
+    ]
+   }
+  },
+  "pid-2dof-tdo.output-limits/not-applied-without-antiwindup": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ]
+   }
+  },
+  "pid-2dof-tdo.time-division-output/pwm-of-the-control-signal": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.AntiWindup": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup": [
+     "pwmLevels",
+     "pwmMean"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias": [
+     "pwmLevels",
+     "pwmMean"
+    ]
+   }
+  },
+  "pid-2dof-tdo.tracking/cs-equals-tr": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "pid-2dof.forbid/blocks-only-the-forbidden-direction": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Forbid": [
+     "chkFrozen",
+     "incPasses",
+     "decPasses"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual": [
+     "chkFrozen"
+    ]
+   }
+  },
+  "pid-2dof.incremental-law/starts-at-zero": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Forbid": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Manual": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.NoDerivative": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "pid-2dof.incremental-law/within-band-of-continuous-ideal": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.NoDerivative": [
+     "chkRef"
+    ]
+   }
+  },
+  "pid-2dof.manual/increments-by-csinc": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual": [
+     "chkMan"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Manual": [
+     "chkMan"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking": [
+     "chkMan"
+    ]
+   }
+  },
+  "pid-2dof.output-limits/clamped-and-recovers": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.AntiWindup": [
+     "limits",
+     "recovers",
+     "satHigh"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingAntiWindup": [
+     "limits",
+     "recovers",
+     "satHigh"
+    ]
+   }
+  },
+  "pid-2dof.output-limits/not-applied-without-antiwindup": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Base": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Bias": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Forbid": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Manual": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.NoDerivative": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Tracking": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin",
+     "satNone"
+    ]
+   }
+  },
+  "pid-2dof.tracking/cs-equals-tr": {
+   "section": "3.2",
+   "tests": {
+    "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "pid-controller.continuous-law/ideal-transfer-function": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.Base": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.Bias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.NoDerivative": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.Saturation": [
+     "chkRef"
+    ]
+   }
+  },
+  "pid-controller.initialisation/cs-start": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.AntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.Base": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.Bias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.NoDerivative": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.Sampled": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledForwardEuler": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledNoDerivative": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledSaturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledSaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTrackingBias": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTustin": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.Saturation": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.SaturationAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.Tracking": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.TrackingAntiWindup": [
+     "chkStart"
+    ],
+    "Tests.Controllers.MCDC.PID.TrackingBias": [
+     "chkStart"
+    ]
+   }
+  },
+  "pid-controller.output-limits/clamped-and-recovers": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.AntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledSaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PID.SaturationAntiWindup": [
+     "limits",
+     "recovers"
+    ],
+    "Tests.Controllers.MCDC.PID.TrackingAntiWindup": [
+     "limits",
+     "recovers"
+    ]
+   }
+  },
+  "pid-controller.output-limits/not-applied-without-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.Base": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.Bias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.NoDerivative": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.Sampled": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledForwardEuler": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledNoDerivative": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledSaturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTustin": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.Saturation": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.Tracking": [
+     "exceedsMax",
+     "exceedsMin"
+    ],
+    "Tests.Controllers.MCDC.PID.TrackingBias": [
+     "exceedsMax",
+     "exceedsMin"
+    ]
+   }
+  },
+  "pid-controller.sampled-law/within-band-of-continuous-ideal": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.Sampled": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledBias": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledForwardEuler": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledNoDerivative": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledSaturation": [
+     "chkRef"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTustin": [
+     "chkRef"
+    ]
+   }
+  },
+  "pid-controller.saturation-flags/only-with-antiwindup": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.SampledSaturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledSaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PID.Saturation": [
+     "satNone",
+     "satBoth"
+    ],
+    "Tests.Controllers.MCDC.PID.SaturationAntiWindup": [
+     "satHigh",
+     "satLow",
+     "satBoth"
+    ]
+   }
+  },
+  "pid-controller.tracking/bias-not-added": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.TestTracking_bias": [
+     "chkPIDc",
+     "chkPIDd"
+    ]
+   }
+  },
+  "pid-controller.tracking/cs-equals-tr": {
+   "section": "3.1",
+   "tests": {
+    "Tests.Controllers.MCDC.PID.SampledTracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PID.SampledTrackingBias": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PID.Tracking": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PID.TrackingAntiWindup": [
+     "chkTrack"
+    ],
+    "Tests.Controllers.MCDC.PID.TrackingBias": [
+     "chkTrack"
+    ]
+   }
+  },
+  "real-add.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Add.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "real-add.fixed-point/quantised-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Add.FixedPoint": [
+     "chkY",
+     "saturates"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Add.SampledFixedPoint": [
+     "chkY",
+     "saturates"
+    ]
+   }
+  },
+  "real-add.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Add.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "real-div.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Div.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "real-div.fixed-point/quantised-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Div.FixedPoint": [
+     "chkY",
+     "saturates"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Div.SampledFixedPoint": [
+     "chkY",
+     "saturates"
+    ]
+   }
+  },
+  "real-div.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Div.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "real-equal.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_equal_c"
+    ]
+   }
+  },
+  "real-equal.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_equal_s"
+    ]
+   }
+  },
+  "real-expression.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Expression.Base": [
+     "chkY"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Expression.NoInputs": [
+     "chkY"
+    ]
+   }
+  },
+  "real-expression.fixed-point/quantised-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Expression.FixedPoint": [
+     "chkY",
+     "saturates"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Expression.SampledFixedPoint": [
+     "chkY",
+     "saturates"
+    ]
+   }
+  },
+  "real-expression.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Expression.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "real-great.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_great_c"
+    ]
+   }
+  },
+  "real-great.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_great_s"
+    ]
+   }
+  },
+  "real-greateq.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_greateq_c"
+    ]
+   }
+  },
+  "real-greateq.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_greateq_s"
+    ]
+   }
+  },
+  "real-less.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_less_c"
+    ]
+   }
+  },
+  "real-less.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_less_s"
+    ]
+   }
+  },
+  "real-lesseq.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_lesseq_c"
+    ]
+   }
+  },
+  "real-lesseq.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_lesseq_s"
+    ]
+   }
+  },
+  "real-mult.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Mult.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "real-mult.fixed-point/quantised-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Mult.FixedPoint": [
+     "chkY",
+     "saturates"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Mult.SampledFixedPoint": [
+     "chkY",
+     "saturates"
+    ]
+   }
+  },
+  "real-mult.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Mult.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "real-notequal.continuous/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_notequal_c"
+    ]
+   }
+  },
+  "real-notequal.sampled/comparison": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.Comparisons.RealComparisons": [
+     "chk_notequal_s"
+    ]
+   }
+  },
+  "real-pow.continuous/non-positive-exponent": {
+   "section": "3.9",
+   "tests": {
+    "Tests.BugFixes.PowNonPositiveExponent": [
+     "chk",
+     "chkSampled"
+    ]
+   }
+  },
+  "real-pow.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Pow.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "real-pow.fixed-point/quantised-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Pow.FixedPoint": [
+     "chkY",
+     "saturates"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Pow.SampledFixedPoint": [
+     "chkY",
+     "saturates"
+    ]
+   }
+  },
+  "real-pow.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Pow.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "real-sub.continuous/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Sub.Base": [
+     "chkY"
+    ]
+   }
+  },
+  "real-sub.fixed-point/quantised-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Sub.FixedPoint": [
+     "chkY",
+     "saturates"
+    ],
+    "Tests.MathOperations.MCDC.RealType.Sub.SampledFixedPoint": [
+     "chkY",
+     "saturates"
+    ]
+   }
+  },
+  "real-sub.sampled/operation": {
+   "section": "3.9",
+   "tests": {
+    "Tests.MathOperations.MCDC.RealType.Sub.Sampled": [
+     "chkY"
+    ]
+   }
+  },
+  "relay-hysteresis.switching-continuous/switching-law": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Logic.RelayHysteresis.Base": [
+     "chkRelay"
+    ],
+    "Tests.Controllers.MCDC.Logic.RelayHysteresis.InitTrue": [
+     "chkRelay"
+    ]
+   }
+  },
+  "relay-hysteresis.switching-sampled/switching-law": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Logic.RelayHysteresis.Sampled": [
+     "chkRelay"
+    ],
+    "Tests.Controllers.MCDC.Logic.RelayHysteresis.SampledInitTrue": [
+     "chkRelay"
+    ]
+   }
+  },
+  "relay.switching-continuous/switching-law": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Logic.Relay.Base": [
+     "chkRelay"
+    ]
+   }
+  },
+  "relay.switching-sampled/switching-law": {
+   "section": "3.4",
+   "tests": {
+    "Tests.Controllers.MCDC.Logic.Relay.Sampled": [
+     "chkRelay"
+    ]
+   }
+  },
+  "smithdelay-continuous.response/closed-form": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ContinuousClosedForms": [
+     "chk_smith"
+    ]
+   }
+  },
+  "tf-continuous.initialisation/start-values": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Biproper": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitOutput": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyOutput": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyState": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.ScaledDenominator": [
+     "chkStart"
+    ]
+   }
+  },
+  "tf-continuous.response/matches-msl-transfer-function": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Biproper": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitOutput": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyOutput": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyState": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.ContinuousTransferFunction.ScaledDenominator": [
+     "chkY"
+    ]
+   }
+  },
+  "tf-discrete.initialisation/start-values": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Biproper": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ForwardEuler": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitOutput": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyOutput": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyState": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ScaledDenominator": [
+     "chkStart"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Tustin": [
+     "chkStart"
+    ]
+   }
+  },
+  "tf-discrete.response/within-band-of-continuous": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Biproper": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ForwardEuler": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitOutput": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyOutput": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyState": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ScaledDenominator": [
+     "chkY"
+    ],
+    "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Tustin": [
+     "chkY"
+    ]
+   }
+  },
+  "timer-offdelay-fedge.output/q-law": {
+   "section": "3.7",
+   "tests": {
+    "Tests.Logical.MCDC.Timer_OffDelay_Fedge": [
+     "chkQ"
+    ],
+    "Tests.BugFixes.TimerOffDelayEdgeResidualTime": [
+     "chkFeQ"
+    ]
+   }
+  },
+  "timer-offdelay-fedge.output/residual-time": {
+   "section": "3.7",
+   "tests": {
+    "Tests.BugFixes.TimerOffDelayEdgeResidualTime": [
+     "chkFeTr"
+    ]
+   }
+  },
+  "timer-offdelay-redge.output/q-law": {
+   "section": "3.7",
+   "tests": {
+    "Tests.Logical.MCDC.Timer_OffDelay_Redge": [
+     "chkQ"
+    ],
+    "Tests.BugFixes.TimerOffDelayEdgeResidualTime": [
+     "chkReQ"
+    ]
+   }
+  },
+  "timer-offdelay-redge.output/residual-time": {
+   "section": "3.7",
+   "tests": {
+    "Tests.BugFixes.TimerOffDelayEdgeResidualTime": [
+     "chkReTr"
+    ]
+   }
+  },
+  "timer-offdelay.output/q-law": {
+   "section": "3.7",
+   "tests": {
+    "Tests.Logical.MCDC.Timer_OffDelay": [
+     "chkQ"
+    ]
+   }
+  },
+  "timer-offdelay.output/residual-time": {
+   "section": "3.7",
+   "tests": {
+    "Tests.BugFixes.TimerOffDelayResidualTime": [
+     "chkTr",
+     "chkBounds"
+    ]
+   }
+  },
+  "timer-on-redge.output/q-law": {
+   "section": "3.7",
+   "tests": {
+    "Tests.Logical.MCDC.Timer_On_Redge": [
+     "chkQ"
+    ],
+    "Tests.BugFixes.TimerOnEdgeBetweenSamples": [
+     "chkOnRQ"
+    ]
+   }
+  },
+  "timer-on-redge.output/residual-time": {
+   "section": "3.7",
+   "tests": {
+    "Tests.BugFixes.TimerOnEdgeBetweenSamples": [
+     "chkOnRTr"
+    ]
+   }
+  },
+  "timer-on.output/q-law": {
+   "section": "3.7",
+   "tests": {
+    "Tests.Logical.MCDC.Timer_On": [
+     "chkQ"
+    ],
+    "Tests.BugFixes.TimerOnEdgeBetweenSamples": [
+     "chkOnQ"
+    ]
+   }
+  },
+  "timer-on.output/residual-time": {
+   "section": "3.7",
+   "tests": {
+    "Tests.BugFixes.TimerOnEdgeBetweenSamples": [
+     "chkOnTr"
+    ]
+   }
+  },
+  "tpz-continuous.response/matches-msl-transfer-function": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.TwoPolesTwoZeroesContinuous": [
+     "chk_T1"
+    ]
+   }
+  },
+  "tpz-discrete.response/within-band-of-continuous": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.TwoPolesTwoZeroesDiscrete": [
+     "chk_step_BE",
+     "chk_step_FE",
+     "chk_step_TU",
+     "chk_sine_TU"
+    ]
+   }
+  },
+  "xnor-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.LogicalOperations.NegatedGates": [
+     "chk_xnor3c",
+     "chk_xnor2c"
+    ]
+   }
+  },
+  "xnor-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.LogicalOperations.NegatedGates": [
+     "chk_xnor3s"
+    ]
+   }
+  },
+  "xor-gate.continuous/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.Xor.Base": [
+     "chkY"
+    ],
+    "Tests.Logical.MCDC.Xor.TwoInputs": [
+     "chkY"
+    ]
+   }
+  },
+  "xor-gate.sampled/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.Logical.MCDC.Xor.Sampled": [
+     "chkY"
+    ]
+   }
+  }
+ }
+}

@@ -6,9 +6,8 @@ library:
   name: IndustrialControlSystems
   excluded_dirs: [UserGuide, Applications]   # not component classes: no family, no record
   # The test models are the sibling top-level library Tests (Tests/package.mo), not a package inside
-  # IndustrialControlSystems. init wrote "UserGuide" here (its first excluded dir); see PilotFindings.
-  test_models_dir: ../Tests
-  test_roots: [Tests]                  # scanned for __CMP_Establishes (relative to this file)
+  # IndustrialControlSystems: read for __CMP_Establishes only (credible-process-tools fb5c8b0).
+  test_roots: [Tests]
 evidence:
   families: Resources/Traceability/families.yaml
   step_map: Resources/Traceability/step-map.yaml

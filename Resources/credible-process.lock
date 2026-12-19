@@ -3,5 +3,7 @@
 # these out; csp modelica gate refuses to run if a clone's HEAD differs. Move a pin in the same
 # commit that first needs the newer toolchain, with a dated line here saying why.
 # 2026-12-18: pinned by csp modelica init to the toolchain it ran from.
-credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  0430c561f676d47231147b6cbfa8d3fa87b982bd
+# 2026-12-19: tools to fb5c8b0 (library-onboarding): library.test_roots, so the sibling Tests library's
+#   __CMP_Establishes are read by validate, records and the gate. Awaiting the owner's PR.
+credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  fb5c8b0ed1c984341a7fe0d4840bc23d0fdaf355
 credible-process-schemas  https://github.com/MBILLC/credible-process-schemas.git  3cafe0c4b4335569cd583be2a69f699858018fa9
