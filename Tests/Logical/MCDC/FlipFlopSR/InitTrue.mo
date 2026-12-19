@@ -4,5 +4,8 @@ model InitTrue "FlipFlopSR: initial output true"
   annotation (experiment(StopTime=8.5, Interval=0.005, Tolerance=1e-6), Documentation(info="<html>
 <p>FlipFlopSR: initial output true. Configuration: <code>q_start=true</code>.</p>
 <p>MC/DC role: pairs with Base for q_start (output true until the first edge).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"flipflop-sr.logic/reset-dominant"}));
 end InitTrue;

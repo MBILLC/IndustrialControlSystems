@@ -52,5 +52,36 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "a91f58050d9b9b16397dcdaec404594922b79b01373d731e615c82e422b2af60",
+      effects = {
+        __CMP_Effect(
+          id = "nor-gate.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; 3 and 2 inputs",
+          claims = {
+            __CMP_Claim(
+              id = "nor-gate.continuous/truth-table",
+              referent = "closed-form",
+              statement = "y is the negated OR of the inputs for every combination",
+              tolerance = "chk_nor3c (exact); chk_nor2c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates")
+          }),
+        __CMP_Effect(
+          id = "nor-gate.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; 3 inputs",
+          claims = {
+            __CMP_Claim(
+              id = "nor-gate.sampled/truth-table",
+              referent = "closed-form",
+              statement = "y is the negated OR of the inputs for every combination, at the samples",
+              tolerance = "chk_nor3s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Nor;

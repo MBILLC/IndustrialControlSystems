@@ -50,5 +50,23 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "1c42ded95f19c01b9ea04dbfd3cdf56e16687331bd935011f49241372f1b4ff1",
+      effects = {
+        __CMP_Effect(
+          id = "smithdelay-continuous.response",
+          provides = {"y"},
+          domain = "T = 1.5 s; 0.2 Hz unit sine",
+          claims = {
+            __CMP_Claim(
+              id = "smithdelay-continuous.response/closed-form",
+              referent = "closed-form",
+              statement = "y(t) = u(t) - u(t - T) (the Smith predictor's mismatch term), with u at the start for the delayed term while t < T",
+              tolerance = "chk_smith absTol 1e-4; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.ContinuousClosedForms")
+          })
+      }));
 end SmithDelay;

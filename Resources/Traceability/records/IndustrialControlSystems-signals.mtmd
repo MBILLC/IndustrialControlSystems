@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-signals" GUID="e4f1a883-0e46-4c13-bd44-9dc34962d5d8">
+  <mtmd:GeneralInformation>
+    <stc:Resource kind="document" type="text/markdown" id="gi-signals" description="generated: family signals: Smooth step and tooth set-point generators with parabolic junctions, their obsolete misspelled aliases, the smooth-step functions and the filtered noise generator." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-signals" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- noiseGen / noisegen.statistics: valid over amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples
+- noiseGen: pseudo-random, deterministic for a given seed; only the mean and the range are verified, not the spectrum</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">signals</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-signals</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-signals" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-f" description="generated: the documentation of f" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.f"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-fSmoothStep" description="generated: the documentation of fSmoothStep" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothStep" description="generated: the documentation of SmoothStep" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothStepSignal" description="generated: the documentation of SmoothStepSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothThooth" description="generated: the documentation of SmoothThooth" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThooth"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothThoothSignal" description="generated: the documentation of SmoothThoothSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThoothSignal"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothTooth" description="generated: the documentation of SmoothTooth" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothTooth"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothToothSignal" description="generated: the documentation of SmoothToothSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothToothSignal"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-noiseGen" description="generated: the documentation of noiseGen" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.noiseGen"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothStep" xlink:type="simple" xlink:href="#doc-SmoothStep" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothStepSignal" xlink:type="simple" xlink:href="#doc-SmoothStepSignal" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothThooth" xlink:type="simple" xlink:href="#doc-SmoothThooth" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothThoothSignal" xlink:type="simple" xlink:href="#doc-SmoothThoothSignal" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothTooth" xlink:type="simple" xlink:href="#doc-SmoothTooth" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothToothSignal" xlink:type="simple" xlink:href="#doc-SmoothToothSignal" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-f" xlink:type="simple" xlink:href="#doc-f" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-fSmoothStep" xlink:type="simple" xlink:href="#doc-fSmoothStep" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-noiseGen" xlink:type="simple" xlink:href="#doc-noiseGen" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-signals.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-noiseGen" xlink:type="simple" xlink:href="#model-noiseGen" description="generated: the classes whose effects are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
+          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-noisegen.statistics" description="generated: effect noisegen.statistics on noiseGen">
+          <stc:Content>noiseGen shall provide y over the domain: amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-noisegen.statistics" xlink:type="simple" xlink:href="#req-noisegen.statistics" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-noiseGen" description="generated: parameter declarations of noiseGen" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.noiseGen"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-noisegen.statistics" xlink:type="simple" xlink:href="#req-noisegen.statistics" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-noisegen.statistics-zero-mean-bounded" description="generated: test-case requirement met by claim noisegen.statistics/zero-mean-bounded">
+          <stc:Content>noisegen.statistics/zero-mean-bounded: accepted at passed of NoiseGenZeroMean; report sec 3.10</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-noisegen.statistics" xlink:type="simple" xlink:href="#req-noisegen.statistics" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-signals.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-noisegen.statistics" description="generated: effect noisegen.statistics on noiseGen">
+          <stc:Content>noiseGen offers y; validity domain: amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-noisegen.statistics-zero-mean-bounded" description="generated: claim noisegen.statistics/zero-mean-bounded">
+          <stc:Content>the raw sample is uniform in [-amp/2, amp/2): the mean of 20000 samples is 0 within 0.01*amp and every sample is in [-amp/2, amp/2] -- referent closed-form, accepted at passed of NoiseGenZeroMean; report sec 3.10; domain amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples; evidence report sec 3.10; Tests.BugFixes.NoiseGenZeroMean</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-noisegen.statistics" xlink:type="simple" xlink:href="#eff-noisegen.statistics" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-signals.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-noisegen.statistics" xlink:type="simple" xlink:href="#eff-noisegen.statistics" description="generated: the effects the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-noiseGen" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.noiseGen"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-noisegen.statistics-zero-mean-bounded" xlink:type="simple" xlink:href="#claim-noisegen.statistics-zero-mean-bounded" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-NoiseGenZeroMean" description="generated" source="modelica://Tests.BugFixes.NoiseGenZeroMean"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-noiseGen" xlink:type="simple" xlink:href="#model-noiseGen" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-NoiseGenZeroMean" xlink:type="simple" xlink:href="#test-NoiseGenZeroMean" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.10" description="generated: report section 3.10: Set-point and test signals" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-3.10"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family signals: 1 class(es) with records of 9, 1 effect(s), 1 claim(s) -- referents closed-form 1; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems-signals.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-signals.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

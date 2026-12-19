@@ -68,5 +68,23 @@ algorithm
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "f56ce9b1227f1a652191ca257e7151a5d50f06698bfa3b1e4138230c2d50d5ae",
+      effects = {
+        __CMP_Effect(
+          id = "multidelay-discrete.n-samples",
+          provides = {"y"},
+          domain = "N = 3; continuous ramp input",
+          claims = {
+            __CMP_Claim(
+              id = "multidelay-discrete.n-samples/z-inverse-n",
+              referent = "closed-form",
+              statement = "Y(z) = z^-N U(z): on [k Ts, (k+1) Ts) y is the input sampled at (k-N) Ts",
+              tolerance = "chk_multi absTol 1e-9; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.DiscreteDelay")
+          })
+      }));
 end MultiStepsDelay;

@@ -4,5 +4,10 @@ model SaturationAntiWindup "I: saturation outputs and anti-windup on"
   annotation (experiment(StopTime=40, Interval=0.01, Tolerance=1e-6), Documentation(info="<html>
 <p>I: saturation outputs and anti-windup on. Configuration: <code>useSAT=true, AntiWindup=true</code>.</p>
 <p>MC/DC role: pairs with AntiWindup for useSAT, and with Saturation for AntiWindup (satHI and satLOW both occur).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"i-controller.initialisation/cs-start",
+                "i-controller.output-limits/clamped-and-recovers",
+                "i-controller.saturation-flags/only-with-antiwindup"}));
 end SaturationAntiWindup;

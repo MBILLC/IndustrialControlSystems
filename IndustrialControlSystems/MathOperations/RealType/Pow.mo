@@ -121,5 +121,56 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "99c031189ceb810623c2e5e7026d933a874a64608e5dfa1d920dd7323246838b",
+      effects = {
+        __CMP_Effect(
+          id = "real-pow.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; floating point",
+          claims = {
+            __CMP_Claim(
+              id = "real-pow.continuous/operation",
+              referent = "closed-form",
+              statement = "y is u1^u2",
+              tolerance = "chkY absTol 1e-9, relTol 1e-9; report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.MCDC.RealType.Pow.Base"),
+            __CMP_Claim(
+              id = "real-pow.continuous/non-positive-exponent",
+              referent = "closed-form",
+              statement = "a base away from 0 with a non-positive exponent is computed, continuous and sampled (2^(t - 1), 0.5^(-2) = 4)",
+              tolerance = "chk absTol 1e-9, relTol 1e-9; chkSampled absTol 1e-9; report sec 3.9",
+              domain = "base >= eps; Ts = 0 and Ts > 0",
+              evidence = "report sec 3.9; Tests.BugFixes.PowNonPositiveExponent")
+          }),
+        __CMP_Effect(
+          id = "real-pow.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; floating point",
+          claims = {
+            __CMP_Claim(
+              id = "real-pow.sampled/operation",
+              referent = "closed-form",
+              statement = "y is u1^u2",
+              tolerance = "chkY absTol 1e-9, relTol 1e-9; report sec 3.9",
+              evidence = "report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Pow")
+          }),
+        __CMP_Effect(
+          id = "real-pow.fixed-point",
+          provides = {"y"},
+          domain = "FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "real-pow.fixed-point/quantised-and-saturated",
+              referent = "closed-form",
+              statement = "y is u1^u2 limited to the representable range and within the quantisation, and reaches a limit in the saturating phases",
+              tolerance = "chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9",
+              evidence = "report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Pow")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop",
+                      "a base below Modelica.Constants.eps with an exponent <= 0 stops the run (assert)"}));
 end Pow;

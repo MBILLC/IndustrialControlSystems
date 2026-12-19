@@ -27,5 +27,8 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.MathOperations.IntegerType.Expression\">Expression</a> with f = sum of squares (<code>Tests.MathOperations.SumSquare</code>).</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkY</code>: y = sum of the squares of the inputs</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"int-expression.continuous/operation"}));
 end Base;

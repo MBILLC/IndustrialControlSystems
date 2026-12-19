@@ -4,5 +4,8 @@ model Sampled "Logic.Relay: sampled (Ts = 0.1)"
   annotation (experiment(StopTime=12, Interval=0.005, Tolerance=1e-6), Documentation(info="<html>
 <p>Logic.Relay: sampled (Ts = 0.1). Configuration: <code>Ts=0.1</code>.</p>
 <p>MC/DC role: pairs with Base for `Ts > 0`.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"relay.switching-sampled/switching-law"}));
 end Sampled;

@@ -292,5 +292,71 @@ equation
   8th Modelica Conference, Dresden, Germany<br>
   march 20-22, 2011<br>
   </p>
-    </HTML>"));
+    </HTML>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "fed445cc865f2c37830be7f0b7098beb207a4b4c3f506b6eb8155dd106e51c01",
+      effects = {
+        __CMP_Effect(
+          id = "at-mixed.relay-tuning",
+          provides = {"CS",
+                      "K",
+                      "TI"},
+          domain = "plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point",
+          claims = {
+            __CMP_Claim(
+              id = "at-mixed.relay-tuning/within-20pct-of-exact-crossover-design",
+              referent = "closed-form",
+              statement = "the relay-plus-integrator test ends and the tuned K and TI are within 20 % of the values the tuning formulas give at the exact -90 deg point of the plant (w = tan 30 deg, |P| = 0.65): the band covers the describing-function estimate of that point",
+              tolerance = "tuned (Witness); chkK relTol 0.2; chkTI relTol 0.2; report sec 3.3",
+              evidence = "report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base; 5 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode"),
+            __CMP_Claim(
+              id = "at-mixed.relay-tuning/bumpless-return-to-pi",
+              referent = "closed-form",
+              statement = "with a set point of 0.5 and a constant bias of 0.3 the tuning ends and CS never jumps by 0.05 or more between two controller samples, also at the start and at the end of the test",
+              tolerance = "passed of ATPIrelayNCmixedModeBumpless; report sec 3.3",
+              domain = "plant 1/(s+1)^3; bias 0.3; set point 0.5; one tuning",
+              evidence = "report sec 3.3; Tests.BugFixes.ATPIrelayNCmixedModeBumpless")
+          }),
+        __CMP_Effect(
+          id = "at-mixed.pi-mode",
+          provides = {"CS"},
+          domain = "PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "at-mixed.pi-mode/tracking-cs-equals-tr",
+              referent = "closed-form",
+              statement = "in PI mode with TS true CS equals TR (limited with AntiWindup)",
+              tolerance = "chkTrack absTol 0.01; report sec 3.3",
+              domain = "useTS = true",
+              evidence = "report sec 3.3; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode"),
+            __CMP_Claim(
+              id = "at-mixed.pi-mode/bias-added",
+              referent = "closed-form",
+              statement = "a bias step of 0.2 appears in CS",
+              tolerance = "biasStep (Witness); report sec 3.3",
+              domain = "useBIAS = true",
+              evidence = "report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode"),
+            __CMP_Claim(
+              id = "at-mixed.pi-mode/clamped-and-recovers",
+              referent = "closed-form",
+              statement = "with AntiWindup = true CS stays within [CSmin, CSmax] in PI mode under a load that needs CS = 1.6, and leaves CSmax soon after the load returns",
+              tolerance = "limits (Never); recovers (Witness); report sec 3.3",
+              domain = "AntiWindup = true",
+              evidence = "report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode"),
+            __CMP_Claim(
+              id = "at-mixed.pi-mode/not-applied-without-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = false the same load drives CS above CSmax",
+              tolerance = "exceedsMax (Witness); report sec 3.3",
+              domain = "AntiWindup = false",
+              evidence = "report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode")
+          })
+      },
+      limitations = {"Ts must be > 0 (asserted) and ATreq must be driven: the test starts on its rising edge",
+                      "during the relay test CS ramps at +-slope without limits",
+                      "no abort: if PV never crosses SP or the period never settles the tuner stays in relay mode",
+                      "ignores CS_start; Kp and Ti are only the initial tuning",
+                      "verified on one plant, 1/(s+1)^3, at pm = 45 deg; the 20 % band is the method's describing-function approximation, not a device-exact tuning"}));
 end ATPIrelayNCmixedMode;

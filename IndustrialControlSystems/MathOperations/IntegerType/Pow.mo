@@ -65,5 +65,36 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "778b0ccc19e186ba33aa80dd5f6ac92efba4b750fd7df5d0a970a73612d60c5f",
+      effects = {
+        __CMP_Effect(
+          id = "int-pow.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; operands of both signs and zero (six segments)",
+          claims = {
+            __CMP_Claim(
+              id = "int-pow.continuous/operation",
+              referent = "closed-form",
+              statement = "y is a^b, with the expected values computed outside Modelica",
+              tolerance = "chk_pow_c (exact); report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.IntegerOperations")
+          }),
+        __CMP_Effect(
+          id = "int-pow.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; operands of both signs and zero (six segments)",
+          claims = {
+            __CMP_Claim(
+              id = "int-pow.sampled/operation",
+              referent = "closed-form",
+              statement = "y is a^b, with the expected values computed outside Modelica",
+              tolerance = "chk_pow_s (exact); report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.IntegerOperations")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Pow;

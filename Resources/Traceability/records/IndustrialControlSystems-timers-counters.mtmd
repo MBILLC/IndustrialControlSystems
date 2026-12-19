@@ -1,0 +1,434 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-timers-counters" GUID="40cde258-279a-43a4-b6a4-f68725af139d">
+  <mtmd:GeneralInformation>
+    <stc:Resource kind="document" type="text/markdown" id="gi-timers-counters" description="generated: family timers-counters: Sampled pulse and delay timers (rising/falling-edge variants, residual time), the up/down counter, and their edge, hold and timing functions." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-timers-counters" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- Timer_OffDelay / timer-offdelay.output: valid over Ts = 0.01 s; PV = 2 s; inputs switching between samples
+- Timer_OffDelay / timer-offdelay.output/residual-time: valid over Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayResidualTime
+- Timer_OffDelay: sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen
+- Timer_OffDelay: the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)
+- Timer_OffDelay_Fedge / timer-offdelay-fedge.output: valid over Ts = 0.01 s; PV = 2 s; inputs switching between samples
+- Timer_OffDelay_Fedge / timer-offdelay-fedge.output/residual-time: valid over Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayEdgeResidualTime
+- Timer_OffDelay_Fedge: sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen
+- Timer_OffDelay_Fedge: the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)
+- Timer_OffDelay_Redge / timer-offdelay-redge.output: valid over Ts = 0.01 s; PV = 2 s; inputs switching between samples
+- Timer_OffDelay_Redge / timer-offdelay-redge.output/residual-time: valid over Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayEdgeResidualTime
+- Timer_OffDelay_Redge: sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen
+- Timer_OffDelay_Redge: the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)
+- Timer_On / timer-on.output: valid over Ts = 0.01 s; PV = 2 s; inputs switching between samples
+- Timer_On / timer-on.output/residual-time: valid over Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOnEdgeBetweenSamples
+- Timer_On: sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen
+- Timer_On: the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)
+- Timer_On_Redge / timer-on-redge.output: valid over Ts = 0.01 s; PV = 2 s; inputs switching between samples
+- Timer_On_Redge / timer-on-redge.output/residual-time: valid over Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOnEdgeBetweenSamples
+- Timer_On_Redge: sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen
+- Timer_On_Redge: the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)
+- Counter / counter.count: valid over Ts = 0.01 s; Max = 9, PV = 5; inputs switching between samples
+- Counter: sampled only: an input pulse shorter than Ts can be missed</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">timers-counters</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-timers-counters</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-timers-counters" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Timer_OffDelay" description="generated: the documentation of Timer_OffDelay" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Timer_OffDelay_Fedge" description="generated: the documentation of Timer_OffDelay_Fedge" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Fedge"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Timer_OffDelay_Redge" description="generated: the documentation of Timer_OffDelay_Redge" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Timer_On" description="generated: the documentation of Timer_On" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_On"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Timer_On_Redge" description="generated: the documentation of Timer_On_Redge" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_On_Redge"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-fallingEdge" description="generated: the documentation of fallingEdge" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.fallingEdge"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-hold" description="generated: the documentation of hold" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.hold"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-odt" description="generated: the documentation of odt" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.odt"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-odts" description="generated: the documentation of odts" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.odts"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-positiveEdge" description="generated: the documentation of positiveEdge" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.positiveEdge"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-risingEdge" description="generated: the documentation of risingEdge" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.risingEdge"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-tim" description="generated: the documentation of tim" source="modelica://IndustrialControlSystems.Logical.Timers.Functions.tim"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Counter" description="generated: the documentation of Counter" source="modelica://IndustrialControlSystems.Logical.Counter.Counter"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-count" description="generated: the documentation of count" source="modelica://IndustrialControlSystems.Logical.Counter.Functions.count"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Counter" xlink:type="simple" xlink:href="#doc-Counter" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Timer_OffDelay" xlink:type="simple" xlink:href="#doc-Timer_OffDelay" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Timer_OffDelay_Fedge" xlink:type="simple" xlink:href="#doc-Timer_OffDelay_Fedge" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Timer_OffDelay_Redge" xlink:type="simple" xlink:href="#doc-Timer_OffDelay_Redge" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Timer_On" xlink:type="simple" xlink:href="#doc-Timer_On" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Timer_On_Redge" xlink:type="simple" xlink:href="#doc-Timer_On_Redge" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-count" xlink:type="simple" xlink:href="#doc-count" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-fallingEdge" xlink:type="simple" xlink:href="#doc-fallingEdge" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-hold" xlink:type="simple" xlink:href="#doc-hold" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-odt" xlink:type="simple" xlink:href="#doc-odt" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-odts" xlink:type="simple" xlink:href="#doc-odts" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-positiveEdge" xlink:type="simple" xlink:href="#doc-positiveEdge" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-risingEdge" xlink:type="simple" xlink:href="#doc-risingEdge" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-tim" xlink:type="simple" xlink:href="#doc-tim" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-timers-counters.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Counter" xlink:type="simple" xlink:href="#model-Counter" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Timer_OffDelay" xlink:type="simple" xlink:href="#model-Timer_OffDelay" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Timer_OffDelay_Fedge" xlink:type="simple" xlink:href="#model-Timer_OffDelay_Fedge" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Timer_OffDelay_Redge" xlink:type="simple" xlink:href="#model-Timer_OffDelay_Redge" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Timer_On" xlink:type="simple" xlink:href="#model-Timer_On" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Timer_On_Redge" xlink:type="simple" xlink:href="#model-Timer_On_Redge" description="generated: the classes whose effects are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
+          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-timer-offdelay.output" description="generated: effect timer-offdelay.output on Timer_OffDelay">
+          <stc:Content>Timer_OffDelay shall provide Q, tr over the domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-timer-offdelay-fedge.output" description="generated: effect timer-offdelay-fedge.output on Timer_OffDelay_Fedge">
+          <stc:Content>Timer_OffDelay_Fedge shall provide Q, tr over the domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-timer-offdelay-redge.output" description="generated: effect timer-offdelay-redge.output on Timer_OffDelay_Redge">
+          <stc:Content>Timer_OffDelay_Redge shall provide Q, tr over the domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-timer-on.output" description="generated: effect timer-on.output on Timer_On">
+          <stc:Content>Timer_On shall provide Q, tr over the domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-timer-on-redge.output" description="generated: effect timer-on-redge.output on Timer_On_Redge">
+          <stc:Content>Timer_On_Redge shall provide Q, tr over the domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-counter.count" description="generated: effect counter.count on Counter">
+          <stc:Content>Counter shall provide CV, Q over the domain: Ts = 0.01 s; Max = 9, PV = 5; inputs switching between samples</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-counter.count" xlink:type="simple" xlink:href="#req-counter.count" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-timer-offdelay-fedge.output" xlink:type="simple" xlink:href="#req-timer-offdelay-fedge.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-timer-offdelay-redge.output" xlink:type="simple" xlink:href="#req-timer-offdelay-redge.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-timer-offdelay.output" xlink:type="simple" xlink:href="#req-timer-offdelay.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-timer-on-redge.output" xlink:type="simple" xlink:href="#req-timer-on-redge.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-timer-on.output" xlink:type="simple" xlink:href="#req-timer-on.output" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Timer_OffDelay" description="generated: parameter declarations of Timer_OffDelay" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Timer_OffDelay_Fedge" description="generated: parameter declarations of Timer_OffDelay_Fedge" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Fedge"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Timer_OffDelay_Redge" description="generated: parameter declarations of Timer_OffDelay_Redge" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Timer_On" description="generated: parameter declarations of Timer_On" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_On"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Timer_On_Redge" description="generated: parameter declarations of Timer_On_Redge" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_On_Redge"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Counter" description="generated: parameter declarations of Counter" source="modelica://IndustrialControlSystems.Logical.Counter.Counter"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-counter.count" xlink:type="simple" xlink:href="#req-counter.count" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-timer-offdelay-fedge.output" xlink:type="simple" xlink:href="#req-timer-offdelay-fedge.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-timer-offdelay-redge.output" xlink:type="simple" xlink:href="#req-timer-offdelay-redge.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-timer-offdelay.output" xlink:type="simple" xlink:href="#req-timer-offdelay.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-timer-on-redge.output" xlink:type="simple" xlink:href="#req-timer-on-redge.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-timer-on.output" xlink:type="simple" xlink:href="#req-timer-on.output" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-offdelay.output-q-law" description="generated: test-case requirement met by claim timer-offdelay.output/q-law">
+          <stc:Content>timer-offdelay.output/q-law: accepted at chkQ absTol 0.5; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-offdelay.output-residual-time" description="generated: test-case requirement met by claim timer-offdelay.output/residual-time">
+          <stc:Content>timer-offdelay.output/residual-time: accepted at chkTr absTol 0.025; chkBounds absTol 1e-9; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-offdelay-fedge.output-q-law" description="generated: test-case requirement met by claim timer-offdelay-fedge.output/q-law">
+          <stc:Content>timer-offdelay-fedge.output/q-law: accepted at chkQ absTol 0.5; chkFeQ absTol 0.5; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-offdelay-fedge.output-residual-time" description="generated: test-case requirement met by claim timer-offdelay-fedge.output/residual-time">
+          <stc:Content>timer-offdelay-fedge.output/residual-time: accepted at chkFeTr absTol 0.025; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-offdelay-redge.output-q-law" description="generated: test-case requirement met by claim timer-offdelay-redge.output/q-law">
+          <stc:Content>timer-offdelay-redge.output/q-law: accepted at chkQ absTol 0.5; chkReQ absTol 0.5; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-offdelay-redge.output-residual-time" description="generated: test-case requirement met by claim timer-offdelay-redge.output/residual-time">
+          <stc:Content>timer-offdelay-redge.output/residual-time: accepted at chkReTr absTol 0.025; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-on.output-q-law" description="generated: test-case requirement met by claim timer-on.output/q-law">
+          <stc:Content>timer-on.output/q-law: accepted at chkQ absTol 0.5; chkOnQ absTol 0.5; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-on.output-residual-time" description="generated: test-case requirement met by claim timer-on.output/residual-time">
+          <stc:Content>timer-on.output/residual-time: accepted at chkOnTr absTol 0.025; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-on-redge.output-q-law" description="generated: test-case requirement met by claim timer-on-redge.output/q-law">
+          <stc:Content>timer-on-redge.output/q-law: accepted at chkQ absTol 0.5; chkOnRQ absTol 0.5; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-timer-on-redge.output-residual-time" description="generated: test-case requirement met by claim timer-on-redge.output/residual-time">
+          <stc:Content>timer-on-redge.output/residual-time: accepted at chkOnRTr absTol 0.025; report sec 3.7</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-counter.count-up-down-preset-reset-wrap" description="generated: test-case requirement met by claim counter.count/up-down-preset-reset-wrap">
+          <stc:Content>counter.count/up-down-preset-reset-wrap: accepted at chkCV absTol 0.5; chkQ absTol 0.5; report sec 3.7</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-counter.count" xlink:type="simple" xlink:href="#req-counter.count" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-timer-offdelay-fedge.output" xlink:type="simple" xlink:href="#req-timer-offdelay-fedge.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-timer-offdelay-redge.output" xlink:type="simple" xlink:href="#req-timer-offdelay-redge.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-timer-offdelay.output" xlink:type="simple" xlink:href="#req-timer-offdelay.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-timer-on-redge.output" xlink:type="simple" xlink:href="#req-timer-on-redge.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-timer-on.output" xlink:type="simple" xlink:href="#req-timer-on.output" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-timers-counters.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-timer-offdelay.output" description="generated: effect timer-offdelay.output on Timer_OffDelay">
+          <stc:Content>Timer_OffDelay offers Q, tr; validity domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-timer-offdelay-fedge.output" description="generated: effect timer-offdelay-fedge.output on Timer_OffDelay_Fedge">
+          <stc:Content>Timer_OffDelay_Fedge offers Q, tr; validity domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-timer-offdelay-redge.output" description="generated: effect timer-offdelay-redge.output on Timer_OffDelay_Redge">
+          <stc:Content>Timer_OffDelay_Redge offers Q, tr; validity domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-timer-on.output" description="generated: effect timer-on.output on Timer_On">
+          <stc:Content>Timer_On offers Q, tr; validity domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-timer-on-redge.output" description="generated: effect timer-on-redge.output on Timer_On_Redge">
+          <stc:Content>Timer_On_Redge offers Q, tr; validity domain: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-counter.count" description="generated: effect counter.count on Counter">
+          <stc:Content>Counter offers CV, Q; validity domain: Ts = 0.01 s; Max = 9, PV = 5; inputs switching between samples</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-offdelay.output-q-law" description="generated: claim timer-offdelay.output/q-law">
+          <stc:Content>on-delay (IEC TON) despite the name: Q is true while S is true and PV has passed since its last rising edge; R forces false -- referent closed-form, accepted at chkQ absTol 0.5; report sec 3.7; domain Ts = 0.01 s; PV = 2 s; inputs switching between samples; evidence report sec 3.7; Tests.Logical.MCDC.Timer_OffDelay</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-offdelay.output-residual-time" description="generated: claim timer-offdelay.output/residual-time">
+          <stc:Content>the residual time tr is PV minus the elapsed time while timing, 0 once Q is true and PV while idle -- referent closed-form, accepted at chkTr absTol 0.025; chkBounds absTol 1e-9; report sec 3.7; domain Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayResidualTime; evidence report sec 3.7; Tests.BugFixes.TimerOffDelayResidualTime</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-offdelay-fedge.output-q-law" description="generated: claim timer-offdelay-fedge.output/q-law">
+          <stc:Content>Q rises PV after a falling edge of S and stays true until R -- referent closed-form, accepted at chkQ absTol 0.5; chkFeQ absTol 0.5; report sec 3.7; domain Ts = 0.01 s; PV = 2 s; inputs switching between samples; evidence report sec 3.7; Tests.Logical.MCDC.Timer_OffDelay_Fedge; Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-offdelay-fedge.output-residual-time" description="generated: claim timer-offdelay-fedge.output/residual-time">
+          <stc:Content>the residual time tr is PV minus the elapsed time while timing, 0 once Q is true and PV while idle -- referent closed-form, accepted at chkFeTr absTol 0.025; report sec 3.7; domain Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayEdgeResidualTime; evidence report sec 3.7; Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-offdelay-redge.output-q-law" description="generated: claim timer-offdelay-redge.output/q-law">
+          <stc:Content>Q rises PV after a rising edge of S and stays true until R -- referent closed-form, accepted at chkQ absTol 0.5; chkReQ absTol 0.5; report sec 3.7; domain Ts = 0.01 s; PV = 2 s; inputs switching between samples; evidence report sec 3.7; Tests.Logical.MCDC.Timer_OffDelay_Redge; Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-offdelay-redge.output-residual-time" description="generated: claim timer-offdelay-redge.output/residual-time">
+          <stc:Content>the residual time tr is PV minus the elapsed time while timing, 0 once Q is true and PV while idle -- referent closed-form, accepted at chkReTr absTol 0.025; report sec 3.7; domain Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayEdgeResidualTime; evidence report sec 3.7; Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-on.output-q-law" description="generated: claim timer-on.output/q-law">
+          <stc:Content>pulse timer: Q is true while S is true, for at most PV after the last rising edge of S; R forces false -- referent closed-form, accepted at chkQ absTol 0.5; chkOnQ absTol 0.5; report sec 3.7; domain Ts = 0.01 s; PV = 2 s; inputs switching between samples; evidence report sec 3.7; Tests.Logical.MCDC.Timer_On; Tests.BugFixes.TimerOnEdgeBetweenSamples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-on.output-residual-time" description="generated: claim timer-on.output/residual-time">
+          <stc:Content>the residual time tr is PV minus the elapsed time while timing, 0 otherwise -- referent closed-form, accepted at chkOnTr absTol 0.025; report sec 3.7; domain Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOnEdgeBetweenSamples; evidence report sec 3.7; Tests.BugFixes.TimerOnEdgeBetweenSamples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-on-redge.output-q-law" description="generated: claim timer-on-redge.output/q-law">
+          <stc:Content>pulse timer on the rising edge: Q is true for PV after a rising edge of S, also if S falls; R ends it -- referent closed-form, accepted at chkQ absTol 0.5; chkOnRQ absTol 0.5; report sec 3.7; domain Ts = 0.01 s; PV = 2 s; inputs switching between samples; evidence report sec 3.7; Tests.Logical.MCDC.Timer_On_Redge; Tests.BugFixes.TimerOnEdgeBetweenSamples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-timer-on-redge.output-residual-time" description="generated: claim timer-on-redge.output/residual-time">
+          <stc:Content>the residual time tr is PV minus the elapsed time while timing, 0 otherwise -- referent closed-form, accepted at chkOnRTr absTol 0.025; report sec 3.7; domain Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOnEdgeBetweenSamples; evidence report sec 3.7; Tests.BugFixes.TimerOnEdgeBetweenSamples</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-counter.count-up-down-preset-reset-wrap" description="generated: claim counter.count/up-down-preset-reset-wrap">
+          <stc:Content>CV is preset to PV on the rising edge of S, +1 per rising CU and -1 per rising CD with wrap-around at Max, 0 on R, unchanged for CU and CD together or without S; Q is true while CV is not 0 and R is false -- referent closed-form, accepted at chkCV absTol 0.5; chkQ absTol 0.5; report sec 3.7; domain Ts = 0.01 s; Max = 9, PV = 5; inputs switching between samples; evidence report sec 3.7; Tests.Logical.MCDC.Counter</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-counter.count" xlink:type="simple" xlink:href="#eff-counter.count" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-timers-counters.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-counter.count" xlink:type="simple" xlink:href="#eff-counter.count" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-timer-offdelay-fedge.output" xlink:type="simple" xlink:href="#eff-timer-offdelay-fedge.output" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-timer-offdelay-redge.output" xlink:type="simple" xlink:href="#eff-timer-offdelay-redge.output" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-timer-offdelay.output" xlink:type="simple" xlink:href="#eff-timer-offdelay.output" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-timer-on-redge.output" xlink:type="simple" xlink:href="#eff-timer-on-redge.output" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-timer-on.output" xlink:type="simple" xlink:href="#eff-timer-on.output" description="generated: the effects the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Timer_OffDelay" description="generated" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Timer_OffDelay_Fedge" description="generated" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Fedge"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Timer_OffDelay_Redge" description="generated" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Timer_On" description="generated" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_On"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Timer_On_Redge" description="generated" source="modelica://IndustrialControlSystems.Logical.Timers.Timer_On_Redge"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Counter" description="generated" source="modelica://IndustrialControlSystems.Logical.Counter.Counter"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-counter.count-up-down-preset-reset-wrap" xlink:type="simple" xlink:href="#claim-counter.count-up-down-preset-reset-wrap" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-offdelay-fedge.output-q-law" xlink:type="simple" xlink:href="#claim-timer-offdelay-fedge.output-q-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-offdelay-fedge.output-residual-time" xlink:type="simple" xlink:href="#claim-timer-offdelay-fedge.output-residual-time" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-offdelay-redge.output-q-law" xlink:type="simple" xlink:href="#claim-timer-offdelay-redge.output-q-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-offdelay-redge.output-residual-time" xlink:type="simple" xlink:href="#claim-timer-offdelay-redge.output-residual-time" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-offdelay.output-q-law" xlink:type="simple" xlink:href="#claim-timer-offdelay.output-q-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-offdelay.output-residual-time" xlink:type="simple" xlink:href="#claim-timer-offdelay.output-residual-time" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-on-redge.output-q-law" xlink:type="simple" xlink:href="#claim-timer-on-redge.output-q-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-on-redge.output-residual-time" xlink:type="simple" xlink:href="#claim-timer-on-redge.output-residual-time" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-on.output-q-law" xlink:type="simple" xlink:href="#claim-timer-on.output-q-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-timer-on.output-residual-time" xlink:type="simple" xlink:href="#claim-timer-on.output-residual-time" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Timer_OffDelay" description="generated" source="modelica://Tests.Logical.MCDC.Timer_OffDelay"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TimerOffDelayResidualTime" description="generated" source="modelica://Tests.BugFixes.TimerOffDelayResidualTime"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TimerOffDelayEdgeResidualTime" description="generated" source="modelica://Tests.BugFixes.TimerOffDelayEdgeResidualTime"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Timer_OffDelay_Fedge" description="generated" source="modelica://Tests.Logical.MCDC.Timer_OffDelay_Fedge"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Timer_OffDelay_Redge" description="generated" source="modelica://Tests.Logical.MCDC.Timer_OffDelay_Redge"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TimerOnEdgeBetweenSamples" description="generated" source="modelica://Tests.BugFixes.TimerOnEdgeBetweenSamples"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Timer_On" description="generated" source="modelica://Tests.Logical.MCDC.Timer_On"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Timer_On_Redge" description="generated" source="modelica://Tests.Logical.MCDC.Timer_On_Redge"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Counter" description="generated" source="modelica://Tests.Logical.MCDC.Counter"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Counter" xlink:type="simple" xlink:href="#model-Counter" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Timer_OffDelay" xlink:type="simple" xlink:href="#model-Timer_OffDelay" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Timer_OffDelay_Fedge" xlink:type="simple" xlink:href="#model-Timer_OffDelay_Fedge" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Timer_OffDelay_Redge" xlink:type="simple" xlink:href="#model-Timer_OffDelay_Redge" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Timer_On" xlink:type="simple" xlink:href="#model-Timer_On" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Timer_On_Redge" xlink:type="simple" xlink:href="#model-Timer_On_Redge" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Counter" xlink:type="simple" xlink:href="#test-Counter" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TimerOffDelayEdgeResidualTime" xlink:type="simple" xlink:href="#test-TimerOffDelayEdgeResidualTime" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TimerOffDelayResidualTime" xlink:type="simple" xlink:href="#test-TimerOffDelayResidualTime" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TimerOnEdgeBetweenSamples" xlink:type="simple" xlink:href="#test-TimerOnEdgeBetweenSamples" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Timer_OffDelay" xlink:type="simple" xlink:href="#test-Timer_OffDelay" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Timer_OffDelay_Fedge" xlink:type="simple" xlink:href="#test-Timer_OffDelay_Fedge" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Timer_OffDelay_Redge" xlink:type="simple" xlink:href="#test-Timer_OffDelay_Redge" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Timer_On" xlink:type="simple" xlink:href="#test-Timer_On" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Timer_On_Redge" xlink:type="simple" xlink:href="#test-Timer_On_Redge" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.7" description="generated: report section 3.7: Timers and counters" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-3.7"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family timers-counters: 6 class(es) with records of 14, 6 effect(s), 11 claim(s) -- referents closed-form 11; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems-timers-counters.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-timers-counters.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

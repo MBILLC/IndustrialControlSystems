@@ -141,5 +141,148 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "c56658ab9e30848f5ce2d2a81732ca921cb65a07553eb5ecabbe74df3d926ec1",
+      effects = {
+        __CMP_Effect(
+          id = "i-controller.initialisation",
+          provides = {"CS"},
+          domain = "CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts > 0",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.initialisation/cs-start",
+              referent = "closed-form",
+              statement = "before the first set-point step CS equals CS_start (0 in the MC/DC tests), continuous and sampled, with and without the options",
+              tolerance = "chkStart absTol 1e-3; report sec 3.1",
+              domain = "CS_start = 0; T = 5 s",
+              evidence = "report sec 3.1; Tests.Controllers.MCDC.I.Base; 19 MC/DC variant(s) of Tests.Controllers.MCDC.I"),
+            __CMP_Claim(
+              id = "i-controller.initialisation/nonzero-cs-start",
+              referent = "closed-form",
+              statement = "with CS_start = 0.3 and a bias of 0.2 the integral controller starts at CS_start and ramps as 0.3 + 0.1 t (continuous with AntiWindup) and by 0.01 per sample (sampled)",
+              tolerance = "chkIcAW absTol 1e-4; chkId absTol 1e-4; report sec 3.1",
+              domain = "CS_start = 0.3; bias 0.2",
+              evidence = "report sec 3.1; Tests.Controllers.TestInit_CSstart")
+          }),
+        __CMP_Effect(
+          id = "i-controller.continuous-law",
+          provides = {"CS"},
+          domain = "Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.continuous-law/ideal-transfer-function",
+              referent = "closed-form",
+              statement = "with Ts = 0, no limits and no tracking CS equals (1/(s*T))*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -> 1 -> -1.5 -> 0 (steps at 1.02, 15.02, 30.02 s)",
+              tolerance = "chkRef absTol 1e-3, relTol 1e-3; report sec 3.1",
+              evidence = "report sec 3.1; Tests.Controllers.MCDC.I.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.I")
+          }),
+        __CMP_Effect(
+          id = "i-controller.sampled-law",
+          provides = {"CS"},
+          domain = "Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.sampled-law/within-band-of-continuous-ideal",
+              referent = "closed-form",
+              statement = "with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples",
+              tolerance = "chkRef absTol 0.05, relTol 0.05; report sec 3.1",
+              evidence = "report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.I")
+          }),
+        __CMP_Effect(
+          id = "i-controller.output-limits",
+          provides = {"CS"},
+          domain = "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.output-limits/clamped-and-recovers",
+              referent = "closed-form",
+              statement = "with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled",
+              tolerance = "limits (Never); recovers (Witness); report sec 3.1",
+              domain = "AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s",
+              evidence = "report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.I"),
+            __CMP_Claim(
+              id = "i-controller.output-limits/not-applied-without-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin",
+              tolerance = "exceedsMax (Witness); exceedsMin (Witness); report sec 3.1",
+              domain = "AntiWindup = false",
+              evidence = "report sec 3.1; Tests.Controllers.MCDC.I.Base; 13 MC/DC variant(s) of Tests.Controllers.MCDC.I")
+          }),
+        __CMP_Effect(
+          id = "i-controller.tracking",
+          provides = {"CS"},
+          domain = "useTS = true; TS true; Ts = 0 or Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.tracking/cs-equals-tr",
+              referent = "closed-form",
+              statement = "while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias",
+              tolerance = "chkTrack absTol 0.01; report sec 3.1",
+              evidence = "report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.I"),
+            __CMP_Claim(
+              id = "i-controller.tracking/bias-not-added",
+              referent = "closed-form",
+              statement = "in tracking mode CS equals TR = 0.3 and the bias input is not added, continuous and sampled",
+              tolerance = "chkIc absTol 1e-3; chkId absTol 1e-6; report sec 3.1",
+              domain = "useTS = true; useBIAS = true",
+              evidence = "report sec 3.1; Tests.Controllers.TestTracking_bias"),
+            __CMP_Claim(
+              id = "i-controller.tracking/bumpless-release",
+              referent = "closed-form",
+              statement = "while TS is true CS equals TR, and on release CS continues from TR = 0.6 with the integral action e/T = 0.2 per second (bumpless), in closed loop on a process",
+              tolerance = "chkTrack absTol 1e-3; chkRelease absTol 0.01; chkPV absTol 0.01; chkPVtrack absTol 0.01; report sec 3.1",
+              domain = "closed loop; one release at 85 s",
+              evidence = "report sec 3.1; Tests.Controllers.TestI_tracking")
+          }),
+        __CMP_Effect(
+          id = "i-controller.saturation-flags",
+          provides = {"satHI",
+                      "satLOW"},
+          domain = "useSAT = true",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.saturation-flags/only-with-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false",
+              tolerance = "satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1",
+              evidence = "report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.I")
+          }),
+        __CMP_Effect(
+          id = "i-controller.gain-scheduling",
+          provides = {"CS"},
+          domain = "useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.gain-scheduling/scheduled-gains-used",
+              referent = "closed-form",
+              statement = "with useGS = true the scheduled gains replace the parameters in both branches: CS equals the ideal law with the scheduled values (continuous within 1e-3, sampled within the 0.05 + 5 % band), and the closed-form start-up values of TestGainScheduling hold",
+              tolerance = "chkRef absTol 1e-3, relTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkIc absTol 1e-4; chkId absTol 1e-4; report sec 3.1",
+              evidence = "report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.I")
+          }),
+        __CMP_Effect(
+          id = "i-controller.bias",
+          provides = {"CS"},
+          domain = "useBIAS = true; Ts = 0 or Ts > 0",
+          claims = {
+            __CMP_Claim(
+              id = "i-controller.bias/no-drift-at-zero-error",
+              referent = "closed-form",
+              statement = "with a bias and zero control error the integral controller output stays at 0: the bias does not make the integrator drift (continuous, continuous with AntiWindup, sampled)",
+              tolerance = "chkIc absTol 1e-6; chkIcAW absTol 1e-6; chkId absTol 1e-6; report sec 3.1",
+              evidence = "report sec 3.1; Tests.Controllers.TestI_biasNoDrift"),
+            __CMP_Claim(
+              id = "i-controller.bias/disturbance-feedforward",
+              referent = "closed-form",
+              statement = "in closed loop on a first-order process, a measured disturbance fed to the bias input keeps PV at the set point, while without the bias the integral action restores it after the disturbance",
+              tolerance = "chkBias absTol 0.01; chkCtrl absTol 0.01; chkNoCtrl absTol 0.01; disturbed (Witness); report sec 3.1",
+              domain = "closed loop with the plant of TestI_bias; one disturbance step",
+              evidence = "report sec 3.1; Tests.Controllers.TestI_bias")
+          })
+      },
+      limitations = {"CSmin and CSmax are not applied unless AntiWindup = true (default false)",
+                      "the sampled branch (Ts > 0) reads SP and PV by sample-and-hold, without an anti-alias filter",
+                      "the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm"}));
 end I;

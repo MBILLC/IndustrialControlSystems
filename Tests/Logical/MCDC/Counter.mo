@@ -48,5 +48,8 @@ equation
 <p>MC/DC scenario of <a href=\"modelica://IndustrialControlSystems.Logical.Counter.Counter\">Counter</a> (Max = 9, PV = 5): preset, five counts up with the wrap 9 -> 0, two counts down with the wrap 0 -> 9, reset, a count up after the reset, CU and CD together (no change), and CU while S is false (no change). Each condition of the count function's decisions takes both values.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkCV</code>: CV: preset 5 on the rising edge of S, +1 per rising CU, wrap 9 -> 0, -1 per rising CD, wrap 0 -> 9, 0 on R, no change for CU and CD together or without S</li><li><code>chkQ</code>: Q is true while the counter value is not 0 and R is false</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"counter.count/up-down-preset-reset-wrap"}));
 end Counter;

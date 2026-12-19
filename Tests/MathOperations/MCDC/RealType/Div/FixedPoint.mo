@@ -4,5 +4,8 @@ model FixedPoint "RealType.Div: fixed point"
   annotation (experiment(StopTime=5.5, Interval=0.005, Tolerance=1e-6), Documentation(info="<html>
 <p>RealType.Div: fixed point. Configuration: <code>FixedPoint=true</code>.</p>
 <p>MC/DC role: pairs with Base for FixedPoint.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-div.fixed-point/quantised-and-saturated"}));
 end FixedPoint;

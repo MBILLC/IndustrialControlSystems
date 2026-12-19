@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems" GUID="f2db926e-5576-4497-b433-5a4ec4ce32e4">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="0ce6626b-4585-4468-b980-e3ec3497b186" description="generated: family record autotuning" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="2d82450f-5432-49a1-8b00-eaf0b7465f0a" description="generated: family record blocks-relays" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="31959f49-3732-49e8-b0be-25e897599d6b" description="generated: family record digital-pid" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="162044de-0c65-423b-b970-194ec108b505" description="generated: family record interfaces" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="2993967a-cd88-45b5-b8ff-64e67bfd56fd" description="generated: family record linear-continuous" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="839ff583-7fe3-40ed-afec-a304247293f8" description="generated: family record linear-discrete" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="9d567800-4e76-4977-aa9f-3b1582b2a80c" description="generated: family record logic-comparisons" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="7404ff91-e7b3-40f9-b846-8b408ef0db46" description="generated: family record math-operations" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="ac3cccf1-b966-4e25-98b7-efb9890c444e" description="generated: family record pid-controllers" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="e4f1a883-0e46-4c13-bd44-9dc34962d5d8" description="generated: family record signals" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="40cde258-279a-43a4-b6a4-f68725af139d" description="generated: family record timers-counters" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="1cf9dce0-7dd0-4fb9-92e2-6480c519be6c" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-19T06:47:37Z"/>
+    </stc:DerivationChain>
+    <stc:Resource kind="document" type="text/plain" id="gi-config" description="generated" source="credible-process.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="gi-families" description="generated" source="Resources/Traceability/families.yaml"/>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">library</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-families" xlink:type="simple" xlink:href="#gi-families" description="generated: the families this release is made of"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-analysis" description="generated: how the release record is derived">
+          <stc:Content>The release is the union of the family records named in the DerivationChain; its level is the minimum over the physics families.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/plain" id="analysis-release" description="generated: the release as a modeling task">
+          <stc:Content>The release of IndustrialControlSystems: 11 family record(s).</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-gi-families" xlink:type="simple" xlink:href="#gi-families" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-families" xlink:type="simple" xlink:href="#gi-families" description="generated: the families aggregated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-DefineModelRequirements" description="generated: how the release's DefineModelRequirements is derived">
+          <stc:Content>Aggregated by reference: the requirements are the families', in the family records named below.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:ResourceReference id="out-DefineModelRequirements-pid-controllers" xlink:type="simple" xlink:href="IndustrialControlSystems-pid-controllers.mtmd" description="generated: the pid-controllers family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-digital-pid" xlink:type="simple" xlink:href="IndustrialControlSystems-digital-pid.mtmd" description="generated: the digital-pid family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-autotuning" xlink:type="simple" xlink:href="IndustrialControlSystems-autotuning.mtmd" description="generated: the autotuning family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-blocks-relays" xlink:type="simple" xlink:href="IndustrialControlSystems-blocks-relays.mtmd" description="generated: the blocks-relays family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-linear-continuous" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-continuous.mtmd" description="generated: the linear-continuous family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-linear-discrete" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-discrete.mtmd" description="generated: the linear-discrete family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-timers-counters" xlink:type="simple" xlink:href="IndustrialControlSystems-timers-counters.mtmd" description="generated: the timers-counters family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-logic-comparisons" xlink:type="simple" xlink:href="IndustrialControlSystems-logic-comparisons.mtmd" description="generated: the logic-comparisons family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-math-operations" xlink:type="simple" xlink:href="IndustrialControlSystems-math-operations.mtmd" description="generated: the math-operations family record"/>
+        <stc:ResourceReference id="out-DefineModelRequirements-signals" xlink:type="simple" xlink:href="IndustrialControlSystems-signals.mtmd" description="generated: the signals family record"/>
+      </stc:Output>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-families" xlink:type="simple" xlink:href="#gi-families" description="generated: the families aggregated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-DefineTestCaseRequirements" description="generated: how the release's DefineTestCaseRequirements is derived">
+          <stc:Content>Aggregated by reference: the test-case requirements are the families', in the family records named below.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-pid-controllers" xlink:type="simple" xlink:href="IndustrialControlSystems-pid-controllers.mtmd" description="generated: the pid-controllers family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-digital-pid" xlink:type="simple" xlink:href="IndustrialControlSystems-digital-pid.mtmd" description="generated: the digital-pid family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-autotuning" xlink:type="simple" xlink:href="IndustrialControlSystems-autotuning.mtmd" description="generated: the autotuning family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-blocks-relays" xlink:type="simple" xlink:href="IndustrialControlSystems-blocks-relays.mtmd" description="generated: the blocks-relays family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-linear-continuous" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-continuous.mtmd" description="generated: the linear-continuous family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-linear-discrete" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-discrete.mtmd" description="generated: the linear-discrete family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-timers-counters" xlink:type="simple" xlink:href="IndustrialControlSystems-timers-counters.mtmd" description="generated: the timers-counters family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-logic-comparisons" xlink:type="simple" xlink:href="IndustrialControlSystems-logic-comparisons.mtmd" description="generated: the logic-comparisons family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-math-operations" xlink:type="simple" xlink:href="IndustrialControlSystems-math-operations.mtmd" description="generated: the math-operations family record"/>
+        <stc:ResourceReference id="out-DefineTestCaseRequirements-signals" xlink:type="simple" xlink:href="IndustrialControlSystems-signals.mtmd" description="generated: the signals family record"/>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-families" xlink:type="simple" xlink:href="#gi-families" description="generated: the families aggregated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-ImplementModel" description="generated: how the release's ImplementModel is derived">
+          <stc:Content>Aggregated by reference: the models are the families' classes, in the family records named below.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:ResourceReference id="out-ImplementModel-pid-controllers" xlink:type="simple" xlink:href="IndustrialControlSystems-pid-controllers.mtmd" description="generated: the pid-controllers family record"/>
+        <stc:ResourceReference id="out-ImplementModel-digital-pid" xlink:type="simple" xlink:href="IndustrialControlSystems-digital-pid.mtmd" description="generated: the digital-pid family record"/>
+        <stc:ResourceReference id="out-ImplementModel-autotuning" xlink:type="simple" xlink:href="IndustrialControlSystems-autotuning.mtmd" description="generated: the autotuning family record"/>
+        <stc:ResourceReference id="out-ImplementModel-blocks-relays" xlink:type="simple" xlink:href="IndustrialControlSystems-blocks-relays.mtmd" description="generated: the blocks-relays family record"/>
+        <stc:ResourceReference id="out-ImplementModel-linear-continuous" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-continuous.mtmd" description="generated: the linear-continuous family record"/>
+        <stc:ResourceReference id="out-ImplementModel-linear-discrete" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-discrete.mtmd" description="generated: the linear-discrete family record"/>
+        <stc:ResourceReference id="out-ImplementModel-timers-counters" xlink:type="simple" xlink:href="IndustrialControlSystems-timers-counters.mtmd" description="generated: the timers-counters family record"/>
+        <stc:ResourceReference id="out-ImplementModel-logic-comparisons" xlink:type="simple" xlink:href="IndustrialControlSystems-logic-comparisons.mtmd" description="generated: the logic-comparisons family record"/>
+        <stc:ResourceReference id="out-ImplementModel-math-operations" xlink:type="simple" xlink:href="IndustrialControlSystems-math-operations.mtmd" description="generated: the math-operations family record"/>
+        <stc:ResourceReference id="out-ImplementModel-signals" xlink:type="simple" xlink:href="IndustrialControlSystems-signals.mtmd" description="generated: the signals family record"/>
+      </stc:Output>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-families" xlink:type="simple" xlink:href="#gi-families" description="generated: the families aggregated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-ImplementTestCase" description="generated: how the release's ImplementTestCase is derived">
+          <stc:Content>Aggregated by reference: the test cases are the families' test models, in the family records named below.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:ResourceReference id="out-ImplementTestCase-pid-controllers" xlink:type="simple" xlink:href="IndustrialControlSystems-pid-controllers.mtmd" description="generated: the pid-controllers family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-digital-pid" xlink:type="simple" xlink:href="IndustrialControlSystems-digital-pid.mtmd" description="generated: the digital-pid family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-autotuning" xlink:type="simple" xlink:href="IndustrialControlSystems-autotuning.mtmd" description="generated: the autotuning family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-blocks-relays" xlink:type="simple" xlink:href="IndustrialControlSystems-blocks-relays.mtmd" description="generated: the blocks-relays family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-linear-continuous" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-continuous.mtmd" description="generated: the linear-continuous family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-linear-discrete" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-discrete.mtmd" description="generated: the linear-discrete family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-timers-counters" xlink:type="simple" xlink:href="IndustrialControlSystems-timers-counters.mtmd" description="generated: the timers-counters family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-logic-comparisons" xlink:type="simple" xlink:href="IndustrialControlSystems-logic-comparisons.mtmd" description="generated: the logic-comparisons family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-math-operations" xlink:type="simple" xlink:href="IndustrialControlSystems-math-operations.mtmd" description="generated: the math-operations family record"/>
+        <stc:ResourceReference id="out-ImplementTestCase-signals" xlink:type="simple" xlink:href="IndustrialControlSystems-signals.mtmd" description="generated: the signals family record"/>
+      </stc:Output>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-families" xlink:type="simple" xlink:href="#gi-families" description="generated: the families aggregated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-IntegrateSimulation" description="generated: how the release's IntegrateSimulation is derived">
+          <stc:Content>Aggregated by reference: the integration is every family's integration, in the family records named below.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:ResourceReference id="out-IntegrateSimulation-pid-controllers" xlink:type="simple" xlink:href="IndustrialControlSystems-pid-controllers.mtmd" description="generated: the pid-controllers family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-digital-pid" xlink:type="simple" xlink:href="IndustrialControlSystems-digital-pid.mtmd" description="generated: the digital-pid family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-autotuning" xlink:type="simple" xlink:href="IndustrialControlSystems-autotuning.mtmd" description="generated: the autotuning family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-blocks-relays" xlink:type="simple" xlink:href="IndustrialControlSystems-blocks-relays.mtmd" description="generated: the blocks-relays family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-linear-continuous" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-continuous.mtmd" description="generated: the linear-continuous family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-linear-discrete" xlink:type="simple" xlink:href="IndustrialControlSystems-linear-discrete.mtmd" description="generated: the linear-discrete family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-timers-counters" xlink:type="simple" xlink:href="IndustrialControlSystems-timers-counters.mtmd" description="generated: the timers-counters family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-logic-comparisons" xlink:type="simple" xlink:href="IndustrialControlSystems-logic-comparisons.mtmd" description="generated: the logic-comparisons family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-math-operations" xlink:type="simple" xlink:href="IndustrialControlSystems-math-operations.mtmd" description="generated: the math-operations family record"/>
+        <stc:ResourceReference id="out-IntegrateSimulation-signals" xlink:type="simple" xlink:href="IndustrialControlSystems-signals.mtmd" description="generated: the signals family record"/>
+      </stc:Output>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Library: 73 class(es) with records, 215 claim(s) across 11 family record(s) (DerivationChain); 0 library-wide report section(s). The release gate is Resources/Traceability/gate.sh. Gathered evidence; the release decision is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>The release gate is the library's quality procedure; refusing to cut a release with a stale record is the CI obligation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

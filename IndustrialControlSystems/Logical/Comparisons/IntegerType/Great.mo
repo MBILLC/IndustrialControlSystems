@@ -45,5 +45,36 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "fcb30028bf62eb565b2c29611c274bdc55d523a6fe92ac59ea18d430aba57386",
+      effects = {
+        __CMP_Effect(
+          id = "integer-great.continuous",
+          provides = {"y"},
+          domain = "Ts = 0",
+          claims = {
+            __CMP_Claim(
+              id = "integer-great.continuous/comparison",
+              referent = "closed-form",
+              statement = "y is the Great comparison of u1 and u2, for inputs below, equal to and above each other",
+              tolerance = "chk_great_c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.IntegerComparisons")
+          }),
+        __CMP_Effect(
+          id = "integer-great.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "integer-great.sampled/comparison",
+              referent = "closed-form",
+              statement = "y is the Great comparison of u1 and u2, for inputs below, equal to and above each other",
+              tolerance = "chk_great_s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.IntegerComparisons")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Great;

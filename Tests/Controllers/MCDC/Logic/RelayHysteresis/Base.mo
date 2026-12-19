@@ -38,5 +38,8 @@ equation
 a sine of amplitude 1 and 0.2 Hz between the thresholds -0.3 and 0.3.
 The expected output is stated independently by a state that switches on at ThH and off at ThL;
 <code>chkRelay</code>: y = Ymax after u reached ThH, Ymin after u reached ThL, the initial state before either.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"relay-hysteresis.switching-continuous/switching-law"}));
 end Base;

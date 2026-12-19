@@ -32,5 +32,8 @@ sample) 20000 times. The raw sample is uniform in <code>[-0.5, 0.5)*amp</code>: 
 every sample must be in <code>[-amp/2, amp/2]</code>. Up to version 2.0.0 the state was divided by
 <code>2e9</code> instead of <code>2^31 - 1</code>, giving a mean of about <code>+0.037*amp</code> and
 samples up to <code>0.57*amp</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"noisegen.statistics/zero-mean-bounded"}));
 end NoiseGenZeroMean;

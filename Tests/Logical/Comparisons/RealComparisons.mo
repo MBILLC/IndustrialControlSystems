@@ -142,5 +142,19 @@ Each row is block under test, expected value, check. The inputs change every sec
 <table border=\"1\" cellpadding=\"3\"><tr><th>segment</th><th>u1</th><th>u2</th><th>Equal</th><th>NotEqual</th><th>Great</th><th>GreatEq</th><th>Less</th><th>LessEq</th></tr>
 <tr><td>0</td><td>1.0</td><td>2.0</td><td>false</td><td>true</td><td>false</td><td>false</td><td>true</td><td>true</td></tr><tr><td>1</td><td>2.0</td><td>2.0</td><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td><td>true</td></tr><tr><td>2</td><td>3.0</td><td>2.0</td><td>false</td><td>true</td><td>true</td><td>true</td><td>false</td><td>false</td></tr><tr><td>3</td><td>2.0000001</td><td>2.0</td><td>true</td><td>false</td><td>true</td><td>true</td><td>false</td><td>false</td></tr><tr><td>4</td><td>1.9999999</td><td>2.0</td><td>true</td><td>false</td><td>false</td><td>false</td><td>true</td><td>true</td></tr></table>
 <p>The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-equal.continuous/comparison",
+                "real-equal.sampled/comparison",
+                "real-great.continuous/comparison",
+                "real-great.sampled/comparison",
+                "real-greateq.continuous/comparison",
+                "real-greateq.sampled/comparison",
+                "real-less.continuous/comparison",
+                "real-less.sampled/comparison",
+                "real-lesseq.continuous/comparison",
+                "real-lesseq.sampled/comparison",
+                "real-notequal.continuous/comparison",
+                "real-notequal.sampled/comparison"}));
 end RealComparisons;

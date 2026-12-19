@@ -89,5 +89,32 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "c92999690138e7a88ff41b5e3c133bfb4f3347b51ca2609265ac3ef2d9b007dd",
+      effects = {
+        __CMP_Effect(
+          id = "leadlag-continuous.response",
+          provides = {"y"},
+          domain = "mu = 2, T1 = 3 s, T2 = 5 s, initOutput = false, y_start = 0.2; step of 2",
+          claims = {
+            __CMP_Claim(
+              id = "leadlag-continuous.response/closed-form",
+              referent = "closed-form",
+              statement = "y = mu*T1/T2*u + dy with T2*der(dy) + dy = mu*(1 - T1/T2)*u and dy(0) = y_start (initOutput = false): the free decay and the step response equal their closed forms",
+              tolerance = "chk_ll absTol 1e-5, relTol 1e-5; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.ContinuousClosedForms"),
+            __CMP_Claim(
+              id = "leadlag-continuous.response/init-output",
+              referent = "closed-form",
+              statement = "with initOutput = true y(0) = y_start and y relaxes to mu*u with time constant T2; with initOutput = false y(0) = mu*T1/T2*u + y_start",
+              tolerance = "chkOut absTol 1e-5; chkState absTol 1e-5; report sec 3.5",
+              domain = "constant input; one parameter set (Tests.BugFixes.LeadLagInitOutput)",
+              evidence = "report sec 3.5; Tests.BugFixes.LeadLagInitOutput")
+          })
+      },
+      limitations = {"T1 = T2 is refused (assert)",
+                      "y_start is the lag state, not the output, unless initOutput = true"}));
 end LeadLag;

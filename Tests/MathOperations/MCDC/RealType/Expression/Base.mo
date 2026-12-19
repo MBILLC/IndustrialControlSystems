@@ -36,5 +36,8 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Expression\">Expression</a> with f = sum of three inputs and g = division by the scale factor; one input triple per second, the second and third leaving the fixed-point range. Without inputs (<code>useInputs = false</code>) the block uses zeros.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkY</code>: y = sum of the inputs (0 without inputs); fixed point: limited to the representable range</li><li><code>saturates</code>: fixed point: the sum reaches a limit of the representable range</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-expression.continuous/operation"}));
 end Base;

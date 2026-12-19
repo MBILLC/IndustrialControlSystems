@@ -36,5 +36,8 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Div\">Div</a>: one operand pair per second (u1 = [1, 1, 200, -200, 2.5], u2 = [0.3, 1.5, 0.5, 0.5, -4]), including pairs whose fixed-point result leaves the 16-bit range (scale 100: [-327.67, 327.68]). u2 takes values below and above 1 in magnitude. Note the library default Ts = 0.1; the base sets Ts = 0.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkY</code>: y = u1/u2; fixed point: limited to the representable range, within the quantisation (0.02 + 2 %)</li><li><code>saturates</code>: fixed point: the result reaches a limit of the representable range in the saturating phases</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-div.continuous/operation"}));
 end Base;

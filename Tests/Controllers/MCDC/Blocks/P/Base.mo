@@ -90,5 +90,9 @@ limits) and [20.02, 23.02] (TR = 1.5, above CSmax). Bias (<code>useBIAS</code>):
 3.02 s.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkStart</code>: Output before the first input step: 0</li><li><code>chkRef</code>: Without limits and tracking: y = gain 2 of u (Modelica.Blocks reference)</li><li><code>chkTrack</code>: Tracking: y = TR (limited if AntiWindup), 1 s after TS rises</li><li><code>limits</code>: AntiWindup: y stays in [Ymin, Ymax]</li><li><code>recovers</code>: AntiWindup: y leaves Ymax within 3 s of the input reversal</li><li><code>exceedsMax</code>: No anti-windup: y goes above Ymax</li><li><code>exceedsMin</code>: No anti-windup: y goes below Ymin</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"blk-p.law/matches-msl-reference",
+                "blk-p.output-limits/not-applied-without-antiwindup"}));
 end Base;

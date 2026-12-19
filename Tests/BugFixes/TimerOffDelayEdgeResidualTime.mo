@@ -83,5 +83,11 @@ equation
 <a href=\"modelica://IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge\">Timer_OffDelay_Redge</a> with S on [1.033, 6.033] (longer than PV = 2 s), [8.033, 9.033] (shorter) and [11.033, 16.033], R on [13.033, 13.533]. The inputs switch between the samples of the timers (Ts = 0.01); check instants within 0.05 s of a switch or of an expiry are skipped.
 Expected <code>tr</code> (as in <code>Timer_OffDelay</code>, IEC 61131-3): <code>PV</code> minus the time since the triggering edge
 while counting, 0 once Q is true, <code>PV</code> while idle. Up to version 2.0.0, <code>tr</code> was <code>PV</code> while Q was true.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"timer-offdelay-fedge.output/q-law",
+                "timer-offdelay-fedge.output/residual-time",
+                "timer-offdelay-redge.output/q-law",
+                "timer-offdelay-redge.output/residual-time"}));
 end TimerOffDelayEdgeResidualTime;

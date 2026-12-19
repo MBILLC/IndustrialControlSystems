@@ -1,0 +1,2193 @@
+{
+ "and-gate.continuous/truth-table": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.And.Base",
+   "Tests.Logical.MCDC.And.TwoInputs"
+  ]
+ },
+ "and-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.And.Sampled"
+  ]
+ },
+ "at-digital.pi-mode/bias-added": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias"
+  ]
+ },
+ "at-digital.pi-mode/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.AntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup"
+  ]
+ },
+ "at-digital.pi-mode/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias"
+  ]
+ },
+ "at-digital.pi-mode/tracking-cs-equals-tr": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias"
+  ]
+ },
+ "at-digital.relay-tuning/bumpless-return-to-pi": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.ATPIrelayNCdigitalBumpless"
+  ]
+ },
+ "at-digital.relay-tuning/within-20pct-of-exact-crossover-design": {
+  "checks": 18,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.AntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias"
+  ]
+ },
+ "at-mixed.pi-mode/bias-added": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Bias",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias"
+  ]
+ },
+ "at-mixed.pi-mode/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.AntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingAntiWindup"
+  ]
+ },
+ "at-mixed.pi-mode/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Bias",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Tracking",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias"
+  ]
+ },
+ "at-mixed.pi-mode/tracking-cs-equals-tr": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Tracking",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias"
+  ]
+ },
+ "at-mixed.relay-tuning/bumpless-return-to-pi": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.ATPIrelayNCmixedModeBumpless"
+  ]
+ },
+ "at-mixed.relay-tuning/within-20pct-of-exact-crossover-design": {
+  "checks": 18,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.AntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Bias",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Tracking",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.TrackingBias"
+  ]
+ },
+ "blk-complexpoles.law/matches-msl-reference": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.Base"
+  ]
+ },
+ "blk-complexpoles.output-limits/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.AntiWindup",
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.TrackingAntiWindup"
+  ]
+ },
+ "blk-complexpoles.output-limits/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.Base",
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.Tracking"
+  ]
+ },
+ "blk-complexpoles.tracking/y-equals-tr": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.Tracking",
+   "Tests.Controllers.MCDC.Blocks.ComplexPoles.TrackingAntiWindup"
+  ]
+ },
+ "blk-fo.law/matches-msl-reference": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.FO.Base"
+  ]
+ },
+ "blk-fo.output-limits/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.FO.AntiWindup",
+   "Tests.Controllers.MCDC.Blocks.FO.TrackingAntiWindup"
+  ]
+ },
+ "blk-fo.output-limits/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.FO.Base",
+   "Tests.Controllers.MCDC.Blocks.FO.Tracking"
+  ]
+ },
+ "blk-fo.tracking/y-equals-tr": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.FO.Tracking",
+   "Tests.Controllers.MCDC.Blocks.FO.TrackingAntiWindup"
+  ]
+ },
+ "blk-i.law/matches-msl-reference": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.I.Base"
+  ]
+ },
+ "blk-i.output-limits/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.I.AntiWindup",
+   "Tests.Controllers.MCDC.Blocks.I.TrackingAntiWindup"
+  ]
+ },
+ "blk-i.output-limits/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.I.Base",
+   "Tests.Controllers.MCDC.Blocks.I.Tracking"
+  ]
+ },
+ "blk-i.tracking/y-equals-tr": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.I.Tracking",
+   "Tests.Controllers.MCDC.Blocks.I.TrackingAntiWindup"
+  ]
+ },
+ "blk-leadlag.law/matches-msl-reference": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.Base"
+  ]
+ },
+ "blk-leadlag.output-limits/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.AntiWindup",
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.TrackingAntiWindup"
+  ]
+ },
+ "blk-leadlag.output-limits/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.Base",
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.Tracking"
+  ]
+ },
+ "blk-leadlag.tracking/y-equals-tr": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.Tracking",
+   "Tests.Controllers.MCDC.Blocks.LeadLAG.TrackingAntiWindup"
+  ]
+ },
+ "blk-p.law/matches-msl-reference": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.P.Base"
+  ]
+ },
+ "blk-p.output-limits/clamped-and-recovers": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.P.AntiWindup",
+   "Tests.Controllers.MCDC.Blocks.P.TrackingAntiWindup"
+  ]
+ },
+ "blk-p.output-limits/not-applied-without-antiwindup": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.P.Base",
+   "Tests.Controllers.MCDC.Blocks.P.Tracking"
+  ]
+ },
+ "blk-p.tracking/y-equals-tr": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Blocks.P.Tracking",
+   "Tests.Controllers.MCDC.Blocks.P.TrackingAntiWindup"
+  ]
+ },
+ "complexpoles-discrete.equilibrium/stays-at-y-start": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.ComplexPolesDiscreteSlope"
+  ]
+ },
+ "counter.count/up-down-preset-reset-wrap": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Counter"
+  ]
+ },
+ "d-controller.continuous-law/ideal-transfer-function": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.Base",
+   "Tests.Controllers.MCDC.D.Bias",
+   "Tests.Controllers.MCDC.D.Saturation"
+  ]
+ },
+ "d-controller.initialisation/cs-start": {
+  "checks": 18,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.AntiWindup",
+   "Tests.Controllers.MCDC.D.Base",
+   "Tests.Controllers.MCDC.D.Bias",
+   "Tests.Controllers.MCDC.D.Sampled",
+   "Tests.Controllers.MCDC.D.SampledAntiWindup",
+   "Tests.Controllers.MCDC.D.SampledBias",
+   "Tests.Controllers.MCDC.D.SampledForwardEuler",
+   "Tests.Controllers.MCDC.D.SampledSaturation",
+   "Tests.Controllers.MCDC.D.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.D.SampledTracking",
+   "Tests.Controllers.MCDC.D.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.D.SampledTrackingBias",
+   "Tests.Controllers.MCDC.D.SampledTustin",
+   "Tests.Controllers.MCDC.D.Saturation",
+   "Tests.Controllers.MCDC.D.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.D.Tracking",
+   "Tests.Controllers.MCDC.D.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.D.TrackingBias"
+  ]
+ },
+ "d-controller.initialisation/nonzero-cs-start": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestInit_CSstart"
+  ]
+ },
+ "d-controller.output-limits/clamped-and-recovers": {
+  "checks": 12,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.AntiWindup",
+   "Tests.Controllers.MCDC.D.SampledAntiWindup",
+   "Tests.Controllers.MCDC.D.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.D.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.D.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.D.TrackingAntiWindup"
+  ]
+ },
+ "d-controller.output-limits/not-applied-without-antiwindup": {
+  "checks": 24,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.Base",
+   "Tests.Controllers.MCDC.D.Bias",
+   "Tests.Controllers.MCDC.D.Sampled",
+   "Tests.Controllers.MCDC.D.SampledBias",
+   "Tests.Controllers.MCDC.D.SampledForwardEuler",
+   "Tests.Controllers.MCDC.D.SampledSaturation",
+   "Tests.Controllers.MCDC.D.SampledTracking",
+   "Tests.Controllers.MCDC.D.SampledTrackingBias",
+   "Tests.Controllers.MCDC.D.SampledTustin",
+   "Tests.Controllers.MCDC.D.Saturation",
+   "Tests.Controllers.MCDC.D.Tracking",
+   "Tests.Controllers.MCDC.D.TrackingBias"
+  ]
+ },
+ "d-controller.sampled-law/within-band-of-continuous-ideal": {
+  "checks": 5,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.Sampled",
+   "Tests.Controllers.MCDC.D.SampledBias",
+   "Tests.Controllers.MCDC.D.SampledForwardEuler",
+   "Tests.Controllers.MCDC.D.SampledSaturation",
+   "Tests.Controllers.MCDC.D.SampledTustin"
+  ]
+ },
+ "d-controller.saturation-flags/only-with-antiwindup": {
+  "checks": 10,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.SampledSaturation",
+   "Tests.Controllers.MCDC.D.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.D.Saturation",
+   "Tests.Controllers.MCDC.D.SaturationAntiWindup"
+  ]
+ },
+ "d-controller.tracking/cs-equals-tr": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.D.SampledTracking",
+   "Tests.Controllers.MCDC.D.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.D.SampledTrackingBias",
+   "Tests.Controllers.MCDC.D.Tracking",
+   "Tests.Controllers.MCDC.D.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.D.TrackingBias"
+  ]
+ },
+ "delay-continuous.response/closed-form": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.ContinuousClosedForms"
+  ]
+ },
+ "delay-discrete.one-sample/z-inverse": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.DiscreteDelay"
+  ]
+ },
+ "flipflop-sr.logic/reset-dominant": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.FlipFlopSRDominance",
+   "Tests.Logical.MCDC.FlipFlopSR.Base",
+   "Tests.Logical.MCDC.FlipFlopSR.InitTrue"
+  ]
+ },
+ "flipflop-sr.logic/set-dominant": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.FlipFlopSRDominance"
+  ]
+ },
+ "fo-continuous.response/closed-form": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.ContinuousClosedForms"
+  ]
+ },
+ "fo-discrete.recurrence/closed-form-step-response": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.DiscreteClosedForms"
+  ]
+ },
+ "i-controller.bias/disturbance-feedforward": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestI_bias"
+  ]
+ },
+ "i-controller.bias/no-drift-at-zero-error": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestI_biasNoDrift"
+  ]
+ },
+ "i-controller.continuous-law/ideal-transfer-function": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.Base",
+   "Tests.Controllers.MCDC.I.Bias",
+   "Tests.Controllers.MCDC.I.Saturation"
+  ]
+ },
+ "i-controller.gain-scheduling/scheduled-gains-used": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.GainScheduling",
+   "Tests.Controllers.MCDC.I.SampledGainScheduling",
+   "Tests.Controllers.TestGainScheduling"
+  ]
+ },
+ "i-controller.initialisation/cs-start": {
+  "checks": 20,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.AntiWindup",
+   "Tests.Controllers.MCDC.I.Base",
+   "Tests.Controllers.MCDC.I.Bias",
+   "Tests.Controllers.MCDC.I.GainScheduling",
+   "Tests.Controllers.MCDC.I.Sampled",
+   "Tests.Controllers.MCDC.I.SampledAntiWindup",
+   "Tests.Controllers.MCDC.I.SampledBias",
+   "Tests.Controllers.MCDC.I.SampledForwardEuler",
+   "Tests.Controllers.MCDC.I.SampledGainScheduling",
+   "Tests.Controllers.MCDC.I.SampledSaturation",
+   "Tests.Controllers.MCDC.I.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.I.SampledTracking",
+   "Tests.Controllers.MCDC.I.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.I.SampledTrackingBias",
+   "Tests.Controllers.MCDC.I.SampledTustin",
+   "Tests.Controllers.MCDC.I.Saturation",
+   "Tests.Controllers.MCDC.I.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.I.Tracking",
+   "Tests.Controllers.MCDC.I.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.I.TrackingBias"
+  ]
+ },
+ "i-controller.initialisation/nonzero-cs-start": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestInit_CSstart"
+  ]
+ },
+ "i-controller.output-limits/clamped-and-recovers": {
+  "checks": 12,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.AntiWindup",
+   "Tests.Controllers.MCDC.I.SampledAntiWindup",
+   "Tests.Controllers.MCDC.I.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.I.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.I.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.I.TrackingAntiWindup"
+  ]
+ },
+ "i-controller.output-limits/not-applied-without-antiwindup": {
+  "checks": 28,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.Base",
+   "Tests.Controllers.MCDC.I.Bias",
+   "Tests.Controllers.MCDC.I.GainScheduling",
+   "Tests.Controllers.MCDC.I.Sampled",
+   "Tests.Controllers.MCDC.I.SampledBias",
+   "Tests.Controllers.MCDC.I.SampledForwardEuler",
+   "Tests.Controllers.MCDC.I.SampledGainScheduling",
+   "Tests.Controllers.MCDC.I.SampledSaturation",
+   "Tests.Controllers.MCDC.I.SampledTracking",
+   "Tests.Controllers.MCDC.I.SampledTrackingBias",
+   "Tests.Controllers.MCDC.I.SampledTustin",
+   "Tests.Controllers.MCDC.I.Saturation",
+   "Tests.Controllers.MCDC.I.Tracking",
+   "Tests.Controllers.MCDC.I.TrackingBias"
+  ]
+ },
+ "i-controller.sampled-law/within-band-of-continuous-ideal": {
+  "checks": 5,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.Sampled",
+   "Tests.Controllers.MCDC.I.SampledBias",
+   "Tests.Controllers.MCDC.I.SampledForwardEuler",
+   "Tests.Controllers.MCDC.I.SampledSaturation",
+   "Tests.Controllers.MCDC.I.SampledTustin"
+  ]
+ },
+ "i-controller.saturation-flags/only-with-antiwindup": {
+  "checks": 10,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.SampledSaturation",
+   "Tests.Controllers.MCDC.I.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.I.Saturation",
+   "Tests.Controllers.MCDC.I.SaturationAntiWindup"
+  ]
+ },
+ "i-controller.tracking/bias-not-added": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestTracking_bias"
+  ]
+ },
+ "i-controller.tracking/bumpless-release": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestI_tracking"
+  ]
+ },
+ "i-controller.tracking/cs-equals-tr": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.I.SampledTracking",
+   "Tests.Controllers.MCDC.I.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.I.SampledTrackingBias",
+   "Tests.Controllers.MCDC.I.Tracking",
+   "Tests.Controllers.MCDC.I.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.I.TrackingBias"
+  ]
+ },
+ "int-add.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-add.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-continuous.response/closed-form": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.ContinuousClosedForms"
+  ]
+ },
+ "int-discrete.recurrence/closed-form-step-response": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.DiscreteClosedForms"
+  ]
+ },
+ "int-div.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-div.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-expression.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.IntegerType.Expression.Base"
+  ]
+ },
+ "int-expression.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.IntegerType.Expression.Sampled"
+  ]
+ },
+ "int-mod.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-mod.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-mult.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-mult.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-pow.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-pow.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-sub.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "int-sub.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.IntegerOperations"
+  ]
+ },
+ "integer-equal.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-equal.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-great.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-great.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-greateq.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-greateq.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-less.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-less.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-lesseq.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-lesseq.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-notequal.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "integer-notequal.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.IntegerComparisons"
+  ]
+ },
+ "leadlag-continuous.response/closed-form": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.ContinuousClosedForms"
+  ]
+ },
+ "leadlag-continuous.response/init-output": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.LeadLagInitOutput"
+  ]
+ },
+ "leadlag-discrete.recurrence/closed-form-step-response": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.DiscreteClosedForms"
+  ]
+ },
+ "multidelay-discrete.n-samples/z-inverse-n": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.DiscreteDelay"
+  ]
+ },
+ "nand-gate.continuous/truth-table": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.LogicalOperations.NegatedGates"
+  ]
+ },
+ "nand-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.LogicalOperations.NegatedGates"
+  ]
+ },
+ "noisegen.statistics/zero-mean-bounded": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.NoiseGenZeroMean"
+  ]
+ },
+ "nor-gate.continuous/truth-table": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.LogicalOperations.NegatedGates"
+  ]
+ },
+ "nor-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.LogicalOperations.NegatedGates"
+  ]
+ },
+ "not-gate.continuous/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Not.Base"
+  ]
+ },
+ "not-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Not.Sampled"
+  ]
+ },
+ "or-gate.continuous/truth-table": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Or.Base",
+   "Tests.Logical.MCDC.Or.TwoInputs"
+  ]
+ },
+ "or-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Or.Sampled"
+  ]
+ },
+ "p-controller.continuous-law/ideal-transfer-function": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.Base",
+   "Tests.Controllers.MCDC.P.Bias",
+   "Tests.Controllers.MCDC.P.Saturation"
+  ]
+ },
+ "p-controller.gain-scheduling/scheduled-gains-used": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.GainScheduling",
+   "Tests.Controllers.MCDC.P.SampledGainScheduling",
+   "Tests.Controllers.TestGainScheduling"
+  ]
+ },
+ "p-controller.output-limits/clamped-and-recovers": {
+  "checks": 12,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.AntiWindup",
+   "Tests.Controllers.MCDC.P.SampledAntiWindup",
+   "Tests.Controllers.MCDC.P.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.P.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.P.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.P.TrackingAntiWindup"
+  ]
+ },
+ "p-controller.output-limits/not-applied-without-antiwindup": {
+  "checks": 24,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.Base",
+   "Tests.Controllers.MCDC.P.Bias",
+   "Tests.Controllers.MCDC.P.GainScheduling",
+   "Tests.Controllers.MCDC.P.Sampled",
+   "Tests.Controllers.MCDC.P.SampledBias",
+   "Tests.Controllers.MCDC.P.SampledGainScheduling",
+   "Tests.Controllers.MCDC.P.SampledSaturation",
+   "Tests.Controllers.MCDC.P.SampledTracking",
+   "Tests.Controllers.MCDC.P.SampledTrackingBias",
+   "Tests.Controllers.MCDC.P.Saturation",
+   "Tests.Controllers.MCDC.P.Tracking",
+   "Tests.Controllers.MCDC.P.TrackingBias"
+  ]
+ },
+ "p-controller.sampled-law/within-band-of-continuous-ideal": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.Sampled",
+   "Tests.Controllers.MCDC.P.SampledBias",
+   "Tests.Controllers.MCDC.P.SampledSaturation"
+  ]
+ },
+ "p-controller.saturation-flags/only-with-antiwindup": {
+  "checks": 10,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.SampledSaturation",
+   "Tests.Controllers.MCDC.P.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.P.Saturation",
+   "Tests.Controllers.MCDC.P.SaturationAntiWindup"
+  ]
+ },
+ "p-controller.tracking/cs-equals-tr": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.P.SampledTracking",
+   "Tests.Controllers.MCDC.P.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.P.SampledTrackingBias",
+   "Tests.Controllers.MCDC.P.Tracking",
+   "Tests.Controllers.MCDC.P.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.P.TrackingBias"
+  ]
+ },
+ "pd-controller.continuous-law/ideal-transfer-function": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.Base",
+   "Tests.Controllers.MCDC.PD.Bias",
+   "Tests.Controllers.MCDC.PD.Saturation"
+  ]
+ },
+ "pd-controller.initialisation/cs-start": {
+  "checks": 18,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.AntiWindup",
+   "Tests.Controllers.MCDC.PD.Base",
+   "Tests.Controllers.MCDC.PD.Bias",
+   "Tests.Controllers.MCDC.PD.Sampled",
+   "Tests.Controllers.MCDC.PD.SampledAntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledBias",
+   "Tests.Controllers.MCDC.PD.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PD.SampledSaturation",
+   "Tests.Controllers.MCDC.PD.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledTracking",
+   "Tests.Controllers.MCDC.PD.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PD.SampledTustin",
+   "Tests.Controllers.MCDC.PD.Saturation",
+   "Tests.Controllers.MCDC.PD.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.PD.Tracking",
+   "Tests.Controllers.MCDC.PD.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.PD.TrackingBias"
+  ]
+ },
+ "pd-controller.output-limits/clamped-and-recovers": {
+  "checks": 12,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.AntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledAntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PD.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.PD.TrackingAntiWindup"
+  ]
+ },
+ "pd-controller.output-limits/not-applied-without-antiwindup": {
+  "checks": 24,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.Base",
+   "Tests.Controllers.MCDC.PD.Bias",
+   "Tests.Controllers.MCDC.PD.Sampled",
+   "Tests.Controllers.MCDC.PD.SampledBias",
+   "Tests.Controllers.MCDC.PD.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PD.SampledSaturation",
+   "Tests.Controllers.MCDC.PD.SampledTracking",
+   "Tests.Controllers.MCDC.PD.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PD.SampledTustin",
+   "Tests.Controllers.MCDC.PD.Saturation",
+   "Tests.Controllers.MCDC.PD.Tracking",
+   "Tests.Controllers.MCDC.PD.TrackingBias"
+  ]
+ },
+ "pd-controller.sampled-law/within-band-of-continuous-ideal": {
+  "checks": 5,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.Sampled",
+   "Tests.Controllers.MCDC.PD.SampledBias",
+   "Tests.Controllers.MCDC.PD.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PD.SampledSaturation",
+   "Tests.Controllers.MCDC.PD.SampledTustin"
+  ]
+ },
+ "pd-controller.saturation-flags/only-with-antiwindup": {
+  "checks": 10,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.SampledSaturation",
+   "Tests.Controllers.MCDC.PD.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PD.Saturation",
+   "Tests.Controllers.MCDC.PD.SaturationAntiWindup"
+  ]
+ },
+ "pd-controller.tracking/cs-equals-tr": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PD.SampledTracking",
+   "Tests.Controllers.MCDC.PD.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PD.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PD.Tracking",
+   "Tests.Controllers.MCDC.PD.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.PD.TrackingBias"
+  ]
+ },
+ "pi-controller.continuous-law/ideal-transfer-function": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.Base",
+   "Tests.Controllers.MCDC.PI.Bias",
+   "Tests.Controllers.MCDC.PI.InitFromFBstart",
+   "Tests.Controllers.MCDC.PI.Saturation"
+  ]
+ },
+ "pi-controller.gain-scheduling/scheduled-gains-used": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.GainScheduling",
+   "Tests.Controllers.MCDC.PI.SampledGainScheduling",
+   "Tests.Controllers.TestGainScheduling"
+  ]
+ },
+ "pi-controller.initialisation/cs-start": {
+  "checks": 22,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.AntiWindup",
+   "Tests.Controllers.MCDC.PI.Base",
+   "Tests.Controllers.MCDC.PI.Bias",
+   "Tests.Controllers.MCDC.PI.GainScheduling",
+   "Tests.Controllers.MCDC.PI.InitFromFBstart",
+   "Tests.Controllers.MCDC.PI.Sampled",
+   "Tests.Controllers.MCDC.PI.SampledAntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledBias",
+   "Tests.Controllers.MCDC.PI.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PI.SampledGainScheduling",
+   "Tests.Controllers.MCDC.PI.SampledInitFromFBstart",
+   "Tests.Controllers.MCDC.PI.SampledSaturation",
+   "Tests.Controllers.MCDC.PI.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledTracking",
+   "Tests.Controllers.MCDC.PI.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PI.SampledTustin",
+   "Tests.Controllers.MCDC.PI.Saturation",
+   "Tests.Controllers.MCDC.PI.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.PI.Tracking",
+   "Tests.Controllers.MCDC.PI.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.PI.TrackingBias"
+  ]
+ },
+ "pi-controller.initialisation/nonzero-cs-start": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestInit_CSstart"
+  ]
+ },
+ "pi-controller.output-limits/clamped-and-recovers": {
+  "checks": 12,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.AntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledAntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PI.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.PI.TrackingAntiWindup"
+  ]
+ },
+ "pi-controller.output-limits/not-applied-without-antiwindup": {
+  "checks": 32,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.Base",
+   "Tests.Controllers.MCDC.PI.Bias",
+   "Tests.Controllers.MCDC.PI.GainScheduling",
+   "Tests.Controllers.MCDC.PI.InitFromFBstart",
+   "Tests.Controllers.MCDC.PI.Sampled",
+   "Tests.Controllers.MCDC.PI.SampledBias",
+   "Tests.Controllers.MCDC.PI.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PI.SampledGainScheduling",
+   "Tests.Controllers.MCDC.PI.SampledInitFromFBstart",
+   "Tests.Controllers.MCDC.PI.SampledSaturation",
+   "Tests.Controllers.MCDC.PI.SampledTracking",
+   "Tests.Controllers.MCDC.PI.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PI.SampledTustin",
+   "Tests.Controllers.MCDC.PI.Saturation",
+   "Tests.Controllers.MCDC.PI.Tracking",
+   "Tests.Controllers.MCDC.PI.TrackingBias"
+  ]
+ },
+ "pi-controller.sampled-law/within-band-of-continuous-ideal": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.Sampled",
+   "Tests.Controllers.MCDC.PI.SampledBias",
+   "Tests.Controllers.MCDC.PI.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PI.SampledInitFromFBstart",
+   "Tests.Controllers.MCDC.PI.SampledSaturation",
+   "Tests.Controllers.MCDC.PI.SampledTustin"
+  ]
+ },
+ "pi-controller.saturation-flags/only-with-antiwindup": {
+  "checks": 10,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.SampledSaturation",
+   "Tests.Controllers.MCDC.PI.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PI.Saturation",
+   "Tests.Controllers.MCDC.PI.SaturationAntiWindup"
+  ]
+ },
+ "pi-controller.tracking/bias-not-added": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestTracking_bias"
+  ]
+ },
+ "pi-controller.tracking/cs-equals-tr": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PI.SampledTracking",
+   "Tests.Controllers.MCDC.PI.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PI.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PI.Tracking",
+   "Tests.Controllers.MCDC.PI.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.PI.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo-feb.forbid/blocks-only-the-forbidden-direction": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual"
+  ]
+ },
+ "pid-2dof-tdo-feb.incremental-law/starts-at-zero": {
+  "checks": 11,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo-feb.incremental-law/within-band-of-continuous-ideal": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative"
+  ]
+ },
+ "pid-2dof-tdo-feb.manual/increments-by-csinc": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking"
+  ]
+ },
+ "pid-2dof-tdo-feb.output-limits/clamped-and-recovers": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup"
+  ]
+ },
+ "pid-2dof-tdo-feb.output-limits/not-applied-without-antiwindup": {
+  "checks": 27,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo-feb.time-division-output/pwm-of-the-control-signal": {
+  "checks": 22,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo-feb.tracking/cs-equals-tr": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo.forbid/blocks-only-the-forbidden-direction": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual"
+  ]
+ },
+ "pid-2dof-tdo.incremental-law/starts-at-zero": {
+  "checks": 11,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo.incremental-law/within-band-of-continuous-ideal": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative"
+  ]
+ },
+ "pid-2dof-tdo.manual/increments-by-csinc": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking"
+  ]
+ },
+ "pid-2dof-tdo.output-limits/clamped-and-recovers": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup"
+  ]
+ },
+ "pid-2dof-tdo.output-limits/not-applied-without-antiwindup": {
+  "checks": 27,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo.time-division-output/pwm-of-the-control-signal": {
+  "checks": 22,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias"
+  ]
+ },
+ "pid-2dof-tdo.tracking/cs-equals-tr": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.TrackingBias"
+  ]
+ },
+ "pid-2dof.forbid/blocks-only-the-forbidden-direction": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual"
+  ]
+ },
+ "pid-2dof.incremental-law/starts-at-zero": {
+  "checks": 11,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingBias"
+  ]
+ },
+ "pid-2dof.incremental-law/within-band-of-continuous-ideal": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.NoDerivative"
+  ]
+ },
+ "pid-2dof.manual/increments-by-csinc": {
+  "checks": 3,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking"
+  ]
+ },
+ "pid-2dof.output-limits/clamped-and-recovers": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.AntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingAntiWindup"
+  ]
+ },
+ "pid-2dof.output-limits/not-applied-without-antiwindup": {
+  "checks": 27,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Base",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Bias",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Forbid",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ForbidManual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Manual",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.NoDerivative",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingBias"
+  ]
+ },
+ "pid-2dof.tracking/cs-equals-tr": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Digital.PID_2dof.ManualTracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.Tracking",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.Digital.PID_2dof.TrackingBias"
+  ]
+ },
+ "pid-controller.continuous-law/ideal-transfer-function": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.Base",
+   "Tests.Controllers.MCDC.PID.Bias",
+   "Tests.Controllers.MCDC.PID.NoDerivative",
+   "Tests.Controllers.MCDC.PID.Saturation"
+  ]
+ },
+ "pid-controller.initialisation/cs-start": {
+  "checks": 20,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.AntiWindup",
+   "Tests.Controllers.MCDC.PID.Base",
+   "Tests.Controllers.MCDC.PID.Bias",
+   "Tests.Controllers.MCDC.PID.NoDerivative",
+   "Tests.Controllers.MCDC.PID.Sampled",
+   "Tests.Controllers.MCDC.PID.SampledAntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledBias",
+   "Tests.Controllers.MCDC.PID.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PID.SampledNoDerivative",
+   "Tests.Controllers.MCDC.PID.SampledSaturation",
+   "Tests.Controllers.MCDC.PID.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledTracking",
+   "Tests.Controllers.MCDC.PID.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PID.SampledTustin",
+   "Tests.Controllers.MCDC.PID.Saturation",
+   "Tests.Controllers.MCDC.PID.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.PID.Tracking",
+   "Tests.Controllers.MCDC.PID.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.PID.TrackingBias"
+  ]
+ },
+ "pid-controller.output-limits/clamped-and-recovers": {
+  "checks": 12,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.AntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledAntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PID.SaturationAntiWindup",
+   "Tests.Controllers.MCDC.PID.TrackingAntiWindup"
+  ]
+ },
+ "pid-controller.output-limits/not-applied-without-antiwindup": {
+  "checks": 28,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.Base",
+   "Tests.Controllers.MCDC.PID.Bias",
+   "Tests.Controllers.MCDC.PID.NoDerivative",
+   "Tests.Controllers.MCDC.PID.Sampled",
+   "Tests.Controllers.MCDC.PID.SampledBias",
+   "Tests.Controllers.MCDC.PID.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PID.SampledNoDerivative",
+   "Tests.Controllers.MCDC.PID.SampledSaturation",
+   "Tests.Controllers.MCDC.PID.SampledTracking",
+   "Tests.Controllers.MCDC.PID.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PID.SampledTustin",
+   "Tests.Controllers.MCDC.PID.Saturation",
+   "Tests.Controllers.MCDC.PID.Tracking",
+   "Tests.Controllers.MCDC.PID.TrackingBias"
+  ]
+ },
+ "pid-controller.sampled-law/within-band-of-continuous-ideal": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.Sampled",
+   "Tests.Controllers.MCDC.PID.SampledBias",
+   "Tests.Controllers.MCDC.PID.SampledForwardEuler",
+   "Tests.Controllers.MCDC.PID.SampledNoDerivative",
+   "Tests.Controllers.MCDC.PID.SampledSaturation",
+   "Tests.Controllers.MCDC.PID.SampledTustin"
+  ]
+ },
+ "pid-controller.saturation-flags/only-with-antiwindup": {
+  "checks": 10,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.SampledSaturation",
+   "Tests.Controllers.MCDC.PID.SampledSaturationAntiWindup",
+   "Tests.Controllers.MCDC.PID.Saturation",
+   "Tests.Controllers.MCDC.PID.SaturationAntiWindup"
+  ]
+ },
+ "pid-controller.tracking/bias-not-added": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.TestTracking_bias"
+  ]
+ },
+ "pid-controller.tracking/cs-equals-tr": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.PID.SampledTracking",
+   "Tests.Controllers.MCDC.PID.SampledTrackingAntiWindup",
+   "Tests.Controllers.MCDC.PID.SampledTrackingBias",
+   "Tests.Controllers.MCDC.PID.Tracking",
+   "Tests.Controllers.MCDC.PID.TrackingAntiWindup",
+   "Tests.Controllers.MCDC.PID.TrackingBias"
+  ]
+ },
+ "real-add.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Add.Base"
+  ]
+ },
+ "real-add.fixed-point/quantised-and-saturated": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Add.FixedPoint",
+   "Tests.MathOperations.MCDC.RealType.Add.SampledFixedPoint"
+  ]
+ },
+ "real-add.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Add.Sampled"
+  ]
+ },
+ "real-div.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Div.Base"
+  ]
+ },
+ "real-div.fixed-point/quantised-and-saturated": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Div.FixedPoint",
+   "Tests.MathOperations.MCDC.RealType.Div.SampledFixedPoint"
+  ]
+ },
+ "real-div.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Div.Sampled"
+  ]
+ },
+ "real-equal.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-equal.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-expression.continuous/operation": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Expression.Base",
+   "Tests.MathOperations.MCDC.RealType.Expression.NoInputs"
+  ]
+ },
+ "real-expression.fixed-point/quantised-and-saturated": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Expression.FixedPoint",
+   "Tests.MathOperations.MCDC.RealType.Expression.SampledFixedPoint"
+  ]
+ },
+ "real-expression.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Expression.Sampled"
+  ]
+ },
+ "real-great.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-great.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-greateq.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-greateq.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-less.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-less.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-lesseq.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-lesseq.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-mult.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Mult.Base"
+  ]
+ },
+ "real-mult.fixed-point/quantised-and-saturated": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Mult.FixedPoint",
+   "Tests.MathOperations.MCDC.RealType.Mult.SampledFixedPoint"
+  ]
+ },
+ "real-mult.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Mult.Sampled"
+  ]
+ },
+ "real-notequal.continuous/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-notequal.sampled/comparison": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.Comparisons.RealComparisons"
+  ]
+ },
+ "real-pow.continuous/non-positive-exponent": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.PowNonPositiveExponent"
+  ]
+ },
+ "real-pow.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Pow.Base"
+  ]
+ },
+ "real-pow.fixed-point/quantised-and-saturated": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Pow.FixedPoint",
+   "Tests.MathOperations.MCDC.RealType.Pow.SampledFixedPoint"
+  ]
+ },
+ "real-pow.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Pow.Sampled"
+  ]
+ },
+ "real-sub.continuous/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Sub.Base"
+  ]
+ },
+ "real-sub.fixed-point/quantised-and-saturated": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Sub.FixedPoint",
+   "Tests.MathOperations.MCDC.RealType.Sub.SampledFixedPoint"
+  ]
+ },
+ "real-sub.sampled/operation": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.MathOperations.MCDC.RealType.Sub.Sampled"
+  ]
+ },
+ "relay-hysteresis.switching-continuous/switching-law": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Logic.RelayHysteresis.Base",
+   "Tests.Controllers.MCDC.Logic.RelayHysteresis.InitTrue"
+  ]
+ },
+ "relay-hysteresis.switching-sampled/switching-law": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Logic.RelayHysteresis.Sampled",
+   "Tests.Controllers.MCDC.Logic.RelayHysteresis.SampledInitTrue"
+  ]
+ },
+ "relay.switching-continuous/switching-law": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Logic.Relay.Base"
+  ]
+ },
+ "relay.switching-sampled/switching-law": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Controllers.MCDC.Logic.Relay.Sampled"
+  ]
+ },
+ "smithdelay-continuous.response/closed-form": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.ContinuousClosedForms"
+  ]
+ },
+ "tf-continuous.initialisation/start-values": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Biproper",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitOutput",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyOutput",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyState",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.ScaledDenominator"
+  ]
+ },
+ "tf-continuous.response/matches-msl-transfer-function": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.Biproper",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitOutput",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyOutput",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.InitSteadyState",
+   "Tests.LinearSystems.MCDC.ContinuousTransferFunction.ScaledDenominator"
+  ]
+ },
+ "tf-discrete.initialisation/start-values": {
+  "checks": 8,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Biproper",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ForwardEuler",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitOutput",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyOutput",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyState",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ScaledDenominator",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Tustin"
+  ]
+ },
+ "tf-discrete.response/within-band-of-continuous": {
+  "checks": 8,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Biproper",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ForwardEuler",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitOutput",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyOutput",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.InitSteadyState",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.ScaledDenominator",
+   "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Tustin"
+  ]
+ },
+ "timer-offdelay-fedge.output/q-law": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOffDelayEdgeResidualTime",
+   "Tests.Logical.MCDC.Timer_OffDelay_Fedge"
+  ]
+ },
+ "timer-offdelay-fedge.output/residual-time": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOffDelayEdgeResidualTime"
+  ]
+ },
+ "timer-offdelay-redge.output/q-law": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOffDelayEdgeResidualTime",
+   "Tests.Logical.MCDC.Timer_OffDelay_Redge"
+  ]
+ },
+ "timer-offdelay-redge.output/residual-time": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOffDelayEdgeResidualTime"
+  ]
+ },
+ "timer-offdelay.output/q-law": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Timer_OffDelay"
+  ]
+ },
+ "timer-offdelay.output/residual-time": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOffDelayResidualTime"
+  ]
+ },
+ "timer-on-redge.output/q-law": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOnEdgeBetweenSamples",
+   "Tests.Logical.MCDC.Timer_On_Redge"
+  ]
+ },
+ "timer-on-redge.output/residual-time": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOnEdgeBetweenSamples"
+  ]
+ },
+ "timer-on.output/q-law": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOnEdgeBetweenSamples",
+   "Tests.Logical.MCDC.Timer_On"
+  ]
+ },
+ "timer-on.output/residual-time": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.BugFixes.TimerOnEdgeBetweenSamples"
+  ]
+ },
+ "tpz-continuous.response/matches-msl-transfer-function": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.TwoPolesTwoZeroesContinuous"
+  ]
+ },
+ "tpz-discrete.response/within-band-of-continuous": {
+  "checks": 4,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.TwoPolesTwoZeroesDiscrete"
+  ]
+ },
+ "xnor-gate.continuous/truth-table": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.LogicalOperations.NegatedGates"
+  ]
+ },
+ "xnor-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.LogicalOperations.NegatedGates"
+  ]
+ },
+ "xor-gate.continuous/truth-table": {
+  "checks": 2,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Xor.Base",
+   "Tests.Logical.MCDC.Xor.TwoInputs"
+  ]
+ },
+ "xor-gate.sampled/truth-table": {
+  "checks": 1,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.Logical.MCDC.Xor.Sampled"
+  ]
+ }
+}

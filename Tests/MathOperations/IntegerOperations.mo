@@ -146,5 +146,19 @@ Checks are at t = 0.45 + 0.5k s, away from the switching instants.</p>
 <table border=\"1\" cellpadding=\"3\"><tr><th>segment</th><th>a</th><th>b</th><th>a+b</th><th>a-b</th><th>a*b</th><th>div(a,b)</th><th>mod(a,b)</th><th>Pow</th></tr>
 <tr><td>0</td><td>-7</td><td>2</td><td>-5</td><td>-9</td><td>-14</td><td>-3</td><td>1</td><td>2^3 = 8</td></tr><tr><td>1</td><td>7</td><td>-2</td><td>5</td><td>9</td><td>-14</td><td>-3</td><td>-1</td><td>-3^2 = 9</td></tr><tr><td>2</td><td>9</td><td>3</td><td>12</td><td>6</td><td>27</td><td>3</td><td>0</td><td>0^4 = 0</td></tr><tr><td>3</td><td>0</td><td>5</td><td>5</td><td>-5</td><td>0</td><td>0</td><td>0</td><td>5^1 = 5</td></tr><tr><td>4</td><td>13</td><td>-4</td><td>9</td><td>17</td><td>-52</td><td>-3</td><td>-3</td><td>1^0 = 1</td></tr><tr><td>5</td><td>-12</td><td>-5</td><td>-17</td><td>-7</td><td>60</td><td>2</td><td>-2</td><td>-2^3 = -8</td></tr></table>
 <p>The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"int-add.continuous/operation",
+                "int-add.sampled/operation",
+                "int-div.continuous/operation",
+                "int-div.sampled/operation",
+                "int-mod.continuous/operation",
+                "int-mod.sampled/operation",
+                "int-mult.continuous/operation",
+                "int-mult.sampled/operation",
+                "int-pow.continuous/operation",
+                "int-pow.sampled/operation",
+                "int-sub.continuous/operation",
+                "int-sub.sampled/operation"}));
 end IntegerOperations;

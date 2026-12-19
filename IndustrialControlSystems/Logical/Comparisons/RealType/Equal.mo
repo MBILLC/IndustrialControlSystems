@@ -45,5 +45,36 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "5b9de3e5c480f1d04046cb0ab8023488dd419c9e29e38116e9f2e7490d60eab4",
+      effects = {
+        __CMP_Effect(
+          id = "real-equal.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; eps = 1e-6",
+          claims = {
+            __CMP_Claim(
+              id = "real-equal.continuous/comparison",
+              referent = "closed-form",
+              statement = "y is the Equal comparison of u1 and u2 within the tolerance eps (inputs differing by eps/10 compare equal), for inputs below, equal to and above each other",
+              tolerance = "chk_equal_c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.RealComparisons")
+          }),
+        __CMP_Effect(
+          id = "real-equal.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; eps = 1e-6",
+          claims = {
+            __CMP_Claim(
+              id = "real-equal.sampled/comparison",
+              referent = "closed-form",
+              statement = "y is the Equal comparison of u1 and u2 within the tolerance eps (inputs differing by eps/10 compare equal), for inputs below, equal to and above each other",
+              tolerance = "chk_equal_s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.RealComparisons")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Equal;

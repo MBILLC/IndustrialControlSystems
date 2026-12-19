@@ -28,5 +28,9 @@ are made half way between the samples:</p>
 <li><code>setDominant = true</code> (IEC 61131-3 SR): <code>Q = S</code>;</li>
 <li><code>y2 = not y1</code>.</li>
 </ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"flipflop-sr.logic/reset-dominant",
+                "flipflop-sr.logic/set-dominant"}));
 end FlipFlopSRDominance;

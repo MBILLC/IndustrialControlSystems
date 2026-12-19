@@ -116,5 +116,9 @@ change one option or an MC/DC pair.</p>
 the 20 % tolerance.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>tuned</code>: The autotuning started at t = 60 s ends and changes the gain</li><li><code>chkK</code>: Tuned gain within 20 % of the value for the exact -90 degree point of the plant</li><li><code>chkTI</code>: Tuned integral time within 20 % of the exact value</li><li><code>chkTrack</code>: Tracking (TS on [140, 150] with TR = 0.3 and [240, 250] with TR = 1.5): CS = TR, limited if AntiWindup</li><li><code>biasStep</code>: The bias step of 0.2 at t = 160.02 s appears in CS</li><li><code>limits</code>: AntiWindup: in PI mode CS stays in [CSmin, CSmax] (the relay test is not limited)</li><li><code>recovers</code>: AntiWindup: CS leaves CSmax soon after the load returns at t = 230 s</li><li><code>exceedsMax</code>: No anti-windup: the load from t = 180 s drives CS above CSmax</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"at-mixed.pi-mode/not-applied-without-antiwindup",
+                "at-mixed.relay-tuning/within-20pct-of-exact-crossover-design"}));
 end Base;

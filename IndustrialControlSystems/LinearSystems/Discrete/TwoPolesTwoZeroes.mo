@@ -102,5 +102,23 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "5ff8ff19f6a6cd899b5e46b37888a3514e35aa9987e1c6351915c02f711faa53",
+      effects = {
+        __CMP_Effect(
+          id = "tpz-discrete.response",
+          provides = {"y"},
+          domain = "Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU)",
+          claims = {
+            __CMP_Claim(
+              id = "tpz-discrete.response/within-band-of-continuous",
+              referent = "closed-form",
+              statement = "the sampled y stays within 0.02 + 2 % of mu(1+sT1)(1+sT2)/(s(1+sT3)) realised by an MSL 4.1.0 TransferFunction, from t = 1 s",
+              tolerance = "chk_step_BE absTol 0.02, relTol 0.02; chk_step_FE absTol 0.02, relTol 0.02; chk_step_TU absTol 0.02, relTol 0.02; chk_sine_TU absTol 0.02, relTol 0.02; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.TwoPolesTwoZeroesDiscrete")
+          })
+      }));
 end TwoPolesTwoZeroes;

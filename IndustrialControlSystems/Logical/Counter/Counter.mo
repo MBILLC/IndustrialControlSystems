@@ -74,5 +74,25 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "0b328def3e110e00efad192df0dcb8beba8017dd1f44e1ec678513ccafd68bd3",
+      effects = {
+        __CMP_Effect(
+          id = "counter.count",
+          provides = {"CV",
+                      "Q"},
+          domain = "Ts = 0.01 s; Max = 9, PV = 5; inputs switching between samples",
+          claims = {
+            __CMP_Claim(
+              id = "counter.count/up-down-preset-reset-wrap",
+              referent = "closed-form",
+              statement = "CV is preset to PV on the rising edge of S, +1 per rising CU and -1 per rising CD with wrap-around at Max, 0 on R, unchanged for CU and CD together or without S; Q is true while CV is not 0 and R is false",
+              tolerance = "chkCV absTol 0.5; chkQ absTol 0.5; report sec 3.7",
+              evidence = "report sec 3.7; Tests.Logical.MCDC.Counter")
+          })
+      },
+      limitations = {"sampled only: an input pulse shorter than Ts can be missed"}));
 end Counter;

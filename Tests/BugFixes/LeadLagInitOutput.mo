@@ -26,5 +26,8 @@ model LeadLagInitOutput "Continuous LeadLag: y_start as initial output (initOutp
 <li><code>initOutput = true</code>: <code>y(0) = y_start</code>, as in the other continuous blocks;</li>
 <li>default <code>initOutput = false</code> (behaviour of previous versions): <code>y(0) = mu*T1/T2*u + y_start</code>.</li>
 </ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"leadlag-continuous.response/init-output"}));
 end LeadLagInitOutput;

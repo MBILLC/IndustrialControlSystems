@@ -1,0 +1,52 @@
+# Credibility-report section -> CMP step (rules, first match wins; 'N.*' = every section of chapter N)
+# and, for sections no claim cites, section -> owner family ('library' = the thin library record).
+# Chapter 1 is analysis; 2.2-2.5 requirements-level assumptions; 2.6 and 4 parameters; 2.7 and 7 the
+# environment; 2.8-2.10, 3 and 5 quality-assurance INPUT (verification and validation evidence); 6 the
+# input to the setup-quality verdict; 8 the input to the fulfillment decision -- inputs, because the
+# verdict and the decision themselves are a person's.
+# Written by csp modelica init for IndustrialControlSystems; a section a claim cites ('report sec 3.4') belongs to that
+# claim's family and needs no override.
+schema: 1
+rules:
+- sections: ['1.*']
+  phase: AnalysisPhase
+  step: AnalyzeModelingTaskAndObjectives
+  particle: Output
+  kind: document
+- sections: ['2.2', '2.3', '2.4', '2.5']
+  phase: RequirementsPhase
+  step: DefineModelRequirements
+  particle: Output
+  kind: requirement
+- sections: ['2.6', '4.*']
+  phase: ImplementationPhase
+  step: ImplementParameter
+  particle: Output
+  kind: parameter
+- sections: ['2.7']
+  phase: ImplementationPhase
+  step: ImplementSimulationEnvironment
+  particle: Output
+  kind: configuration
+- sections: ['2.8', '2.9', '2.10', '3.*', '5.*']
+  phase: ImplementationPhase
+  step: AssureSimulationSetupQuality
+  particle: Input
+  kind: report
+- sections: ['6.*']
+  phase: ImplementationPhase
+  step: DeriveSimulationSetupQualityVerdict
+  particle: Input
+  kind: report
+- sections: ['7.*']
+  phase: ImplementationPhase
+  step: ImplementSimulationEnvironment
+  particle: Output
+  kind: document
+- sections: ['8.*']
+  phase: FulfillmentPhase
+  step: DecideModelingObjectiveFulfillment
+  particle: Input
+  kind: report
+overrides:
+  '3.1': library

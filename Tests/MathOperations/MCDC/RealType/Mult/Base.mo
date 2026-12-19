@@ -36,5 +36,8 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Mult\">Mult</a>: one operand pair per second (u1 = [0.5, 2, -2, 1.2], u2 = [1.5, 2, 2, -0.7]), including pairs whose fixed-point result leaves the 16-bit range (scale 100: [-327.67, 327.68]). The fixed-point product is scaled by scaleFactor^2, so it saturates at 3.2768. Note the library default Ts = 0.1; the base sets Ts = 0.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkY</code>: y = u1*u2; fixed point: limited to the representable range, within the quantisation (0.02 + 2 %)</li><li><code>saturates</code>: fixed point: the result reaches a limit of the representable range in the saturating phases</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-mult.continuous/operation"}));
 end Base;

@@ -83,5 +83,23 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "5aad43e6aa1cba877eb8ddf9d8980e437c2056ef590a66ece233e87654bf44ec",
+      effects = {
+        __CMP_Effect(
+          id = "tpz-continuous.response",
+          provides = {"y"},
+          domain = "the parameter set of Tests.LinearSystems.TwoPolesTwoZeroesContinuous",
+          claims = {
+            __CMP_Claim(
+              id = "tpz-continuous.response/matches-msl-transfer-function",
+              referent = "cross-model",
+              statement = "y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u realised by an MSL 4.1.0 TransferFunction",
+              tolerance = "chk_T1 absTol 1e-4, relTol 1e-3; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.TwoPolesTwoZeroesContinuous")
+          })
+      }));
 end TwoPolesTwoZeroes;

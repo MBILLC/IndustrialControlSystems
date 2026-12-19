@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">OFF delay timer model, active on rising edge -- effects and offered quantities: timer-offdelay-redge.output: Q, tr</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">timer-offdelay-redge.output: Ts = 0.01 s; PV = 2 s; inputs switching between samples</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">timer-offdelay-redge.output/residual-time: Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-timers-counters.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">timer-offdelay-redge.output/q-law: report sec 3.7; Tests.Logical.MCDC.Timer_OffDelay_Redge; Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">timer-offdelay-redge.output/residual-time: report sec 3.7; Tests.BugFixes.TimerOffDelayEdgeResidualTime</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

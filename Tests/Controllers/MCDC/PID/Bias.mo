@@ -4,5 +4,10 @@ model Bias "PID: bias input on"
   annotation (experiment(StopTime=40, Interval=0.01, Tolerance=1e-6), Documentation(info="<html>
 <p>PID: bias input on. Configuration: <code>useBIAS=true</code>.</p>
 <p>MC/DC role: pairs with Base for useBIAS (output = reference + bias).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"pid-controller.continuous-law/ideal-transfer-function",
+                "pid-controller.initialisation/cs-start",
+                "pid-controller.output-limits/not-applied-without-antiwindup"}));
 end Bias;

@@ -170,5 +170,8 @@ equation
   <h4>Verdict</h4>
 <p><code>passed</code> is true when every check passed.</p>
 <ul><li><code>chkBias</code>: with the disturbance fed to the bias, PV stays at the set point (within 0.01) from t = 40 s, also after the disturbance at 50 s</li><li><code>chkCtrl</code>: without bias the integral action brings PV back to the set point by t = 80 s</li><li><code>chkNoCtrl</code>: without control the disturbance cancels the input: PV settles at 0</li><li><code>disturbed</code>: without bias the disturbance at t = 50 s moves PV by more than 0.1</li></ul>
-</HTML>"));
+</HTML>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"i-controller.bias/disturbance-feedforward"}));
 end TestI_bias;

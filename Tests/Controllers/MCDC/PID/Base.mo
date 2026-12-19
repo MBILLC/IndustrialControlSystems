@@ -132,5 +132,10 @@ limits) and [20.02, 23.02] (TR = 1.5, above CSmax). Bias (<code>useBIAS</code>):
 <p>Limit checks use the tolerance <code>tolAW</code> = 0.1 (anti-windup acts only once a limit
 has been passed). Sampled variants (<code>Ts</code> = 0.05) are compared with the continuous
 ideal within 0.05 + 5 %.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"pid-controller.continuous-law/ideal-transfer-function",
+                "pid-controller.initialisation/cs-start",
+                "pid-controller.output-limits/not-applied-without-antiwindup"}));
 end Base;

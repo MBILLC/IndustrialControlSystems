@@ -45,5 +45,36 @@ info="
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "cc5f06697cb986e315ee09eda274d124cf0b8aebf274c9bbd20c4d1abb355a7d",
+      effects = {
+        __CMP_Effect(
+          id = "integer-notequal.continuous",
+          provides = {"y"},
+          domain = "Ts = 0",
+          claims = {
+            __CMP_Claim(
+              id = "integer-notequal.continuous/comparison",
+              referent = "closed-form",
+              statement = "y is the NotEqual comparison of u1 and u2, for inputs below, equal to and above each other",
+              tolerance = "chk_notequal_c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.IntegerComparisons")
+          }),
+        __CMP_Effect(
+          id = "integer-notequal.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "integer-notequal.sampled/comparison",
+              referent = "closed-form",
+              statement = "y is the NotEqual comparison of u1 and u2, for inputs below, equal to and above each other",
+              tolerance = "chk_notequal_s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.IntegerComparisons")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end NotEqual;
