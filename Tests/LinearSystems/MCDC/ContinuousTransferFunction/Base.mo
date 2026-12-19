@@ -52,5 +52,9 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.LinearSystems.Continuous.TransferFunction\">LinearSystems.Continuous.TransferFunction</a> on the first-order system 1/(2s + 1) (one state, so each initialisation flag fixes the start completely), input 1 stepping to 2 at t = 5.02 s, against <code>Modelica.Blocks.Continuous.TransferFunction</code>.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkY</code>: y = the Modelica.Blocks.Continuous.TransferFunction with the corresponding initialisation</li><li><code>chkStart</code>: start value: 0 without initialisation (state 0), y_start = 0.5 with initOutput, 1 (= steady state for u = 1) with initSteadyState or initSteadyOutput; biproper without initialisation: 1.5</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"tf-continuous.initialisation/start-values",
+                "tf-continuous.response/matches-msl-transfer-function"}));
 end Base;

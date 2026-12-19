@@ -127,5 +127,36 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "tf-continuous.response",
+          provides = {"y"},
+          domain = "proper and biproper num/den (den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}); unit step input",
+          claims = {
+            __CMP_Claim(
+              id = "tf-continuous.response/matches-msl-transfer-function",
+              referent = "cross-model",
+              statement = "y equals the MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction with the same coefficients and the corresponding initialisation, for proper, biproper and scaled-denominator coefficients",
+              tolerance = "chkY absTol 1e-4, relTol 1e-4; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base; 5 MC/DC variant(s) of Tests.LinearSystems.MCDC.ContinuousTransferFunction")
+          }),
+        __CMP_Effect(
+          id = "tf-continuous.initialisation",
+          provides = {"y"},
+          domain = "initOutput, initSteadyState, initSteadyOutput (one at a time) or none",
+          claims = {
+            __CMP_Claim(
+              id = "tf-continuous.initialisation/start-values",
+              referent = "closed-form",
+              statement = "y(0) is 0 without an init flag (states 0; 1.5 biproper), y_start with initOutput, and the steady state for u = 1 with initSteadyState or initSteadyOutput",
+              tolerance = "chkStart absTol 1e-3; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base; 5 MC/DC variant(s) of Tests.LinearSystems.MCDC.ContinuousTransferFunction")
+          })
+      },
+      limitations = {"with no init flag set the states start from 0 (tool default): set one of initOutput, initSteadyState, initSteadyOutput"}));
 end TransferFunction;

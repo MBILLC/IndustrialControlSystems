@@ -37,5 +37,8 @@ Each row is block under test, reference, check. Tolerance: 1e-4 + 1e-3*|expected
 <ul><li><code>_T1</code>: the block's default parameters (T1=4, T2=2, T3=10).</li>
 <li><code>_T1eq1</code>: the same with T1=1.</li></ul>
 <p>The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"tpz-continuous.response/matches-msl-transfer-function"}));
 end TwoPolesTwoZeroesContinuous;
