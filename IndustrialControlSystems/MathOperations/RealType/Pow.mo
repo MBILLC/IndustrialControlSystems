@@ -124,8 +124,8 @@ equation
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "99c031189ceb810623c2e5e7026d933a874a64608e5dfa1d920dd7323246838b",
       effects = {
         __CMP_Effect(
           id = "real-pow.continuous",

@@ -52,8 +52,8 @@ info="
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+      updated = "2026-12-19T06:46:43Z",
+      semanticHash = "0b751f0e65027e04858cca649d04ddda9f1a44536e390c54cef4f6f16feabca5",
       effects = {
         __CMP_Effect(
           id = "int-add.continuous",
