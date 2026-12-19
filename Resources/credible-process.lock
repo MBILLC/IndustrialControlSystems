@@ -1,0 +1,7 @@
+# Pinned checkouts of the credible-process toolchain this repository's gate runs against.
+# Columns: name  git-url  commit. Resources/Traceability/setup-tooling.sh clones/fetches and checks
+# these out; csp modelica gate refuses to run if a clone's HEAD differs. Move a pin in the same
+# commit that first needs the newer toolchain, with a dated line here saying why.
+# 2026-12-18: pinned by csp modelica init to the toolchain it ran from.
+credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  0430c561f676d47231147b6cbfa8d3fa87b982bd
+credible-process-schemas  https://github.com/MBILLC/credible-process-schemas.git  3cafe0c4b4335569cd583be2a69f699858018fa9
