@@ -97,5 +97,36 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "relay-hysteresis.switching-continuous",
+          provides = {"y"},
+          domain = "Ts = 0; ThL = -0.3, ThH = 0.3",
+          claims = {
+            __CMP_Claim(
+              id = "relay-hysteresis.switching-continuous/switching-law",
+              referent = "closed-form",
+              statement = "y = Ymax after u reached ThH, Ymin after u reached ThL, and initState before either, with initState false and true, away from the thresholds by more than the input moves in one sample",
+              tolerance = "chkRelay absTol 1e-9; report sec 3.4",
+              evidence = "report sec 3.4; Tests.Controllers.MCDC.Logic.RelayHysteresis.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.RelayHysteresis")
+          }),
+        __CMP_Effect(
+          id = "relay-hysteresis.switching-sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; ThL = -0.3, ThH = 0.3",
+          claims = {
+            __CMP_Claim(
+              id = "relay-hysteresis.switching-sampled/switching-law",
+              referent = "closed-form",
+              statement = "y = Ymax after u reached ThH, Ymin after u reached ThL, and initState before either, with initState false and true, away from the thresholds by more than the input moves in one sample",
+              tolerance = "chkRelay absTol 1e-9; report sec 3.4",
+              evidence = "report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.RelayHysteresis")
+          })
+      },
+      limitations = {"no hysteresis by default (Relay: none; RelayHysteresis: ThL = ThH = 0): chatters on a noisy or slowly crossing input"}));
 end RelayHysteresis;
