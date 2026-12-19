@@ -49,5 +49,8 @@ equation
 <p>MC/DC scenario of <a href=\"modelica://IndustrialControlSystems.Logical.Timers.Timer_On\">Timer_On</a> (no options; its decisions are run-time): S on [1.03, 6.03] (longer than PV = 2 s), [8.03, 9.03] (shorter) and [11.03, 16.03] with R on [13.03, 13.53]. Expected: ON timer: Q is true while S is true, for at most PV after the last rising edge of S; R forces false. The edge times and latches are stated independently in the test. Inputs switch between the samples of the timer (Ts = 0.01).</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkQ</code>: ON timer: Q is true while S is true, for at most PV after the last rising edge of S; R forces false</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"timer-on.output/q-law"}));
 end Timer_On;

@@ -83,5 +83,11 @@ equation
 <p>Up to version 2.0.0, <code>Timer_On</code> compared <code>S</code> with its value at the last event instead of the last sample,
 so a rising edge between two samples was missed (Q stayed false), and <code>Timer_On_Redge</code> could not be translated by
 OpenModelica (implicit equation for <code>startTime</code>).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"timer-on-redge.output/q-law",
+                "timer-on-redge.output/residual-time",
+                "timer-on.output/q-law",
+                "timer-on.output/residual-time"}));
 end TimerOnEdgeBetweenSamples;
