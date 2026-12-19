@@ -4,5 +4,10 @@ model Tracking "D: tracking inputs on"
   annotation (experiment(StopTime=40, Interval=0.01, Tolerance=1e-6), Documentation(info="<html>
 <p>D: tracking inputs on. Configuration: <code>useTS=true</code>.</p>
 <p>MC/DC role: pairs with Base for useTS, and gives TS both values within the run.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"d-controller.initialisation/cs-start",
+                "d-controller.output-limits/not-applied-without-antiwindup",
+                "d-controller.tracking/cs-equals-tr"}));
 end Tracking;

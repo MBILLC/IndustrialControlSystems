@@ -138,5 +138,8 @@ equation
   <h4>Verdict</h4>
 <p><code>passed</code> is true when every check passed.</p>
 <ul><li><code>chkTrack</code>: while TS is true (40 s to 85 s), CS = TR</li><li><code>chkRelease</code>: the release at 85 s is bumpless: CS continues from TR = 0.6 with the integral action e/T = 0.2/s</li><li><code>chkPV</code>: the loop without tracking reaches the set point</li><li><code>chkPVtrack</code>: the loop with tracking reaches the set point after the release</li></ul>
-</HTML>"));
+</HTML>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"i-controller.tracking/bumpless-release"}));
 end TestI_tracking;

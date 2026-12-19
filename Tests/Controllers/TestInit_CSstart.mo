@@ -106,5 +106,10 @@ with AntiWindup the PI state was not reduced by the bias and the P action (CS(0)
 <ul>
 <li>November 2026: added as a regression test for the CS_start initialisation fix (#15) (Hubertus Tummescheit).</li>
 </ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"d-controller.initialisation/nonzero-cs-start",
+                "i-controller.initialisation/nonzero-cs-start",
+                "pi-controller.initialisation/nonzero-cs-start"}));
 end TestInit_CSstart;
