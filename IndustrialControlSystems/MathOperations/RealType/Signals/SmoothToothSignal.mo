@@ -12,7 +12,7 @@ model SmoothToothSignal "Smooth tooth Set Point generator, driven by signals"
   Real td "Falling transition start time";
   Boolean Sali(start=false) "True after the first rising edge of ENup";
   Boolean Scendi(start=false) "True after the first rising edge of ENdown";
-  parameter Real alfa =  0.1
+  parameter Real alfa(min=0, max=1) =  0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
   parameter Real m =     0.1 "Slope of the ramp"
@@ -25,6 +25,8 @@ protected
   discrete Boolean Ed_d "Sampled ENdown (edge detection)";
   discrete Boolean Es_d "Sampled ENup (edge detection)";
 equation
+  // here too: the assertion of fSmoothStep is reached only after the first rising edge of ENup
+  assert(alfa>=0 and alfa<=1, "SmoothToothSignal: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
   Ed_d = ENdown;
   Es_d = ENup;
 
@@ -83,6 +85,12 @@ equation
   time occupied by the smooth junction.<br>
   The rising is delayed by <FONT FACE=Courier>wait_s</FONT> seconds, while the falling is delayed by <FONT FACE=Courier>wait_d</FONT> seconds.<br>
   Initial and final values are externally defined.
+  </p>
+  <p>
+  Limit cases: before the start of the rise the output is <FONT FACE=Courier>u[1]</FONT>, also at negative time; with <FONT FACE=Courier>u[1] = u[2]</FONT> it is that value;
+  with <FONT FACE=Courier>m = 0</FONT> the rise stays at <FONT FACE=Courier>u[1]</FONT>. The fall always starts from <FONT FACE=Courier>u[2]</FONT>: a rising edge of <FONT FACE=Courier>ENdown</FONT> before the rise has
+  ended (with <FONT FACE=Courier>m = 0</FONT> it never ends) makes the output jump to <FONT FACE=Courier>u[2]</FONT>. An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is
+  outside [0, 1].
   </p>
   <p><br><b>Fixed Point not available in this model</b>  </p>
   </HTML>", revisions="<html>

@@ -46,7 +46,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 ## Releases
 
-- IndustrialControlSystems v2.0.4 (unreleased): a Claude skill in `Resources/skills`, one documentation fix; no model changes
+- IndustrialControlSystems v2.0.4 (unreleased): a bug fix in the smooth-step set-point function (limit cases only) and a check of its parameter `alfa`, a Claude skill in `Resources/skills`, one documentation fix
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
@@ -57,11 +57,14 @@ The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 
 ### Version 2.0.4 (unreleased)
 
-Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.
+A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1, except for the smooth-step cases listed below. One behaviour change: a smooth-step parameter `alfa` outside 0 to 1 now stops the simulation.
 
 - The library ships a skill for Claude Code in `IndustrialControlSystems/Resources/skills/industrial-control-systems` (see "Using the Claude skill" above).
 - The documentation of `Logical.Timers.Interfaces.BaseResidualTimer` said that the delay timers set `tr = PV` when `Q` is true; they set `tr = 0` when `Q` is true and `tr = PV` while idle, as the code does.
 - The copyright notice in `LICENSE.md` and `UserGuide.License` names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.
+- Bug fix, `MathOperations.RealType.Functions.fSmoothStep` and the blocks that use it (`SmoothStep`, `SmoothStepSignal`, `SmoothTooth`, `SmoothToothSignal`). At a negative time before the start of the transition the output was the final value; it is now the initial value. Equal initial and final values divided by zero; the output is now that constant. A slope of 0 divided by zero; the output now holds the initial value (`SmoothTooth` still refuses a slope of 0 with different values, now with its assertion message). A pure ramp (`alfa=0`) returned 0 when it was evaluated exactly at its end; it now returns the final value.
+- Behaviour change: the junction parameter `alfa` of `fSmoothStep`, `f` and the smooth-step blocks must be between 0 and 1 (`min=0, max=1`, and an assertion that names the class and the value). A value outside now stops the simulation. Before, a value above 1 gave an output with a jump (from `fSmoothStep`, `SmoothStepSignal` and `SmoothToothSignal`; `SmoothStep` and `SmoothTooth` already refused it), and a negative value was a pure ramp: use `alfa=0` for that.
+- Tests: new self-checking tests of the smooth-step blocks (`Tests.MathOperations.SmoothSignalBlocks`, `SmoothSignalEdgeCases`, `SmoothSignalNegativeStart`, `SmoothAlfaLimits`) and of the continuous `ComplexPoles` (`Tests.LinearSystems.ComplexPolesContinuous`); `Tests.FunctionChecks` covers the fixed cases.
 - No conversion is needed from 2.0.3 (`noneFromVersion="2.0.3"`).
 
 ### Version 2.0.3 (2026-12-04)

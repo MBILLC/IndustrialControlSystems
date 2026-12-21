@@ -6,7 +6,7 @@ function f
   input Real t "Current time [s]";
   input Real ts "Start time of the rising transition [s]";
   input Real td "Start time of the falling transition [s]";
-  input Real alfa "Parabolic junction parameter (0: pure ramp)";
+  input Real alfa(min=0, max=1) "Parabolic junction parameter (0: pure ramp, 1: no linear part)";
   input Real m "Slope of the ramps";
   input Real yin "Low (initial) value";
   input Real yfin "High (final) value";
@@ -40,8 +40,10 @@ algorithm
     <li><b>t</b> — current simulation time.</li>
     <li><b>ts</b> — time stamp at which the rising transition was triggered.</li>
     <li><b>td</b> — time stamp at which the falling transition was triggered.</li>
-    <li><b>alfa</b> — parabolic blending coefficient for the transition shape.</li>
-    <li><b>m</b> — maximum rate of change (slope) of the transition.</li>
+    <li><b>alfa</b> — parabolic blending coefficient for the transition shape, valid from 0 to 1
+        (checked by <code>fSmoothStep</code> as soon as a transition has started).</li>
+    <li><b>m</b> — maximum rate of change (slope) of the transition. With <code>m=0</code> a transition
+        holds its start value.</li>
     <li><b>yin</b> — initial (start) value of the signal.</li>
     <li><b>yfin</b> — final (end) value of the signal.</li>
   </ul>
@@ -57,6 +59,13 @@ algorithm
   When both <code>up=true</code> and <code>down=true</code>, it calls
   <code>fSmoothStep(t, td, alfa, m, yfin, yin)</code> for a falling transition.
   Otherwise the output holds the initial value <code>yin</code>.
+  </p>
+  <p>
+  <b>Limit cases:</b> before <code>ts</code> the output is <code>yin</code>, and with <code>down=true</code>
+  before <code>td</code> it is <code>yfin</code>, at any time, negative time included. With
+  <code>yfin = yin</code> the output is that constant. The falling transition always starts from
+  <code>yfin</code>: if <code>down</code> becomes true before the rise has reached <code>yfin</code>
+  (with <code>m=0</code> it never does), the output jumps to <code>yfin</code>.
   </p>
   </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

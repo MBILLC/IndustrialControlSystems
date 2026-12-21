@@ -120,7 +120,8 @@ model FunctionChecks
 
   // ---- set-point and fixed-point functions -------------------------------------------
   // Ramp with parabolic blends, 0 -> 1, slope 1, alfa = 0.25: blend 0.25 s (height 0.125),
-  // ramp 0.75 s, from tin = 1 to 2.25
+  // ramp 0.75 s, from tin = 1 to 2.25. alfa = 1: two blends of 1 s, no ramp. Then the edge cases:
+  // before tin at a negative time, yfin = yin (the constant), M = 0 (yin is held)
   Boolean ok_fSmoothStep =
     near(MF.fSmoothStep(0.5, 1, 0.25, 1, 0, 1), 0) and
     near(MF.fSmoothStep(1.1, 1, 0.25, 1, 0, 1), 2*0.1^2) and
@@ -130,13 +131,40 @@ model FunctionChecks
     near(MF.fSmoothStep(1.1, 1, 0.25, -1, 1, 0), 1 - 2*0.1^2) and
     near(MF.fSmoothStep(2, 1, 0, 0.5, 0, 1), 0.5) and
     near(MF.fSmoothStep(4, 1, 0, 0.5, 0, 1), 1) and
-    near(MF.fSmoothStep(2, 1, 0, 0.5, 1, 0), 0.5)
-    "fSmoothStep(t, tin, alfa, M, yin, yfin): blended and pure ramps, up and down";
+    near(MF.fSmoothStep(2, 1, 0, 0.5, 1, 0), 0.5) and
+    near(MF.fSmoothStep(1.5, 1, 1, 1, 0, 1), 0.125) and
+    near(MF.fSmoothStep(2, 1, 1, 1, 0, 1), 0.5) and
+    near(MF.fSmoothStep(2.5, 1, 1, 1, 0, 1), 0.875) and
+    near(MF.fSmoothStep(-1, 1, 0.25, 1, 2, 5), 2) and
+    near(MF.fSmoothStep(-1, 1, 0, 1, 5, 2), 5) and
+    near(MF.fSmoothStep(-2, -1, 0.25, 1, 2, 5), 2) and
+    near(MF.fSmoothStep(-0.9, -1, 0.25, 1, 0, 1), 2*0.1^2) and
+    near(MF.fSmoothStep(0.5, 1, 0.25, 1, 3, 3), 3) and
+    near(MF.fSmoothStep(1, 1, 0.25, 1, 3, 3), 3) and
+    near(MF.fSmoothStep(4, 1, 0.25, 1, 3, 3), 3) and
+    near(MF.fSmoothStep(1, 1, 0, 1, 3, 3), 3) and
+    near(MF.fSmoothStep(0.5, 1, 0.25, 0, 2, 5), 2) and
+    near(MF.fSmoothStep(50, 1, 0.25, 0, 2, 5), 2) and
+    near(MF.fSmoothStep(50, 1, 0, 0, 5, 2), 5) and
+    near(MF.fSmoothStep(50, 1, 0.25, 0, 3, 3), 3) and
+    near(MF.fSmoothStep(3, 1, 0, 0.5, 2, 3), 3) and
+    near(MathOperations.smoothStepJump(0, 0.5, 2, 3), 0, 1e-8) and
+    near(MathOperations.smoothStepJump(0, 0.5, 3, 2), 0, 1e-8) and
+    near(MathOperations.smoothStepJump(0.25, 1, 2, 3), 0, 1e-8) and
+    near(MathOperations.smoothStepJump(0.25, 1, 3, 2), 0, 1e-8) and
+    near(MathOperations.smoothStepJump(1, 1, 2, 3), 0, 1e-8) and
+    near(MathOperations.smoothStepJump(1, 1, 3, 2), 0, 1e-8)
+    "fSmoothStep(t, tin, alfa, M, yin, yfin): blended and pure ramps, up and down; before tin, equal levels, zero slope; no jump at the segment boundaries";
   Boolean ok_f =
     near(MF.f(true, false, 1.625, 1, 10, 0.25, 1, 0, 1), 0.5) and
     near(MF.f(true, true, 10.1, 1, 10, 0.25, 1, 0, 1), 1 - 2*0.1^2) and
-    near(MF.f(false, false, 1.625, 1, 10, 0.25, 1, 0, 1), 0)
-    "f(up, down, t, ts, td, alfa, m, yin, yfin): step up at ts, back down at td";
+    near(MF.f(false, false, 1.625, 1, 10, 0.25, 1, 0, 1), 0) and
+    near(MF.f(true, false, -1, 1, 10, 0.25, 1, 2, 5), 2) and
+    near(MF.f(true, true, -1, -9, 1, 0.25, 1, 2, 5), 5) and
+    near(MF.f(true, false, 1, 1, 10, 0.25, 1, 3, 3), 3) and
+    near(MF.f(true, true, 10, 1, 10, 0.25, 1, 3, 3), 3) and
+    near(MF.f(true, false, 5, 1, 10, 0.25, 0, 2, 5), 2)
+    "f(up, down, t, ts, td, alfa, m, yin, yfin): step up at ts, back down at td; before ts and td, equal levels, zero slope";
   Boolean ok_toFixedPoint =
     MF.toFixedPoint(1.234, 100, 1000, -1000) == 123 and
     MF.toFixedPoint(1.236, 100, 1000, -1000) == 124 and
@@ -212,7 +240,9 @@ at 0 and <code>Max</code>, disabled counting, simultaneous up/down, no edge.</li
 <li><code>Logical.Timers.Functions</code>: <code>hold</code>, the edge detectors and the
 timer decisions <code>tim</code>, <code>odt</code>, <code>odts</code>.</li>
 <li><code>MathOperations.RealType.Functions</code>: <code>fSmoothStep</code> (blended and
-pure ramps, both directions), <code>f</code>, and <code>toFixedPoint</code> rounding and
+pure ramps, both directions; the initial value before <code>tin</code>, negative time included; the constant for
+<code>yfin = yin</code>; the initial value held for <code>M = 0</code>; continuity at the segment boundaries for
+<code>alfa</code> = 0, 0.25 and 1), <code>f</code> (the same cases, rising and falling), and <code>toFixedPoint</code> rounding and
 saturation for both signs.</li>
 </ul>
 <p>Each <code>ok_*</code> variable is the verdict for one function; <code>passed</code> is

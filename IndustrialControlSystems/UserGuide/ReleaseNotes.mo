@@ -12,7 +12,9 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
 <h4>Version 2.0.4 (unreleased)</h4>
-<p>Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.</p>
+<p>A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1,
+except for the smooth-step cases listed below. One behaviour change: a smooth-step parameter <code>alfa</code> outside 0 to 1
+now stops the simulation.</p>
 <ul>
 <li>The library ships a skill for Claude Code, Anthropic's coding agent, in
 <code>IndustrialControlSystems/Resources/skills/industrial-control-systems</code>: how to choose, configure and wire the blocks
@@ -26,6 +28,24 @@ that use a class. Install it by copying or linking the folder into <code>~/.clau
 and <code>Timer_OffDelay_Redge</code> does.</li>
 <li>The copyright notice in <code>LICENSE.md</code> and <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>
 names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.</li>
+<li>Bug fix, <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">MathOperations.RealType.Functions.fSmoothStep</a> and the blocks that use it
+(<code>SmoothStep</code>, <code>SmoothStepSignal</code>, <code>SmoothTooth</code>, <code>SmoothToothSignal</code>). Results change only in these cases:
+<ul>
+<li>At a negative time before the start of the transition the output was the final value; it is now the initial value
+(simulations that start before time 0).</li>
+<li>Equal initial and final values divided by zero; the output is now that constant.</li>
+<li>A slope of 0 divided by zero; the output now holds the initial value. <code>SmoothTooth</code> still refuses a slope of 0 with
+different values, now with its assertion message.</li>
+<li>A pure ramp (<code>alfa=0</code>) returned 0 when it was evaluated exactly at its end; it now returns the final value.</li>
+</ul></li>
+<li>Behaviour change: the junction parameter <code>alfa</code> of <code>fSmoothStep</code>, <code>f</code> and the smooth-step blocks must be
+between 0 and 1 (<code>min=0, max=1</code>, and an assertion that names the class and the value). A value outside now stops the simulation.
+Before, a value above 1 gave an output with a jump (from <code>fSmoothStep</code>, <code>SmoothStepSignal</code> and
+<code>SmoothToothSignal</code>; <code>SmoothStep</code> and <code>SmoothTooth</code> already refused it), and a negative value was a pure
+ramp: use <code>alfa=0</code> for that.</li>
+<li>Tests: new self-checking tests of the smooth-step blocks
+(<code>Tests.MathOperations.SmoothSignalBlocks</code>, <code>SmoothSignalEdgeCases</code>, <code>SmoothSignalNegativeStart</code>, <code>SmoothAlfaLimits</code>) and of the
+continuous <code>ComplexPoles</code> (<code>Tests.LinearSystems.ComplexPolesContinuous</code>); <code>Tests.FunctionChecks</code> covers the fixed cases.</li>
 <li>No conversion is needed from 2.0.3 (<code>noneFromVersion=\"2.0.3\"</code>).</li>
 </ul>
 

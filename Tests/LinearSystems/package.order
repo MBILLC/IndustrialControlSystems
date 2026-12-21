@@ -8,5 +8,6 @@ TwoPolesTwoZeroesContinuous
 TwoPolesTwoZeroesDiscrete
 DiscreteDelay
 ContinuousClosedForms
+ComplexPolesContinuous
 DiscreteClosedForms
 MCDC

@@ -4,7 +4,7 @@ model SmoothStepSignal "Smooth step Set Point generator, driven by signals"
   Modelica.Blocks.Interfaces.BooleanInput ENup "Rising edge starts the transition" annotation (Placement(
         transformation(extent={{-100,40},{-60,80}}), iconTransformation(extent={{-100,40},
             {-60,80}})));
-  parameter Real alfa = 0.1
+  parameter Real alfa(min=0, max=1) = 0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yin = 0 "Output initial value"
@@ -23,6 +23,8 @@ protected
   discrete Boolean St(start=false) "Flag: transition started";
   Real StartTime(   start=0) "Time of the last rising edge of ENup [s]";
 equation
+  // here too: the assertion of fSmoothStep is reached only after the first rising edge of ENup
+  assert(alfa>=0 and alfa<=1, "SmoothStepSignal: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
   En_d = ENup;
   when
       (pre(En_d)== false and En_d==true) then
@@ -73,6 +75,11 @@ equation
   <p>
   With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
   lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
+  </p>
+  <p>
+  Limit cases: before the start of the transition the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that
+  constant; with <FONT FACE=Courier>m = 0</FONT> it stays at <FONT FACE=Courier>yin</FONT>. An assertion stops the simulation
+  if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
   </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

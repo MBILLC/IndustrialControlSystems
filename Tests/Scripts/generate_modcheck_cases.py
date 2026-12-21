@@ -102,6 +102,21 @@ for _case in [
     OVERRIDES[_case] = {"rtol": 1e-9, "reason":
         "relay switching instants move with rtol; reference at 1e-9 so the 100x check runs at 1e-7"}
 
+# Cases that must be refused: the model runs with one parameter outside its valid range, and the
+# case passes when the simulation stops with a message matching the regex (ModCheck's
+# `expect_failure`, in ModCheck since commit a9c60c2). No reference is stored for them.
+# (case name suffix, modifiers, regex), keyed by model.
+EXPECTED_FAILURES = {
+    "Tests.MathOperations.SmoothAlfaLimits": [
+        (f"Refuse_{param.split('.')[0]}_{label}", {param: value},
+         rf"{cls}: alfa = {value}0* is outside its valid range 0 to 1".replace(".", r"\."))
+        for value, label in [(1.2, "Above1"), (-0.1, "Below0")]
+        for param, cls in [("alfa_fSmoothStep", "Functions.fSmoothStep"), ("alfa_f", "Functions.fSmoothStep"),
+                           ("step0.alfa", "SmoothStep"), ("stepSig0.alfa", "SmoothStepSignal"),
+                           ("tooth0.alfa", "SmoothTooth"), ("toothSig0.alfa", "SmoothToothSignal")]
+    ],
+}
+
 LIBRARY_SUBPACKAGES = {"Controllers", "LinearSystems", "Logical", "MathOperations"}
 
 EXPERIMENT_RE = re.compile(r"experiment\s*\(([^()]*)\)", re.S)
@@ -256,13 +271,17 @@ def build(lib, scan_dirs, header):
             cases[-1]["rtol"] = ov.get("rtol", cases[-1]["rtol"])
             cases[-1]["reason"] = ov["reason"]
             cases[-1]["extra"] = ov.get("extra", [])
+        for suffix, modifiers, regex in EXPECTED_FAILURES.get(cls, []):
+            cases.append({**cases[-1], "name": f"{case_name(cls, lib)}_{suffix}", "variables": ["time"],
+                          "modifiers": modifiers, "extra": [f"expect_failure: '{regex}'"],
+                          "note": "must be refused with this message; no reference"})
     lines = [header.rstrip(), f"library: {lib}", f"workspace: {WORKSPACE}",
              "custom_function: dynamic", "tolerance: 1.0e-3", "timeout_seconds: 600", "", "cases:"]
     for c in cases:
-        note = f"{c['n_comp']} library component(s)"
-        if c["n_comp"] > MAX_COMPONENT_SIGNALS:
+        note = c.get("note") or f"{c['n_comp']} library component(s)"
+        if c["n_comp"] > MAX_COMPONENT_SIGNALS and "note" not in c:
             note += f", first {MAX_COMPONENT_SIGNALS} recorded"
-        if c["passed"]:
+        if c["passed"] and "note" not in c:
             note += "; self-checking (passed)"
         lines += [
             f"  - name: {c['name']}",
@@ -274,7 +293,7 @@ def build(lib, scan_dirs, header):
             f"    final_time: {fmt(c['stop'])}",
             f"    ncp: {c['ncp']}",
             f"    rtol: {c['rtol']:.1e}".replace("e-0", "e-"),
-            "    modifiers: {}",
+            "    modifiers: {" + ", ".join(f"{k}: {v}" for k, v in c.get("modifiers", {}).items()) + "}",
             "    variables: [" + ", ".join(c["variables"]) + "]",
             *[f"    {e}" for e in c.get("extra", [])],
             "",
@@ -304,7 +323,7 @@ def main():
         nsig = sum(len(c["variables"]) - 1 for c in cases)
         print(f"{lib}: {len(cases)} cases, {nsig} signals -> {target.relative_to(ROOT)}")
         out[lib] = cases
-    empty = [c["model"] for cs in out.values() for c in cs if len(c["variables"]) == 1]
+    empty = [c["model"] for cs in out.values() for c in cs if len(c["variables"]) == 1 and "note" not in c]
     if empty:
         print("WARNING: no signal found for:", *empty, sep="\n  ")
         return 1

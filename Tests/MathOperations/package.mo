@@ -16,6 +16,10 @@ package MathOperations "Tests of MathOperations"
     <li><b>SetPointGeneration</b> — illustrates the set-point signal generators available in
         <code>RealType.Signals</code>, including SmoothStep, SmoothTooth, SmoothStepSignal,
         SmoothToothSignal, and the noise generator.</li>
+    <li><b>SmoothSignalBlocks</b>, <b>SmoothSignalEdgeCases</b>, <b>SmoothSignalNegativeStart</b>,
+        <b>SmoothAlfaLimits</b> — self-checking tests of these set-point generators: parameters and inputs, equal levels and
+        zero slope, a start before time 0, the limits of <code>alfa</code>. They use the functions <b>smoothProfile</b> (the
+        expected value) and <b>smoothStepJump</b> (continuity at the segment boundaries).</li>
     <li><b>Mean</b> — a custom real-type function that computes the arithmetic mean of a vector.</li>
     <li><b>SumSquare</b> — a custom integer-type function that computes the sum of squares of a vector.</li>
     <li><b>reScale</b> — a custom rescaling function for fixed-point output correction.</li>

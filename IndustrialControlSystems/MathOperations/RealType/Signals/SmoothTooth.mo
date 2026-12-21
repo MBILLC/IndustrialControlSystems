@@ -5,7 +5,7 @@ model SmoothTooth "Smooth tooth Set point generator"
     annotation(Dialog(group = "Smooth step"));
   parameter Real td = 29 "Initial falling time"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real alfa = 0.1
+  parameter Real alfa(min=0, max=1) = 0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yin = 0 "Output initial value"
@@ -15,8 +15,9 @@ model SmoothTooth "Smooth tooth Set point generator"
   parameter Real m = 0.1 "Slope of the ramp"
     annotation(Dialog(group = "Smooth step"));
 equation
-  assert(alfa>=0 and alfa<=1,"alfa out of range [0,1]");
-  assert(td>ts+(abs(yin-yfin)/m)*(1+alfa),"you have to increase td");
+  assert(alfa>=0 and alfa<=1, "SmoothTooth: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
+  assert(if abs(m) > 0 then td>ts+(abs(yin-yfin)/m)*(1+alfa) else abs(yin-yfin) <= 0,
+    "you have to increase td (with m = 0 the rise never ends: set m > 0)");
 
   y = if (time<td) then
          Functions.fSmoothStep(time,ts,alfa,m,yin,yfin) else
@@ -58,6 +59,12 @@ equation
     <p>
   With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
   lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
+  </p>
+  <p>
+  Limit cases: before <FONT FACE=Courier>ts</FONT> the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that constant.
+  <FONT FACE=Courier>m = 0</FONT> with different levels is refused (assertion), because the rise cannot end before <FONT FACE=Courier>td</FONT>. Give <FONT FACE=Courier>m</FONT> as a positive number:
+  its sign does not change the signal, but with a negative <FONT FACE=Courier>m</FONT> the check that the rise ends before <FONT FACE=Courier>td</FONT> has no effect.
+  An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
   </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

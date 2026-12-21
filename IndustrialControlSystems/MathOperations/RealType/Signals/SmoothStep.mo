@@ -3,7 +3,7 @@ model SmoothStep "Smooth step Set pointgenerator"
   extends Interfaces.RealNinOperation(final useInputs=false, final FixedPoint=false, final Nbit = 1, final scaleFactor = 1, final MAX = 1, final MIN = 0);
   parameter Real tin = 10 "Initial time"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real alfa = 0.1
+  parameter Real alfa(min=0, max=1) = 0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yin = 0 "Output initial value"
@@ -13,7 +13,7 @@ model SmoothStep "Smooth step Set pointgenerator"
   parameter Real m = 0.1 "Slope of the ramp"
     annotation(Dialog(group = "Smooth step"));
 equation
-  assert(alfa>=0 and alfa<=1,"alfa out of range [0,1]");
+  assert(alfa>=0 and alfa<=1, "SmoothStep: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
 
   y = IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep(
     time,
@@ -56,6 +56,10 @@ equation
     <p>
   With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
   lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
+  </p>
+  <p>
+  Limit cases: before <FONT FACE=Courier>tin</FONT> the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that constant;
+  with <FONT FACE=Courier>m = 0</FONT> it stays at <FONT FACE=Courier>yin</FONT>. An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
   </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
