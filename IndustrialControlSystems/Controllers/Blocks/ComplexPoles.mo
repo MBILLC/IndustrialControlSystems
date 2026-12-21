@@ -54,7 +54,7 @@ equation
           lineColor={0,0,0},
           fillColor={213,255,170},
           fillPattern=FillPattern.Solid,
-          textString="1+s*xi/w + (s/w)^2")}),Documentation(info="
+          textString="1+2*xi*s/w + (s/w)^2")}),Documentation(info="
   <HTML>
   <h4>Description</h4>
   <p>

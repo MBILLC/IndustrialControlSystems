@@ -12,6 +12,10 @@ function f
   input Real yfin "High (final) value";
   output Real x "Output value";
 algorithm
+  assert(not (up and down) or ts > td or (if yfin == yin then true elseif m <> 0 then td >= ts + (1 + alfa)*abs(yfin - yin)/abs(m) else false),
+    "f: the fall starts at td = " + String(td) + " s, before the end of the rise that starts at ts = " + String(ts)
+    + " s; td >= ts + (1 + alfa)*|yfin - yin|/|m| is required (alfa = " + String(alfa) + ", m = " + String(m)
+    + ", yin = " + String(yin) + ", yfin = " + String(yfin) + "; with m = 0 the rise never ends)");
   if
     (up == true and down==false) then
     x := fSmoothStep(t,ts,alfa,m,yin,yfin);
@@ -63,9 +67,12 @@ algorithm
   <p>
   <b>Limit cases:</b> before <code>ts</code> the output is <code>yin</code>, and with <code>down=true</code>
   before <code>td</code> it is <code>yfin</code>, at any time, negative time included. With
-  <code>yfin = yin</code> the output is that constant. The falling transition always starts from
-  <code>yfin</code>: if <code>down</code> becomes true before the rise has reached <code>yfin</code>
-  (with <code>m=0</code> it never does), the output jumps to <code>yfin</code>.
+  <code>yfin = yin</code> the output is that constant. The falling transition starts from
+  <code>yfin</code>, so it must not start before the rise has ended: with <code>up</code> and <code>down</code> true,
+  a <code>td</code> earlier than <code>ts + (1 + alfa)*|yfin - yin|/|m|</code> (with <code>m = 0</code> and different levels the
+  rise never ends) stops the simulation with an assertion that names the values; until version 2.0.3 the output jumped to
+  <code>yfin</code>. A <code>td</code> before <code>ts</code> is accepted: it is a rise requested after a complete tooth, which
+  <code>f</code> ignores.
   </p>
   </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>

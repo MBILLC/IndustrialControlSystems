@@ -115,6 +115,32 @@ EXPECTED_FAILURES = {
                            ("step0.alfa", "SmoothStep"), ("stepSig0.alfa", "SmoothStepSignal"),
                            ("tooth0.alfa", "SmoothTooth"), ("toothSig0.alfa", "SmoothToothSignal")]
     ],
+    # the fall of a smooth tooth must start after the end of its rise (the rise here ends at 4 s); waits not negative
+    "Tests.MathOperations.SmoothToothTiming": [
+        ("Refuse_tDown_DuringRise", {"tDown": 3},
+         r"(SmoothToothSignal|f): the fall starts at td = 3(\.0*)? s, before the end of the rise"),
+        ("Refuse_tDown_BeforeENup", {"tDown": 0.5},
+         r"SmoothToothSignal: the fall starts at td = 0\.50* s, before the end of the rise \(ENdown came before ENup\)"),
+        ("Refuse_td_f_DuringRise", {"td_f": 3},
+         r"\bf: the fall starts at td = 3(\.0*)? s, before the end of the rise"),
+        ("Refuse_tooth_td_DuringRise", {"tooth.td": 3.5},
+         r"SmoothTooth: the fall starts at td = 3\.50* s, before the end of the rise"),
+        ("Refuse_wait_s_Negative", {"toothSig.wait_s": -0.5},
+         r"SmoothToothSignal: wait_s = -0\.50* s and wait_d = 0(\.0*)? s must not be negative"),
+        ("Refuse_wait_d_Negative", {"toothSig.wait_d": -0.5},
+         r"SmoothToothSignal: wait_s = 0(\.0*)? s and wait_d = -0\.50* s must not be negative"),
+    ],
+    # a delay time must be greater than 0
+    "Tests.LinearSystems.ContinuousClosedForms": [
+        ("Refuse_Delay_T_Zero", {"del.T": 0}, r"\bDelay: the delay time T = 0(\.0*)? s must be greater than 0"),
+        ("Refuse_SmithDelay_T_Zero", {"smith.T": 0}, r"SmithDelay: the delay time T = 0(\.0*)? s must be greater than 0"),
+    ],
+    "Tests.LinearSystems.DiscreteDelay": [
+        ("Refuse_Delay_Ts_Zero", {"delay_disc.Ts": 0},
+         r"Discrete\.Delay: the sampling time Ts = 0(\.0*)? s, which is the delay time, must be greater than 0"),
+        ("Refuse_MultiStepsDelay_Ts_Zero", {"delay_multi.Ts": 0},
+         r"MultiStepsDelay: the sampling time Ts = 0(\.0*)? s must be greater than 0"),
+    ],
 }
 
 LIBRARY_SUBPACKAGES = {"Controllers", "LinearSystems", "Logical", "MathOperations"}

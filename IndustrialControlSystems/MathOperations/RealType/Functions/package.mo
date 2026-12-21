@@ -49,15 +49,15 @@ annotation (Documentation(info="
           id = "smoothtooth-function.profile",
           provides = {"y"},
           covers = {"f"},
-          domain = "0 <= alfa <= 1 (asserted by fSmoothStep); td after the end of the rise",
+          domain = "0 <= alfa <= 1 (asserted by fSmoothStep); td at or after the end of the rise (asserted)",
           claims = {
             __CMP_Claim(
               id = "smoothtooth-function.profile/closed-form",
               referent = "closed-form",
               statement = "y is yin before up, the smooth step from yin to yfin at ts after up, and the smooth step back to yin at td after down",
-              tolerance = "ok_f 1e-10*(1 + |expected|); report sec 3.9",
-              domain = "alfa = 0.25",
-              evidence = "report sec 3.9; Tests.FunctionChecks")
+              tolerance = "ok_f 1e-10*(1 + |expected|); chk_f absTol 1e-8; report sec 3.9",
+              domain = "alfa = 0.25; and alfa = 0.5 with the fall starting exactly at the end of the rise",
+              evidence = "report sec 3.9; Tests.FunctionChecks; Tests.MathOperations.SmoothToothTiming")
           }),
         __CMP_Effect(
           id = "fixed-point-function.conversion",
@@ -74,6 +74,6 @@ annotation (Documentation(info="
           })
       },
       limitations = {"alfa outside 0 to 1 stops the simulation (assert in fSmoothStep)",
-                      "f falls from yfin whatever the rise has reached: a fall before the end of the rise makes the output jump",
+                      "f refuses (assert) a fall that starts before the end of the rise, td < ts + (1 + alfa)*|yfin - yin|/|m|; shown by the regression case MathOperations_SmoothToothTiming_Refuse_td_f_DuringRise, not by this report; f checks with the levels it is given at each call",
                       "a value exactly halfway between two integers rounds away from zero (toFixedPoint); not checked"}));
 end Functions;

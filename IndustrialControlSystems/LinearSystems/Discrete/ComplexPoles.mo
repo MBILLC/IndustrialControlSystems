@@ -21,7 +21,7 @@ initial equation
   pre(u_s) = u;
   pre(u_pre1) = u;
 equation
-  assert(xi>= 0 and xi <= 1,"Dumping coefficient must be between 0 and 1.");
+  assert(xi>= 0 and xi <= 1,"Damping coefficient must be between 0 and 1.");
 
   when sample(0,Ts) then
     y = Functions.fCmplx(alfa,u,pre(u_s),pre(u_pre1),pre(y),pre(y_pre1),Ts,mu,xi,omegan);
@@ -45,7 +45,7 @@ equation
           lineColor={0,0,0},
           fillColor={213,255,170},
           fillPattern=FillPattern.Solid,
-          textString="1+s*xi/w + (s/w)^2")}),Documentation(info="
+          textString="1+2*xi*s/w + (s/w)^2")}),Documentation(info="
   <HTML>
   <h4>Description</h4>
   <p>
@@ -113,7 +113,21 @@ equation
               statement = "started at equilibrium with zero initial slope y stays at y_start",
               tolerance = "chkRest absTol 1e-9; report sec 3.6",
               evidence = "report sec 3.6; Tests.BugFixes.ComplexPolesDiscreteSlope")
+          }),
+        __CMP_Effect(
+          id = "complexpoles-discrete.response",
+          provides = {"y"},
+          domain = "BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles",
+          claims = {
+            __CMP_Claim(
+              id = "complexpoles-discrete.response/closed-form-step-response",
+              referent = "closed-form",
+              statement = "at every sample y follows the generalised-Euler discretisation of mu/(1 + 2*xi*s/omegan + (s/omegan)^2) (s = (z - 1)/(Ts*(a*z + 1 - a)), a = 1 BE, 0 FE, 0.5 TU): the step response from rest equals the sum of the residues of H(z)*z^k/(z - 1), written in the test from the definition, not from fCmplx",
+              tolerance = "chk1_BE absTol 1e-9; chk1_FE absTol 1e-9; chk1_TU absTol 1e-9; chk2_BE absTol 1e-9; chk2_FE absTol 1e-9; chk2_TU absTol 1e-9; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.ComplexPolesDiscrete")
           })
       },
-      limitations = {"only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)"}));
+      limitations = {"the response is checked with two parameter sets and complex discrete poles; real discrete poles (large omegan*Ts) are not checked",
+                      "Forward Euler is unstable for omegan*Ts > 2*xi (|p|^2 = 1 - 2*xi*omegan*Ts + (omegan*Ts)^2)",
+                      "xi outside 0 to 1 is refused (assert)"}));
 end ComplexPoles;

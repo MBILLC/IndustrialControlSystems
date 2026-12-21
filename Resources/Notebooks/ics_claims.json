@@ -475,6 +475,19 @@
     ]
    }
   },
+  "complexpoles-discrete.response/closed-form-step-response": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.ComplexPolesDiscrete": [
+     "chk1_BE",
+     "chk1_FE",
+     "chk1_TU",
+     "chk2_BE",
+     "chk2_FE",
+     "chk2_TU"
+    ]
+   }
+  },
   "count-function.step/transition-table": {
    "section": "3.7",
    "tests": {
@@ -3439,6 +3452,9 @@
    "tests": {
     "Tests.FunctionChecks": [
      "ok_f"
+    ],
+    "Tests.MathOperations.SmoothToothTiming": [
+     "chk_f"
     ]
    }
   },
@@ -3460,6 +3476,9 @@
     "Tests.MathOperations.SmoothAlfaLimits": [
      "chk_toothSig0",
      "chk_toothSig1"
+    ],
+    "Tests.MathOperations.SmoothToothTiming": [
+     "chk_toothSig"
     ]
    }
   },
@@ -3481,6 +3500,9 @@
     "Tests.MathOperations.SmoothAlfaLimits": [
      "chk_tooth0",
      "chk_tooth1"
+    ],
+    "Tests.MathOperations.SmoothToothTiming": [
+     "chk_tooth"
     ]
    }
   },

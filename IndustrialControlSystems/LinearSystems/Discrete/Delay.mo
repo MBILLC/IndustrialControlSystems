@@ -9,6 +9,7 @@ initial equation
   y = y_start;
   pre(u_s) = y_start;
 equation
+  assert(Ts > 0, "Discrete.Delay: the sampling time Ts = " + String(Ts) + " s, which is the delay time, must be greater than 0");
   when sample(0,Ts) then
     y = pre(u_s);
     u_s = u;
@@ -38,11 +39,12 @@ equation
   discrete variable and outputs the value stored at the previous instant, so the
   delay is one sampling period whether the input is continuous-time or already
   sampled.  The output is <code>y_start</code> during the first sampling period.
+  The sampling time <code>Ts</code> is the delay time and must be greater than 0: an assertion stops the simulation otherwise.
   </p>
   <h4>Parameters</h4>
   <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
     <tr><th>Name</th><th>Default</th><th>Description</th></tr>
-    <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s]</td></tr>
+    <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s], the delay time; must be greater than 0</td></tr>
     <tr><td>y_start</td><td>0</td><td>Initial value of the output y</td></tr>
   </table>
   </HTML>", revisions="<html>
@@ -79,5 +81,6 @@ equation
               tolerance = "chk_disc absTol 1e-9; chk_cont absTol 1e-9; report sec 3.6",
               evidence = "report sec 3.6; Tests.LinearSystems.DiscreteDelay")
           })
-      }));
+      },
+      limitations = {"Ts = 0 is refused (assert): Ts is the delay time and must be greater than 0; shown by the regression case LinearSystems_DiscreteDelay_Refuse_Delay_Ts_Zero, not by this report"}));
 end Delay;

@@ -29,7 +29,7 @@ model Basic "Comparison of the basic continuous and discrete time blocks"
   parameter Real omegan_cpx = 1
     "Complex poles natural frequency"
     annotation(Dialog(group = "Complex poles"));
-  parameter Real xi_cpx = 0.4 "Complex poles dumping factor"
+  parameter Real xi_cpx = 0.4 "Complex poles damping factor"
     annotation(Dialog(group = "Complex poles"));
   parameter Real y_start_cpx = 0 "Complex poles initial value"
     annotation(Dialog(group = "Complex poles"));

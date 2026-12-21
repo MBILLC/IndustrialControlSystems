@@ -2624,6 +2624,17 @@ cases:
     modifiers: {}
     variables: [time, cpStep.y, cpFree.y, cpUndamped.y, cpDefault.y, cpCritical.y, cpSine.y, passed]
 
+  - name: LinearSystems_ComplexPolesDiscrete
+    # 6 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.LinearSystems.ComplexPolesDiscrete
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, cp1_BE.y, cp1_FE.y, cp1_TU.y, cp2_BE.y, cp2_FE.y, cp2_TU.y, passed]
+
   - name: LinearSystems_ContinuousClosedForms
     # 5 library component(s); self-checking (passed)
     enabled: true
@@ -2634,6 +2645,30 @@ cases:
     rtol: 1.0e-10
     modifiers: {}
     variables: [time, fo.y, int.y, ll.y, del.y, smith.y, passed]
+
+  - name: LinearSystems_ContinuousClosedForms_Refuse_Delay_T_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {del.T: 0}
+    variables: [time]
+    expect_failure: '\bDelay: the delay time T = 0(\.0*)? s must be greater than 0'
+
+  - name: LinearSystems_ContinuousClosedForms_Refuse_SmithDelay_T_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {smith.T: 0}
+    variables: [time]
+    expect_failure: 'SmithDelay: the delay time T = 0(\.0*)? s must be greater than 0'
 
   - name: LinearSystems_DiscreteClosedForms
     # 9 library component(s), first 6 recorded; self-checking (passed)
@@ -2656,6 +2691,30 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, delay_disc.y, delay_cont.y, delay_multi.y, passed]
+
+  - name: LinearSystems_DiscreteDelay_Refuse_Delay_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteDelay
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {delay_disc.Ts: 0}
+    variables: [time]
+    expect_failure: 'Discrete\.Delay: the sampling time Ts = 0(\.0*)? s, which is the delay time, must be greater than 0'
+
+  - name: LinearSystems_DiscreteDelay_Refuse_MultiStepsDelay_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteDelay
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {delay_multi.Ts: 0}
+    variables: [time]
+    expect_failure: 'MultiStepsDelay: the sampling time Ts = 0(\.0*)? s must be greater than 0'
 
   - name: LinearSystems_MCDC_ContinuousTransferFunction_Base
     # 1 library component(s); self-checking (passed)
@@ -3691,3 +3750,86 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, stepNeg.y, stepPos.y, stepSig.y, tooth.y, toothSig.y, passed]
+
+  - name: MathOperations_SmoothToothTiming
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, toothSig.y, tooth.y, passed]
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tDown_DuringRise
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tDown: 3}
+    variables: [time]
+    expect_failure: '(SmoothToothSignal|f): the fall starts at td = 3(\.0*)? s, before the end of the rise'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tDown_BeforeENup
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tDown: 0.5}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: the fall starts at td = 0\.50* s, before the end of the rise \(ENdown came before ENup\)'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_td_f_DuringRise
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {td_f: 3}
+    variables: [time]
+    expect_failure: '\bf: the fall starts at td = 3(\.0*)? s, before the end of the rise'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tooth.td: 3.5}
+    variables: [time]
+    expect_failure: 'SmoothTooth: the fall starts at td = 3\.50* s, before the end of the rise'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_wait_s_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {toothSig.wait_s: -0.5}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: wait_s = -0\.50* s and wait_d = 0(\.0*)? s must not be negative'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_wait_d_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {toothSig.wait_d: -0.5}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: wait_s = 0(\.0*)? s and wait_d = -0\.50* s must not be negative'

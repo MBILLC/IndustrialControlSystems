@@ -516,7 +516,11 @@ def linear_continuous():
     limitations(C, "xi outside 0 to 1 is refused (assert): no overdamped pair")
     limitations("LinearSystems.Continuous.LeadLag", "T1 = T2 is refused (assert)",
                 "y_start is the lag state, not the output, unless initOutput = true")
-    limitations("LinearSystems.Continuous.Delay", "fixed delay only; the tool interpolates the delay buffer")
+    limitations("LinearSystems.Continuous.Delay", "fixed delay only; the tool interpolates the delay buffer",
+                "T = 0 is refused (assert): the delay time must be greater than 0; shown by the regression case "
+                "LinearSystems_ContinuousClosedForms_Refuse_Delay_T_Zero, not by this report")
+    limitations("LinearSystems.Continuous.SmithDelay", "T = 0 is refused (assert): the delay time must be greater than 0; shown by the "
+                "regression case LinearSystems_ContinuousClosedForms_Refuse_SmithDelay_T_Zero, not by this report")
 
 
 # ================================================================== 3.6 linear-discrete
@@ -548,6 +552,10 @@ def linear_discrete():
     c = claim("LinearSystems.Discrete.MultiStepsDelay", "multidelay-discrete.n-samples", "z-inverse-n", "closed-form",
               "Y(z) = z^-N U(z): on [k Ts, (k+1) Ts) y is the input sampled at (k-N) Ts", None, S)
     establish(c, T, ["chk_multi"])
+    limitations("LinearSystems.Discrete.Delay", "Ts = 0 is refused (assert): Ts is the delay time and must be greater than 0; shown by "
+                "the regression case LinearSystems_DiscreteDelay_Refuse_Delay_Ts_Zero, not by this report")
+    limitations("LinearSystems.Discrete.MultiStepsDelay", "Ts = 0 and N < 1 are refused (assert): the delay time N*Ts must be greater than 0; "
+                "Ts = 0 is shown by the regression case LinearSystems_DiscreteDelay_Refuse_MultiStepsDelay_Ts_Zero, not by this report")
     T = "Tests.LinearSystems.DiscreteClosedForms"
     for cls, pre, what in (("FirstOrder", "fo-discrete", "mu/(1 + s*tau)"), ("Integrator", "int-discrete", "mu/s"),
                            ("LeadLag", "leadlag-discrete", "mu*(1 + s*T1)/(1 + s*T2)")):
@@ -565,7 +573,17 @@ def linear_discrete():
     c = claim(C, "complexpoles-discrete.equilibrium", "stays-at-y-start", "closed-form",
               "started at equilibrium with zero initial slope y stays at y_start", None, S)
     establish(c, "Tests.BugFixes.ComplexPolesDiscreteSlope", ["chkRest"])
-    limitations(C, "only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)")
+    effect(C, "complexpoles-discrete.response", ["y"],
+           "BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, "
+           "omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles")
+    c = claim(C, "complexpoles-discrete.response", "closed-form-step-response", "closed-form",
+              "at every sample y follows the generalised-Euler discretisation of mu/(1 + 2*xi*s/omegan + (s/omegan)^2) "
+              "(s = (z - 1)/(Ts*(a*z + 1 - a)), a = 1 BE, 0 FE, 0.5 TU): the step response from rest equals the sum of the "
+              "residues of H(z)*z^k/(z - 1), written in the test from the definition, not from fCmplx", None, S)
+    establish(c, "Tests.LinearSystems.ComplexPolesDiscrete", ["chk1_BE", "chk1_FE", "chk1_TU", "chk2_BE", "chk2_FE", "chk2_TU"])
+    limitations(C, "the response is checked with two parameter sets and complex discrete poles; real discrete poles (large omegan*Ts) are not checked",
+                "Forward Euler is unstable for omegan*Ts > 2*xi (|p|^2 = 1 - 2*xi*omegan*Ts + (omegan*Ts)^2)",
+                "xi outside 0 to 1 is refused (assert)")
     # the recurrence functions, called directly with one set of arguments
     P, T = "LinearSystems.Discrete.Functions", "Tests.FunctionChecks"
     args = "alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s"
@@ -780,18 +798,21 @@ def math_operations():
               "line); it is the constant yin for yfin = yin and for M = 0", None, S,
               domain="alfa = 0, 0.25 and 1")
     establish(c, T, ["ok_fSmoothStep"])
-    effect(P, "smoothtooth-function.profile", ["y"], "0 <= alfa <= 1 (asserted by fSmoothStep); td after the end of the rise",
+    effect(P, "smoothtooth-function.profile", ["y"], "0 <= alfa <= 1 (asserted by fSmoothStep); td at or after the end of the rise (asserted)",
            covers=["f"])
     c = claim(P, "smoothtooth-function.profile", "closed-form", "closed-form",
               "y is yin before up, the smooth step from yin to yfin at ts after up, and the smooth step back to yin at td after down",
-              None, S, domain="alfa = 0.25")
+              None, S, domain="alfa = 0.25; and alfa = 0.5 with the fall starting exactly at the end of the rise")
     establish(c, T, ["ok_f"])
+    establish(c, "Tests.MathOperations.SmoothToothTiming", ["chk_f"])
     effect(P, "fixed-point-function.conversion", ["y"], "scaleFactor = 100, limits +-1000; both signs", covers=["toFixedPoint"])
     c = claim(P, "fixed-point-function.conversion", "rounded-and-saturated", "closed-form",
               "y is u*scaleFactor rounded to the nearest integer and limited to [MIN, MAX]", None, S)
     establish(c, T, ["ok_toFixedPoint"])
     limitations(P, "alfa outside 0 to 1 stops the simulation (assert in fSmoothStep)",
-                "f falls from yfin whatever the rise has reached: a fall before the end of the rise makes the output jump",
+                "f refuses (assert) a fall that starts before the end of the rise, td < ts + (1 + alfa)*|yfin - yin|/|m|; shown by the "
+                "regression case MathOperations_SmoothToothTiming_Refuse_td_f_DuringRise, not by this report; f checks with the "
+                "levels it is given at each call",
                 "a value exactly halfway between two integers rounds away from zero (toFixedPoint); not checked")
 
 
@@ -824,8 +845,16 @@ def signals():
                   None, S)
         establish(c, X, edge)
         limitations(C, refused, early)
-    limitations("MathOperations.RealType.Signals.SmoothTooth", "m = 0 with different levels is refused (assert); a negative m disables the check that td is after the end of the rise")
-    limitations("MathOperations.RealType.Signals.SmoothToothSignal", "the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump")
+    timing = "Tests.MathOperations.SmoothToothTiming"
+    establish("smoothtooth.output/passes-inputs-on", timing, ["chk_tooth"])
+    establish("smoothtooth-signal.output/passes-inputs-on", timing, ["chk_toothSig"])
+    limitations("MathOperations.RealType.Signals.SmoothTooth",
+                "td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case "
+                "MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report",
+                "a negative m disables the check that td is after the end of the rise (the output then jumps at td; not changed in 2.0.4)")
+    limitations("MathOperations.RealType.Signals.SmoothToothSignal",
+                "ENdown before ENup, a fall that starts before the end of the rise, and a negative wait_s or wait_d are refused (assert); "
+                "shown by the regression cases MathOperations_SmoothToothTiming_Refuse*, not by this report")
     limitations("MathOperations.RealType.Signals.SmoothStepSignal", "the parameter tin is not used")
     for cls, new, chk in (("SmoothThooth", "SmoothTooth", "chk_toothOld"), ("SmoothThoothSignal", "SmoothToothSignal", "chk_toothSigOld")):
         C = f"MathOperations.RealType.Signals.{cls}"

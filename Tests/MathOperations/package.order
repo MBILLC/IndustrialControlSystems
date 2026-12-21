@@ -10,5 +10,6 @@ SmoothAlfaLimits
 SmoothSignalBlocks
 SmoothSignalEdgeCases
 SmoothSignalNegativeStart
+SmoothToothTiming
 IntegerOperations
 MCDC

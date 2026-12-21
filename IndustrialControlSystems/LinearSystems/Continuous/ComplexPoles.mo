@@ -16,7 +16,7 @@ initial equation
   y  = y_start;
   dy = dy_start;
 equation
-  assert(xi>= 0 and xi <= 1,"Dumping coefficient must be between 0 and 1.");
+  assert(xi>= 0 and xi <= 1,"Damping coefficient must be between 0 and 1.");
 
   dy = der(y);
   mu*u = y + 2*xi/omegan*dy + der(dy)/(omegan^2);
@@ -36,7 +36,7 @@ equation
           lineColor={0,0,0},
           fillColor={213,255,170},
           fillPattern=FillPattern.Solid,
-          textString="1+s*xi/w + (s/w)^2")}),Documentation(info="
+          textString="1+2*xi*s/w + (s/w)^2")}),Documentation(info="
   <HTML>
   <h4>Description</h4>
   <p>

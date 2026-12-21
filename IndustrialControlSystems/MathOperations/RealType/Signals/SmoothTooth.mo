@@ -17,7 +17,9 @@ model SmoothTooth "Smooth tooth Set point generator"
 equation
   assert(alfa>=0 and alfa<=1, "SmoothTooth: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
   assert(if abs(m) > 0 then td>ts+(abs(yin-yfin)/m)*(1+alfa) else abs(yin-yfin) <= 0,
-    "you have to increase td (with m = 0 the rise never ends: set m > 0)");
+    "SmoothTooth: the fall starts at td = " + String(td) + " s, before the end of the rise that starts at ts = " + String(ts)
+    + " s; td > ts + (1 + alfa)*|yfin - yin|/m is required (alfa = " + String(alfa) + ", m = " + String(m) + ", yin = "
+    + String(yin) + ", yfin = " + String(yfin) + "; with m = 0 the rise never ends: set m > 0)");
 
   y = if (time<td) then
          Functions.fSmoothStep(time,ts,alfa,m,yin,yfin) else
@@ -64,6 +66,8 @@ equation
   Limit cases: before <FONT FACE=Courier>ts</FONT> the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that constant.
   <FONT FACE=Courier>m = 0</FONT> with different levels is refused (assertion), because the rise cannot end before <FONT FACE=Courier>td</FONT>. Give <FONT FACE=Courier>m</FONT> as a positive number:
   its sign does not change the signal, but with a negative <FONT FACE=Courier>m</FONT> the check that the rise ends before <FONT FACE=Courier>td</FONT> has no effect.
+  The fall must start after the end of the rise, <FONT FACE=Courier>td &gt; ts + (1 + alfa)*D/m</FONT>: otherwise an assertion
+  that names the values stops the simulation.
   An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
   </p>
 </HTML>", revisions="<html>
@@ -99,7 +103,7 @@ equation
               statement = "y changes from yin to yfin from ts and back from td with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function)",
               tolerance = "chk_tooth absTol 1e-8; chk_tooth0 absTol 1e-8; chk_tooth1 absTol 1e-8; report sec 3.10",
               domain = "distinct values of every parameter; alfa = 0, 1 and one value between",
-              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits"),
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming"),
             __CMP_Claim(
               id = "smoothtooth.output/limit-cases",
               referent = "closed-form",
@@ -110,5 +114,6 @@ equation
       },
       limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
                       "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report",
-                      "m = 0 with different levels is refused (assert); a negative m disables the check that td is after the end of the rise"}));
+                      "td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report",
+                      "a negative m disables the check that td is after the end of the rise (the output then jumps at td; not changed in 2.0.4)"}));
 end SmoothTooth;

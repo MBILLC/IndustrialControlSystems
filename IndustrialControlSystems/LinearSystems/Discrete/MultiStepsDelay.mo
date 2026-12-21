@@ -1,12 +1,13 @@
 within IndustrialControlSystems.LinearSystems.Discrete;
 model MultiStepsDelay "Multistep time delay"
   extends LinearSystems.Interfaces.DiscreteBaseBlock;
-  parameter Integer N = 1 "Number of delay steps (delay N*Ts)";
+  parameter Integer N(min=1) = 1 "Number of delay steps (delay N*Ts)";
   parameter Real y_start = 0 "Initial output value";
 protected
   discrete Real buffer[N](each start = y_start) "Shift register, buffer[i] = u delayed by i-1 samples";
 algorithm
   assert(N>=1,"The number of N steps delay must be positive");
+  assert(Ts > 0, "MultiStepsDelay: the sampling time Ts = " + String(Ts) + " s must be greater than 0, so that the delay time N*Ts is greater than 0");
 
   when sample(0,Ts) then
 
@@ -42,13 +43,13 @@ algorithm
   The implementation maintains an internal buffer array of size N.  At each
   sampling instant the buffer is shifted and the oldest value is presented
   at the output, so the output at instant k is the input sampled at instant k-N.
-  N must be at least 1; N = 1 behaves as the <code>Delay</code> block.  All buffer elements are
+  N must be at least 1 and the sampling time Ts greater than 0, so that the delay time N*Ts is greater than 0 (assertions); N = 1 behaves as the <code>Delay</code> block.  All buffer elements are
   initialised to <code>y_start</code>.
   </p>
   <h4>Parameters</h4>
   <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
     <tr><th>Name</th><th>Default</th><th>Description</th></tr>
-    <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s]</td></tr>
+    <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s]; must be greater than 0</td></tr>
     <tr><td>N</td><td>1</td><td>Number of delay steps (must be &ge; 1)</td></tr>
     <tr><td>y_start</td><td>0</td><td>Initial value for all buffer elements and output</td></tr>
   </table>
@@ -86,5 +87,6 @@ algorithm
               tolerance = "chk_multi absTol 1e-9; report sec 3.6",
               evidence = "report sec 3.6; Tests.LinearSystems.DiscreteDelay")
           })
-      }));
+      },
+      limitations = {"Ts = 0 and N < 1 are refused (assert): the delay time N*Ts must be greater than 0; Ts = 0 is shown by the regression case LinearSystems_DiscreteDelay_Refuse_MultiStepsDelay_Ts_Zero, not by this report"}));
 end MultiStepsDelay;

@@ -10,4 +10,5 @@ DiscreteDelay
 ContinuousClosedForms
 ComplexPolesContinuous
 DiscreteClosedForms
+ComplexPolesDiscrete
 MCDC

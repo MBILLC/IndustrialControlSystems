@@ -347,9 +347,11 @@ _NEXT = {
     "3.5": ("CL2", "options: the initialisation flags yes. Sweep: partly, damping 0 to 1 for ComplexPoles, one or two sets for the "
                    "others, TransferFunction of first order only. Numerical error: partly, bounded by the check tolerances at one "
                    "solver tolerance, not as a function of it"),
-    "3.6": ("CL1", "for CL2: the block ComplexPoles is checked only at equilibrium, so its response has no independent check (its "
-                   "function fCmplx has: one step, Backward Euler and Tustin; Forward Euler at steady state). For CL3 in addition: "
-                   "sweeps of parameters and Ts, and the discretisation error of the three methods as a function of Ts"),
+    "3.6": ("CL2", "options: Backward Euler, Forward Euler and Tustin yes for every block; the initialisation flags of "
+                   "TransferFunction yes. Sweep: no, one or two parameter sets per block, Ts from 0.01 s to 0.4 s; ComplexPoles with "
+                   "complex discrete poles only. Numerical error: partly, the recurrences are checked against closed forms to 1e-9, "
+                   "but the error of the discretisation against the continuous system is bounded only for TransferFunction and "
+                   "TwoPolesTwoZeroes, within a band, and not as a function of Ts"),
     "3.7": ("CL2", "options: every input and the reset yes. Sweep: no, Ts = 0.01 s, one PV and one Max; the functions with three to "
                    "nine input combinations each. Numerical error: no, the timing error of up to one Ts is stated, not swept"),
     "3.8": ("CL2", "options: continuous and sampled, both flip-flop priorities, two and three inputs yes; the gates are checked for "

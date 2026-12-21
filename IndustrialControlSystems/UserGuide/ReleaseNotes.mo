@@ -13,8 +13,9 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 
 <h4>Version 2.0.4 (unreleased)</h4>
 <p>A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1,
-except for the smooth-step cases listed below. One behaviour change: a smooth-step parameter <code>alfa</code> outside 0 to 1
-now stops the simulation.</p>
+except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the
+simulation with an assertion that names the class and the values: a smooth-step parameter <code>alfa</code> outside 0 to 1, a
+smooth tooth whose fall starts before its rise has ended, and a delay time of 0.</p>
 <ul>
 <li>The library ships a skill for Claude Code, Anthropic's coding agent, in
 <code>IndustrialControlSystems/Resources/skills/industrial-control-systems</code>: how to choose, configure and wire the blocks
@@ -44,9 +45,27 @@ between 0 and 1 (<code>min=0, max=1</code>, and an assertion that names the clas
 Before, a value above 1 gave an output with a jump (from <code>fSmoothStep</code>, <code>SmoothStepSignal</code> and
 <code>SmoothToothSignal</code>; <code>SmoothStep</code> and <code>SmoothTooth</code> already refused it), and a negative value was a pure
 ramp: use <code>alfa=0</code> for that.</li>
+<li>Behaviour change: the fall of a smooth tooth must start after its rise has ended, at or after
+<code>ts + (1 + alfa)*|yfin - yin|/|m|</code>. <code>MathOperations.RealType.Functions.f</code> and
+<code>SmoothToothSignal</code> now refuse a fall that starts earlier, and <code>SmoothToothSignal</code> also an <code>ENdown</code> edge before
+the <code>ENup</code> edge; before, the output jumped to the high level. <code>SmoothTooth</code> already refused it; its message now names
+the class, the values and the condition (with a negative <code>m</code> its check still has no effect, unchanged). The waits
+<code>wait_s</code> and <code>wait_d</code> of <code>SmoothToothSignal</code> must not be negative (<code>min=0</code> and an assertion). No model
+of the library or of <code>Tests</code> used such values.</li>
+<li>Behaviour change: a delay time must be greater than 0, as the draft of the Modelica Language Specification 3.8 requires
+for <code>delay()</code> (3.6 still admits 0). <code>LinearSystems.Continuous.Delay</code> and <code>SmithDelay</code> refuse
+<code>T = 0</code> (before, <code>T &gt;= 0</code> was asserted), <code>Discrete.Delay</code> refuses <code>Ts = 0</code>, its delay time, and
+<code>MultiStepsDelay</code> refuses <code>Ts = 0</code> and has <code>N(min=1)</code>. No model, example, application or test used a delay time of 0.</li>
+<li>The icons of <code>LinearSystems.Continuous.ComplexPoles</code>, <code>LinearSystems.Discrete.ComplexPoles</code> and
+<code>Controllers.Blocks.ComplexPoles</code> showed the denominator <code>1+s*xi/w + (s/w)^2</code>; they show
+<code>1+2*xi*s/w + (s/w)^2</code>, as the equations compute. The assertion message of the two LinearSystems blocks reads
+\"Damping coefficient\" (it read \"Dumping\").</li>
 <li>Tests: new self-checking tests of the smooth-step blocks
 (<code>Tests.MathOperations.SmoothSignalBlocks</code>, <code>SmoothSignalEdgeCases</code>, <code>SmoothSignalNegativeStart</code>, <code>SmoothAlfaLimits</code>) and of the
-continuous <code>ComplexPoles</code> (<code>Tests.LinearSystems.ComplexPolesContinuous</code>); <code>Tests.FunctionChecks</code> covers the fixed cases.</li>
+continuous <code>ComplexPoles</code> (<code>Tests.LinearSystems.ComplexPolesContinuous</code>); <code>Tests.FunctionChecks</code> covers the fixed cases.
+<code>Tests.LinearSystems.ComplexPolesDiscrete</code> checks the step response of the discrete <code>ComplexPoles</code> for Backward Euler,
+Forward Euler and Tustin against the closed form of its discretisation, and <code>Tests.MathOperations.SmoothToothTiming</code> the timing
+of the smooth tooth; regression cases that must fail show the refused values.</li>
 <li>No conversion is needed from 2.0.3 (<code>noneFromVersion=\"2.0.3\"</code>).</li>
 </ul>
 

@@ -17,9 +17,9 @@ model SmoothToothSignal "Smooth tooth Set Point generator, driven by signals"
     annotation(Dialog(group = "Smooth step"));
   parameter Real m =     0.1 "Slope of the ramp"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real wait_s = 0 "Rising delay"
+  parameter Real wait_s(min=0) = 0 "Rising delay (not negative)"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real wait_d = 0 "Falling delay"
+  parameter Real wait_d(min=0) = 0 "Falling delay (not negative)"
     annotation(Dialog(group = "Smooth step"));
 protected
   discrete Boolean Ed_d "Sampled ENdown (edge detection)";
@@ -27,6 +27,8 @@ protected
 equation
   // here too: the assertion of fSmoothStep is reached only after the first rising edge of ENup
   assert(alfa>=0 and alfa<=1, "SmoothToothSignal: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
+  assert(wait_s >= 0 and wait_d >= 0, "SmoothToothSignal: wait_s = " + String(wait_s) + " s and wait_d = " + String(wait_d)
+    + " s must not be negative (a negative wait starts the transition before the edge, and the output jumps)");
   Ed_d = ENdown;
   Es_d = ENup;
 
@@ -34,6 +36,11 @@ equation
       (pre(Ed_d)== false and Ed_d==true) then
     td = time + wait_d;
     Scendi = true;
+    assert(Sali and (if abs(u_set[2] - u_set[1]) <= 0 then true elseif abs(m) > 0 then time + wait_d >= ts + (1 + alfa)*abs(u_set[2] - u_set[1])/abs(m) else false),
+      "SmoothToothSignal: the fall starts at td = " + String(time + wait_d) + " s, before the end of the rise"
+      + (if Sali then " that starts at ts = " + String(ts) + " s" else " (ENdown came before ENup)")
+      + "; ENup must come first and td >= ts + (1 + alfa)*|u[2] - u[1]|/|m| (alfa = " + String(alfa) + ", m = " + String(m)
+      + ", u = {" + String(u_set[1]) + ", " + String(u_set[2]) + "}; with m = 0 the rise never ends)");
   end when;
 
   when
@@ -88,8 +95,11 @@ equation
   </p>
   <p>
   Limit cases: before the start of the rise the output is <FONT FACE=Courier>u[1]</FONT>, also at negative time; with <FONT FACE=Courier>u[1] = u[2]</FONT> it is that value;
-  with <FONT FACE=Courier>m = 0</FONT> the rise stays at <FONT FACE=Courier>u[1]</FONT>. The fall always starts from <FONT FACE=Courier>u[2]</FONT>: a rising edge of <FONT FACE=Courier>ENdown</FONT> before the rise has
-  ended (with <FONT FACE=Courier>m = 0</FONT> it never ends) makes the output jump to <FONT FACE=Courier>u[2]</FONT>. An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is
+  with <FONT FACE=Courier>m = 0</FONT> the rise stays at <FONT FACE=Courier>u[1]</FONT>. The fall starts from <FONT FACE=Courier>u[2]</FONT>, so it must start after the rise has ended: a rising edge of
+  <FONT FACE=Courier>ENdown</FONT> before the one of <FONT FACE=Courier>ENup</FONT>, or one whose fall (<FONT FACE=Courier>wait_d</FONT> after it) starts before
+  <FONT FACE=Courier>ts + (1 + alfa)*|u[2] - u[1]|/|m|</FONT> (with <FONT FACE=Courier>m = 0</FONT> and different levels the rise never ends), stops the
+  simulation with an assertion that names the values; until version 2.0.3 the output jumped to <FONT FACE=Courier>u[2]</FONT>.
+  <FONT FACE=Courier>wait_s</FONT> and <FONT FACE=Courier>wait_d</FONT> must not be negative (<FONT FACE=Courier>min = 0</FONT> and an assertion). An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is
   outside [0, 1].
   </p>
   <p><br><b>Fixed Point not available in this model</b>  </p>
@@ -127,7 +137,7 @@ equation
               statement = "y changes from u[1] to u[2] from wait_s after the rising edge of ENup and back from wait_d after the rising edge of ENdown with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function)",
               tolerance = "chk_toothSig absTol 1e-8; chk_toothSig0 absTol 1e-8; chk_toothSig1 absTol 1e-8; report sec 3.10",
               domain = "distinct values of every parameter; alfa = 0, 1 and one value between",
-              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits"),
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming"),
             __CMP_Claim(
               id = "smoothtooth-signal.output/limit-cases",
               referent = "closed-form",
@@ -138,5 +148,5 @@ equation
       },
       limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
                       "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report",
-                      "the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump"}));
+                      "ENdown before ENup, a fall that starts before the end of the rise, and a negative wait_s or wait_d are refused (assert); shown by the regression cases MathOperations_SmoothToothTiming_Refuse*, not by this report"}));
 end SmoothToothSignal;
