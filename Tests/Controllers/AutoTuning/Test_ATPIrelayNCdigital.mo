@@ -159,7 +159,7 @@ equation
   For more information please refers to the following
   <a href=\"modelica://IndustrialControlSystems/Resources/References/EffHybPITuning.pdf\">paper</a>:<br><br>
   <b>Efficient hybrid simulation of autotuning PI controllers</b><br>
-  Alberto Leva, Marco Bonvini<br>
+  Alberto Leva (Politecnico di Milano), Marco Bonvini<br>
   8th Modelica Conference, Dresden, Germany<br>
   march 20-22, 2011<br>
   </HTML>",
@@ -177,7 +177,7 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>"));
 end Test_ATPIrelayNCdigital;

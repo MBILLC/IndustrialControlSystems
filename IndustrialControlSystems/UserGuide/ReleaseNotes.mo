@@ -8,7 +8,7 @@ with functionality usually found in industrial controllers. Each block has two
 implementations, one continuous-time and one discrete-time.</p>
 <p>The first version of the library was presented at the 9th Modelica conference,
 held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica library competition award.</p>
-<p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
+<p>Main authors: Marco Bonvini and Alberto Leva (Politecnico di Milano) 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
 <h4>Version 2.0.4 (unreleased)</h4>
@@ -28,6 +28,7 @@ that use a class. Install it by copying or linking the folder into <code>~/.clau
 and <code>Timer_OffDelay_Redge</code> does.</li>
 <li>The copyright notice in <code>LICENSE.md</code> and <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>
 names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.</li>
+<li>The copyright line of every class of <code>IndustrialControlSystems</code> and <code>Tests</code>, the author lines and the other documents of the repository name Alberto Leva (Politecnico di Milano), as the ownership rules of Italian universities require.</li>
 <li>Bug fix, <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">MathOperations.RealType.Functions.fSmoothStep</a> and the blocks that use it
 (<code>SmoothStep</code>, <code>SmoothStepSignal</code>, <code>SmoothTooth</code>, <code>SmoothToothSignal</code>). Results change only in these cases:
 <ul>
@@ -72,7 +73,7 @@ libraries instead of its own Modelica License. The documentation of every class 
 BSD 3-Clause License and links to the new license section
 <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>, which holds the
 license text (the same as <code>LICENSE.md</code>).</li>
-<li>The copyright notices of Marco Bonvini and Alberto Leva (in <code>LICENSE.md</code>, the license section and every class) cover 2010-2026.</li>
+<li>The copyright notices of Marco Bonvini and Alberto Leva (Politecnico di Milano) (in <code>LICENSE.md</code>, the license section and every class) cover 2010-2026.</li>
 <li>Two links in <code>Tests.Controllers.TestPI_tracking</code> and <code>TestPID_tracking</code> pointed to the
 old package name <code>ControlLibrary</code>; they point to <code>IndustrialControlSystems.Controllers</code>.</li>
 <li>No conversion is needed from 2.0.1 (<code>noneFromVersion=\"2.0.1\"</code>).</li>

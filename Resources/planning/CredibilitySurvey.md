@@ -20,7 +20,7 @@ the report parts). Nothing here is a claim or a verdict. Levels are guesses, and
 
 ICS is **not** owned by Model Based Innovation. `LICENSE.md` (BSD 3-Clause) names Marco Bonvini and Alberto Leva
 (Politecnico di Milano), 2010-2026, and Hubertus Tummescheit (Model Based Innovation LLC) as a contributor since 2025.
-Every class carries "Copyright © 2010-2026, Marco Bonvini and Alberto Leva" in its `Documentation` annotation.
+Every class carries "Copyright © 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano)" in its `Documentation` annotation.
 Consequences for P:
 
 - Do not add MBI copyright notices to ICS `.mo` classes. The `__CMP_*` annotations are additions, not ownership claims.

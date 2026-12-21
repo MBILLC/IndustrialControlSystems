@@ -62,6 +62,7 @@ A bug fix in the smooth-step set-point function, documentation, and a Claude ski
 - The library ships a skill for Claude Code in `IndustrialControlSystems/Resources/skills/industrial-control-systems` (see "Using the Claude skill" above).
 - The documentation of `Logical.Timers.Interfaces.BaseResidualTimer` said that the delay timers set `tr = PV` when `Q` is true; they set `tr = 0` when `Q` is true and `tr = PV` while idle, as the code does.
 - The copyright notice in `LICENSE.md` and `UserGuide.License` names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.
+- The copyright line of every class of `IndustrialControlSystems` and `Tests`, the author lines and the other documents of the repository name Alberto Leva (Politecnico di Milano), as the ownership rules of Italian universities require.
 - Bug fix, `MathOperations.RealType.Functions.fSmoothStep` and the blocks that use it (`SmoothStep`, `SmoothStepSignal`, `SmoothTooth`, `SmoothToothSignal`). At a negative time before the start of the transition the output was the final value; it is now the initial value. Equal initial and final values divided by zero; the output is now that constant. A slope of 0 divided by zero; the output now holds the initial value (`SmoothTooth` still refuses a slope of 0 with different values, now with its assertion message). A pure ramp (`alfa=0`) returned 0 when it was evaluated exactly at its end; it now returns the final value.
 - Behaviour change: the junction parameter `alfa` of `fSmoothStep`, `f` and the smooth-step blocks must be between 0 and 1 (`min=0, max=1`, and an assertion that names the class and the value). A value outside now stops the simulation. Before, a value above 1 gave an output with a jump (from `fSmoothStep`, `SmoothStepSignal` and `SmoothToothSignal`; `SmoothStep` and `SmoothTooth` already refused it), and a negative value was a pure ramp: use `alfa=0` for that.
 - Tests: new self-checking tests of the smooth-step blocks (`Tests.MathOperations.SmoothSignalBlocks`, `SmoothSignalEdgeCases`, `SmoothSignalNegativeStart`, `SmoothAlfaLimits`) and of the continuous `ComplexPoles` (`Tests.LinearSystems.ComplexPolesContinuous`); `Tests.FunctionChecks` covers the fixed cases.
@@ -79,7 +80,7 @@ Documentation only; no model changes, the simulation results are those of 2.0.1.
 License only; no model changes, the simulation results are those of 2.0.1.
 
 - The library is licensed under the BSD 3-Clause License, which the Modelica Association now uses for its libraries instead of its own Modelica License. The documentation of every class of `IndustrialControlSystems` and `Tests` referred to the Modelica License; it now names the BSD 3-Clause License and links to the new license section `IndustrialControlSystems.UserGuide.License`, which holds the license text (the same as [LICENSE.md](LICENSE.md)).
-- The copyright notices of Marco Bonvini and Alberto Leva (in `LICENSE.md`, the license section and every class) cover 2010-2026.
+- The copyright notices of Marco Bonvini and Alberto Leva (Politecnico di Milano) (in `LICENSE.md`, the license section and every class) cover 2010-2026.
 - Two links in `Tests.Controllers.TestPI_tracking` and `TestPID_tracking` pointed to the old package name `ControlLibrary`; they point to `IndustrialControlSystems.Controllers`.
 - No conversion is needed from 2.0.1 (`noneFromVersion="2.0.1"`).
 
@@ -165,7 +166,7 @@ Adds gain scheduling to the analog P and PI controllers and fixes some Modelica 
 
 ## Main authors
 
-Marco Bonvini and Alberto Leva
+Marco Bonvini and Alberto Leva (Politecnico di Milano)
 
 Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit (Model Based Innovation LLC).
 
