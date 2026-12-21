@@ -19451,6 +19451,269 @@
     }
   },
   {
+    "name": "LinearSystems_ComplexPolesContinuous",
+    "model": "Tests.LinearSystems.ComplexPolesContinuous",
+    "variables": [
+      "cpCritical.y",
+      "cpDefault.y",
+      "cpFree.y",
+      "cpSine.y",
+      "cpStep.y",
+      "cpUndamped.y",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.347167220999836,
+      "steps": 7387,
+      "rhs_evaluations": 10377,
+      "jacobian_evaluations": 202,
+      "time_events": 201,
+      "error_test_failures": 268,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 89897,
+    "record": {
+      "schema": 1,
+      "record_id": "d0260d1000787ce346d2e623d67b90081c823dd78a069cd44511524e0afbdc02",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:04:39",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ec2d80578a256673398a2c76b798ac3a",
+        "impact_fmu_id": "tests_linearsystems_complexpolescontinuous_20261221_190437_5ef361b",
+        "model_description_sha256": "26ad7a17dc3661ed3a1f0527db17c401aa285cc00fc5de185a29f331b00fee2f"
+      },
+      "experiment": {
+        "case_entry_sha256": "5bc58666eb8fa5766fe84f0996d8738eedbaf86bafc0db40b1036bc823b1b27d",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_linearsystems_complexpolescontinuous_20261221_190437_1a1828f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "5820e7bcbf2092f2397995c75a2311bd9d814506e557a7444232effd7795f5f1"
+      },
+      "model": {
+        "class": "Tests.LinearSystems.ComplexPolesContinuous",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 89897,
+        "file": "LinearSystems_ComplexPolesContinuous.npz",
+        "format": "npz",
+        "sha256": "304d9afe3018a4098c3e8d0b4ccf9926061ee9bcc7156cbf9d4c0ec91ced9fa2"
+      },
+      "run": {
+        "utc": "2026-12-21T19:04:43+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "LinearSystems_ContinuousClosedForms",
+    "model": "Tests.LinearSystems.ContinuousClosedForms",
+    "variables": [
+      "del.y",
+      "fo.y",
+      "int.y",
+      "ll.y",
+      "passed",
+      "smith.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.13866413600044325,
+      "steps": 2571,
+      "rhs_evaluations": 3942,
+      "jacobian_evaluations": 103,
+      "time_events": 102,
+      "error_test_failures": 193,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 34553,
+    "record": {
+      "schema": 1,
+      "record_id": "2593bc5fd0bdc6698e7594ff2248286c0bdf7be512e955af706950f0a145392e",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:04:46",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e8c87ffa215a0e6bfb0f169b59996f29",
+        "impact_fmu_id": "tests_linearsystems_continuousclosedforms_20261221_190444_9c291e8",
+        "model_description_sha256": "cc43b8ae015a479debda6bb871e8ecc3c563ce00e81fc87899865eddcfed56cf"
+      },
+      "experiment": {
+        "case_entry_sha256": "eb54337309554178fc79ffe1c63f0aa6795adc64d8eab3cb8f6cf43e18a2fde3",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_linearsystems_continuousclosedforms_20261221_190444_74407d2",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "2e7a98e91023679fd5c3cf830830efd33a0b5d3188e06d13931ae81b86fc56bb"
+      },
+      "model": {
+        "class": "Tests.LinearSystems.ContinuousClosedForms",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 34553,
+        "file": "LinearSystems_ContinuousClosedForms.npz",
+        "format": "npz",
+        "sha256": "bc4d2bc2dd16a223a0f6bf56f3b2e4d65f2bb522c58b499494495ae06dc5f4bd"
+      },
+      "run": {
+        "utc": "2026-12-21T19:04:49+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "LinearSystems_DiscreteClosedForms",
+    "model": "Tests.LinearSystems.DiscreteClosedForms",
+    "variables": [
+      "fo_BE.y",
+      "fo_FE.y",
+      "fo_TU.y",
+      "int_BE.y",
+      "int_FE.y",
+      "int_TU.y",
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.05729834199883044,
+      "steps": 480,
+      "rhs_evaluations": 800,
+      "jacobian_evaluations": 80,
+      "time_events": 80,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 4099,
+    "record": {
+      "schema": 1,
+      "record_id": "ce2618ce8bb12b7d6a09f49885069d91323f1aa8da142c31cf9b4669b1ffe9f3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:04:52",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "88b22c517483c5f422a14f343e3164ca",
+        "impact_fmu_id": "tests_linearsystems_discreteclosedforms_20261221_190450_1eecb59",
+        "model_description_sha256": "785c210caca296eb311e94228ed2ebd1606eb4e01cd6156775a3c2506e7e44d6"
+      },
+      "experiment": {
+        "case_entry_sha256": "86c2db02bbfa9ea22a142e03ebbee9edb4f45bc026319a95e0d37f7e4a7b0f0c",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_linearsystems_discreteclosedforms_20261221_190449_bcfbf4f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "67a283c67c6e7f75fca17ba0f10679d8b1fb5b78b555ac1c1f0318b371be6d2d"
+      },
+      "model": {
+        "class": "Tests.LinearSystems.DiscreteClosedForms",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 4099,
+        "file": "LinearSystems_DiscreteClosedForms.npz",
+        "format": "npz",
+        "sha256": "78d81276b316e60101ce8ca2dc894525797568505402926bd59de7c42a7b2ede"
+      },
+      "run": {
+        "utc": "2026-12-21T19:04:55+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "LinearSystems_DiscreteDelay",
     "model": "Tests.LinearSystems.DiscreteDelay",
     "variables": [
@@ -25908,6 +26171,357 @@
         "modcheck": {
           "api": 1,
           "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MathOperations_SmoothAlfaLimits",
+    "model": "Tests.MathOperations.SmoothAlfaLimits",
+    "variables": [
+      "passed",
+      "step0.y",
+      "step1.y",
+      "stepSig0.y",
+      "stepSig1.y",
+      "time",
+      "tooth0.y",
+      "toothSig0.y"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.03691191999678267,
+      "steps": 288,
+      "rhs_evaluations": 480,
+      "jacobian_evaluations": 48,
+      "time_events": 48,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 3887,
+    "record": {
+      "schema": 1,
+      "record_id": "613f0f5a8cc178ee7a290aafff2e91a449a2584fd7325ed483b73e06dc19ae0a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:04:58",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d9225afaac2a7d6293dd526ab5b37819",
+        "impact_fmu_id": "tests_mathoperations_smoothalfalimits_20261221_190456_11ab51f",
+        "model_description_sha256": "e30fa233c6ccae3621191f21eb684b80f3268259e8f9e1bd2009c339378a95c2"
+      },
+      "experiment": {
+        "case_entry_sha256": "5675ab3502ea9600829807eaaa66ced013ae615f1f92bdda3fae62555f85ab8c",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_mathoperations_smoothalfalimits_20261221_190455_6f8a1ee",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "1dbdd63b07548194dd5c9757e128b63fdfafe9906fe4f5ab8557d39fc340ff69"
+      },
+      "model": {
+        "class": "Tests.MathOperations.SmoothAlfaLimits",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 3887,
+        "file": "MathOperations_SmoothAlfaLimits.npz",
+        "format": "npz",
+        "sha256": "3922ece73a24dbae7c036f2887495b2689c874c3b2e1c96384559836d2594b6c"
+      },
+      "run": {
+        "utc": "2026-12-21T19:05:01+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MathOperations_SmoothSignalBlocks",
+    "model": "Tests.MathOperations.SmoothSignalBlocks",
+    "variables": [
+      "passed",
+      "step.y",
+      "stepSig.y",
+      "time",
+      "tooth.y",
+      "toothOld.y",
+      "toothSig.y",
+      "toothSigOld.y"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.12753684000199428,
+      "steps": 914,
+      "rhs_evaluations": 2142,
+      "jacobian_evaluations": 307,
+      "time_events": 306,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 9806,
+    "record": {
+      "schema": 1,
+      "record_id": "c1fce47164e1a0daef107786c8e1e18b9da0078e4183d0898f8ecbabf0ded0c2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:05:04",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "774588536c13f880f0d0016d4bee5d02",
+        "impact_fmu_id": "tests_mathoperations_smoothsignalblocks_20261221_190502_385e843",
+        "model_description_sha256": "7fdceab101f1ca3ff05d09b9f46ccca3155e505e08c0a16b530f16d7217bf71d"
+      },
+      "experiment": {
+        "case_entry_sha256": "1a3d73b7a160107b4826c171ef55ce82c7ab802cc796b11eb0f282756e3c194a",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_mathoperations_smoothsignalblocks_20261221_190501_dc7b538",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "fd7cc8e7768e925113245574ba62d0dcf61f455554267cf29a21ff213357e264"
+      },
+      "model": {
+        "class": "Tests.MathOperations.SmoothSignalBlocks",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 9806,
+        "file": "MathOperations_SmoothSignalBlocks.npz",
+        "format": "npz",
+        "sha256": "972d79b7953bc85de4d16d7920fe48793df1b03d276a4606508f34e27182574c"
+      },
+      "run": {
+        "utc": "2026-12-21T19:05:07+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MathOperations_SmoothSignalEdgeCases",
+    "model": "Tests.MathOperations.SmoothSignalEdgeCases",
+    "variables": [
+      "passed",
+      "stepEqual.y",
+      "stepFlat.y",
+      "stepFlatRamp.y",
+      "stepSigEqual.y",
+      "stepSigFlat.y",
+      "time",
+      "toothEqual.y"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.030910721005056985,
+      "steps": 240,
+      "rhs_evaluations": 400,
+      "jacobian_evaluations": 40,
+      "time_events": 40,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 2229,
+    "record": {
+      "schema": 1,
+      "record_id": "ae61efd2c1cb0f2981ace1a261a75183d642edadad831e9eaa00a26431c282b0",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:05:10",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3708cb9aaa17c5fec22d17cc7231516b",
+        "impact_fmu_id": "tests_mathoperations_smoothsignaledgecases_20261221_190508_383a3c3",
+        "model_description_sha256": "bed3476e18dbdf4373db3df7a698cac4097a0cf207d45c5ec2f63a5b4b223780"
+      },
+      "experiment": {
+        "case_entry_sha256": "7e4b18f467a62132167b177b0116bcb393d13c0d052ea5297a4a39a00d9ac239",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_mathoperations_smoothsignaledgecases_20261221_190507_5a29cac",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "c71cec20525de5513bbc4a6e1f1b1cd32ae829265ad66008b621d961efaaa602"
+      },
+      "model": {
+        "class": "Tests.MathOperations.SmoothSignalEdgeCases",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 2229,
+        "file": "MathOperations_SmoothSignalEdgeCases.npz",
+        "format": "npz",
+        "sha256": "aab0f5ac34e8ba40d1d9edcb438adee057a8ad31beaa6c0e733a1a818bd187e1"
+      },
+      "run": {
+        "utc": "2026-12-21T19:05:13+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MathOperations_SmoothSignalNegativeStart",
+    "model": "Tests.MathOperations.SmoothSignalNegativeStart",
+    "variables": [
+      "passed",
+      "stepNeg.y",
+      "stepPos.y",
+      "stepSig.y",
+      "time",
+      "tooth.y",
+      "toothSig.y"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.04820717100665206,
+      "steps": 348,
+      "rhs_evaluations": 804,
+      "jacobian_evaluations": 114,
+      "time_events": 113,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-v204-check'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 3626,
+    "record": {
+      "schema": 1,
+      "record_id": "d8901a2183f36c2576e2e0088f609b044457fe6e06d81ef2ff3f047858206a40",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-21T19:05:16",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "302002687eea92df3cd1be8ba2c51a5c",
+        "impact_fmu_id": "tests_mathoperations_smoothsignalnegativestart_20261221_190514_e976cce",
+        "model_description_sha256": "ac6fb70932d77f00d591ccafe939118a5ad28dd26b3c70efe1c9694ea17c3205"
+      },
+      "experiment": {
+        "case_entry_sha256": "f4418c24fa1945354b6b0a47ba14e58cdb93ccebd46ad30cdf48c90b3fe3db26",
+        "descriptor": "impact workspace 'ics-v204-check'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_mathoperations_smoothsignalnegativestart_20261221_190514_5555219",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-v204-check",
+        "definition_sha256": "b9a7ed2b67c639da31721bb1b9243aa4f40cb5a1d55ff0ca39b04ee9decb581e"
+      },
+      "model": {
+        "class": "Tests.MathOperations.SmoothSignalNegativeStart",
+        "libraries": [
+          {
+            "git_commit": "1724eb23708d8a8d02c09fc40983b7ff7d955962",
+            "git_dirty": true,
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.4",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.4"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 3626,
+        "file": "MathOperations_SmoothSignalNegativeStart.npz",
+        "format": "npz",
+        "sha256": "5efa33532c1a75bfdf28891ce9735cc08a3c13607218fc9b9baf1075e0d24911"
+      },
+      "run": {
+        "utc": "2026-12-21T19:05:19+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6e37043603784fbfab37d1813cf35dcde9d9408a",
           "dirty": false
         }
       }
