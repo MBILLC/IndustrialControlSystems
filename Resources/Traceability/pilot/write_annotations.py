@@ -851,7 +851,8 @@ def signals():
     limitations("MathOperations.RealType.Signals.SmoothTooth",
                 "td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case "
                 "MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report",
-                "a negative m disables the check that td is after the end of the rise (the output then jumps at td; not changed in 2.0.4)")
+                "a negative m is refused (assert): m is the size of the slope; shown by the regression case "
+                "MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative, not by this report")
     limitations("MathOperations.RealType.Signals.SmoothToothSignal",
                 "ENdown before ENup, a fall that starts before the end of the rise, and a negative wait_s or wait_d are refused (assert); "
                 "shown by the regression cases MathOperations_SmoothToothTiming_Refuse*, not by this report")

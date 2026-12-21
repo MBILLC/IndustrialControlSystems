@@ -40,7 +40,8 @@ case; it is accepted and the output is continuous.</li>
 <a href=\"modelica://Tests.MathOperations.smoothProfile\">smoothProfile</a>, 1e-8 absolute. The verdict is <code>passed</code>.</p>
 <p>Until version 2.0.3 a fall that started during the rise, or an ENdown edge before the ENup edge, was accepted and the output
 jumped. The regression cases <code>MathOperations_SmoothToothTiming_Refuse*</code> run this model with <code>tDown</code> = 3
-(during the rise) and 0.5 (before ENup), <code>td_f</code> = 3, <code>tooth.td</code> = 3.5, and a negative
+(during the rise) and 0.5 (before ENup), <code>td_f</code> = 3, <code>tooth.td</code> = 3.5, a negative
+<code>tooth.m</code> (until version 2.0.3 it switched off the timing check of SmoothTooth), and a negative
 <code>wait_s</code> or <code>wait_d</code> of <code>toothSig</code>, and expect the simulation to stop with an assertion
 (<code>expect_failure</code>). There is no diagram: the inputs and checks are equations.</p>
 </html>"),

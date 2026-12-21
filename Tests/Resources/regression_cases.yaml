@@ -3810,6 +3810,18 @@ cases:
     variables: [time]
     expect_failure: 'SmoothTooth: the fall starts at td = 3\.50* s, before the end of the rise'
 
+  - name: MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tooth.m: -0.1}
+    variables: [time]
+    expect_failure: 'SmoothTooth: m = -0\.10* is the size of the slope of the ramps and must be >= 0'
+
   - name: MathOperations_SmoothToothTiming_Refuse_wait_s_Negative
     # must be refused with this message; no reference
     enabled: true

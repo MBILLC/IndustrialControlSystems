@@ -125,6 +125,8 @@ EXPECTED_FAILURES = {
          r"\bf: the fall starts at td = 3(\.0*)? s, before the end of the rise"),
         ("Refuse_tooth_td_DuringRise", {"tooth.td": 3.5},
          r"SmoothTooth: the fall starts at td = 3\.50* s, before the end of the rise"),
+        ("Refuse_tooth_m_Negative", {"tooth.m": -0.1},
+         r"SmoothTooth: m = -0\.10* is the size of the slope of the ramps and must be >= 0"),
         ("Refuse_wait_s_Negative", {"toothSig.wait_s": -0.5},
          r"SmoothToothSignal: wait_s = -0\.50* s and wait_d = 0(\.0*)? s must not be negative"),
         ("Refuse_wait_d_Negative", {"toothSig.wait_d": -0.5},

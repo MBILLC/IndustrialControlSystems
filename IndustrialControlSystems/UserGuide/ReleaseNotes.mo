@@ -49,7 +49,8 @@ ramp: use <code>alfa=0</code> for that.</li>
 <code>ts + (1 + alfa)*|yfin - yin|/|m|</code>. <code>MathOperations.RealType.Functions.f</code> and
 <code>SmoothToothSignal</code> now refuse a fall that starts earlier, and <code>SmoothToothSignal</code> also an <code>ENdown</code> edge before
 the <code>ENup</code> edge; before, the output jumped to the high level. <code>SmoothTooth</code> already refused it; its message now names
-the class, the values and the condition (with a negative <code>m</code> its check still has no effect, unchanged). The waits
+the class, the values and the condition, and it now refuses a negative <code>m</code> (<code>min=0</code> and an assertion): <code>m</code> is the size
+of the slope, and a negative <code>m</code> switched the check off. The waits
 <code>wait_s</code> and <code>wait_d</code> of <code>SmoothToothSignal</code> must not be negative (<code>min=0</code> and an assertion). No model
 of the library or of <code>Tests</code> used such values.</li>
 <li>Behaviour change: a delay time must be greater than 0, as the draft of the Modelica Language Specification 3.8 requires

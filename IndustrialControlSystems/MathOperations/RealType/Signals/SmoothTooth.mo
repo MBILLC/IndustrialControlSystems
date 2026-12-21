@@ -12,10 +12,11 @@ model SmoothTooth "Smooth tooth Set point generator"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yfin = 1 "Output final value"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real m = 0.1 "Slope of the ramp"
+  parameter Real m(min=0) = 0.1 "Size of the slope of the ramps (not negative)"
     annotation(Dialog(group = "Smooth step"));
 equation
   assert(alfa>=0 and alfa<=1, "SmoothTooth: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
+  assert(m >= 0, "SmoothTooth: m = " + String(m) + " is the size of the slope of the ramps and must be >= 0 (yin and yfin give the direction)");
   assert(if abs(m) > 0 then td>ts+(abs(yin-yfin)/m)*(1+alfa) else abs(yin-yfin) <= 0,
     "SmoothTooth: the fall starts at td = " + String(td) + " s, before the end of the rise that starts at ts = " + String(ts)
     + " s; td > ts + (1 + alfa)*|yfin - yin|/m is required (alfa = " + String(alfa) + ", m = " + String(m) + ", yin = "
@@ -64,8 +65,8 @@ equation
   </p>
   <p>
   Limit cases: before <FONT FACE=Courier>ts</FONT> the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that constant.
-  <FONT FACE=Courier>m = 0</FONT> with different levels is refused (assertion), because the rise cannot end before <FONT FACE=Courier>td</FONT>. Give <FONT FACE=Courier>m</FONT> as a positive number:
-  its sign does not change the signal, but with a negative <FONT FACE=Courier>m</FONT> the check that the rise ends before <FONT FACE=Courier>td</FONT> has no effect.
+  <FONT FACE=Courier>m = 0</FONT> with different levels is refused (assertion), because the rise cannot end before <FONT FACE=Courier>td</FONT>. <FONT FACE=Courier>m</FONT> is the size of the slope
+  and must be &gt;= 0 (<FONT FACE=Courier>min = 0</FONT> and an assertion); until version 2.0.3 a negative <FONT FACE=Courier>m</FONT> was accepted and switched off the check that the rise ends before <FONT FACE=Courier>td</FONT>.
   The fall must start after the end of the rise, <FONT FACE=Courier>td &gt; ts + (1 + alfa)*D/m</FONT>: otherwise an assertion
   that names the values stops the simulation.
   An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
@@ -115,5 +116,5 @@ equation
       limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
                       "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report",
                       "td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report",
-                      "a negative m disables the check that td is after the end of the rise (the output then jumps at td; not changed in 2.0.4)"}));
+                      "a negative m is refused (assert): m is the size of the slope; shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative, not by this report"}));
 end SmoothTooth;
