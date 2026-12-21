@@ -207,7 +207,7 @@ algorithm
           provides = {"CS",
                       "satHI",
                       "satLOW"},
-          domain = "Ts = 0.05 s (sampled only); Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5; open loop, PV = 0, set point 0 -> 1 -> -1.5 -> 0 (steps at 1.02, 15.02, 30.02 s)",
+          domain = "Ts = 0.1 s (sampled only); Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5; open loop, PV = 0, set point 0 -> 1 -> -1.5 -> 0 (steps at 1.02, 15.02, 30.02 s)",
           claims = {
             __CMP_Claim(
               id = "pid-2dof-tdo.incremental-law/within-band-of-continuous-ideal",
@@ -227,7 +227,7 @@ algorithm
           provides = {"CS",
                       "satHI",
                       "satLOW"},
-          domain = "useTS = true; TS true; Ts = 0.05 s",
+          domain = "useTS = true; TS true; Ts = 0.1 s",
           claims = {
             __CMP_Claim(
               id = "pid-2dof-tdo.tracking/cs-equals-tr",
@@ -241,7 +241,7 @@ algorithm
           provides = {"CS",
                       "satHI",
                       "satLOW"},
-          domain = "useMAN = true; MAN true; CSinc = 0.01; Ts = 0.05 s",
+          domain = "useMAN = true; MAN true; CSinc = 0.01; Ts = 0.1 s",
           claims = {
             __CMP_Claim(
               id = "pid-2dof-tdo.manual/increments-by-csinc",
@@ -255,7 +255,7 @@ algorithm
           provides = {"CS",
                       "satHI",
                       "satLOW"},
-          domain = "useForbid = true; manual off; Ts = 0.05 s",
+          domain = "useForbid = true; manual off; Ts = 0.1 s",
           claims = {
             __CMP_Claim(
               id = "pid-2dof-tdo.forbid/blocks-only-the-forbidden-direction",
@@ -269,7 +269,7 @@ algorithm
           provides = {"CS",
                       "satHI",
                       "satLOW"},
-          domain = "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, false does not; Ts = 0.05 s",
+          domain = "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, false does not; Ts = 0.1 s",
           claims = {
             __CMP_Claim(
               id = "pid-2dof-tdo.output-limits/clamped-and-recovers",
@@ -289,7 +289,7 @@ algorithm
         __CMP_Effect(
           id = "pid-2dof-tdo.time-division-output",
           provides = {"CS"},
-          domain = "Ts = 0.05 s; TDsteps = 100",
+          domain = "Ts = 0.1 s; TDsteps = 100",
           claims = {
             __CMP_Claim(
               id = "pid-2dof-tdo.time-division-output/pwm-of-the-control-signal",
@@ -301,7 +301,7 @@ algorithm
       },
       limitations = {"sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts > 0",
                       "ignores CS_start: the output starts from 0 and moves by increments",
-                      "verified only as an approximation band around the continuous law at Ts = 0.05 s",
+                      "verified only as an approximation band around the continuous law at Ts = 0.1 s",
                       "CSmin and CSmax are not applied unless AntiWindup = true",
                       "samples at Ts/TDsteps: slow to simulate; PID_2dof_TDO_FullyEventBased gives the same PWM with fewer events"}));
 end PID_2dof_TDO;

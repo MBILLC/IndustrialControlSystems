@@ -110,5 +110,33 @@ equation
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>"),
-    Diagram(graphics));
+    Diagram(graphics),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "smoothtooth-signal.output",
+          provides = {"y"},
+          domain = "0 <= alfa <= 1 (asserted); one parameter set per check; run from t = 0",
+          claims = {
+            __CMP_Claim(
+              id = "smoothtooth-signal.output/passes-inputs-on",
+              referent = "closed-form",
+              statement = "y changes from u[1] to u[2] from wait_s after the rising edge of ENup and back from wait_d after the rising edge of ENdown with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function)",
+              tolerance = "chk_toothSig absTol 1e-8; chk_toothSig0 absTol 1e-8; chk_toothSig1 absTol 1e-8; report sec 3.10",
+              domain = "distinct values of every parameter; alfa = 0, 1 and one value between",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits"),
+            __CMP_Claim(
+              id = "smoothtooth-signal.output/limit-cases",
+              referent = "closed-form",
+              statement = "with equal levels y is that constant, and with m = 0 y holds the initial value",
+              tolerance = "chk_toothSigEqual absTol 1e-12; chk_toothSigFlat absTol 1e-12; report sec 3.10",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases")
+          })
+      },
+      limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
+                      "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report",
+                      "the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump"}));
 end SmoothToothSignal;

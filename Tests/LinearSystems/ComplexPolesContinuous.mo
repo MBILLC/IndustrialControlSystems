@@ -91,5 +91,9 @@ conventions: <code>omegan</code> is the undamped natural frequency in rad/s, <co
 </ul>
 <p>Check instants every 0.1 s from 0.05 s, away from the step; tolerance 1e-5 absolute + 1e-5 relative (states integrated at
 Tolerance = 1e-8). There is no diagram: the checks are equations. The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"complexpoles-continuous.response/closed-form",
+                "complexpoles-continuous.response/matches-msl-second-order"}));
 end ComplexPolesContinuous;

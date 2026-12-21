@@ -96,8 +96,8 @@ equation
           claims = {
             __CMP_Claim(
               id = "tpz-continuous.response/matches-msl-transfer-function",
-              referent = "cross-model",
-              statement = "y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u realised by an MSL 4.1.0 TransferFunction",
+              referent = "closed-form",
+              statement = "y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u, evaluated by an MSL 4.1.0 TransferFunction whose coefficients the test computes from mu, T1, T2 and T3",
               tolerance = "chk_T1 absTol 1e-4, relTol 1e-3; report sec 3.5",
               evidence = "report sec 3.5; Tests.LinearSystems.TwoPolesTwoZeroesContinuous")
           })

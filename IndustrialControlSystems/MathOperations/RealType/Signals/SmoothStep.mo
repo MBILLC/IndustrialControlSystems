@@ -77,5 +77,32 @@ equation
 <dt><b>Copyright:</b> </dt>
 <dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(
+          id = "smoothstep.output",
+          provides = {"y"},
+          domain = "0 <= alfa <= 1 (asserted); one parameter set per check; run from t = 0",
+          claims = {
+            __CMP_Claim(
+              id = "smoothstep.output/passes-inputs-on",
+              referent = "closed-form",
+              statement = "y rises or falls from yin to yfin from tin with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function)",
+              tolerance = "chk_step absTol 1e-8; chk_step0 absTol 1e-8; chk_step1 absTol 1e-8; report sec 3.10",
+              domain = "distinct values of every parameter; alfa = 0, 1 and one value between",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits"),
+            __CMP_Claim(
+              id = "smoothstep.output/limit-cases",
+              referent = "closed-form",
+              statement = "with equal levels y is that constant, and with m = 0 y holds the initial value",
+              tolerance = "chk_stepEqual absTol 1e-12; chk_stepFlat absTol 1e-12; chk_stepFlatRamp absTol 1e-12; report sec 3.10",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases")
+          })
+      },
+      limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
+                      "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report"}));
 end SmoothStep;

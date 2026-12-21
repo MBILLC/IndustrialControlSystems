@@ -38,9 +38,9 @@ def lib(name):
     return "IndustrialControlSystems." + name
 
 
-def effect(cls, eid, provides, domain):
+def effect(cls, eid, provides, domain, covers=None):
     c = CLASSES.setdefault(lib(cls), {"effects": {}, "limitations": []})
-    c["effects"].setdefault(eid, {"id": eid, "provides": provides, "domain": domain, "claims": {}})
+    c["effects"].setdefault(eid, {"id": eid, "provides": provides, "domain": domain, "claims": {}, "covers": covers})
     return c["effects"][eid]
 
 
@@ -59,6 +59,11 @@ def establish(cid, test, checks):
     for c in checks:
         if c not in lst:
             lst.append(c)
+
+
+def explain(pkg, name, reason):
+    """A public function of a function package that no effect covers, with the reason."""
+    CLASSES[lib(pkg)].setdefault("explained", {})[name] = reason
 
 
 def limitations(cls, *items):
@@ -303,7 +308,7 @@ def digital_pid():
         pkg = f"Controllers.MCDC.Digital.{cls}"
         sig = "the control signal" + (" (before the time-division output)" if "TDO" in cls else " CS")
         outs = ["CS", "satHI", "satLOW"]
-        dom = "Ts = 0.05 s (sampled only); Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5; " + SEQ
+        dom = "Ts = 0.1 s (sampled only); Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5; " + SEQ
         effect(C, f"{pre}.incremental-law", outs, dom)
         c = claim(C, f"{pre}.incremental-law", "within-band-of-continuous-ideal", "closed-form",
                   f"in automatic mode without limits {sig} stays within 0.05 + 5 % of the continuous ideal law {law} "
@@ -314,22 +319,22 @@ def digital_pid():
                   f"before the first set-point step {sig} is 0 whatever CS_start: the velocity form starts from cs = 0",
                   "1e-3 absolute (check chkStart), report sec 3.2", S)
         mcdc_establish(pkg, c, ["chkStart"])
-        effect(C, f"{pre}.tracking", outs, "useTS = true; TS true; Ts = 0.05 s")
+        effect(C, f"{pre}.tracking", outs, "useTS = true; TS true; Ts = 0.1 s")
         c = claim(C, f"{pre}.tracking", "cs-equals-tr", "closed-form",
                   f"while TS is true and manual is off {sig} equals TR (limited with AntiWindup) from the second sample, "
                   "also with a bias", "0.01 absolute (check chkTrack), report sec 3.2", S)
         mcdc_establish(pkg, c, ["chkTrack"])
-        effect(C, f"{pre}.manual", outs, "useMAN = true; MAN true; CSinc = 0.01; Ts = 0.05 s")
+        effect(C, f"{pre}.manual", outs, "useMAN = true; MAN true; CSinc = 0.01; Ts = 0.1 s")
         c = claim(C, f"{pre}.manual", "increments-by-csinc", "closed-form",
                   f"while MAN is true {sig} rises by CSinc per sample, with priority over tracking and over the forbid inputs",
                   "check chkMan (bound in Tests.Controllers.MCDC.Digital Base), report sec 3.2", S)
         mcdc_establish(pkg, c, ["chkMan"])
-        effect(C, f"{pre}.forbid", outs, "useForbid = true; manual off; Ts = 0.05 s")
+        effect(C, f"{pre}.forbid", outs, "useForbid = true; manual off; Ts = 0.1 s")
         c = claim(C, f"{pre}.forbid", "blocks-only-the-forbidden-direction", "closed-form",
                   f"Finc holds {sig} while it would rise and Fdec while it would fall; the opposite direction passes",
                   "checks chkFrozen, incPasses, decPasses, report sec 3.2", S)
         mcdc_establish(pkg, c, ["chkFrozen", "incPasses", "decPasses"])
-        effect(C, f"{pre}.output-limits", outs, "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, false does not; Ts = 0.05 s")
+        effect(C, f"{pre}.output-limits", outs, "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, false does not; Ts = 0.1 s")
         c = claim(C, f"{pre}.output-limits", "clamped-and-recovers", "closed-form",
                   f"with AntiWindup = true {sig} stays within [CSmin, CSmax], leaves CSmax within 3 s of the set-point "
                   "reversal, and satHI is raised", "0.1 on the limits (checks limits, recovers, satHigh), report sec 3.2", S,
@@ -341,7 +346,7 @@ def digital_pid():
                   domain="AntiWindup = false")
         mcdc_establish(pkg, c, ["exceedsMax", "exceedsMin", "satNone"])
         if "TDO" in cls:
-            effect(C, f"{pre}.time-division-output", ["CS"], "Ts = 0.05 s; " + ("TDsteps = 100" if cls == "PID_2dof_TDO" else "fully event based"))
+            effect(C, f"{pre}.time-division-output", ["CS"], "Ts = 0.1 s; " + ("TDsteps = 100" if cls == "PID_2dof_TDO" else "fully event based"))
             c = claim(C, f"{pre}.time-division-output", "pwm-of-the-control-signal", "closed-form",
                       "CS takes only the values CSmin and CSmax, and its mean over each "
                       + ("1 s window" if cls == "PID_2dof_TDO" else "period") + " equals the limited control signal",
@@ -349,7 +354,7 @@ def digital_pid():
             mcdc_establish(pkg, c, ["pwmLevels", "pwmMean"])
         limitations(C, "sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts > 0",
                     "ignores CS_start: the output starts from 0 and moves by increments",
-                    "verified only as an approximation band around the continuous law at Ts = 0.05 s",
+                    "verified only as an approximation band around the continuous law at Ts = 0.1 s",
                     "CSmin and CSmax are not applied unless AntiWindup = true")
         if cls == "PID_2dof_TDO":
             limitations(C, "samples at Ts/TDsteps: slow to simulate; PID_2dof_TDO_FullyEventBased gives the same PWM with fewer events")
@@ -409,7 +414,9 @@ def blocks_relays():
         C = f"Controllers.Blocks.{cls}"
         pkg = f"Controllers.MCDC.Blocks.{cls}"
         effect(C, f"{pre}.law", ["y"], "continuous only; AntiWindup = false; useTS = false; one parameter set (" + tf + ")")
-        c = claim(C, f"{pre}.law", "matches-msl-reference", "cross-model",
+        # referent-rules 1: FirstOrder and SecondOrder of the MSL take the same parameters (cross-model); a Gain,
+        # an Integrator with k = 1/T and a TransferFunction only evaluate the law written down in the test
+        c = claim(C, f"{pre}.law", "matches-msl-reference", "cross-model" if cls in ("FO", "ComplexPoles") else "closed-form",
                   f"without limits and tracking y equals {tf} of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step",
                   "checks chkRef, chkStart (bounds in the Base), report sec 3.4", S)
         mcdc_establish(pkg, c, ["chkRef", "chkStart"])
@@ -463,8 +470,9 @@ def linear_continuous():
     limitations(C, "with no init flag set the states start from 0 (tool default): set one of initOutput, initSteadyState, initSteadyOutput")
     C = "LinearSystems.Continuous.TwoPolesTwoZeroes"
     effect(C, "tpz-continuous.response", ["y"], "the parameter set of Tests.LinearSystems.TwoPolesTwoZeroesContinuous")
-    c = claim(C, "tpz-continuous.response", "matches-msl-transfer-function", "cross-model",
-              "y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u realised by an MSL 4.1.0 TransferFunction", None, S)
+    c = claim(C, "tpz-continuous.response", "matches-msl-transfer-function", "closed-form",
+              "y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u, evaluated by an MSL 4.1.0 TransferFunction whose coefficients the "
+              "test computes from mu, T1, T2 and T3", None, S)
     establish(c, "Tests.LinearSystems.TwoPolesTwoZeroesContinuous", ["chk_T1"])
     T = "Tests.LinearSystems.ContinuousClosedForms"
     for cls, pre, chk, stmt, dom in (
@@ -491,6 +499,21 @@ def linear_continuous():
               "with initOutput = true y(0) = y_start and y relaxes to mu*u with time constant T2; with initOutput = false "
               "y(0) = mu*T1/T2*u + y_start", None, S, domain="constant input; one parameter set (Tests.BugFixes.LeadLagInitOutput)")
     establish(c, "Tests.BugFixes.LeadLagInitOutput", ["chkOut", "chkState"])
+    C, T = "LinearSystems.Continuous.ComplexPoles", "Tests.LinearSystems.ComplexPolesContinuous"
+    effect(C, "complexpoles-continuous.response", ["y", "dy"],
+           "0 <= xi <= 1 (asserted), omegan > 0; checked at xi = 0, 0.25, 0.3, 0.6, 0.8, 1 and omegan = 0.1 to 2 rad/s, "
+           "with initial value and slope")
+    c = claim(C, "complexpoles-continuous.response", "closed-form", "closed-form",
+              "y is mu*omegan^2/(s^2 + 2*xi*omegan*s + omegan^2) of u from y(0) = y_start with slope dy_start: the free response "
+              "and the step response equal their closed forms, undamped, underdamped and critically damped", None, S,
+              domain="step of 2 at 1 s; xi = 0, 0.3, 0.6, 0.8 (defaults) and 1")
+    establish(c, T, ["chk_cpStep", "chk_cpFree", "chk_cpUndamped", "chk_cpDefault", "chk_cpCritical"])
+    c = claim(C, "complexpoles-continuous.response", "matches-msl-second-order", "cross-model",
+              "y and its slope equal those of the MSL 4.1.0 Modelica.Blocks.Continuous.SecondOrder with w = omegan, D = xi, "
+              "k = mu and the same initial value and slope", None, S,
+              domain="xi = 0.25, omegan = 1.8 rad/s, mu = 1.7; 0.2 Hz sine with offset")
+    establish(c, T, ["chk_msl", "chk_mslSlope"])
+    limitations(C, "xi outside 0 to 1 is refused (assert): no overdamped pair")
     limitations("LinearSystems.Continuous.LeadLag", "T1 = T2 is refused (assert)",
                 "y_start is the lag state, not the output, unless initOutput = true")
     limitations("LinearSystems.Continuous.Delay", "fixed delay only; the tool interpolates the delay buffer")
@@ -502,7 +525,7 @@ def linear_discrete():
     C = "LinearSystems.Discrete.TransferFunction"
     pkg = "LinearSystems.MCDC.DiscreteTransferFunction"
     effect(C, "tf-discrete.response", ["y"], "Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step")
-    c = claim(C, "tf-discrete.response", "within-band-of-continuous", "closed-form",
+    c = claim(C, "tf-discrete.response", "within-band-of-continuous", "cross-model",
               "the sampled y stays within 0.02 + 2 % of the MSL 4.1.0 continuous TransferFunction with the same coefficients "
               "away from t = 0 and the input step, for BE, FE and Tustin: an approximation band", None, S)
     mcdc_establish(pkg, c, ["chkY"])
@@ -542,6 +565,35 @@ def linear_discrete():
     c = claim(C, "complexpoles-discrete.equilibrium", "stays-at-y-start", "closed-form",
               "started at equilibrium with zero initial slope y stays at y_start", None, S)
     establish(c, "Tests.BugFixes.ComplexPolesDiscreteSlope", ["chkRest"])
+    limitations(C, "only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)")
+    # the recurrence functions, called directly with one set of arguments
+    P, T = "LinearSystems.Discrete.Functions", "Tests.FunctionChecks"
+    args = "alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s"
+    for fn, eid, law, flags, dom in (
+        ("fIntegrator", "recurrence.integrator", "k/s", ["ok_fIntegrator"], args),
+        ("f1Pole", "recurrence.first-order", "k/(1 + s*tau)", ["ok_f1Pole"], args),
+        ("f1p1z", "recurrence.lead-lag", "k*(1 + s*T1)/(1 + s*T2)", ["ok_f1p1z"], args),
+        ("fDerivator", "recurrence.derivative", "k*s", ["ok_fDerivator_unitGain", "ok_fDerivator_gain"],
+         "alfa = 1 (BE), 0.5 (TU); one set of arguments with Ts = 0.1 s, k = 1 and 3; alfa = 0 is refused (assert)")):
+        effect(P, eid, ["y"], dom, covers=[fn])
+        c = claim(P, eid, "textbook-recurrence", "closed-form",
+                  f"one step equals the textbook recurrence of {law}, written without the alfa-form of the library", None, S)
+        establish(c, T, flags)
+    effect(P, "recurrence.complex-poles", ["y"], "alfa = 1 (BE), 0.5 (TU): one set of arguments; alfa = 0 (FE): steady state only",
+           covers=["fCmplx"])
+    c = claim(P, "recurrence.complex-poles", "textbook-recurrence", "closed-form",
+              "one step equals the textbook recurrence of mu*omegan^2/(s^2 + 2*xi*omegan*s + omegan^2) for BE and Tustin, and "
+              "Forward Euler keeps the steady state mu*u", None, S)
+    establish(c, T, ["ok_fCmplx"])
+    effect(P, "recurrence.two-poles-two-zeroes", ["y"],
+           "alfa = 1, 0, 0.5; Ts = 0.01 s; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; called through the block LinearSystems.Discrete.TwoPolesTwoZeroes",
+           covers=["f2p2z"])
+    c = claim(P, "recurrence.two-poles-two-zeroes", "within-band-of-continuous", "closed-form",
+              "through its block, the recurrence stays within 0.02 + 2 % of k*(1 + s*T1)*(1 + s*T2)/(s*(1 + s*T3)): an "
+              "approximation band, not the recurrence itself; the function is not called directly by a test", None, S)
+    establish(c, "Tests.LinearSystems.TwoPolesTwoZeroesDiscrete", ["chk_step_BE", "chk_step_FE", "chk_step_TU", "chk_sine_TU"])
+    limitations(P, "fDerivator refuses alfa = 0 (assert): a pure derivative has no Forward Euler recurrence",
+                "fCmplx with alfa = 0 is checked at the steady state only", "f2p2z is checked through its block, within a band")
 
 
 # ================================================================== 3.7 timers-counters
@@ -583,9 +635,46 @@ def timers_counters():
                     "the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)")
 
 
+    T = "Tests.FunctionChecks"
+    P = "Logical.Counter.Functions"
+    effect(P, "count-function.step", ["NVal", "Q"], "nine input combinations with Max = 9 and preset 5", covers=["count"])
+    c = claim(P, "count-function.step", "transition-table", "closed-form",
+              "one step gives the value and output of the counter's transition table: reset over preset over counting, +1 and -1 on "
+              "the rising edge of CU and CD, wrap-around at 0 and Max, no change for both together, without S and without an edge",
+              None, S)
+    establish(c, T, ["ok_count"])
+    P = "Logical.Timers.Functions"
+    comb = "the input combinations of Tests.FunctionChecks (3 to 6 per function)"
+    for eid, slug, prov, covers, stmt, flags in (
+        ("timer-function.hold", "truth-table", ["Y"], ["hold"],
+         "Y is true from S until R, and false without either", ["ok_hold"]),
+        ("timer-function.edge", "transition-table", ["st_time", "Run"], ["positiveEdge", "risingEdge", "fallingEdge"],
+         "the start time becomes t at the function's edge of S without R and is kept otherwise; Run (risingEdge, fallingEdge) is "
+         "true from that edge until R", ["ok_positiveEdge", "ok_risingEdge", "ok_fallingEdge"]),
+        ("timer-function.decision", "transition-table", ["Q", "run"], ["tim", "odt", "odts"],
+         "tim: Q while S, not R and t - start <= duration; odt: Q while S, not R and t >= start + duration; odts: the same with the "
+         "run flag instead of S", ["ok_tim", "ok_odt", "ok_odts"])):
+        effect(P, eid, prov, comb, covers=covers)
+        c = claim(P, eid, slug, "closed-form", stmt, None, S)
+        establish(c, T, flags)
+    limitations(P, "not every input combination is called: risingEdge and fallingEdge with 3 each, tim and odt with 3 each")
+
+
 # ================================================================== 3.8 logic-comparisons
 def logic_comparisons():
     S = "3.8"
+    P, T = "Logical.LogicalOperations.Functions", "Tests.FunctionChecks"
+    for fn, stmt, dom in (("Not", "y is the negation of each input", "3 inputs, both values"),
+                          ("And", "y is the AND of all inputs", "2 and 3 inputs, one to two combinations each"),
+                          ("Or", "y is the OR of all inputs", "2 and 3 inputs, one to two combinations each"),
+                          ("Xor", "y is true for an odd number of true inputs", "2 and 3 inputs, two to three combinations each"),
+                          ("SR", "q is set by s, reset by r with priority over s, and keeps its value otherwise",
+                           "five of the eight combinations; setDominant = false")):
+        eid = f"gate-function.{fn.lower()}"
+        effect(P, eid, ["q"] if fn == "SR" else ["y"], dom, covers=[fn])
+        c = claim(P, eid, "truth-table", "closed-form", stmt, None, S)
+        establish(c, T, [f"ok_{fn}"])
+    limitations(P, "SR with setDominant = true is checked through its block FlipFlopSR")
     for cls, pre, what in (("And", "and-gate", "the AND of all inputs"), ("Or", "or-gate", "the OR of all inputs"),
                            ("Xor", "xor-gate", "true for an odd number of true inputs"), ("Not", "not-gate", "the negation of each input")):
         C = f"Logical.LogicalOperations.{cls}"
@@ -681,9 +770,71 @@ def math_operations():
         mcdc_establish("MathOperations.MCDC.IntegerType.Expression", c, ["chkY"], when=when)
 
 
+    P, T = "MathOperations.RealType.Functions", "Tests.FunctionChecks"
+    effect(P, "smoothstep-function.profile", ["y"],
+           "0 <= alfa <= 1 (asserted); any t, negative included; M of either sign and 0; yfin above, below and equal to yin",
+           covers=["fSmoothStep"])
+    c = claim(P, "smoothstep-function.profile", "closed-form", "closed-form",
+              "y is yin before tin, then a parabola, a line of slope M and a parabola to yfin, each junction lasting "
+              "alfa*|yfin - yin|/|M|; it is continuous at the four segment boundaries, also for alfa = 0 (pure ramp) and 1 (no "
+              "line); it is the constant yin for yfin = yin and for M = 0", None, S,
+              domain="alfa = 0, 0.25 and 1")
+    establish(c, T, ["ok_fSmoothStep"])
+    effect(P, "smoothtooth-function.profile", ["y"], "0 <= alfa <= 1 (asserted by fSmoothStep); td after the end of the rise",
+           covers=["f"])
+    c = claim(P, "smoothtooth-function.profile", "closed-form", "closed-form",
+              "y is yin before up, the smooth step from yin to yfin at ts after up, and the smooth step back to yin at td after down",
+              None, S, domain="alfa = 0.25")
+    establish(c, T, ["ok_f"])
+    effect(P, "fixed-point-function.conversion", ["y"], "scaleFactor = 100, limits +-1000; both signs", covers=["toFixedPoint"])
+    c = claim(P, "fixed-point-function.conversion", "rounded-and-saturated", "closed-form",
+              "y is u*scaleFactor rounded to the nearest integer and limited to [MIN, MAX]", None, S)
+    establish(c, T, ["ok_toFixedPoint"])
+    limitations(P, "alfa outside 0 to 1 stops the simulation (assert in fSmoothStep)",
+                "f falls from yfin whatever the rise has reached: a fall before the end of the rise makes the output jump",
+                "a value exactly halfway between two integers rounds away from zero (toFixedPoint); not checked")
+
+
 # ================================================================== 3.10 signals
 def signals():
     S = "3.10"
+    B, X, A = ("Tests.MathOperations.SmoothSignalBlocks", "Tests.MathOperations.SmoothSignalEdgeCases", "Tests.MathOperations.SmoothAlfaLimits")
+    refused = "alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report"
+    early = "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report"
+    for cls, pre, what, base, edge, alf in (
+        ("SmoothStep", "smoothstep", "rises or falls from yin to yfin from tin", "chk_step",
+         ["chk_stepEqual", "chk_stepFlat", "chk_stepFlatRamp"], ["chk_step0", "chk_step1"]),
+        ("SmoothStepSignal", "smoothstep-signal", "changes from yin to yfin from delay after the rising edge of ENup", "chk_stepSig",
+         ["chk_stepSigEqual", "chk_stepSigFlat"], ["chk_stepSig0", "chk_stepSig1"]),
+        ("SmoothTooth", "smoothtooth", "changes from yin to yfin from ts and back from td", "chk_tooth",
+         ["chk_toothEqual", "chk_toothEqualFlat"], ["chk_tooth0", "chk_tooth1"]),
+        ("SmoothToothSignal", "smoothtooth-signal",
+         "changes from u[1] to u[2] from wait_s after the rising edge of ENup and back from wait_d after the rising edge of ENdown", "chk_toothSig",
+         ["chk_toothSigEqual", "chk_toothSigFlat"], ["chk_toothSig0", "chk_toothSig1"])):
+        C = f"MathOperations.RealType.Signals.{cls}"
+        effect(C, f"{pre}.output", ["y"], "0 <= alfa <= 1 (asserted); one parameter set per check; run from t = 0")
+        c = claim(C, f"{pre}.output", "passes-inputs-on", "closed-form",
+                  f"y {what} with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function "
+                  "correctly (expected value: a superposition of four parabolas, not the function)", None, S,
+                  domain="distinct values of every parameter; alfa = 0, 1 and one value between")
+        establish(c, B, [base])
+        establish(c, A, alf)
+        c = claim(C, f"{pre}.output", "limit-cases", "closed-form",
+                  "with equal levels y is that constant, " + ("also with m = 0" if cls == "SmoothTooth" else "and with m = 0 y holds the initial value"),
+                  None, S)
+        establish(c, X, edge)
+        limitations(C, refused, early)
+    limitations("MathOperations.RealType.Signals.SmoothTooth", "m = 0 with different levels is refused (assert); a negative m disables the check that td is after the end of the rise")
+    limitations("MathOperations.RealType.Signals.SmoothToothSignal", "the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump")
+    limitations("MathOperations.RealType.Signals.SmoothStepSignal", "the parameter tin is not used")
+    for cls, new, chk in (("SmoothThooth", "SmoothTooth", "chk_toothOld"), ("SmoothThoothSignal", "SmoothToothSignal", "chk_toothSigOld")):
+        C = f"MathOperations.RealType.Signals.{cls}"
+        pre = "obsolete-" + new.lower()
+        effect(C, f"{pre}.output", ["y"], f"as {new}, which it extends; one parameter set")
+        c = claim(C, f"{pre}.output", "same-as-renamed-block", "closed-form",
+                  f"the obsolete name gives the output of {new} for the same parameters: the same expected value holds", None, S)
+        establish(c, B, [chk])
+        limitations(C, f"obsolete: use {new}")
     C = "MathOperations.RealType.Signals.noiseGen"
     effect(C, "noisegen.statistics", ["y"], "amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples")
     c = claim(C, "noisegen.statistics", "zero-mean-bounded", "closed-form",
@@ -796,6 +947,16 @@ def tol_text(cid):
     parts, seen = [], {}
     for test, chks in CLAIM_TESTS[cid].items():
         for chk in chks:
+            if chk.startswith("ok_"):       # a function check: a Boolean expression of near() and comparisons
+                t = test_file(test).read_text(encoding="utf-8")
+                m = re.search(r"Boolean " + re.escape(chk) + r"\s*=(.*?);", t, re.S)
+                if not m:
+                    raise SystemExit(f"{test}: no flag {chk}")
+                key = f"{chk} " + ("1e-10*(1 + |expected|)" if "near(" in m.group(1) else "(exact)")
+                if "1e-8" in m.group(1):
+                    key += ", 1e-8 across a segment boundary"
+                seen.setdefault(key, None)
+                continue
             if chk == "passed":
                 key = "passed of " + test.rsplit(".", 1)[-1]
                 seen.setdefault(key, None)
@@ -826,7 +987,8 @@ def evidence_text(cid):
 
 # ------------------------------------------------------------------ writing
 def _class_file(qname):
-    return ROOT / ("/".join(qname.split(".")) + ".mo")
+    p = ROOT / "/".join(qname.split("."))
+    return p / "package.mo" if p.is_dir() else p.with_suffix(".mo")      # a function package: its package.mo
 
 
 def _existing(text, field):
@@ -854,13 +1016,18 @@ def evidence_block(qname, c, text):
         effs.append("        __CMP_Effect(\n"
                     f'          id = {q(e["id"])},\n'
                     f'          provides = {strlist(e["provides"], 22)},\n'
+                    + (f'          covers = {strlist(e["covers"], 20)},\n' if e.get("covers") else "") +
                     f'          domain = {q(e["domain"])},\n'
                     "          claims = {\n" + ",\n".join(cls) + "\n          })")
+    pkg = any(e.get("covers") for e in c["effects"].values())
     b = ("    __CMP_Evidence(\n"
-         '      schema = "0.1",\n'
+         f'      schema = "{"0.3" if pkg else "0.1"}",\n'
          f"      updated = {q(upd)},\n"
          f"      semanticHash = {q(h)},\n"
          "      effects = {\n" + ",\n".join(effs) + "\n      }")
+    if c.get("explained"):
+        b += ",\n      explained = {" + ", ".join(
+            f"__CMP_Explained(name = {q(n)}, reason = {q(r)})" for n, r in c["explained"].items()) + "}"
     if c["limitations"]:
         b += ",\n      limitations = " + strlist(c["limitations"], 22)
     return b + ")"

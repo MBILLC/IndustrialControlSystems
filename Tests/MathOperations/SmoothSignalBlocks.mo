@@ -67,5 +67,13 @@ ENdown rises at 14 s, slope 0.6.</li>
 </ul>
 <p>Check instants every 0.1 s from 0.05 s, away from the switching instants; tolerance 1e-8 absolute (algebraic
 functions of time). There is no diagram: the inputs and checks are equations. The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"obsolete-smoothtooth.output/same-as-renamed-block",
+                "obsolete-smoothtoothsignal.output/same-as-renamed-block",
+                "smoothstep-signal.output/passes-inputs-on",
+                "smoothstep.output/passes-inputs-on",
+                "smoothtooth-signal.output/passes-inputs-on",
+                "smoothtooth.output/passes-inputs-on"}));
 end SmoothSignalBlocks;

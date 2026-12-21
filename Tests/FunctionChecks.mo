@@ -247,5 +247,24 @@ saturation for both signs.</li>
 </ul>
 <p>Each <code>ok_*</code> variable is the verdict for one function; <code>passed</code> is
 the overall verdict. A failed check issues an assertion warning at the end of the run.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"count-function.step/transition-table",
+                "fixed-point-function.conversion/rounded-and-saturated",
+                "gate-function.and/truth-table",
+                "gate-function.not/truth-table",
+                "gate-function.or/truth-table",
+                "gate-function.sr/truth-table",
+                "gate-function.xor/truth-table",
+                "recurrence.complex-poles/textbook-recurrence",
+                "recurrence.derivative/textbook-recurrence",
+                "recurrence.first-order/textbook-recurrence",
+                "recurrence.integrator/textbook-recurrence",
+                "recurrence.lead-lag/textbook-recurrence",
+                "smoothstep-function.profile/closed-form",
+                "smoothtooth-function.profile/closed-form",
+                "timer-function.decision/transition-table",
+                "timer-function.edge/transition-table",
+                "timer-function.hold/truth-table"}));
 end FunctionChecks;

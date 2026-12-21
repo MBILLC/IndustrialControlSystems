@@ -75,5 +75,11 @@ regression cases <code>MathOperations_SmoothAlfaLimits_Refuse*</code> run this m
 each block and in the direct calls of the functions, and expect that failure (<code>expect_failure</code>).</li>
 </ul>
 <p>Tolerance 1e-8 absolute. There is no diagram: the inputs and checks are equations. The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"smoothstep-signal.output/passes-inputs-on",
+                "smoothstep.output/passes-inputs-on",
+                "smoothtooth-signal.output/passes-inputs-on",
+                "smoothtooth.output/passes-inputs-on"}));
 end SmoothAlfaLimits;

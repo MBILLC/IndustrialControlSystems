@@ -34,10 +34,10 @@ identity:                             # who signs the human CMP steps (never an 
   role: library owner
   key_dir: ~/.credible
 impact:
-  workspace: overnight-ics-credibility
+  workspace: ics-credibility
   label: "[CalcVerify]"
 toolchain:
-  python: /home/hubertustummescheit/miniforge3/envs/credible/bin/python
+  python: /home/hubertustummescheit/GitHub/wt/venv-ics/bin/python
 report:
   brand: mbi                        # a preset (mbi, neutral) or {preset: .., primary: .., logo: ..}
   label_prefix: "[IndustrialControlSystemsCredibility]"

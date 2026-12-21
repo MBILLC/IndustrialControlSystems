@@ -160,7 +160,7 @@ equation
           claims = {
             __CMP_Claim(
               id = "tf-discrete.response/within-band-of-continuous",
-              referent = "closed-form",
+              referent = "cross-model",
               statement = "the sampled y stays within 0.02 + 2 % of the MSL 4.1.0 continuous TransferFunction with the same coefficients away from t = 0 and the input step, for BE, FE and Tustin: an approximation band",
               tolerance = "chkY absTol 0.02, relTol 0.02; report sec 3.6",
               evidence = "report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction")

@@ -6,6 +6,16 @@ RotorDynamics to go through `csp modelica init`, the records, the report kit and
 every place where the toolchain or the skills needed manual work, assumed RotorDynamics, or broke, and the
 choices left to the owner.
 
+> **Correction, 2026-12-21** (owner decisions, credible-process-tools `docs/planning/MathematicalAlgorithmicRole.md`):
+> the families now have the role `mathematical-algorithmic`, not `physics`. A missing validation referent does **not** cap
+> the level at CL1; that rule was this pilot's invention, never the standard's. For this role verification can reach CL3,
+> CL2 and CL3 need a signature, and CL4 needs a comparison with a real product, which is deferred. The recorded levels stay
+> CL1 only because signing is on hold. Function packages now hold records, so the functions and the blocks named as gaps
+> below are covered, except the response of the discrete ComplexPoles. Three P, I and LeadLAG claims and the one of the
+> continuous TwoPolesTwoZeroes were recorded as cross-model but are closed-form; the sampled TransferFunction claim was
+> recorded as closed-form but is cross-model. The digital PID claims gave Ts = 0.05 s; their tests run at 0.1 s. The numbers
+> below are those of 2026-12-19; the current ones are in the report.
+
 ## 0. Outcome
 
 - 11 families (10 physics, 1 structural); every one of the 123 classes outside UserGuide/Applications is in exactly one family.
@@ -61,7 +71,7 @@ choices left to the owner.
 - ICS is BSD-3-Clause by Bonvini and Leva. No MBI copyright was added to any .mo class; ics_validation.py,
   ics_impact_sync.py and write_annotations.py carry no header. Which notice, if any, should the MBI-authored
   report code carry inside a BSD library?
-- CL1 is the ceiling: there is no validation referent. A trace from a real PLC or controller running the same
+- (Superseded on 2026-12-21, see the correction at the top.) CL1 is the ceiling: there is no validation referent. A trace from a real PLC or controller running the same
   configuration would be the first validation evidence.
 - The 272 stored regression references date from 2.0.1 on dirty trees; they are guards and establish nothing.
   Re-store them on the released library?

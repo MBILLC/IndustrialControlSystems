@@ -4,8 +4,8 @@ The credibility report (ics_validation.py, through credible_process.report) runs
 workspace named by impact.workspace in credible-process.yaml. When the report is executed outside the
 Impact JupyterHub (here: from WSL through ~/modelon-auto, which sets MODELON_IMPACT_CLIENT_URL and
 MODELON_IMPACT_CLIENT_API_KEY), that workspace does not see the working tree. This script makes it see
-it: it deletes the workspace if this script created it before (its name must start with "overnight-"
-or be given with --force-name), creates it again and imports a zip of the two libraries as a project.
+it: it deletes the workspace if this script created it before (its name must be OWN, start with
+"overnight-" or be given with --force-name), creates it again and imports a zip of the two libraries as a project.
 Every run of the report afterwards compiles from the source as it is on disk now.
 
     python ics_impact_sync.py            # workspace from credible-process.yaml
@@ -23,6 +23,7 @@ from modelon.impact.client import Client
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CFG = yaml.safe_load((ROOT / "credible-process.yaml").read_text(encoding="utf-8"))
 WS = CFG["impact"]["workspace"]
+OWN = "ics-credibility"          # the report's own workspace, created by this script and holding nothing else
 LIBS = ("IndustrialControlSystems", "Tests")
 
 
@@ -44,8 +45,8 @@ def build_zip(path):
 
 
 def main():
-    if not WS.startswith("overnight-") and "--force-name" not in sys.argv:
-        raise SystemExit(f"refusing to recreate workspace {WS!r}: not an overnight- workspace")
+    if WS != OWN and not WS.startswith("overnight-") and "--force-name" not in sys.argv:
+        raise SystemExit(f"refusing to recreate workspace {WS!r}: not {OWN} or an overnight- workspace")
     c = Client(interactive=False)
     for w in c.get_workspaces():
         if w.id == WS:

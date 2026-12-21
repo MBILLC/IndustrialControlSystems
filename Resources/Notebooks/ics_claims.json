@@ -446,11 +446,40 @@
     ]
    }
   },
+  "complexpoles-continuous.response/closed-form": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ComplexPolesContinuous": [
+     "chk_cpStep",
+     "chk_cpFree",
+     "chk_cpUndamped",
+     "chk_cpDefault",
+     "chk_cpCritical"
+    ]
+   }
+  },
+  "complexpoles-continuous.response/matches-msl-second-order": {
+   "section": "3.5",
+   "tests": {
+    "Tests.LinearSystems.ComplexPolesContinuous": [
+     "chk_msl",
+     "chk_mslSlope"
+    ]
+   }
+  },
   "complexpoles-discrete.equilibrium/stays-at-y-start": {
    "section": "3.6",
    "tests": {
     "Tests.BugFixes.ComplexPolesDiscreteSlope": [
      "chkRest"
+    ]
+   }
+  },
+  "count-function.step/transition-table": {
+   "section": "3.7",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_count"
     ]
    }
   },
@@ -710,6 +739,14 @@
     ]
    }
   },
+  "fixed-point-function.conversion/rounded-and-saturated": {
+   "section": "3.9",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_toFixedPoint"
+    ]
+   }
+  },
   "flipflop-sr.logic/reset-dominant": {
    "section": "3.8",
    "tests": {
@@ -750,6 +787,46 @@
      "chk_fo_BE",
      "chk_fo_FE",
      "chk_fo_TU"
+    ]
+   }
+  },
+  "gate-function.and/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_And"
+    ]
+   }
+  },
+  "gate-function.not/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_Not"
+    ]
+   }
+  },
+  "gate-function.or/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_Or"
+    ]
+   }
+  },
+  "gate-function.sr/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_SR"
+    ]
+   }
+  },
+  "gate-function.xor/truth-table": {
+   "section": "3.8",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_Xor"
     ]
    }
   },
@@ -1369,6 +1446,22 @@
    "tests": {
     "Tests.Logical.MCDC.Not.Sampled": [
      "chkY"
+    ]
+   }
+  },
+  "obsolete-smoothtooth.output/same-as-renamed-block": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalBlocks": [
+     "chk_toothOld"
+    ]
+   }
+  },
+  "obsolete-smoothtoothsignal.output/same-as-renamed-block": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalBlocks": [
+     "chk_toothSigOld"
     ]
    }
   },
@@ -3192,6 +3285,58 @@
     ]
    }
   },
+  "recurrence.complex-poles/textbook-recurrence": {
+   "section": "3.6",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_fCmplx"
+    ]
+   }
+  },
+  "recurrence.derivative/textbook-recurrence": {
+   "section": "3.6",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_fDerivator_unitGain",
+     "ok_fDerivator_gain"
+    ]
+   }
+  },
+  "recurrence.first-order/textbook-recurrence": {
+   "section": "3.6",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_f1Pole"
+    ]
+   }
+  },
+  "recurrence.integrator/textbook-recurrence": {
+   "section": "3.6",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_fIntegrator"
+    ]
+   }
+  },
+  "recurrence.lead-lag/textbook-recurrence": {
+   "section": "3.6",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_f1p1z"
+    ]
+   }
+  },
+  "recurrence.two-poles-two-zeroes/within-band-of-continuous": {
+   "section": "3.6",
+   "tests": {
+    "Tests.LinearSystems.TwoPolesTwoZeroesDiscrete": [
+     "chk_step_BE",
+     "chk_step_FE",
+     "chk_step_TU",
+     "chk_sine_TU"
+    ]
+   }
+  },
   "relay-hysteresis.switching-continuous/switching-law": {
    "section": "3.4",
    "tests": {
@@ -3235,6 +3380,107 @@
    "tests": {
     "Tests.LinearSystems.ContinuousClosedForms": [
      "chk_smith"
+    ]
+   }
+  },
+  "smoothstep-function.profile/closed-form": {
+   "section": "3.9",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_fSmoothStep"
+    ]
+   }
+  },
+  "smoothstep-signal.output/limit-cases": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalEdgeCases": [
+     "chk_stepSigEqual",
+     "chk_stepSigFlat"
+    ]
+   }
+  },
+  "smoothstep-signal.output/passes-inputs-on": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalBlocks": [
+     "chk_stepSig"
+    ],
+    "Tests.MathOperations.SmoothAlfaLimits": [
+     "chk_stepSig0",
+     "chk_stepSig1"
+    ]
+   }
+  },
+  "smoothstep.output/limit-cases": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalEdgeCases": [
+     "chk_stepEqual",
+     "chk_stepFlat",
+     "chk_stepFlatRamp"
+    ]
+   }
+  },
+  "smoothstep.output/passes-inputs-on": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalBlocks": [
+     "chk_step"
+    ],
+    "Tests.MathOperations.SmoothAlfaLimits": [
+     "chk_step0",
+     "chk_step1"
+    ]
+   }
+  },
+  "smoothtooth-function.profile/closed-form": {
+   "section": "3.9",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_f"
+    ]
+   }
+  },
+  "smoothtooth-signal.output/limit-cases": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalEdgeCases": [
+     "chk_toothSigEqual",
+     "chk_toothSigFlat"
+    ]
+   }
+  },
+  "smoothtooth-signal.output/passes-inputs-on": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalBlocks": [
+     "chk_toothSig"
+    ],
+    "Tests.MathOperations.SmoothAlfaLimits": [
+     "chk_toothSig0",
+     "chk_toothSig1"
+    ]
+   }
+  },
+  "smoothtooth.output/limit-cases": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalEdgeCases": [
+     "chk_toothEqual",
+     "chk_toothEqualFlat"
+    ]
+   }
+  },
+  "smoothtooth.output/passes-inputs-on": {
+   "section": "3.10",
+   "tests": {
+    "Tests.MathOperations.SmoothSignalBlocks": [
+     "chk_tooth"
+    ],
+    "Tests.MathOperations.SmoothAlfaLimits": [
+     "chk_tooth0",
+     "chk_tooth1"
     ]
    }
   },
@@ -3339,6 +3585,34 @@
     ],
     "Tests.LinearSystems.MCDC.DiscreteTransferFunction.Tustin": [
      "chkY"
+    ]
+   }
+  },
+  "timer-function.decision/transition-table": {
+   "section": "3.7",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_tim",
+     "ok_odt",
+     "ok_odts"
+    ]
+   }
+  },
+  "timer-function.edge/transition-table": {
+   "section": "3.7",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_positiveEdge",
+     "ok_risingEdge",
+     "ok_fallingEdge"
+    ]
+   }
+  },
+  "timer-function.hold/truth-table": {
+   "section": "3.7",
+   "tests": {
+    "Tests.FunctionChecks": [
+     "ok_hold"
     ]
    }
   },

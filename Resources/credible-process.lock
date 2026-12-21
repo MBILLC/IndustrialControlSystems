@@ -6,5 +6,9 @@
 # 2026-12-19: tools to fb5c8b0 (library-onboarding): library.test_roots, so the sibling Tests library's
 #   __CMP_Establishes are read by validate, records and the gate. Awaiting the owner's PR.
 # 2026-12-19: tools to 889cf87 (library-onboarding head): CREDIBLE_IMPACT_LOCK per Impact call, HTTP timeouts.
-credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  889cf872a51eb83cd8a0a74c9f801c9f8f1ad513
-credible-process-schemas  https://github.com/MBILLC/credible-process-schemas.git  3cafe0c4b4335569cd583be2a69f699858018fa9
+# 2026-12-21: tools to 2c1b8f8 and schemas to e04a8ee, together (role mathematical-algorithmic, evidence on
+#   function packages; the older schemas refuse family.role). Both commits are LOCAL: they await the owner's
+#   push (branches of the worktrees ~/GitHub/wt/tools-math-role and schemas-math-role), so setup-tooling.sh
+#   cannot fetch them from the URLs below until then.
+credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  2c1b8f84f2c03f934810e14c10cc9792e4c4c8a9
+credible-process-schemas  https://github.com/MBILLC/credible-process-schemas.git  e04a8ee1fb135f019711262bc184a58b5a32b481

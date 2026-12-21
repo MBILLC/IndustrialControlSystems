@@ -101,7 +101,7 @@ top-level classes that `families.lint` sees. The 5 nested short classes (`RealTy
 `IntegerType.Expression.f`, the two `FlowModel`) belong to their enclosing class and are not listed.
 
 The level column is a guess. Today every family is **CL0**: there is no `__CMP_*` annotation anywhere in the
-library (grep finds none). After the pilot the honest target is **CL1** for every behaviour family. All the evidence
+library (grep finds none). After the pilot the honest target is **CL1** for every behaviour family (superseded on 2026-12-21, see section 6). All the evidence
 is verification (closed form, an MSL cross-model, or the library's own continuous/sampled twin). There is no measured
 or published-experiment referent (section 6).
 
@@ -126,6 +126,7 @@ Notes on the cuts:
 
 - `role: physics` is the toolchain's name for "has claims". For ICS it means behaviour (control law, discretisation,
   logic), not physics. If T can rename the role (for example `behaviour`), say so in P5. Otherwise keep `physics`.
+  (Done on 2026-12-21: the role is `mathematical-algorithmic`.)
 - `pid-controllers` and `linear-discrete` share the BE/FE/TU recurrences (`Discrete.Functions.fIntegrator`, `f1Pole`).
   The recurrence claims belong to `linear-discrete`. The controllers' sampled-branch claims cite them as a dependency.
 - `discrMethod` sits in `linear-discrete`. It is referenced by 26 test models (mostly the controller MC/DC tests), which is
@@ -605,6 +606,11 @@ No referent. The checks are static: every class is in exactly one family, and no
 
 ## 6. The ceiling: no validation referent
 
+> **Correction, 2026-12-21.** There is no such ceiling. The owner decided that ICS is a mathematical library (role
+> `mathematical-algorithmic`): validation against nature does not apply, verification can reach CL3, CL2 and CL3 need a
+> signature, and CL4 needs a comparison with a real product per product and version. The comparison with control-system products
+> (Foxboro, ABB 800 or similar) is deferred. The text below is kept as the survey's record.
+
 As in RotorDynamics, everything above is **verification**. It shows that ICS implements its stated control laws, discretisations
 and logic correctly. It does not show that a block reproduces a real industrial controller. For a control library the analogue
 of RotorDynamics' measured data is a **recorded trace of a real device**, for example a PLC PID function block (CODESYS, or
@@ -637,7 +643,7 @@ Do not delete or overwrite them.
 ## 8. Open items for the owner and for P
 
 1. **Qualified class names** in `families.yaml` and in the toolchain (section 2). Without them the ICS families do not lint.
-2. **CL1 is the ceiling** without a device trace (section 6). Should a PLC PID/timer trace be obtained as the first validation referent?
+2. (Superseded on 2026-12-21, section 6.) **CL1 is the ceiling** without a device trace. Should a PLC PID/timer trace be obtained as the first validation referent?
 3. **Self-checks to add to `Tests`** for CL1 on the classes in section 3.3 (`SmithDelay`, `fSmoothStep`/the smooth signals,
    `Discrete.FirstOrder/Integrator/LeadLag`, `Continuous.FirstOrder/Integrator/Delay`). The 41 trajectory-only cases could gain
    `passed` checks the same way.

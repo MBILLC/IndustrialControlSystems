@@ -93,7 +93,7 @@ equation
           claims = {
             __CMP_Claim(
               id = "blk-i.law/matches-msl-reference",
-              referent = "cross-model",
+              referent = "closed-form",
               statement = "without limits and tracking y equals 1/(5 s) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step",
               tolerance = "chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4",
               evidence = "report sec 3.4; Tests.Controllers.MCDC.Blocks.I.Base")

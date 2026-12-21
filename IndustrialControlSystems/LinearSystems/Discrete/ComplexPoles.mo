@@ -114,5 +114,6 @@ equation
               tolerance = "chkRest absTol 1e-9; report sec 3.6",
               evidence = "report sec 3.6; Tests.BugFixes.ComplexPolesDiscreteSlope")
           })
-      }));
+      },
+      limitations = {"only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)"}));
 end ComplexPoles;

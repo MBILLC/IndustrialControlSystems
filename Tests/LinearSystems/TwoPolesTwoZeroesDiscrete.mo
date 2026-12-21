@@ -64,5 +64,6 @@ mu(1+sT1)(1+sT2)/(s(1+sT3)) with T1=2, T2=0.03, T3=0.5 and Ts=0.01. Each row is 
 </html>"),
     __CMP_Establishes(
       schema = "0.1",
-      claims = {"tpz-discrete.response/within-band-of-continuous"}));
+      claims = {"recurrence.two-poles-two-zeroes/within-band-of-continuous",
+                "tpz-discrete.response/within-band-of-continuous"}));
 end TwoPolesTwoZeroesDiscrete;

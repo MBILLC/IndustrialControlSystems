@@ -65,5 +65,11 @@ always starts from <code>u[2]</code>.</li>
 </ul>
 <p>Check instants every 0.25 s from 0, the start of the transitions at 1 s and 5 s included; tolerance 1e-12 absolute.
 There is no diagram: the inputs and checks are equations. The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"smoothstep-signal.output/limit-cases",
+                "smoothstep.output/limit-cases",
+                "smoothtooth-signal.output/limit-cases",
+                "smoothtooth.output/limit-cases"}));
 end SmoothSignalEdgeCases;
