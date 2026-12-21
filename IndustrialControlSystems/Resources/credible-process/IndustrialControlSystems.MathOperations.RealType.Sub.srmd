@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.MathOperations.RealType.Sub</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Difference of two real numbers -- effects and offered quantities: real-sub.continuous: y; real-sub.sampled: y; real-sub.fixed-point: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Difference of two real numbers -- behaviours and offered quantities: real-sub.continuous: y; real-sub.sampled: y; real-sub.fixed-point: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">real-sub.continuous: Ts = 0; floating point</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">real-sub.sampled: Ts = 0.1 s; floating point</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">real-sub.fixed-point: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:ClassificationEntry>
@@ -14,6 +14,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">real-sub.sampled/operation: report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Sub</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">real-sub.fixed-point/quantised-and-saturated: report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Sub</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

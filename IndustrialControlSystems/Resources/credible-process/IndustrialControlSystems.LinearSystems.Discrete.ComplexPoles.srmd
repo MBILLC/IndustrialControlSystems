@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Process with complex poles -- behaviours and offered quantities: complexpoles-discrete.equilibrium: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">complexpoles-discrete.equilibrium: started at equilibrium with zero slope</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-discrete.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">complexpoles-discrete.equilibrium/stays-at-y-start: report sec 3.6; Tests.BugFixes.ComplexPolesDiscreteSlope</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Logical.LogicalOperations.Functions">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.LogicalOperations.Functions</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Package that contains the set of functions used by the logical operations -- behaviours and offered quantities: gate-function.not: y; gate-function.and: y; gate-function.or: y; gate-function.xor: y; gate-function.sr: q; functions covered: And, Not, Or, SR, Xor</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">gate-function.not: 3 inputs, both values</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">gate-function.and: 2 and 3 inputs, one to two combinations each</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">gate-function.or: 2 and 3 inputs, one to two combinations each</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">gate-function.xor: 2 and 3 inputs, two to three combinations each</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">gate-function.sr: five of the eight combinations; setDominant = false</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">SR with setDominant = true is checked through its block FlipFlopSR</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-logic-comparisons.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">gate-function.not/truth-table: report sec 3.8; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">gate-function.and/truth-table: report sec 3.8; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">gate-function.or/truth-table: report sec 3.8; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">gate-function.xor/truth-table: report sec 3.8; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">gate-function.sr/truth-table: report sec 3.8; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

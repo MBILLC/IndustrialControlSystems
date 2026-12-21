@@ -1,10 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-discrete" GUID="839ff583-7fe3-40ed-afec-a304247293f8">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-discrete" GUID="a895c1b8-4ca1-49a0-9e23-8b2556e4835a">
   <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="839ff583-7fe3-40ed-afec-a304247293f8" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-linear-discrete" description="generated: family linear-discrete: The sampled counterparts of the linear systems, the multi-step delay, the BE/FE/TU recurrence functions, the discretisation-method type and the base class that maps it to alfa." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-linear-discrete" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
 - IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles / complexpoles-discrete.equilibrium: valid over started at equilibrium with zero slope
+- IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles: only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)
 - IndustrialControlSystems.LinearSystems.Discrete.Delay / delay-discrete.one-sample: valid over Ts as in the test; ramp input, continuous or held
 - IndustrialControlSystems.LinearSystems.Discrete.FirstOrder / fo-discrete.recurrence: valid over Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples
 - IndustrialControlSystems.LinearSystems.Discrete.FirstOrder: sampled only (default Ts = 0.01 s); the input is read at the samples without an anti-alias filter
@@ -18,7 +22,16 @@
 - MultiStepsDelay / multidelay-discrete.n-samples: valid over N = 3; continuous ramp input
 - IndustrialControlSystems.LinearSystems.Discrete.TransferFunction / tf-discrete.response: valid over Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step
 - IndustrialControlSystems.LinearSystems.Discrete.TransferFunction / tf-discrete.initialisation: valid over initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s
-- IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes / tpz-discrete.response: valid over Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU)</stc:Content>
+- IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes / tpz-discrete.response: valid over Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU)
+- IndustrialControlSystems.LinearSystems.Discrete.Functions / recurrence.integrator: valid over alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s
+- IndustrialControlSystems.LinearSystems.Discrete.Functions / recurrence.first-order: valid over alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s
+- IndustrialControlSystems.LinearSystems.Discrete.Functions / recurrence.lead-lag: valid over alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s
+- IndustrialControlSystems.LinearSystems.Discrete.Functions / recurrence.derivative: valid over alfa = 1 (BE), 0.5 (TU); one set of arguments with Ts = 0.1 s, k = 1 and 3; alfa = 0 is refused (assert)
+- IndustrialControlSystems.LinearSystems.Discrete.Functions / recurrence.complex-poles: valid over alfa = 1 (BE), 0.5 (TU): one set of arguments; alfa = 0 (FE): steady state only
+- IndustrialControlSystems.LinearSystems.Discrete.Functions / recurrence.two-poles-two-zeroes: valid over alfa = 1, 0, 0.5; Ts = 0.01 s; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; called through the block LinearSystems.Discrete.TwoPolesTwoZeroes
+- IndustrialControlSystems.LinearSystems.Discrete.Functions: fDerivator refuses alfa = 0 (assert): a pure derivative has no Forward Euler recurrence
+- IndustrialControlSystems.LinearSystems.Discrete.Functions: fCmplx with alfa = 0 is checked at the steady state only
+- IndustrialControlSystems.LinearSystems.Discrete.Functions: f2p2z is checked through its block, within a band</stc:Content>
     </stc:Resource>
     <stc:Classification type="org.credible-process.core">
       <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
@@ -27,6 +40,7 @@
       <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="family.id">linear-discrete</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-linear-discrete</stc:ClassificationEntry>
     </stc:Classification>
   </mtmd:GeneralInformation>
@@ -48,12 +62,7 @@
         <stc:Resource kind="document" type="text/x-modelica" id="doc-MultiStepsDelay" description="generated: the documentation of MultiStepsDelay" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.MultiStepsDelay"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated: the documentation of IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.TransferFunction"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" description="generated: the documentation of IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-f1Pole" description="generated: the documentation of f1Pole" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-f1p1z" description="generated: the documentation of f1p1z" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-f2p2z" description="generated: the documentation of f2p2z" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-fCmplx" description="generated: the documentation of fCmplx" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-fDerivator" description="generated: the documentation of fDerivator" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-fIntegrator" description="generated: the documentation of fIntegrator" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.LinearSystems.Discrete.Functions" description="generated: the documentation of IndustrialControlSystems.LinearSystems.Discrete.Functions" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-discrMethod" description="generated: the documentation of discrMethod" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod"/>
       </stc:Output>
       <stc:Rationale>
@@ -68,18 +77,13 @@
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.Delay" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.Delay" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.Functions" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.Functions" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.Integrator" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.Integrator" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-MultiStepsDelay" xlink:type="simple" xlink:href="#doc-MultiStepsDelay" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-discrMethod" xlink:type="simple" xlink:href="#doc-discrMethod" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-f1Pole" xlink:type="simple" xlink:href="#doc-f1Pole" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-f1p1z" xlink:type="simple" xlink:href="#doc-f1p1z" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-f2p2z" xlink:type="simple" xlink:href="#doc-f2p2z" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-fCmplx" xlink:type="simple" xlink:href="#doc-fCmplx" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-fDerivator" xlink:type="simple" xlink:href="#doc-fDerivator" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-fIntegrator" xlink:type="simple" xlink:href="#doc-fIntegrator" description="generated: read for VerifyAnalysis"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-linear-discrete.md"/>
@@ -89,52 +93,77 @@
   <mtmd:RequirementsPhase>
     <mtmd:DefineModelRequirements>
       <stc:Input>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Delay" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Delay" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Integrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Integrator" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-MultiStepsDelay" xlink:type="simple" xlink:href="#model-MultiStepsDelay" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Delay" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Delay" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.Integrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Integrator" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-MultiStepsDelay" xlink:type="simple" xlink:href="#model-MultiStepsDelay" description="generated: the classes whose behaviours are the requirements"/>
       </stc:Input>
       <stc:Procedure>
-        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
-          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="requirement" type="text/plain" id="req-complexpoles-discrete.equilibrium" description="generated: effect complexpoles-discrete.equilibrium on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
+        <stc:Resource kind="requirement" type="text/plain" id="req-complexpoles-discrete.equilibrium" description="generated: behaviour complexpoles-discrete.equilibrium on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles shall provide y over the domain: started at equilibrium with zero slope</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-delay-discrete.one-sample" description="generated: effect delay-discrete.one-sample on IndustrialControlSystems.LinearSystems.Discrete.Delay">
+        <stc:Resource kind="requirement" type="text/plain" id="req-delay-discrete.one-sample" description="generated: behaviour delay-discrete.one-sample on IndustrialControlSystems.LinearSystems.Discrete.Delay">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Delay shall provide y over the domain: Ts as in the test; ramp input, continuous or held</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-fo-discrete.recurrence" description="generated: effect fo-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.FirstOrder">
+        <stc:Resource kind="requirement" type="text/plain" id="req-fo-discrete.recurrence" description="generated: behaviour fo-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.FirstOrder">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.FirstOrder shall provide y over the domain: Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-int-discrete.recurrence" description="generated: effect int-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.Integrator">
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-discrete.recurrence" description="generated: behaviour int-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.Integrator">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Integrator shall provide y over the domain: Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-leadlag-discrete.recurrence" description="generated: effect leadlag-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.LeadLag">
+        <stc:Resource kind="requirement" type="text/plain" id="req-leadlag-discrete.recurrence" description="generated: behaviour leadlag-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.LeadLag">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.LeadLag shall provide y over the domain: Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-multidelay-discrete.n-samples" description="generated: effect multidelay-discrete.n-samples on MultiStepsDelay">
+        <stc:Resource kind="requirement" type="text/plain" id="req-multidelay-discrete.n-samples" description="generated: behaviour multidelay-discrete.n-samples on MultiStepsDelay">
           <stc:Content>MultiStepsDelay shall provide y over the domain: N = 3; continuous ramp input</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-tf-discrete.response" description="generated: effect tf-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
+        <stc:Resource kind="requirement" type="text/plain" id="req-tf-discrete.response" description="generated: behaviour tf-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.TransferFunction shall provide y over the domain: Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-tf-discrete.initialisation" description="generated: effect tf-discrete.initialisation on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
+        <stc:Resource kind="requirement" type="text/plain" id="req-tf-discrete.initialisation" description="generated: behaviour tf-discrete.initialisation on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.TransferFunction shall provide y over the domain: initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-tpz-discrete.response" description="generated: effect tpz-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes">
+        <stc:Resource kind="requirement" type="text/plain" id="req-tpz-discrete.response" description="generated: behaviour tpz-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes shall provide y over the domain: Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-recurrence.integrator" description="generated: behaviour recurrence.integrator on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (fIntegrator) shall provide y over the domain: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-recurrence.first-order" description="generated: behaviour recurrence.first-order on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (f1Pole) shall provide y over the domain: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-recurrence.lead-lag" description="generated: behaviour recurrence.lead-lag on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (f1p1z) shall provide y over the domain: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-recurrence.derivative" description="generated: behaviour recurrence.derivative on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (fDerivator) shall provide y over the domain: alfa = 1 (BE), 0.5 (TU); one set of arguments with Ts = 0.1 s, k = 1 and 3; alfa = 0 is refused (assert)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-recurrence.complex-poles" description="generated: behaviour recurrence.complex-poles on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (fCmplx) shall provide y over the domain: alfa = 1 (BE), 0.5 (TU): one set of arguments; alfa = 0 (FE): steady state only</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-recurrence.two-poles-two-zeroes" description="generated: behaviour recurrence.two-poles-two-zeroes on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (f2p2z) shall provide y over the domain: alfa = 1, 0, 0.5; Ts = 0.01 s; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; called through the block LinearSystems.Discrete.TwoPolesTwoZeroes</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
-          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelRequirements>
@@ -146,6 +175,12 @@
         <stc:ResourceReference id="input-DefineParameterRequirements-req-int-discrete.recurrence" xlink:type="simple" xlink:href="#req-int-discrete.recurrence" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-leadlag-discrete.recurrence" xlink:type="simple" xlink:href="#req-leadlag-discrete.recurrence" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-multidelay-discrete.n-samples" xlink:type="simple" xlink:href="#req-multidelay-discrete.n-samples" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-recurrence.complex-poles" xlink:type="simple" xlink:href="#req-recurrence.complex-poles" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-recurrence.derivative" xlink:type="simple" xlink:href="#req-recurrence.derivative" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-recurrence.first-order" xlink:type="simple" xlink:href="#req-recurrence.first-order" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-recurrence.integrator" xlink:type="simple" xlink:href="#req-recurrence.integrator" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-recurrence.lead-lag" xlink:type="simple" xlink:href="#req-recurrence.lead-lag" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-recurrence.two-poles-two-zeroes" xlink:type="simple" xlink:href="#req-recurrence.two-poles-two-zeroes" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-tf-discrete.initialisation" xlink:type="simple" xlink:href="#req-tf-discrete.initialisation" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-tf-discrete.response" xlink:type="simple" xlink:href="#req-tf-discrete.response" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-tpz-discrete.response" xlink:type="simple" xlink:href="#req-tpz-discrete.response" description="generated: the requirements the parameters serve"/>
@@ -164,6 +199,7 @@
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-MultiStepsDelay" description="generated: parameter declarations of MultiStepsDelay" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.MultiStepsDelay"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated: parameter declarations of IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.TransferFunction"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" description="generated: parameter declarations of IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Discrete.Functions" description="generated: inputs of the functions of IndustrialControlSystems.LinearSystems.Discrete.Functions" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions"/>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
@@ -179,6 +215,12 @@
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-discrete.recurrence" xlink:type="simple" xlink:href="#req-int-discrete.recurrence" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-leadlag-discrete.recurrence" xlink:type="simple" xlink:href="#req-leadlag-discrete.recurrence" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-multidelay-discrete.n-samples" xlink:type="simple" xlink:href="#req-multidelay-discrete.n-samples" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-recurrence.complex-poles" xlink:type="simple" xlink:href="#req-recurrence.complex-poles" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-recurrence.derivative" xlink:type="simple" xlink:href="#req-recurrence.derivative" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-recurrence.first-order" xlink:type="simple" xlink:href="#req-recurrence.first-order" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-recurrence.integrator" xlink:type="simple" xlink:href="#req-recurrence.integrator" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-recurrence.lead-lag" xlink:type="simple" xlink:href="#req-recurrence.lead-lag" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-recurrence.two-poles-two-zeroes" xlink:type="simple" xlink:href="#req-recurrence.two-poles-two-zeroes" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-tf-discrete.initialisation" xlink:type="simple" xlink:href="#req-tf-discrete.initialisation" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-tf-discrete.response" xlink:type="simple" xlink:href="#req-tf-discrete.response" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-tpz-discrete.response" xlink:type="simple" xlink:href="#req-tpz-discrete.response" description="generated: the requirements the test cases serve"/>
@@ -216,6 +258,24 @@
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-tpz-discrete.response-within-band-of-continuous" description="generated: test-case requirement met by claim tpz-discrete.response/within-band-of-continuous">
           <stc:Content>tpz-discrete.response/within-band-of-continuous: accepted at chk_step_BE absTol 0.02, relTol 0.02; chk_step_FE absTol 0.02, relTol 0.02; chk_step_TU absTol 0.02, relTol 0.02; chk_sine_TU absTol 0.02, relTol 0.02; report sec 3.6</stc:Content>
         </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-recurrence.integrator-textbook-recurrence" description="generated: test-case requirement met by claim recurrence.integrator/textbook-recurrence">
+          <stc:Content>recurrence.integrator/textbook-recurrence: accepted at ok_fIntegrator 1e-10*(1 + |expected|); report sec 3.6</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-recurrence.first-order-textbook-recurrence" description="generated: test-case requirement met by claim recurrence.first-order/textbook-recurrence">
+          <stc:Content>recurrence.first-order/textbook-recurrence: accepted at ok_f1Pole 1e-10*(1 + |expected|); report sec 3.6</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-recurrence.lead-lag-textbook-recurrence" description="generated: test-case requirement met by claim recurrence.lead-lag/textbook-recurrence">
+          <stc:Content>recurrence.lead-lag/textbook-recurrence: accepted at ok_f1p1z 1e-10*(1 + |expected|); report sec 3.6</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-recurrence.derivative-textbook-recurrence" description="generated: test-case requirement met by claim recurrence.derivative/textbook-recurrence">
+          <stc:Content>recurrence.derivative/textbook-recurrence: accepted at ok_fDerivator_unitGain 1e-10*(1 + |expected|); ok_fDerivator_gain 1e-10*(1 + |expected|); report sec 3.6</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-recurrence.complex-poles-textbook-recurrence" description="generated: test-case requirement met by claim recurrence.complex-poles/textbook-recurrence">
+          <stc:Content>recurrence.complex-poles/textbook-recurrence: accepted at ok_fCmplx 1e-10*(1 + |expected|); report sec 3.6</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-recurrence.two-poles-two-zeroes-within-band-of-continuous" description="generated: test-case requirement met by claim recurrence.two-poles-two-zeroes/within-band-of-continuous">
+          <stc:Content>recurrence.two-poles-two-zeroes/within-band-of-continuous: accepted at chk_step_BE absTol 0.02, relTol 0.02; chk_step_FE absTol 0.02, relTol 0.02; chk_step_TU absTol 0.02, relTol 0.02; chk_sine_TU absTol 0.02, relTol 0.02; report sec 3.6</stc:Content>
+        </stc:Resource>
       </stc:Output>
     </mtmd:DefineTestCaseRequirements>
     <mtmd:VerifyRequirements>
@@ -226,6 +286,12 @@
         <stc:ResourceReference id="input-VerifyRequirements-req-int-discrete.recurrence" xlink:type="simple" xlink:href="#req-int-discrete.recurrence" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-leadlag-discrete.recurrence" xlink:type="simple" xlink:href="#req-leadlag-discrete.recurrence" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-multidelay-discrete.n-samples" xlink:type="simple" xlink:href="#req-multidelay-discrete.n-samples" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-recurrence.complex-poles" xlink:type="simple" xlink:href="#req-recurrence.complex-poles" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-recurrence.derivative" xlink:type="simple" xlink:href="#req-recurrence.derivative" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-recurrence.first-order" xlink:type="simple" xlink:href="#req-recurrence.first-order" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-recurrence.integrator" xlink:type="simple" xlink:href="#req-recurrence.integrator" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-recurrence.lead-lag" xlink:type="simple" xlink:href="#req-recurrence.lead-lag" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-recurrence.two-poles-two-zeroes" xlink:type="simple" xlink:href="#req-recurrence.two-poles-two-zeroes" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-tf-discrete.initialisation" xlink:type="simple" xlink:href="#req-tf-discrete.initialisation" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-tf-discrete.response" xlink:type="simple" xlink:href="#req-tf-discrete.response" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-tpz-discrete.response" xlink:type="simple" xlink:href="#req-tpz-discrete.response" description="generated: read for VerifyRequirements"/>
@@ -238,37 +304,55 @@
   <mtmd:DesignPhase>
     <mtmd:DefineModelDesignSpecification>
       <stc:Output>
-        <stc:Resource kind="specification" type="text/plain" id="eff-complexpoles-discrete.equilibrium" description="generated: effect complexpoles-discrete.equilibrium on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
+        <stc:Resource kind="specification" type="text/plain" id="eff-complexpoles-discrete.equilibrium" description="generated: behaviour complexpoles-discrete.equilibrium on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles offers y; validity domain: started at equilibrium with zero slope</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-delay-discrete.one-sample" description="generated: effect delay-discrete.one-sample on IndustrialControlSystems.LinearSystems.Discrete.Delay">
+        <stc:Resource kind="specification" type="text/plain" id="eff-delay-discrete.one-sample" description="generated: behaviour delay-discrete.one-sample on IndustrialControlSystems.LinearSystems.Discrete.Delay">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Delay offers y; validity domain: Ts as in the test; ramp input, continuous or held</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-fo-discrete.recurrence" description="generated: effect fo-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.FirstOrder">
+        <stc:Resource kind="specification" type="text/plain" id="eff-fo-discrete.recurrence" description="generated: behaviour fo-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.FirstOrder">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.FirstOrder offers y; validity domain: Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-int-discrete.recurrence" description="generated: effect int-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.Integrator">
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-discrete.recurrence" description="generated: behaviour int-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.Integrator">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Integrator offers y; validity domain: Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-leadlag-discrete.recurrence" description="generated: effect leadlag-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.LeadLag">
+        <stc:Resource kind="specification" type="text/plain" id="eff-leadlag-discrete.recurrence" description="generated: behaviour leadlag-discrete.recurrence on IndustrialControlSystems.LinearSystems.Discrete.LeadLag">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.LeadLag offers y; validity domain: Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-multidelay-discrete.n-samples" description="generated: effect multidelay-discrete.n-samples on MultiStepsDelay">
+        <stc:Resource kind="specification" type="text/plain" id="eff-multidelay-discrete.n-samples" description="generated: behaviour multidelay-discrete.n-samples on MultiStepsDelay">
           <stc:Content>MultiStepsDelay offers y; validity domain: N = 3; continuous ramp input</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-tf-discrete.response" description="generated: effect tf-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
+        <stc:Resource kind="specification" type="text/plain" id="eff-tf-discrete.response" description="generated: behaviour tf-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.TransferFunction offers y; validity domain: Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-tf-discrete.initialisation" description="generated: effect tf-discrete.initialisation on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
+        <stc:Resource kind="specification" type="text/plain" id="eff-tf-discrete.initialisation" description="generated: behaviour tf-discrete.initialisation on IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.TransferFunction offers y; validity domain: initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-tpz-discrete.response" description="generated: effect tpz-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes">
+        <stc:Resource kind="specification" type="text/plain" id="eff-tpz-discrete.response" description="generated: behaviour tpz-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes offers y; validity domain: Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-recurrence.integrator" description="generated: behaviour recurrence.integrator on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (fIntegrator) offers y; validity domain: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-recurrence.first-order" description="generated: behaviour recurrence.first-order on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (f1Pole) offers y; validity domain: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-recurrence.lead-lag" description="generated: behaviour recurrence.lead-lag on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (f1p1z) offers y; validity domain: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-recurrence.derivative" description="generated: behaviour recurrence.derivative on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (fDerivator) offers y; validity domain: alfa = 1 (BE), 0.5 (TU); one set of arguments with Ts = 0.1 s, k = 1 and 3; alfa = 0 is refused (assert)</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-recurrence.complex-poles" description="generated: behaviour recurrence.complex-poles on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (fCmplx) offers y; validity domain: alfa = 1 (BE), 0.5 (TU): one set of arguments; alfa = 0 (FE): steady state only</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-recurrence.two-poles-two-zeroes" description="generated: behaviour recurrence.two-poles-two-zeroes on IndustrialControlSystems.LinearSystems.Discrete.Functions">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Functions (f2p2z) offers y; validity domain: alfa = 1, 0, 0.5; Ts = 0.01 s; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; called through the block LinearSystems.Discrete.TwoPolesTwoZeroes</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
-          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelDesignSpecification>
@@ -293,13 +377,31 @@
           <stc:Content>Y(z) = z^-N U(z): on [k Ts, (k+1) Ts) y is the input sampled at (k-N) Ts -- referent closed-form, accepted at chk_multi absTol 1e-9; report sec 3.6; domain N = 3; continuous ramp input; evidence report sec 3.6; Tests.LinearSystems.DiscreteDelay</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-tf-discrete.response-within-band-of-continuous" description="generated: claim tf-discrete.response/within-band-of-continuous">
-          <stc:Content>the sampled y stays within 0.02 + 2 % of the MSL 4.1.0 continuous TransferFunction with the same coefficients away from t = 0 and the input step, for BE, FE and Tustin: an approximation band -- referent closed-form, accepted at chkY absTol 0.02, relTol 0.02; report sec 3.6; domain Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step; evidence report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction</stc:Content>
+          <stc:Content>the sampled y stays within 0.02 + 2 % of the MSL 4.1.0 continuous TransferFunction with the same coefficients away from t = 0 and the input step, for BE, FE and Tustin: an approximation band -- referent cross-model, accepted at chkY absTol 0.02, relTol 0.02; report sec 3.6; domain Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step; evidence report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-tf-discrete.initialisation-start-values" description="generated: claim tf-discrete.initialisation/start-values">
           <stc:Content>the start value is 0 without an init flag (1.5 biproper), y_start with initOutput, and the steady state for u = 1 with initSteadyState or initSteadyOutput -- referent closed-form, accepted at chkStart absTol 0.02; report sec 3.6; domain initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s; evidence report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-tpz-discrete.response-within-band-of-continuous" description="generated: claim tpz-discrete.response/within-band-of-continuous">
           <stc:Content>the sampled y stays within 0.02 + 2 % of mu(1+sT1)(1+sT2)/(s(1+sT3)) realised by an MSL 4.1.0 TransferFunction, from t = 1 s -- referent closed-form, accepted at chk_step_BE absTol 0.02, relTol 0.02; chk_step_FE absTol 0.02, relTol 0.02; chk_step_TU absTol 0.02, relTol 0.02; chk_sine_TU absTol 0.02, relTol 0.02; report sec 3.6; domain Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU); evidence report sec 3.6; Tests.LinearSystems.TwoPolesTwoZeroesDiscrete</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-recurrence.integrator-textbook-recurrence" description="generated: claim recurrence.integrator/textbook-recurrence">
+          <stc:Content>one step equals the textbook recurrence of k/s, written without the alfa-form of the library -- referent closed-form, accepted at ok_fIntegrator 1e-10*(1 + |expected|); report sec 3.6; domain alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s; evidence report sec 3.6; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-recurrence.first-order-textbook-recurrence" description="generated: claim recurrence.first-order/textbook-recurrence">
+          <stc:Content>one step equals the textbook recurrence of k/(1 + s*tau), written without the alfa-form of the library -- referent closed-form, accepted at ok_f1Pole 1e-10*(1 + |expected|); report sec 3.6; domain alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s; evidence report sec 3.6; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-recurrence.lead-lag-textbook-recurrence" description="generated: claim recurrence.lead-lag/textbook-recurrence">
+          <stc:Content>one step equals the textbook recurrence of k*(1 + s*T1)/(1 + s*T2), written without the alfa-form of the library -- referent closed-form, accepted at ok_f1p1z 1e-10*(1 + |expected|); report sec 3.6; domain alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s; evidence report sec 3.6; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-recurrence.derivative-textbook-recurrence" description="generated: claim recurrence.derivative/textbook-recurrence">
+          <stc:Content>one step equals the textbook recurrence of k*s, written without the alfa-form of the library -- referent closed-form, accepted at ok_fDerivator_unitGain 1e-10*(1 + |expected|); ok_fDerivator_gain 1e-10*(1 + |expected|); report sec 3.6; domain alfa = 1 (BE), 0.5 (TU); one set of arguments with Ts = 0.1 s, k = 1 and 3; alfa = 0 is refused (assert); evidence report sec 3.6; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-recurrence.complex-poles-textbook-recurrence" description="generated: claim recurrence.complex-poles/textbook-recurrence">
+          <stc:Content>one step equals the textbook recurrence of mu*omegan^2/(s^2 + 2*xi*omegan*s + omegan^2) for BE and Tustin, and Forward Euler keeps the steady state mu*u -- referent closed-form, accepted at ok_fCmplx 1e-10*(1 + |expected|); report sec 3.6; domain alfa = 1 (BE), 0.5 (TU): one set of arguments; alfa = 0 (FE): steady state only; evidence report sec 3.6; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-recurrence.two-poles-two-zeroes-within-band-of-continuous" description="generated: claim recurrence.two-poles-two-zeroes/within-band-of-continuous">
+          <stc:Content>through its block, the recurrence stays within 0.02 + 2 % of k*(1 + s*T1)*(1 + s*T2)/(s*(1 + s*T3)): an approximation band, not the recurrence itself; the function is not called directly by a test -- referent closed-form, accepted at chk_step_BE absTol 0.02, relTol 0.02; chk_step_FE absTol 0.02, relTol 0.02; chk_step_TU absTol 0.02, relTol 0.02; chk_sine_TU absTol 0.02, relTol 0.02; report sec 3.6; domain alfa = 1, 0, 0.5; Ts = 0.01 s; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; called through the block LinearSystems.Discrete.TwoPolesTwoZeroes; evidence report sec 3.6; Tests.LinearSystems.TwoPolesTwoZeroesDiscrete</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
@@ -320,15 +422,21 @@
   <mtmd:ImplementationPhase>
     <mtmd:ImplementModel>
       <stc:Input>
-        <stc:ResourceReference id="input-ImplementModel-eff-complexpoles-discrete.equilibrium" xlink:type="simple" xlink:href="#eff-complexpoles-discrete.equilibrium" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-delay-discrete.one-sample" xlink:type="simple" xlink:href="#eff-delay-discrete.one-sample" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-fo-discrete.recurrence" xlink:type="simple" xlink:href="#eff-fo-discrete.recurrence" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-int-discrete.recurrence" xlink:type="simple" xlink:href="#eff-int-discrete.recurrence" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-leadlag-discrete.recurrence" xlink:type="simple" xlink:href="#eff-leadlag-discrete.recurrence" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-multidelay-discrete.n-samples" xlink:type="simple" xlink:href="#eff-multidelay-discrete.n-samples" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-tf-discrete.initialisation" xlink:type="simple" xlink:href="#eff-tf-discrete.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-tf-discrete.response" xlink:type="simple" xlink:href="#eff-tf-discrete.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-tpz-discrete.response" xlink:type="simple" xlink:href="#eff-tpz-discrete.response" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-complexpoles-discrete.equilibrium" xlink:type="simple" xlink:href="#eff-complexpoles-discrete.equilibrium" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-delay-discrete.one-sample" xlink:type="simple" xlink:href="#eff-delay-discrete.one-sample" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fo-discrete.recurrence" xlink:type="simple" xlink:href="#eff-fo-discrete.recurrence" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-discrete.recurrence" xlink:type="simple" xlink:href="#eff-int-discrete.recurrence" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-leadlag-discrete.recurrence" xlink:type="simple" xlink:href="#eff-leadlag-discrete.recurrence" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-multidelay-discrete.n-samples" xlink:type="simple" xlink:href="#eff-multidelay-discrete.n-samples" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-recurrence.complex-poles" xlink:type="simple" xlink:href="#eff-recurrence.complex-poles" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-recurrence.derivative" xlink:type="simple" xlink:href="#eff-recurrence.derivative" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-recurrence.first-order" xlink:type="simple" xlink:href="#eff-recurrence.first-order" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-recurrence.integrator" xlink:type="simple" xlink:href="#eff-recurrence.integrator" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-recurrence.lead-lag" xlink:type="simple" xlink:href="#eff-recurrence.lead-lag" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-recurrence.two-poles-two-zeroes" xlink:type="simple" xlink:href="#eff-recurrence.two-poles-two-zeroes" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-tf-discrete.initialisation" xlink:type="simple" xlink:href="#eff-tf-discrete.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-tf-discrete.response" xlink:type="simple" xlink:href="#eff-tf-discrete.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-tpz-discrete.response" xlink:type="simple" xlink:href="#eff-tpz-discrete.response" description="generated: the behaviours the class implements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
@@ -342,6 +450,13 @@
         <stc:Resource kind="model" type="text/x-modelica" id="model-MultiStepsDelay" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.MultiStepsDelay"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.TransferFunction"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole" description="generated: a function the record of IndustrialControlSystems.LinearSystems.Discrete.Functions covers" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z" description="generated: a function the record of IndustrialControlSystems.LinearSystems.Discrete.Functions covers" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z" description="generated: a function the record of IndustrialControlSystems.LinearSystems.Discrete.Functions covers" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx" description="generated: a function the record of IndustrialControlSystems.LinearSystems.Discrete.Functions covers" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator" description="generated: a function the record of IndustrialControlSystems.LinearSystems.Discrete.Functions covers" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator" description="generated: a function the record of IndustrialControlSystems.LinearSystems.Discrete.Functions covers" source="modelica://IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator"/>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
@@ -357,6 +472,12 @@
         <stc:ResourceReference id="input-ImplementTestCase-claim-int-discrete.recurrence-closed-form-step-response" xlink:type="simple" xlink:href="#claim-int-discrete.recurrence-closed-form-step-response" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-leadlag-discrete.recurrence-closed-form-step-response" xlink:type="simple" xlink:href="#claim-leadlag-discrete.recurrence-closed-form-step-response" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-multidelay-discrete.n-samples-z-inverse-n" xlink:type="simple" xlink:href="#claim-multidelay-discrete.n-samples-z-inverse-n" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-recurrence.complex-poles-textbook-recurrence" xlink:type="simple" xlink:href="#claim-recurrence.complex-poles-textbook-recurrence" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-recurrence.derivative-textbook-recurrence" xlink:type="simple" xlink:href="#claim-recurrence.derivative-textbook-recurrence" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-recurrence.first-order-textbook-recurrence" xlink:type="simple" xlink:href="#claim-recurrence.first-order-textbook-recurrence" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-recurrence.integrator-textbook-recurrence" xlink:type="simple" xlink:href="#claim-recurrence.integrator-textbook-recurrence" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-recurrence.lead-lag-textbook-recurrence" xlink:type="simple" xlink:href="#claim-recurrence.lead-lag-textbook-recurrence" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-recurrence.two-poles-two-zeroes-within-band-of-continuous" xlink:type="simple" xlink:href="#claim-recurrence.two-poles-two-zeroes-within-band-of-continuous" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-tf-discrete.initialisation-start-values" xlink:type="simple" xlink:href="#claim-tf-discrete.initialisation-start-values" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-tf-discrete.response-within-band-of-continuous" xlink:type="simple" xlink:href="#claim-tf-discrete.response-within-band-of-continuous" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-tpz-discrete.response-within-band-of-continuous" xlink:type="simple" xlink:href="#claim-tpz-discrete.response-within-band-of-continuous" description="generated: the claims the test establishes"/>
@@ -377,6 +498,7 @@
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-ScaledDenominator" description="generated" source="modelica://Tests.LinearSystems.MCDC.DiscreteTransferFunction.ScaledDenominator"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-Tustin" description="generated" source="modelica://Tests.LinearSystems.MCDC.DiscreteTransferFunction.Tustin"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-TwoPolesTwoZeroesDiscrete" description="generated" source="modelica://Tests.LinearSystems.TwoPolesTwoZeroesDiscrete"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FunctionChecks" description="generated" source="modelica://Tests.FunctionChecks"/>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
@@ -389,6 +511,13 @@
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Delay" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Delay" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.FirstOrder" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1Pole" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f1p1z" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.f2p2z" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fCmplx" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fDerivator" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Functions.fIntegrator" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.Integrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.Integrator" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.LeadLag" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Discrete.TransferFunction" description="generated: the classes integrated"/>
@@ -400,6 +529,7 @@
         <stc:ResourceReference id="input-IntegrateSimulation-test-DiscreteClosedForms" xlink:type="simple" xlink:href="#test-DiscreteClosedForms" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-DiscreteDelay" xlink:type="simple" xlink:href="#test-DiscreteDelay" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-ForwardEuler" xlink:type="simple" xlink:href="#test-ForwardEuler" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FunctionChecks" xlink:type="simple" xlink:href="#test-FunctionChecks" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-InitOutput" xlink:type="simple" xlink:href="#test-InitOutput" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-InitSteadyOutput" xlink:type="simple" xlink:href="#test-InitSteadyOutput" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-InitSteadyState" xlink:type="simple" xlink:href="#test-InitSteadyState" description="generated: the tests integrated"/>
@@ -430,7 +560,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family linear-discrete: 8 class(es) with records of 16, 9 effect(s), 9 claim(s) -- referents closed-form 9; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family linear-discrete: 9 class(es) with records of 11, 15 behaviour(s), 15 claim(s) -- referents closed-form 14, cross-model 1; function package IndustrialControlSystems.LinearSystems.Discrete.Functions covers 6 function(s), 0 explained; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

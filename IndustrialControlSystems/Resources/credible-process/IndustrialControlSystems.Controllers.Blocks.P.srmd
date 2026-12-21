@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Controllers.Blocks.P">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.Blocks.P</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Proportional block with tracking mode (and limiter) -- behaviours and offered quantities: blk-p.law: y; blk-p.tracking: y; blk-p.output-limits: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">blk-p.law: continuous only; AntiWindup = false; useTS = false; one parameter set (2 (gain))</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">blk-p.tracking: useTS = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">blk-p.output-limits: Ymin = 0 &lt; Ymax = 1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">blk-p.output-limits/clamped-and-recovers: AntiWindup = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">blk-p.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">continuous only (no Ts)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">Ymin and Ymax act only with AntiWindup = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-blocks-relays.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">blk-p.law/matches-msl-reference: report sec 3.4; Tests.Controllers.MCDC.Blocks.P.Base</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">blk-p.tracking/y-equals-tr: report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.P</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">blk-p.output-limits/clamped-and-recovers: report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.P</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">blk-p.output-limits/not-applied-without-antiwindup: report sec 3.4; Tests.Controllers.MCDC.Blocks.P.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.P</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

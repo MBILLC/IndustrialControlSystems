@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.PID</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Integral + Derivative two degree of freedom controller -- effects and offered quantities: pid-controller.initialisation: CS; pid-controller.continuous-law: CS; pid-controller.sampled-law: CS; pid-controller.output-limits: CS; pid-controller.tracking: CS; pid-controller.saturation-flags: satHI, satLOW</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Integral + Derivative two degree of freedom controller -- behaviours and offered quantities: pid-controller.initialisation: CS; pid-controller.continuous-law: CS; pid-controller.sampled-law: CS; pid-controller.output-limits: CS; pid-controller.tracking: CS; pid-controller.saturation-flags: satHI, satLOW</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.initialisation/cs-start: CS_start = 0; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pid-controller.continuous-law: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:ClassificationEntry>
@@ -31,6 +31,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.tracking/bias-not-added: report sec 3.1; Tests.Controllers.TestTracking_bias</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">pid-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

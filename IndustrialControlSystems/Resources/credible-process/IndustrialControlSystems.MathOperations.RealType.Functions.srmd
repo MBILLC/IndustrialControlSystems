@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.MathOperations.RealType.Functions">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.MathOperations.RealType.Functions</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Functions -- behaviours and offered quantities: smoothstep-function.profile: y; smoothtooth-function.profile: y; fixed-point-function.conversion: y; functions covered: f, fSmoothStep, toFixedPoint</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothstep-function.profile: 0 &lt;= alfa &lt;= 1 (asserted); any t, negative included; M of either sign and 0; yfin above, below and equal to yin</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothstep-function.profile/closed-form: alfa = 0, 0.25 and 1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-function.profile: 0 &lt;= alfa &lt;= 1 (asserted by fSmoothStep); td after the end of the rise</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-function.profile/closed-form: alfa = 0.25</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">fixed-point-function.conversion: scaleFactor = 100, limits +-1000; both signs</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">alfa outside 0 to 1 stops the simulation (assert in fSmoothStep)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">f falls from yfin whatever the rise has reached: a fall before the end of the rise makes the output jump</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">a value exactly halfway between two integers rounds away from zero (toFixedPoint); not checked</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-math-operations.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothstep-function.profile/closed-form: report sec 3.9; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-function.profile/closed-form: report sec 3.9; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">fixed-point-function.conversion/rounded-and-saturated: report sec 3.9; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-logic-comparisons" GUID="9d567800-4e76-4977-aa9f-3b1582b2a80c">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-logic-comparisons" GUID="241b9f3f-b1a6-4ccd-b77f-6b95e5d981c4">
   <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="9d567800-4e76-4977-aa9f-3b1582b2a80c" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-logic-comparisons" description="generated: family logic-comparisons: Sampled or continuous Boolean gates, the SR flip-flop (reset- or set-dominant), their Boolean functions, and the Real and Integer comparisons." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-logic-comparisons" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
@@ -29,6 +32,12 @@
 - IndustrialControlSystems.Logical.LogicalOperations.Xor / xor-gate.continuous: valid over Ts = 0; n = 3 and n = 2 inputs
 - IndustrialControlSystems.Logical.LogicalOperations.Xor / xor-gate.sampled: valid over Ts = 0.1 s; n = 3 and n = 2 inputs
 - IndustrialControlSystems.Logical.LogicalOperations.Xor: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
+- IndustrialControlSystems.Logical.LogicalOperations.Functions / gate-function.not: valid over 3 inputs, both values
+- IndustrialControlSystems.Logical.LogicalOperations.Functions / gate-function.and: valid over 2 and 3 inputs, one to two combinations each
+- IndustrialControlSystems.Logical.LogicalOperations.Functions / gate-function.or: valid over 2 and 3 inputs, one to two combinations each
+- IndustrialControlSystems.Logical.LogicalOperations.Functions / gate-function.xor: valid over 2 and 3 inputs, two to three combinations each
+- IndustrialControlSystems.Logical.LogicalOperations.Functions / gate-function.sr: valid over five of the eight combinations; setDominant = false
+- IndustrialControlSystems.Logical.LogicalOperations.Functions: SR with setDominant = true is checked through its block FlipFlopSR
 - IndustrialControlSystems.Logical.Comparisons.RealType.Equal / real-equal.continuous: valid over Ts = 0; eps = 1e-6
 - IndustrialControlSystems.Logical.Comparisons.RealType.Equal / real-equal.sampled: valid over Ts = 0.1 s; eps = 1e-6
 - IndustrialControlSystems.Logical.Comparisons.RealType.Equal: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
@@ -73,6 +82,7 @@
       <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="family.id">logic-comparisons</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-logic-comparisons</stc:ClassificationEntry>
     </stc:Classification>
   </mtmd:GeneralInformation>
@@ -93,11 +103,7 @@
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Or" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Or"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-Xnor" description="generated: the documentation of Xnor" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Xnor"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Xor" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Xor"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Functions.And" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.And"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.Not"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.Or"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-SR" description="generated: the documentation of SR" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.SR"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.LogicalOperations.Functions" description="generated: the documentation of IndustrialControlSystems.Logical.LogicalOperations.Functions" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" description="generated: the documentation of IndustrialControlSystems.Logical.Comparisons.RealType.Equal" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Equal"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.Comparisons.RealType.Great" description="generated: the documentation of IndustrialControlSystems.Logical.Comparisons.RealType.Great" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Great"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" description="generated: the documentation of IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq"/>
@@ -133,16 +139,12 @@
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.And" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.And" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Functions" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Functions" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Not" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Not" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Or" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Logical.LogicalOperations.Xor" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-Nand" xlink:type="simple" xlink:href="#doc-Nand" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-Nor" xlink:type="simple" xlink:href="#doc-Nor" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-SR" xlink:type="simple" xlink:href="#doc-SR" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-Xnor" xlink:type="simple" xlink:href="#doc-Xnor" description="generated: read for VerifyAnalysis"/>
       </stc:Input>
       <stc:Procedure>
@@ -153,154 +155,175 @@
   <mtmd:RequirementsPhase>
     <mtmd:DefineModelRequirements>
       <stc:Input>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-FlipFlopSR" xlink:type="simple" xlink:href="#model-FlipFlopSR" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Great" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Great" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Less" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Less" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.Great" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.Great" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.Less" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.Less" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.And" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.And" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Not" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Not" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Or" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Xor" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-Nand" xlink:type="simple" xlink:href="#model-Nand" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-Nor" xlink:type="simple" xlink:href="#model-Nor" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-Xnor" xlink:type="simple" xlink:href="#model-Xnor" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-FlipFlopSR" xlink:type="simple" xlink:href="#model-FlipFlopSR" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Great" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Great" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Less" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.Less" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.Great" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.Great" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.Less" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.Less" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.And" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.And" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Functions" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.SR" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.SR" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Not" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Not" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Or" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Logical.LogicalOperations.Xor" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Nand" xlink:type="simple" xlink:href="#model-Nand" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Nor" xlink:type="simple" xlink:href="#model-Nor" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Xnor" xlink:type="simple" xlink:href="#model-Xnor" description="generated: the classes whose behaviours are the requirements"/>
       </stc:Input>
       <stc:Procedure>
-        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
-          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="requirement" type="text/plain" id="req-and-gate.continuous" description="generated: effect and-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.And">
+        <stc:Resource kind="requirement" type="text/plain" id="req-and-gate.continuous" description="generated: behaviour and-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.And">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.And shall provide y over the domain: Ts = 0; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-and-gate.sampled" description="generated: effect and-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.And">
+        <stc:Resource kind="requirement" type="text/plain" id="req-and-gate.sampled" description="generated: behaviour and-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.And">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.And shall provide y over the domain: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-flipflop-sr.logic" description="generated: effect flipflop-sr.logic on FlipFlopSR">
+        <stc:Resource kind="requirement" type="text/plain" id="req-flipflop-sr.logic" description="generated: behaviour flipflop-sr.logic on FlipFlopSR">
           <stc:Content>FlipFlopSR shall provide y1, y2 over the domain: Ts = 0.1 s (sampled only); q_start false and true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-nand-gate.continuous" description="generated: effect nand-gate.continuous on Nand">
+        <stc:Resource kind="requirement" type="text/plain" id="req-nand-gate.continuous" description="generated: behaviour nand-gate.continuous on Nand">
           <stc:Content>Nand shall provide y over the domain: Ts = 0; 3 and 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-nand-gate.sampled" description="generated: effect nand-gate.sampled on Nand">
+        <stc:Resource kind="requirement" type="text/plain" id="req-nand-gate.sampled" description="generated: behaviour nand-gate.sampled on Nand">
           <stc:Content>Nand shall provide y over the domain: Ts = 0.1 s; 3 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-nor-gate.continuous" description="generated: effect nor-gate.continuous on Nor">
+        <stc:Resource kind="requirement" type="text/plain" id="req-nor-gate.continuous" description="generated: behaviour nor-gate.continuous on Nor">
           <stc:Content>Nor shall provide y over the domain: Ts = 0; 3 and 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-nor-gate.sampled" description="generated: effect nor-gate.sampled on Nor">
+        <stc:Resource kind="requirement" type="text/plain" id="req-nor-gate.sampled" description="generated: behaviour nor-gate.sampled on Nor">
           <stc:Content>Nor shall provide y over the domain: Ts = 0.1 s; 3 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-not-gate.continuous" description="generated: effect not-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Not">
+        <stc:Resource kind="requirement" type="text/plain" id="req-not-gate.continuous" description="generated: behaviour not-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Not">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Not shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-not-gate.sampled" description="generated: effect not-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Not">
+        <stc:Resource kind="requirement" type="text/plain" id="req-not-gate.sampled" description="generated: behaviour not-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Not">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Not shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-or-gate.continuous" description="generated: effect or-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Or">
+        <stc:Resource kind="requirement" type="text/plain" id="req-or-gate.continuous" description="generated: behaviour or-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Or">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Or shall provide y over the domain: Ts = 0; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-or-gate.sampled" description="generated: effect or-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Or">
+        <stc:Resource kind="requirement" type="text/plain" id="req-or-gate.sampled" description="generated: behaviour or-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Or">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Or shall provide y over the domain: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-xnor-gate.continuous" description="generated: effect xnor-gate.continuous on Xnor">
+        <stc:Resource kind="requirement" type="text/plain" id="req-xnor-gate.continuous" description="generated: behaviour xnor-gate.continuous on Xnor">
           <stc:Content>Xnor shall provide y over the domain: Ts = 0; 3 and 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-xnor-gate.sampled" description="generated: effect xnor-gate.sampled on Xnor">
+        <stc:Resource kind="requirement" type="text/plain" id="req-xnor-gate.sampled" description="generated: behaviour xnor-gate.sampled on Xnor">
           <stc:Content>Xnor shall provide y over the domain: Ts = 0.1 s; 3 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-xor-gate.continuous" description="generated: effect xor-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Xor">
+        <stc:Resource kind="requirement" type="text/plain" id="req-xor-gate.continuous" description="generated: behaviour xor-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Xor">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Xor shall provide y over the domain: Ts = 0; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-xor-gate.sampled" description="generated: effect xor-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Xor">
+        <stc:Resource kind="requirement" type="text/plain" id="req-xor-gate.sampled" description="generated: behaviour xor-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Xor">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Xor shall provide y over the domain: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-equal.continuous" description="generated: effect real-equal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
+        <stc:Resource kind="requirement" type="text/plain" id="req-gate-function.not" description="generated: behaviour gate-function.not on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (Not) shall provide y over the domain: 3 inputs, both values</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-gate-function.and" description="generated: behaviour gate-function.and on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (And) shall provide y over the domain: 2 and 3 inputs, one to two combinations each</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-gate-function.or" description="generated: behaviour gate-function.or on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (Or) shall provide y over the domain: 2 and 3 inputs, one to two combinations each</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-gate-function.xor" description="generated: behaviour gate-function.xor on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (Xor) shall provide y over the domain: 2 and 3 inputs, two to three combinations each</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-gate-function.sr" description="generated: behaviour gate-function.sr on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (SR) shall provide q over the domain: five of the eight combinations; setDominant = false</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-equal.continuous" description="generated: behaviour real-equal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Equal shall provide y over the domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-equal.sampled" description="generated: effect real-equal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-equal.sampled" description="generated: behaviour real-equal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Equal shall provide y over the domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-great.continuous" description="generated: effect real-great.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-great.continuous" description="generated: behaviour real-great.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Great shall provide y over the domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-great.sampled" description="generated: effect real-great.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-great.sampled" description="generated: behaviour real-great.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Great shall provide y over the domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-greateq.continuous" description="generated: effect real-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-greateq.continuous" description="generated: behaviour real-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq shall provide y over the domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-greateq.sampled" description="generated: effect real-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-greateq.sampled" description="generated: behaviour real-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq shall provide y over the domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-less.continuous" description="generated: effect real-less.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-less.continuous" description="generated: behaviour real-less.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Less shall provide y over the domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-less.sampled" description="generated: effect real-less.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-less.sampled" description="generated: behaviour real-less.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Less shall provide y over the domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-lesseq.continuous" description="generated: effect real-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-lesseq.continuous" description="generated: behaviour real-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.LessEq shall provide y over the domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-lesseq.sampled" description="generated: effect real-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-lesseq.sampled" description="generated: behaviour real-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.LessEq shall provide y over the domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-notequal.continuous" description="generated: effect real-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-notequal.continuous" description="generated: behaviour real-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual shall provide y over the domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-real-notequal.sampled" description="generated: effect real-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
+        <stc:Resource kind="requirement" type="text/plain" id="req-real-notequal.sampled" description="generated: behaviour real-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual shall provide y over the domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-equal.continuous" description="generated: effect integer-equal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-equal.continuous" description="generated: behaviour integer-equal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-equal.sampled" description="generated: effect integer-equal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-equal.sampled" description="generated: behaviour integer-equal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-great.continuous" description="generated: effect integer-great.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-great.continuous" description="generated: behaviour integer-great.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Great shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-great.sampled" description="generated: effect integer-great.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-great.sampled" description="generated: behaviour integer-great.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Great shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-greateq.continuous" description="generated: effect integer-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-greateq.continuous" description="generated: behaviour integer-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-greateq.sampled" description="generated: effect integer-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-greateq.sampled" description="generated: behaviour integer-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-less.continuous" description="generated: effect integer-less.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-less.continuous" description="generated: behaviour integer-less.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Less shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-less.sampled" description="generated: effect integer-less.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-less.sampled" description="generated: behaviour integer-less.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Less shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-lesseq.continuous" description="generated: effect integer-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-lesseq.continuous" description="generated: behaviour integer-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-lesseq.sampled" description="generated: effect integer-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-lesseq.sampled" description="generated: behaviour integer-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-notequal.continuous" description="generated: effect integer-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-notequal.continuous" description="generated: behaviour integer-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual shall provide y over the domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-integer-notequal.sampled" description="generated: effect integer-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
+        <stc:Resource kind="requirement" type="text/plain" id="req-integer-notequal.sampled" description="generated: behaviour integer-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual shall provide y over the domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
-          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelRequirements>
@@ -309,6 +332,11 @@
         <stc:ResourceReference id="input-DefineParameterRequirements-req-and-gate.continuous" xlink:type="simple" xlink:href="#req-and-gate.continuous" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-and-gate.sampled" xlink:type="simple" xlink:href="#req-and-gate.sampled" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-flipflop-sr.logic" xlink:type="simple" xlink:href="#req-flipflop-sr.logic" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-gate-function.and" xlink:type="simple" xlink:href="#req-gate-function.and" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-gate-function.not" xlink:type="simple" xlink:href="#req-gate-function.not" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-gate-function.or" xlink:type="simple" xlink:href="#req-gate-function.or" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-gate-function.sr" xlink:type="simple" xlink:href="#req-gate-function.sr" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-gate-function.xor" xlink:type="simple" xlink:href="#req-gate-function.xor" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-integer-equal.continuous" xlink:type="simple" xlink:href="#req-integer-equal.continuous" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-integer-equal.sampled" xlink:type="simple" xlink:href="#req-integer-equal.sampled" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-integer-great.continuous" xlink:type="simple" xlink:href="#req-integer-great.continuous" description="generated: the requirements the parameters serve"/>
@@ -360,6 +388,7 @@
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated: parameter declarations of IndustrialControlSystems.Logical.LogicalOperations.Or" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Or"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-Xnor" description="generated: parameter declarations of Xnor" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Xnor"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated: parameter declarations of IndustrialControlSystems.Logical.LogicalOperations.Xor" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Xor"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Logical.LogicalOperations.Functions" description="generated: inputs of the functions of IndustrialControlSystems.Logical.LogicalOperations.Functions" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" description="generated: parameter declarations of IndustrialControlSystems.Logical.Comparisons.RealType.Equal" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Equal"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Logical.Comparisons.RealType.Great" description="generated: parameter declarations of IndustrialControlSystems.Logical.Comparisons.RealType.Great" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Great"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" description="generated: parameter declarations of IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq"/>
@@ -384,6 +413,11 @@
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-and-gate.continuous" xlink:type="simple" xlink:href="#req-and-gate.continuous" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-and-gate.sampled" xlink:type="simple" xlink:href="#req-and-gate.sampled" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-flipflop-sr.logic" xlink:type="simple" xlink:href="#req-flipflop-sr.logic" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-gate-function.and" xlink:type="simple" xlink:href="#req-gate-function.and" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-gate-function.not" xlink:type="simple" xlink:href="#req-gate-function.not" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-gate-function.or" xlink:type="simple" xlink:href="#req-gate-function.or" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-gate-function.sr" xlink:type="simple" xlink:href="#req-gate-function.sr" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-gate-function.xor" xlink:type="simple" xlink:href="#req-gate-function.xor" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-integer-equal.continuous" xlink:type="simple" xlink:href="#req-integer-equal.continuous" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-integer-equal.sampled" xlink:type="simple" xlink:href="#req-integer-equal.sampled" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-integer-great.continuous" xlink:type="simple" xlink:href="#req-integer-great.continuous" description="generated: the requirements the test cases serve"/>
@@ -475,6 +509,21 @@
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-xor-gate.sampled-truth-table" description="generated: test-case requirement met by claim xor-gate.sampled/truth-table">
           <stc:Content>xor-gate.sampled/truth-table: accepted at chkY absTol 0.5; report sec 3.8</stc:Content>
         </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-gate-function.not-truth-table" description="generated: test-case requirement met by claim gate-function.not/truth-table">
+          <stc:Content>gate-function.not/truth-table: accepted at ok_Not (exact); report sec 3.8</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-gate-function.and-truth-table" description="generated: test-case requirement met by claim gate-function.and/truth-table">
+          <stc:Content>gate-function.and/truth-table: accepted at ok_And (exact); report sec 3.8</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-gate-function.or-truth-table" description="generated: test-case requirement met by claim gate-function.or/truth-table">
+          <stc:Content>gate-function.or/truth-table: accepted at ok_Or (exact); report sec 3.8</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-gate-function.xor-truth-table" description="generated: test-case requirement met by claim gate-function.xor/truth-table">
+          <stc:Content>gate-function.xor/truth-table: accepted at ok_Xor (exact); report sec 3.8</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-gate-function.sr-truth-table" description="generated: test-case requirement met by claim gate-function.sr/truth-table">
+          <stc:Content>gate-function.sr/truth-table: accepted at ok_SR (exact); report sec 3.8</stc:Content>
+        </stc:Resource>
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-real-equal.continuous-comparison" description="generated: test-case requirement met by claim real-equal.continuous/comparison">
           <stc:Content>real-equal.continuous/comparison: accepted at chk_equal_c (exact); report sec 3.8</stc:Content>
         </stc:Resource>
@@ -554,6 +603,11 @@
         <stc:ResourceReference id="input-VerifyRequirements-req-and-gate.continuous" xlink:type="simple" xlink:href="#req-and-gate.continuous" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-and-gate.sampled" xlink:type="simple" xlink:href="#req-and-gate.sampled" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-flipflop-sr.logic" xlink:type="simple" xlink:href="#req-flipflop-sr.logic" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-gate-function.and" xlink:type="simple" xlink:href="#req-gate-function.and" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-gate-function.not" xlink:type="simple" xlink:href="#req-gate-function.not" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-gate-function.or" xlink:type="simple" xlink:href="#req-gate-function.or" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-gate-function.sr" xlink:type="simple" xlink:href="#req-gate-function.sr" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-gate-function.xor" xlink:type="simple" xlink:href="#req-gate-function.xor" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-integer-equal.continuous" xlink:type="simple" xlink:href="#req-integer-equal.continuous" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-integer-equal.sampled" xlink:type="simple" xlink:href="#req-integer-equal.sampled" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-integer-great.continuous" xlink:type="simple" xlink:href="#req-integer-great.continuous" description="generated: read for VerifyRequirements"/>
@@ -599,127 +653,142 @@
   <mtmd:DesignPhase>
     <mtmd:DefineModelDesignSpecification>
       <stc:Output>
-        <stc:Resource kind="specification" type="text/plain" id="eff-and-gate.continuous" description="generated: effect and-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.And">
+        <stc:Resource kind="specification" type="text/plain" id="eff-and-gate.continuous" description="generated: behaviour and-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.And">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.And offers y; validity domain: Ts = 0; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-and-gate.sampled" description="generated: effect and-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.And">
+        <stc:Resource kind="specification" type="text/plain" id="eff-and-gate.sampled" description="generated: behaviour and-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.And">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.And offers y; validity domain: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-flipflop-sr.logic" description="generated: effect flipflop-sr.logic on FlipFlopSR">
+        <stc:Resource kind="specification" type="text/plain" id="eff-flipflop-sr.logic" description="generated: behaviour flipflop-sr.logic on FlipFlopSR">
           <stc:Content>FlipFlopSR offers y1, y2; validity domain: Ts = 0.1 s (sampled only); q_start false and true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-nand-gate.continuous" description="generated: effect nand-gate.continuous on Nand">
+        <stc:Resource kind="specification" type="text/plain" id="eff-nand-gate.continuous" description="generated: behaviour nand-gate.continuous on Nand">
           <stc:Content>Nand offers y; validity domain: Ts = 0; 3 and 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-nand-gate.sampled" description="generated: effect nand-gate.sampled on Nand">
+        <stc:Resource kind="specification" type="text/plain" id="eff-nand-gate.sampled" description="generated: behaviour nand-gate.sampled on Nand">
           <stc:Content>Nand offers y; validity domain: Ts = 0.1 s; 3 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-nor-gate.continuous" description="generated: effect nor-gate.continuous on Nor">
+        <stc:Resource kind="specification" type="text/plain" id="eff-nor-gate.continuous" description="generated: behaviour nor-gate.continuous on Nor">
           <stc:Content>Nor offers y; validity domain: Ts = 0; 3 and 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-nor-gate.sampled" description="generated: effect nor-gate.sampled on Nor">
+        <stc:Resource kind="specification" type="text/plain" id="eff-nor-gate.sampled" description="generated: behaviour nor-gate.sampled on Nor">
           <stc:Content>Nor offers y; validity domain: Ts = 0.1 s; 3 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-not-gate.continuous" description="generated: effect not-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Not">
+        <stc:Resource kind="specification" type="text/plain" id="eff-not-gate.continuous" description="generated: behaviour not-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Not">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Not offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-not-gate.sampled" description="generated: effect not-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Not">
+        <stc:Resource kind="specification" type="text/plain" id="eff-not-gate.sampled" description="generated: behaviour not-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Not">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Not offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-or-gate.continuous" description="generated: effect or-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Or">
+        <stc:Resource kind="specification" type="text/plain" id="eff-or-gate.continuous" description="generated: behaviour or-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Or">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Or offers y; validity domain: Ts = 0; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-or-gate.sampled" description="generated: effect or-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Or">
+        <stc:Resource kind="specification" type="text/plain" id="eff-or-gate.sampled" description="generated: behaviour or-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Or">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Or offers y; validity domain: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-xnor-gate.continuous" description="generated: effect xnor-gate.continuous on Xnor">
+        <stc:Resource kind="specification" type="text/plain" id="eff-xnor-gate.continuous" description="generated: behaviour xnor-gate.continuous on Xnor">
           <stc:Content>Xnor offers y; validity domain: Ts = 0; 3 and 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-xnor-gate.sampled" description="generated: effect xnor-gate.sampled on Xnor">
+        <stc:Resource kind="specification" type="text/plain" id="eff-xnor-gate.sampled" description="generated: behaviour xnor-gate.sampled on Xnor">
           <stc:Content>Xnor offers y; validity domain: Ts = 0.1 s; 3 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-xor-gate.continuous" description="generated: effect xor-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Xor">
+        <stc:Resource kind="specification" type="text/plain" id="eff-xor-gate.continuous" description="generated: behaviour xor-gate.continuous on IndustrialControlSystems.Logical.LogicalOperations.Xor">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Xor offers y; validity domain: Ts = 0; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-xor-gate.sampled" description="generated: effect xor-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Xor">
+        <stc:Resource kind="specification" type="text/plain" id="eff-xor-gate.sampled" description="generated: behaviour xor-gate.sampled on IndustrialControlSystems.Logical.LogicalOperations.Xor">
           <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Xor offers y; validity domain: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-equal.continuous" description="generated: effect real-equal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
+        <stc:Resource kind="specification" type="text/plain" id="eff-gate-function.not" description="generated: behaviour gate-function.not on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (Not) offers y; validity domain: 3 inputs, both values</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-gate-function.and" description="generated: behaviour gate-function.and on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (And) offers y; validity domain: 2 and 3 inputs, one to two combinations each</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-gate-function.or" description="generated: behaviour gate-function.or on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (Or) offers y; validity domain: 2 and 3 inputs, one to two combinations each</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-gate-function.xor" description="generated: behaviour gate-function.xor on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (Xor) offers y; validity domain: 2 and 3 inputs, two to three combinations each</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-gate-function.sr" description="generated: behaviour gate-function.sr on IndustrialControlSystems.Logical.LogicalOperations.Functions">
+          <stc:Content>IndustrialControlSystems.Logical.LogicalOperations.Functions (SR) offers q; validity domain: five of the eight combinations; setDominant = false</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-equal.continuous" description="generated: behaviour real-equal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Equal offers y; validity domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-equal.sampled" description="generated: effect real-equal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-equal.sampled" description="generated: behaviour real-equal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Equal offers y; validity domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-great.continuous" description="generated: effect real-great.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-great.continuous" description="generated: behaviour real-great.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Great offers y; validity domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-great.sampled" description="generated: effect real-great.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-great.sampled" description="generated: behaviour real-great.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Great offers y; validity domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-greateq.continuous" description="generated: effect real-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-greateq.continuous" description="generated: behaviour real-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq offers y; validity domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-greateq.sampled" description="generated: effect real-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-greateq.sampled" description="generated: behaviour real-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq offers y; validity domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-less.continuous" description="generated: effect real-less.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-less.continuous" description="generated: behaviour real-less.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Less offers y; validity domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-less.sampled" description="generated: effect real-less.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-less.sampled" description="generated: behaviour real-less.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.Less offers y; validity domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-lesseq.continuous" description="generated: effect real-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-lesseq.continuous" description="generated: behaviour real-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.LessEq offers y; validity domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-lesseq.sampled" description="generated: effect real-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-lesseq.sampled" description="generated: behaviour real-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.LessEq offers y; validity domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-notequal.continuous" description="generated: effect real-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-notequal.continuous" description="generated: behaviour real-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual offers y; validity domain: Ts = 0; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-real-notequal.sampled" description="generated: effect real-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
+        <stc:Resource kind="specification" type="text/plain" id="eff-real-notequal.sampled" description="generated: behaviour real-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual offers y; validity domain: Ts = 0.1 s; eps = 1e-6</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-equal.continuous" description="generated: effect integer-equal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-equal.continuous" description="generated: behaviour integer-equal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-equal.sampled" description="generated: effect integer-equal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-equal.sampled" description="generated: behaviour integer-equal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-great.continuous" description="generated: effect integer-great.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-great.continuous" description="generated: behaviour integer-great.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Great offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-great.sampled" description="generated: effect integer-great.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-great.sampled" description="generated: behaviour integer-great.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Great">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Great offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-greateq.continuous" description="generated: effect integer-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-greateq.continuous" description="generated: behaviour integer-greateq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-greateq.sampled" description="generated: effect integer-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-greateq.sampled" description="generated: behaviour integer-greateq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-less.continuous" description="generated: effect integer-less.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-less.continuous" description="generated: behaviour integer-less.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Less offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-less.sampled" description="generated: effect integer-less.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-less.sampled" description="generated: behaviour integer-less.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.Less">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.Less offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-lesseq.continuous" description="generated: effect integer-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-lesseq.continuous" description="generated: behaviour integer-lesseq.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-lesseq.sampled" description="generated: effect integer-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-lesseq.sampled" description="generated: behaviour integer-lesseq.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-notequal.continuous" description="generated: effect integer-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-notequal.continuous" description="generated: behaviour integer-notequal.continuous on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual offers y; validity domain: Ts = 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-integer-notequal.sampled" description="generated: effect integer-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
+        <stc:Resource kind="specification" type="text/plain" id="eff-integer-notequal.sampled" description="generated: behaviour integer-notequal.sampled on IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual">
           <stc:Content>IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual offers y; validity domain: Ts = 0.1 s</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
-          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelDesignSpecification>
@@ -772,6 +841,21 @@
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-xor-gate.sampled-truth-table" description="generated: claim xor-gate.sampled/truth-table">
           <stc:Content>y is true for an odd number of true inputs for every input combination, away from the input edges -- referent closed-form, accepted at chkY absTol 0.5; report sec 3.8; domain Ts = 0.1 s; n = 3 and n = 2 inputs; evidence report sec 3.8; 1 MC/DC variant(s) of Tests.Logical.MCDC.Xor</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-gate-function.not-truth-table" description="generated: claim gate-function.not/truth-table">
+          <stc:Content>y is the negation of each input -- referent closed-form, accepted at ok_Not (exact); report sec 3.8; domain 3 inputs, both values; evidence report sec 3.8; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-gate-function.and-truth-table" description="generated: claim gate-function.and/truth-table">
+          <stc:Content>y is the AND of all inputs -- referent closed-form, accepted at ok_And (exact); report sec 3.8; domain 2 and 3 inputs, one to two combinations each; evidence report sec 3.8; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-gate-function.or-truth-table" description="generated: claim gate-function.or/truth-table">
+          <stc:Content>y is the OR of all inputs -- referent closed-form, accepted at ok_Or (exact); report sec 3.8; domain 2 and 3 inputs, one to two combinations each; evidence report sec 3.8; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-gate-function.xor-truth-table" description="generated: claim gate-function.xor/truth-table">
+          <stc:Content>y is true for an odd number of true inputs -- referent closed-form, accepted at ok_Xor (exact); report sec 3.8; domain 2 and 3 inputs, two to three combinations each; evidence report sec 3.8; Tests.FunctionChecks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-gate-function.sr-truth-table" description="generated: claim gate-function.sr/truth-table">
+          <stc:Content>q is set by s, reset by r with priority over s, and keeps its value otherwise -- referent closed-form, accepted at ok_SR (exact); report sec 3.8; domain five of the eight combinations; setDominant = false; evidence report sec 3.8; Tests.FunctionChecks</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-real-equal.continuous-comparison" description="generated: claim real-equal.continuous/comparison">
           <stc:Content>y is the Equal comparison of u1 and u2 within the tolerance eps (inputs differing by eps/10 compare equal), for inputs below, equal to and above each other -- referent closed-form, accepted at chk_equal_c (exact); report sec 3.8; domain Ts = 0; eps = 1e-6; evidence report sec 3.8; Tests.Logical.Comparisons.RealComparisons</stc:Content>
@@ -864,45 +948,50 @@
   <mtmd:ImplementationPhase>
     <mtmd:ImplementModel>
       <stc:Input>
-        <stc:ResourceReference id="input-ImplementModel-eff-and-gate.continuous" xlink:type="simple" xlink:href="#eff-and-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-and-gate.sampled" xlink:type="simple" xlink:href="#eff-and-gate.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-flipflop-sr.logic" xlink:type="simple" xlink:href="#eff-flipflop-sr.logic" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-equal.continuous" xlink:type="simple" xlink:href="#eff-integer-equal.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-equal.sampled" xlink:type="simple" xlink:href="#eff-integer-equal.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-great.continuous" xlink:type="simple" xlink:href="#eff-integer-great.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-great.sampled" xlink:type="simple" xlink:href="#eff-integer-great.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-greateq.continuous" xlink:type="simple" xlink:href="#eff-integer-greateq.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-greateq.sampled" xlink:type="simple" xlink:href="#eff-integer-greateq.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-less.continuous" xlink:type="simple" xlink:href="#eff-integer-less.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-less.sampled" xlink:type="simple" xlink:href="#eff-integer-less.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-lesseq.continuous" xlink:type="simple" xlink:href="#eff-integer-lesseq.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-lesseq.sampled" xlink:type="simple" xlink:href="#eff-integer-lesseq.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-notequal.continuous" xlink:type="simple" xlink:href="#eff-integer-notequal.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-integer-notequal.sampled" xlink:type="simple" xlink:href="#eff-integer-notequal.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-nand-gate.continuous" xlink:type="simple" xlink:href="#eff-nand-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-nand-gate.sampled" xlink:type="simple" xlink:href="#eff-nand-gate.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-nor-gate.continuous" xlink:type="simple" xlink:href="#eff-nor-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-nor-gate.sampled" xlink:type="simple" xlink:href="#eff-nor-gate.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-not-gate.continuous" xlink:type="simple" xlink:href="#eff-not-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-not-gate.sampled" xlink:type="simple" xlink:href="#eff-not-gate.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-or-gate.continuous" xlink:type="simple" xlink:href="#eff-or-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-or-gate.sampled" xlink:type="simple" xlink:href="#eff-or-gate.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-equal.continuous" xlink:type="simple" xlink:href="#eff-real-equal.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-equal.sampled" xlink:type="simple" xlink:href="#eff-real-equal.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-great.continuous" xlink:type="simple" xlink:href="#eff-real-great.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-great.sampled" xlink:type="simple" xlink:href="#eff-real-great.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-greateq.continuous" xlink:type="simple" xlink:href="#eff-real-greateq.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-greateq.sampled" xlink:type="simple" xlink:href="#eff-real-greateq.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-less.continuous" xlink:type="simple" xlink:href="#eff-real-less.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-less.sampled" xlink:type="simple" xlink:href="#eff-real-less.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-lesseq.continuous" xlink:type="simple" xlink:href="#eff-real-lesseq.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-lesseq.sampled" xlink:type="simple" xlink:href="#eff-real-lesseq.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-notequal.continuous" xlink:type="simple" xlink:href="#eff-real-notequal.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-real-notequal.sampled" xlink:type="simple" xlink:href="#eff-real-notequal.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-xnor-gate.continuous" xlink:type="simple" xlink:href="#eff-xnor-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-xnor-gate.sampled" xlink:type="simple" xlink:href="#eff-xnor-gate.sampled" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-xor-gate.continuous" xlink:type="simple" xlink:href="#eff-xor-gate.continuous" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-xor-gate.sampled" xlink:type="simple" xlink:href="#eff-xor-gate.sampled" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-and-gate.continuous" xlink:type="simple" xlink:href="#eff-and-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-and-gate.sampled" xlink:type="simple" xlink:href="#eff-and-gate.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-flipflop-sr.logic" xlink:type="simple" xlink:href="#eff-flipflop-sr.logic" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-gate-function.and" xlink:type="simple" xlink:href="#eff-gate-function.and" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-gate-function.not" xlink:type="simple" xlink:href="#eff-gate-function.not" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-gate-function.or" xlink:type="simple" xlink:href="#eff-gate-function.or" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-gate-function.sr" xlink:type="simple" xlink:href="#eff-gate-function.sr" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-gate-function.xor" xlink:type="simple" xlink:href="#eff-gate-function.xor" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-equal.continuous" xlink:type="simple" xlink:href="#eff-integer-equal.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-equal.sampled" xlink:type="simple" xlink:href="#eff-integer-equal.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-great.continuous" xlink:type="simple" xlink:href="#eff-integer-great.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-great.sampled" xlink:type="simple" xlink:href="#eff-integer-great.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-greateq.continuous" xlink:type="simple" xlink:href="#eff-integer-greateq.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-greateq.sampled" xlink:type="simple" xlink:href="#eff-integer-greateq.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-less.continuous" xlink:type="simple" xlink:href="#eff-integer-less.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-less.sampled" xlink:type="simple" xlink:href="#eff-integer-less.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-lesseq.continuous" xlink:type="simple" xlink:href="#eff-integer-lesseq.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-lesseq.sampled" xlink:type="simple" xlink:href="#eff-integer-lesseq.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-notequal.continuous" xlink:type="simple" xlink:href="#eff-integer-notequal.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-integer-notequal.sampled" xlink:type="simple" xlink:href="#eff-integer-notequal.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-nand-gate.continuous" xlink:type="simple" xlink:href="#eff-nand-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-nand-gate.sampled" xlink:type="simple" xlink:href="#eff-nand-gate.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-nor-gate.continuous" xlink:type="simple" xlink:href="#eff-nor-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-nor-gate.sampled" xlink:type="simple" xlink:href="#eff-nor-gate.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-not-gate.continuous" xlink:type="simple" xlink:href="#eff-not-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-not-gate.sampled" xlink:type="simple" xlink:href="#eff-not-gate.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-or-gate.continuous" xlink:type="simple" xlink:href="#eff-or-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-or-gate.sampled" xlink:type="simple" xlink:href="#eff-or-gate.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-equal.continuous" xlink:type="simple" xlink:href="#eff-real-equal.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-equal.sampled" xlink:type="simple" xlink:href="#eff-real-equal.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-great.continuous" xlink:type="simple" xlink:href="#eff-real-great.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-great.sampled" xlink:type="simple" xlink:href="#eff-real-great.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-greateq.continuous" xlink:type="simple" xlink:href="#eff-real-greateq.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-greateq.sampled" xlink:type="simple" xlink:href="#eff-real-greateq.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-less.continuous" xlink:type="simple" xlink:href="#eff-real-less.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-less.sampled" xlink:type="simple" xlink:href="#eff-real-less.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-lesseq.continuous" xlink:type="simple" xlink:href="#eff-real-lesseq.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-lesseq.sampled" xlink:type="simple" xlink:href="#eff-real-lesseq.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-notequal.continuous" xlink:type="simple" xlink:href="#eff-real-notequal.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-real-notequal.sampled" xlink:type="simple" xlink:href="#eff-real-notequal.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-xnor-gate.continuous" xlink:type="simple" xlink:href="#eff-xnor-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-xnor-gate.sampled" xlink:type="simple" xlink:href="#eff-xnor-gate.sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-xor-gate.continuous" xlink:type="simple" xlink:href="#eff-xor-gate.continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-xor-gate.sampled" xlink:type="simple" xlink:href="#eff-xor-gate.sampled" description="generated: the behaviours the class implements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
@@ -916,6 +1005,12 @@
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Or"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-Xnor" description="generated" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Xnor"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Xor"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Functions" description="generated" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" description="generated: a function the record of IndustrialControlSystems.Logical.LogicalOperations.Functions covers" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.And"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" description="generated: a function the record of IndustrialControlSystems.Logical.LogicalOperations.Functions covers" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.Not"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" description="generated: a function the record of IndustrialControlSystems.Logical.LogicalOperations.Functions covers" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.Or"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Functions.SR" description="generated: a function the record of IndustrialControlSystems.Logical.LogicalOperations.Functions covers" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.SR"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" description="generated: a function the record of IndustrialControlSystems.Logical.LogicalOperations.Functions covers" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.Comparisons.RealType.Equal" description="generated" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Equal"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.Comparisons.RealType.Great" description="generated" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Great"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq" description="generated" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq"/>
@@ -941,6 +1036,11 @@
         <stc:ResourceReference id="input-ImplementTestCase-claim-and-gate.sampled-truth-table" xlink:type="simple" xlink:href="#claim-and-gate.sampled-truth-table" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-flipflop-sr.logic-reset-dominant" xlink:type="simple" xlink:href="#claim-flipflop-sr.logic-reset-dominant" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-flipflop-sr.logic-set-dominant" xlink:type="simple" xlink:href="#claim-flipflop-sr.logic-set-dominant" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-gate-function.and-truth-table" xlink:type="simple" xlink:href="#claim-gate-function.and-truth-table" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-gate-function.not-truth-table" xlink:type="simple" xlink:href="#claim-gate-function.not-truth-table" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-gate-function.or-truth-table" xlink:type="simple" xlink:href="#claim-gate-function.or-truth-table" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-gate-function.sr-truth-table" xlink:type="simple" xlink:href="#claim-gate-function.sr-truth-table" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-gate-function.xor-truth-table" xlink:type="simple" xlink:href="#claim-gate-function.xor-truth-table" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-integer-equal.continuous-comparison" xlink:type="simple" xlink:href="#claim-integer-equal.continuous-comparison" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-integer-equal.sampled-comparison" xlink:type="simple" xlink:href="#claim-integer-equal.sampled-comparison" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-integer-great.continuous-comparison" xlink:type="simple" xlink:href="#claim-integer-great.continuous-comparison" description="generated: the claims the test establishes"/>
@@ -988,6 +1088,7 @@
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-FlipFlopSRDominance" description="generated" source="modelica://Tests.BugFixes.FlipFlopSRDominance"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-InitTrue" description="generated" source="modelica://Tests.Logical.MCDC.FlipFlopSR.InitTrue"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-NegatedGates" description="generated" source="modelica://Tests.Logical.LogicalOperations.NegatedGates"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FunctionChecks" description="generated" source="modelica://Tests.FunctionChecks"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-RealComparisons" description="generated" source="modelica://Tests.Logical.Comparisons.RealComparisons"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-IntegerComparisons" description="generated" source="modelica://Tests.Logical.Comparisons.IntegerComparisons"/>
       </stc:Output>
@@ -1013,6 +1114,12 @@
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.LessEq" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.And" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.And" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Functions" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.And" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Not" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Or" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.SR" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.SR" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Functions.Xor" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Not" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Not" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Or" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Or" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Logical.LogicalOperations.Xor" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Logical.LogicalOperations.Xor" description="generated: the classes integrated"/>
@@ -1021,6 +1128,7 @@
         <stc:ResourceReference id="input-IntegrateSimulation-model-Xnor" xlink:type="simple" xlink:href="#model-Xnor" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-FlipFlopSRDominance" xlink:type="simple" xlink:href="#test-FlipFlopSRDominance" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FunctionChecks" xlink:type="simple" xlink:href="#test-FunctionChecks" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-InitTrue" xlink:type="simple" xlink:href="#test-InitTrue" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-IntegerComparisons" xlink:type="simple" xlink:href="#test-IntegerComparisons" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-NegatedGates" xlink:type="simple" xlink:href="#test-NegatedGates" description="generated: the tests integrated"/>
@@ -1051,7 +1159,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family logic-comparisons: 20 class(es) with records of 25, 39 effect(s), 40 claim(s) -- referents closed-form 40; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family logic-comparisons: 21 class(es) with records of 21, 44 behaviour(s), 45 claim(s) -- referents closed-form 45; function package IndustrialControlSystems.Logical.LogicalOperations.Functions covers 5 function(s), 0 explained; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

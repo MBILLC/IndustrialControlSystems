@@ -3,13 +3,13 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.Counter.Counter</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Model of an Up-Down counter -- effects and offered quantities: counter.count: CV, Q</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Model of an Up-Down counter -- behaviours and offered quantities: counter.count: CV, Q</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">counter.count: Ts = 0.01 s; Max = 9, PV = 5; inputs switching between samples</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: an input pulse shorter than Ts can be missed</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-timers-counters.mtmd</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">counter.count/up-down-preset-reset-wrap: report sec 3.7; Tests.Logical.MCDC.Counter</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

@@ -1,9 +1,35 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-signals" GUID="e4f1a883-0e46-4c13-bd44-9dc34962d5d8">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-signals" GUID="8ecaad00-eb0b-4a59-9d62-86f863efcca0">
   <mtmd:GeneralInformation>
-    <stc:Resource kind="document" type="text/markdown" id="gi-signals" description="generated: family signals: Smooth step and tooth set-point generators with parabolic junctions, their obsolete misspelled aliases, the smooth-step functions and the filtered noise generator." source="Resources/Traceability/families.yaml"/>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="e4f1a883-0e46-4c13-bd44-9dc34962d5d8" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
+    <stc:Resource kind="document" type="text/markdown" id="gi-signals" description="generated: family signals: Smooth step and tooth set-point generators with parabolic junctions, their obsolete misspelled aliases, and the filtered noise generator." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-signals" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- SmoothStep / smoothstep.output: valid over 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0
+- SmoothStep / smoothstep.output/passes-inputs-on: valid over distinct values of every parameter; alfa = 0, 1 and one value between
+- SmoothStep: alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report
+- SmoothStep: a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report
+- SmoothStepSignal / smoothstep-signal.output: valid over 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0
+- SmoothStepSignal / smoothstep-signal.output/passes-inputs-on: valid over distinct values of every parameter; alfa = 0, 1 and one value between
+- SmoothStepSignal: alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report
+- SmoothStepSignal: a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report
+- SmoothStepSignal: the parameter tin is not used
+- SmoothThooth / obsolete-smoothtooth.output: valid over as SmoothTooth, which it extends; one parameter set
+- SmoothThooth: obsolete: use SmoothTooth
+- SmoothThoothSignal / obsolete-smoothtoothsignal.output: valid over as SmoothToothSignal, which it extends; one parameter set
+- SmoothThoothSignal: obsolete: use SmoothToothSignal
+- SmoothTooth / smoothtooth.output: valid over 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0
+- SmoothTooth / smoothtooth.output/passes-inputs-on: valid over distinct values of every parameter; alfa = 0, 1 and one value between
+- SmoothTooth: alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report
+- SmoothTooth: a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report
+- SmoothTooth: m = 0 with different levels is refused (assert); a negative m disables the check that td is after the end of the rise
+- SmoothToothSignal / smoothtooth-signal.output: valid over 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0
+- SmoothToothSignal / smoothtooth-signal.output/passes-inputs-on: valid over distinct values of every parameter; alfa = 0, 1 and one value between
+- SmoothToothSignal: alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report
+- SmoothToothSignal: a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report
+- SmoothToothSignal: the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump
 - noiseGen / noisegen.statistics: valid over amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples
 - noiseGen: pseudo-random, deterministic for a given seed; only the mean and the range are verified, not the spectrum</stc:Content>
     </stc:Resource>
@@ -14,6 +40,7 @@
       <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="family.id">signals</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-signals</stc:ClassificationEntry>
     </stc:Classification>
   </mtmd:GeneralInformation>
@@ -26,8 +53,6 @@
         <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-f" description="generated: the documentation of f" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.f"/>
-        <stc:Resource kind="document" type="text/x-modelica" id="doc-fSmoothStep" description="generated: the documentation of fSmoothStep" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothStep" description="generated: the documentation of SmoothStep" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothStepSignal" description="generated: the documentation of SmoothStepSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal"/>
         <stc:Resource kind="document" type="text/x-modelica" id="doc-SmoothThooth" description="generated: the documentation of SmoothThooth" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThooth"/>
@@ -50,8 +75,6 @@
         <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothThoothSignal" xlink:type="simple" xlink:href="#doc-SmoothThoothSignal" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothTooth" xlink:type="simple" xlink:href="#doc-SmoothTooth" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-SmoothToothSignal" xlink:type="simple" xlink:href="#doc-SmoothToothSignal" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-f" xlink:type="simple" xlink:href="#doc-f" description="generated: read for VerifyAnalysis"/>
-        <stc:ResourceReference id="input-VerifyAnalysis-doc-fSmoothStep" xlink:type="simple" xlink:href="#doc-fSmoothStep" description="generated: read for VerifyAnalysis"/>
         <stc:ResourceReference id="input-VerifyAnalysis-doc-noiseGen" xlink:type="simple" xlink:href="#doc-noiseGen" description="generated: read for VerifyAnalysis"/>
       </stc:Input>
       <stc:Procedure>
@@ -62,27 +85,57 @@
   <mtmd:RequirementsPhase>
     <mtmd:DefineModelRequirements>
       <stc:Input>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-noiseGen" xlink:type="simple" xlink:href="#model-noiseGen" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmoothStep" xlink:type="simple" xlink:href="#model-SmoothStep" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmoothStepSignal" xlink:type="simple" xlink:href="#model-SmoothStepSignal" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmoothThooth" xlink:type="simple" xlink:href="#model-SmoothThooth" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmoothThoothSignal" xlink:type="simple" xlink:href="#model-SmoothThoothSignal" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmoothTooth" xlink:type="simple" xlink:href="#model-SmoothTooth" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmoothToothSignal" xlink:type="simple" xlink:href="#model-SmoothToothSignal" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-noiseGen" xlink:type="simple" xlink:href="#model-noiseGen" description="generated: the classes whose behaviours are the requirements"/>
       </stc:Input>
       <stc:Procedure>
-        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
-          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="requirement" type="text/plain" id="req-noisegen.statistics" description="generated: effect noisegen.statistics on noiseGen">
+        <stc:Resource kind="requirement" type="text/plain" id="req-smoothstep.output" description="generated: behaviour smoothstep.output on SmoothStep">
+          <stc:Content>SmoothStep shall provide y over the domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-smoothstep-signal.output" description="generated: behaviour smoothstep-signal.output on SmoothStepSignal">
+          <stc:Content>SmoothStepSignal shall provide y over the domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-obsolete-smoothtooth.output" description="generated: behaviour obsolete-smoothtooth.output on SmoothThooth">
+          <stc:Content>SmoothThooth shall provide y over the domain: as SmoothTooth, which it extends; one parameter set</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-obsolete-smoothtoothsignal.output" description="generated: behaviour obsolete-smoothtoothsignal.output on SmoothThoothSignal">
+          <stc:Content>SmoothThoothSignal shall provide y over the domain: as SmoothToothSignal, which it extends; one parameter set</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-smoothtooth.output" description="generated: behaviour smoothtooth.output on SmoothTooth">
+          <stc:Content>SmoothTooth shall provide y over the domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-smoothtooth-signal.output" description="generated: behaviour smoothtooth-signal.output on SmoothToothSignal">
+          <stc:Content>SmoothToothSignal shall provide y over the domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-noisegen.statistics" description="generated: behaviour noisegen.statistics on noiseGen">
           <stc:Content>noiseGen shall provide y over the domain: amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
-          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelRequirements>
     <mtmd:DefineParameterRequirements>
       <stc:Input>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-noisegen.statistics" xlink:type="simple" xlink:href="#req-noisegen.statistics" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-obsolete-smoothtooth.output" xlink:type="simple" xlink:href="#req-obsolete-smoothtooth.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-obsolete-smoothtoothsignal.output" xlink:type="simple" xlink:href="#req-obsolete-smoothtoothsignal.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-smoothstep-signal.output" xlink:type="simple" xlink:href="#req-smoothstep-signal.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-smoothstep.output" xlink:type="simple" xlink:href="#req-smoothstep.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-smoothtooth-signal.output" xlink:type="simple" xlink:href="#req-smoothtooth-signal.output" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-smoothtooth.output" xlink:type="simple" xlink:href="#req-smoothtooth.output" description="generated: the requirements the parameters serve"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
@@ -90,6 +143,12 @@
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-SmoothStep" description="generated: parameter declarations of SmoothStep" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-SmoothStepSignal" description="generated: parameter declarations of SmoothStepSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-SmoothThooth" description="generated: parameter declarations of SmoothThooth" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThooth"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-SmoothThoothSignal" description="generated: parameter declarations of SmoothThoothSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThoothSignal"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-SmoothTooth" description="generated: parameter declarations of SmoothTooth" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothTooth"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-SmoothToothSignal" description="generated: parameter declarations of SmoothToothSignal" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothToothSignal"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-noiseGen" description="generated: parameter declarations of noiseGen" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.noiseGen"/>
       </stc:Output>
       <stc:Rationale>
@@ -101,6 +160,12 @@
     <mtmd:DefineTestCaseRequirements>
       <stc:Input>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-noisegen.statistics" xlink:type="simple" xlink:href="#req-noisegen.statistics" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-obsolete-smoothtooth.output" xlink:type="simple" xlink:href="#req-obsolete-smoothtooth.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-obsolete-smoothtoothsignal.output" xlink:type="simple" xlink:href="#req-obsolete-smoothtoothsignal.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-smoothstep-signal.output" xlink:type="simple" xlink:href="#req-smoothstep-signal.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-smoothstep.output" xlink:type="simple" xlink:href="#req-smoothstep.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-smoothtooth-signal.output" xlink:type="simple" xlink:href="#req-smoothtooth-signal.output" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-smoothtooth.output" xlink:type="simple" xlink:href="#req-smoothtooth.output" description="generated: the requirements the test cases serve"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
@@ -108,6 +173,36 @@
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothstep.output-passes-inputs-on" description="generated: test-case requirement met by claim smoothstep.output/passes-inputs-on">
+          <stc:Content>smoothstep.output/passes-inputs-on: accepted at chk_step absTol 1e-8; chk_step0 absTol 1e-8; chk_step1 absTol 1e-8; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothstep.output-limit-cases" description="generated: test-case requirement met by claim smoothstep.output/limit-cases">
+          <stc:Content>smoothstep.output/limit-cases: accepted at chk_stepEqual absTol 1e-12; chk_stepFlat absTol 1e-12; chk_stepFlatRamp absTol 1e-12; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothstep-signal.output-passes-inputs-on" description="generated: test-case requirement met by claim smoothstep-signal.output/passes-inputs-on">
+          <stc:Content>smoothstep-signal.output/passes-inputs-on: accepted at chk_stepSig absTol 1e-8; chk_stepSig0 absTol 1e-8; chk_stepSig1 absTol 1e-8; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothstep-signal.output-limit-cases" description="generated: test-case requirement met by claim smoothstep-signal.output/limit-cases">
+          <stc:Content>smoothstep-signal.output/limit-cases: accepted at chk_stepSigEqual absTol 1e-12; chk_stepSigFlat absTol 1e-12; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-obsolete-smoothtooth.output-same-as-renamed-block" description="generated: test-case requirement met by claim obsolete-smoothtooth.output/same-as-renamed-block">
+          <stc:Content>obsolete-smoothtooth.output/same-as-renamed-block: accepted at chk_toothOld absTol 1e-8; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-obsolete-smoothtoothsignal.output-same-as-renamed-block" description="generated: test-case requirement met by claim obsolete-smoothtoothsignal.output/same-as-renamed-block">
+          <stc:Content>obsolete-smoothtoothsignal.output/same-as-renamed-block: accepted at chk_toothSigOld absTol 1e-8; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothtooth.output-passes-inputs-on" description="generated: test-case requirement met by claim smoothtooth.output/passes-inputs-on">
+          <stc:Content>smoothtooth.output/passes-inputs-on: accepted at chk_tooth absTol 1e-8; chk_tooth0 absTol 1e-8; chk_tooth1 absTol 1e-8; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothtooth.output-limit-cases" description="generated: test-case requirement met by claim smoothtooth.output/limit-cases">
+          <stc:Content>smoothtooth.output/limit-cases: accepted at chk_toothEqual absTol 1e-12; chk_toothEqualFlat absTol 1e-12; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothtooth-signal.output-passes-inputs-on" description="generated: test-case requirement met by claim smoothtooth-signal.output/passes-inputs-on">
+          <stc:Content>smoothtooth-signal.output/passes-inputs-on: accepted at chk_toothSig absTol 1e-8; chk_toothSig0 absTol 1e-8; chk_toothSig1 absTol 1e-8; report sec 3.10</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-smoothtooth-signal.output-limit-cases" description="generated: test-case requirement met by claim smoothtooth-signal.output/limit-cases">
+          <stc:Content>smoothtooth-signal.output/limit-cases: accepted at chk_toothSigEqual absTol 1e-12; chk_toothSigFlat absTol 1e-12; report sec 3.10</stc:Content>
+        </stc:Resource>
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-noisegen.statistics-zero-mean-bounded" description="generated: test-case requirement met by claim noisegen.statistics/zero-mean-bounded">
           <stc:Content>noisegen.statistics/zero-mean-bounded: accepted at passed of NoiseGenZeroMean; report sec 3.10</stc:Content>
         </stc:Resource>
@@ -116,6 +211,12 @@
     <mtmd:VerifyRequirements>
       <stc:Input>
         <stc:ResourceReference id="input-VerifyRequirements-req-noisegen.statistics" xlink:type="simple" xlink:href="#req-noisegen.statistics" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-obsolete-smoothtooth.output" xlink:type="simple" xlink:href="#req-obsolete-smoothtooth.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-obsolete-smoothtoothsignal.output" xlink:type="simple" xlink:href="#req-obsolete-smoothtoothsignal.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-smoothstep-signal.output" xlink:type="simple" xlink:href="#req-smoothstep-signal.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-smoothstep.output" xlink:type="simple" xlink:href="#req-smoothstep.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-smoothtooth-signal.output" xlink:type="simple" xlink:href="#req-smoothtooth-signal.output" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-smoothtooth.output" xlink:type="simple" xlink:href="#req-smoothtooth.output" description="generated: read for VerifyRequirements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-signals.md"/>
@@ -125,18 +226,66 @@
   <mtmd:DesignPhase>
     <mtmd:DefineModelDesignSpecification>
       <stc:Output>
-        <stc:Resource kind="specification" type="text/plain" id="eff-noisegen.statistics" description="generated: effect noisegen.statistics on noiseGen">
+        <stc:Resource kind="specification" type="text/plain" id="eff-smoothstep.output" description="generated: behaviour smoothstep.output on SmoothStep">
+          <stc:Content>SmoothStep offers y; validity domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-smoothstep-signal.output" description="generated: behaviour smoothstep-signal.output on SmoothStepSignal">
+          <stc:Content>SmoothStepSignal offers y; validity domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-obsolete-smoothtooth.output" description="generated: behaviour obsolete-smoothtooth.output on SmoothThooth">
+          <stc:Content>SmoothThooth offers y; validity domain: as SmoothTooth, which it extends; one parameter set</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-obsolete-smoothtoothsignal.output" description="generated: behaviour obsolete-smoothtoothsignal.output on SmoothThoothSignal">
+          <stc:Content>SmoothThoothSignal offers y; validity domain: as SmoothToothSignal, which it extends; one parameter set</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-smoothtooth.output" description="generated: behaviour smoothtooth.output on SmoothTooth">
+          <stc:Content>SmoothTooth offers y; validity domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-smoothtooth-signal.output" description="generated: behaviour smoothtooth-signal.output on SmoothToothSignal">
+          <stc:Content>SmoothToothSignal offers y; validity domain: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-noisegen.statistics" description="generated: behaviour noisegen.statistics on noiseGen">
           <stc:Content>noiseGen offers y; validity domain: amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
-          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelDesignSpecification>
     <mtmd:DefineTestCaseDesignSpecification>
       <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothstep.output-passes-inputs-on" description="generated: claim smoothstep.output/passes-inputs-on">
+          <stc:Content>y rises or falls from yin to yfin from tin with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_step absTol 1e-8; chk_step0 absTol 1e-8; chk_step1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothstep.output-limit-cases" description="generated: claim smoothstep.output/limit-cases">
+          <stc:Content>with equal levels y is that constant, and with m = 0 y holds the initial value -- referent closed-form, accepted at chk_stepEqual absTol 1e-12; chk_stepFlat absTol 1e-12; chk_stepFlatRamp absTol 1e-12; report sec 3.10; domain 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0; evidence report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothstep-signal.output-passes-inputs-on" description="generated: claim smoothstep-signal.output/passes-inputs-on">
+          <stc:Content>y changes from yin to yfin from delay after the rising edge of ENup with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_stepSig absTol 1e-8; chk_stepSig0 absTol 1e-8; chk_stepSig1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothstep-signal.output-limit-cases" description="generated: claim smoothstep-signal.output/limit-cases">
+          <stc:Content>with equal levels y is that constant, and with m = 0 y holds the initial value -- referent closed-form, accepted at chk_stepSigEqual absTol 1e-12; chk_stepSigFlat absTol 1e-12; report sec 3.10; domain 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0; evidence report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-obsolete-smoothtooth.output-same-as-renamed-block" description="generated: claim obsolete-smoothtooth.output/same-as-renamed-block">
+          <stc:Content>the obsolete name gives the output of SmoothTooth for the same parameters: the same expected value holds -- referent closed-form, accepted at chk_toothOld absTol 1e-8; report sec 3.10; domain as SmoothTooth, which it extends; one parameter set; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-obsolete-smoothtoothsignal.output-same-as-renamed-block" description="generated: claim obsolete-smoothtoothsignal.output/same-as-renamed-block">
+          <stc:Content>the obsolete name gives the output of SmoothToothSignal for the same parameters: the same expected value holds -- referent closed-form, accepted at chk_toothSigOld absTol 1e-8; report sec 3.10; domain as SmoothToothSignal, which it extends; one parameter set; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth.output-passes-inputs-on" description="generated: claim smoothtooth.output/passes-inputs-on">
+          <stc:Content>y changes from yin to yfin from ts and back from td with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_tooth absTol 1e-8; chk_tooth0 absTol 1e-8; chk_tooth1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth.output-limit-cases" description="generated: claim smoothtooth.output/limit-cases">
+          <stc:Content>with equal levels y is that constant, also with m = 0 -- referent closed-form, accepted at chk_toothEqual absTol 1e-12; chk_toothEqualFlat absTol 1e-12; report sec 3.10; domain 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0; evidence report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth-signal.output-passes-inputs-on" description="generated: claim smoothtooth-signal.output/passes-inputs-on">
+          <stc:Content>y changes from u[1] to u[2] from wait_s after the rising edge of ENup and back from wait_d after the rising edge of ENdown with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_toothSig absTol 1e-8; chk_toothSig0 absTol 1e-8; chk_toothSig1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth-signal.output-limit-cases" description="generated: claim smoothtooth-signal.output/limit-cases">
+          <stc:Content>with equal levels y is that constant, and with m = 0 y holds the initial value -- referent closed-form, accepted at chk_toothSigEqual absTol 1e-12; chk_toothSigFlat absTol 1e-12; report sec 3.10; domain 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0; evidence report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:Content>
+        </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-noisegen.statistics-zero-mean-bounded" description="generated: claim noisegen.statistics/zero-mean-bounded">
           <stc:Content>the raw sample is uniform in [-amp/2, amp/2): the mean of 20000 samples is 0 within 0.01*amp and every sample is in [-amp/2, amp/2] -- referent closed-form, accepted at passed of NoiseGenZeroMean; report sec 3.10; domain amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples; evidence report sec 3.10; Tests.BugFixes.NoiseGenZeroMean</stc:Content>
         </stc:Resource>
@@ -159,12 +308,24 @@
   <mtmd:ImplementationPhase>
     <mtmd:ImplementModel>
       <stc:Input>
-        <stc:ResourceReference id="input-ImplementModel-eff-noisegen.statistics" xlink:type="simple" xlink:href="#eff-noisegen.statistics" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-noisegen.statistics" xlink:type="simple" xlink:href="#eff-noisegen.statistics" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-obsolete-smoothtooth.output" xlink:type="simple" xlink:href="#eff-obsolete-smoothtooth.output" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-obsolete-smoothtoothsignal.output" xlink:type="simple" xlink:href="#eff-obsolete-smoothtoothsignal.output" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-smoothstep-signal.output" xlink:type="simple" xlink:href="#eff-smoothstep-signal.output" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-smoothstep.output" xlink:type="simple" xlink:href="#eff-smoothstep.output" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-smoothtooth-signal.output" xlink:type="simple" xlink:href="#eff-smoothtooth-signal.output" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-smoothtooth.output" xlink:type="simple" xlink:href="#eff-smoothtooth.output" description="generated: the behaviours the class implements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-SmoothStep" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-SmoothStepSignal" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-SmoothThooth" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThooth"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-SmoothThoothSignal" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThoothSignal"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-SmoothTooth" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothTooth"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-SmoothToothSignal" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.SmoothToothSignal"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-noiseGen" description="generated" source="modelica://IndustrialControlSystems.MathOperations.RealType.Signals.noiseGen"/>
       </stc:Output>
       <stc:Rationale>
@@ -176,11 +337,24 @@
     <mtmd:ImplementTestCase>
       <stc:Input>
         <stc:ResourceReference id="input-ImplementTestCase-claim-noisegen.statistics-zero-mean-bounded" xlink:type="simple" xlink:href="#claim-noisegen.statistics-zero-mean-bounded" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-obsolete-smoothtooth.output-same-as-renamed-block" xlink:type="simple" xlink:href="#claim-obsolete-smoothtooth.output-same-as-renamed-block" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-obsolete-smoothtoothsignal.output-same-as-renamed-block" xlink:type="simple" xlink:href="#claim-obsolete-smoothtoothsignal.output-same-as-renamed-block" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothstep-signal.output-limit-cases" xlink:type="simple" xlink:href="#claim-smoothstep-signal.output-limit-cases" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothstep-signal.output-passes-inputs-on" xlink:type="simple" xlink:href="#claim-smoothstep-signal.output-passes-inputs-on" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothstep.output-limit-cases" xlink:type="simple" xlink:href="#claim-smoothstep.output-limit-cases" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothstep.output-passes-inputs-on" xlink:type="simple" xlink:href="#claim-smoothstep.output-passes-inputs-on" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothtooth-signal.output-limit-cases" xlink:type="simple" xlink:href="#claim-smoothtooth-signal.output-limit-cases" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothtooth-signal.output-passes-inputs-on" xlink:type="simple" xlink:href="#claim-smoothtooth-signal.output-passes-inputs-on" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothtooth.output-limit-cases" xlink:type="simple" xlink:href="#claim-smoothtooth.output-limit-cases" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-smoothtooth.output-passes-inputs-on" xlink:type="simple" xlink:href="#claim-smoothtooth.output-passes-inputs-on" description="generated: the claims the test establishes"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothAlfaLimits" description="generated" source="modelica://Tests.MathOperations.SmoothAlfaLimits"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothSignalBlocks" description="generated" source="modelica://Tests.MathOperations.SmoothSignalBlocks"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothSignalEdgeCases" description="generated" source="modelica://Tests.MathOperations.SmoothSignalEdgeCases"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-NoiseGenZeroMean" description="generated" source="modelica://Tests.BugFixes.NoiseGenZeroMean"/>
       </stc:Output>
       <stc:Rationale>
@@ -191,8 +365,17 @@
     </mtmd:ImplementTestCase>
     <mtmd:IntegrateSimulation>
       <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-SmoothStep" xlink:type="simple" xlink:href="#model-SmoothStep" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-SmoothStepSignal" xlink:type="simple" xlink:href="#model-SmoothStepSignal" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-SmoothThooth" xlink:type="simple" xlink:href="#model-SmoothThooth" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-SmoothThoothSignal" xlink:type="simple" xlink:href="#model-SmoothThoothSignal" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-SmoothTooth" xlink:type="simple" xlink:href="#model-SmoothTooth" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-SmoothToothSignal" xlink:type="simple" xlink:href="#model-SmoothToothSignal" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-noiseGen" xlink:type="simple" xlink:href="#model-noiseGen" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-NoiseGenZeroMean" xlink:type="simple" xlink:href="#test-NoiseGenZeroMean" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothAlfaLimits" xlink:type="simple" xlink:href="#test-SmoothAlfaLimits" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothSignalBlocks" xlink:type="simple" xlink:href="#test-SmoothSignalBlocks" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothSignalEdgeCases" xlink:type="simple" xlink:href="#test-SmoothSignalEdgeCases" description="generated: the tests integrated"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
@@ -217,7 +400,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family signals: 1 class(es) with records of 9, 1 effect(s), 1 claim(s) -- referents closed-form 1; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family signals: 7 class(es) with records of 7, 7 behaviour(s), 11 claim(s) -- referents closed-form 11; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

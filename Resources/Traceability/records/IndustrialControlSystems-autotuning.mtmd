@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-autotuning" GUID="0ce6626b-4585-4468-b980-e3ec3497b186">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-autotuning" GUID="53c12436-444e-4be1-89c0-c9e20a072bf5">
   <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="0ce6626b-4585-4468-b980-e3ec3497b186" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-autotuning" description="generated: family autotuning: The relay-plus-integrator PI autotuners of Leva and Bonvini (2011): fully digital and mixed-mode, the oscillation test, the tuning formulas and the bumpless return to PI." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-autotuning" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
@@ -36,6 +39,7 @@
       <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="family.id">autotuning</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-autotuning</stc:ClassificationEntry>
     </stc:Classification>
   </mtmd:GeneralInformation>
@@ -70,31 +74,31 @@
   <mtmd:RequirementsPhase>
     <mtmd:DefineModelRequirements>
       <stc:Input>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-ATPIrelayNCdigital" xlink:type="simple" xlink:href="#model-ATPIrelayNCdigital" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-ATPIrelayNCmixedMode" xlink:type="simple" xlink:href="#model-ATPIrelayNCmixedMode" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-ATPIrelayNCdigital" xlink:type="simple" xlink:href="#model-ATPIrelayNCdigital" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-ATPIrelayNCmixedMode" xlink:type="simple" xlink:href="#model-ATPIrelayNCmixedMode" description="generated: the classes whose behaviours are the requirements"/>
       </stc:Input>
       <stc:Procedure>
-        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
-          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="requirement" type="text/plain" id="req-at-digital.relay-tuning" description="generated: effect at-digital.relay-tuning on ATPIrelayNCdigital">
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-digital.relay-tuning" description="generated: behaviour at-digital.relay-tuning on ATPIrelayNCdigital">
           <stc:Content>ATPIrelayNCdigital shall provide CS, K, TI over the domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-at-digital.pi-mode" description="generated: effect at-digital.pi-mode on ATPIrelayNCdigital">
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-digital.pi-mode" description="generated: behaviour at-digital.pi-mode on ATPIrelayNCdigital">
           <stc:Content>ATPIrelayNCdigital shall provide CS over the domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-at-mixed.relay-tuning" description="generated: effect at-mixed.relay-tuning on ATPIrelayNCmixedMode">
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-mixed.relay-tuning" description="generated: behaviour at-mixed.relay-tuning on ATPIrelayNCmixedMode">
           <stc:Content>ATPIrelayNCmixedMode shall provide CS, K, TI over the domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-at-mixed.pi-mode" description="generated: effect at-mixed.pi-mode on ATPIrelayNCmixedMode">
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-mixed.pi-mode" description="generated: behaviour at-mixed.pi-mode on ATPIrelayNCmixedMode">
           <stc:Content>ATPIrelayNCmixedMode shall provide CS over the domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
-          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelRequirements>
@@ -189,22 +193,22 @@
         <stc:Resource kind="document" type="application/pdf" id="cites-EffHybPITuning" description="generated: cited by the documentation of ATPIrelayNCdigital" source="modelica://IndustrialControlSystems/Resources/References/EffHybPITuning.pdf"/>
       </stc:Input>
       <stc:Output>
-        <stc:Resource kind="specification" type="text/plain" id="eff-at-digital.relay-tuning" description="generated: effect at-digital.relay-tuning on ATPIrelayNCdigital">
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-digital.relay-tuning" description="generated: behaviour at-digital.relay-tuning on ATPIrelayNCdigital">
           <stc:Content>ATPIrelayNCdigital offers CS, K, TI; validity domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-at-digital.pi-mode" description="generated: effect at-digital.pi-mode on ATPIrelayNCdigital">
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-digital.pi-mode" description="generated: behaviour at-digital.pi-mode on ATPIrelayNCdigital">
           <stc:Content>ATPIrelayNCdigital offers CS; validity domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-at-mixed.relay-tuning" description="generated: effect at-mixed.relay-tuning on ATPIrelayNCmixedMode">
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-mixed.relay-tuning" description="generated: behaviour at-mixed.relay-tuning on ATPIrelayNCmixedMode">
           <stc:Content>ATPIrelayNCmixedMode offers CS, K, TI; validity domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-at-mixed.pi-mode" description="generated: effect at-mixed.pi-mode on ATPIrelayNCmixedMode">
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-mixed.pi-mode" description="generated: behaviour at-mixed.pi-mode on ATPIrelayNCmixedMode">
           <stc:Content>ATPIrelayNCmixedMode offers CS; validity domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
-          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelDesignSpecification>
@@ -265,10 +269,10 @@
   <mtmd:ImplementationPhase>
     <mtmd:ImplementModel>
       <stc:Input>
-        <stc:ResourceReference id="input-ImplementModel-eff-at-digital.pi-mode" xlink:type="simple" xlink:href="#eff-at-digital.pi-mode" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-at-digital.relay-tuning" xlink:type="simple" xlink:href="#eff-at-digital.relay-tuning" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-at-mixed.pi-mode" xlink:type="simple" xlink:href="#eff-at-mixed.pi-mode" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-at-mixed.relay-tuning" xlink:type="simple" xlink:href="#eff-at-mixed.relay-tuning" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-digital.pi-mode" xlink:type="simple" xlink:href="#eff-at-digital.pi-mode" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-digital.relay-tuning" xlink:type="simple" xlink:href="#eff-at-digital.relay-tuning" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-mixed.pi-mode" xlink:type="simple" xlink:href="#eff-at-mixed.pi-mode" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-mixed.relay-tuning" xlink:type="simple" xlink:href="#eff-at-mixed.relay-tuning" description="generated: the behaviours the class implements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
@@ -353,7 +357,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family autotuning: 2 class(es) with records of 2, 4 effect(s), 12 claim(s) -- referents closed-form 12; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family autotuning: 2 class(es) with records of 2, 4 behaviour(s), 12 claim(s) -- referents closed-form 12; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

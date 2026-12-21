@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.LogicalOperations.Nor</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Model of a n-bit NOR -- effects and offered quantities: nor-gate.continuous: y; nor-gate.sampled: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Model of a n-bit NOR -- behaviours and offered quantities: nor-gate.continuous: y; nor-gate.sampled: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">nor-gate.continuous: Ts = 0; 3 and 2 inputs</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">nor-gate.sampled: Ts = 0.1 s; 3 inputs</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:ClassificationEntry>
@@ -12,6 +12,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">nor-gate.continuous/truth-table: report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">nor-gate.sampled/truth-table: report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

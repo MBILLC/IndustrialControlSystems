@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.LogicalOperations.Xor</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Model of a n-bit XOR -- effects and offered quantities: xor-gate.continuous: y; xor-gate.sampled: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Model of a n-bit XOR -- behaviours and offered quantities: xor-gate.continuous: y; xor-gate.sampled: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">xor-gate.continuous: Ts = 0; n = 3 and n = 2 inputs</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">xor-gate.sampled: Ts = 0.1 s; n = 3 and n = 2 inputs</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:ClassificationEntry>
@@ -12,6 +12,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">xor-gate.continuous/truth-table: report sec 3.8; Tests.Logical.MCDC.Xor.Base; 1 MC/DC variant(s) of Tests.Logical.MCDC.Xor</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">xor-gate.sampled/truth-table: report sec 3.8; 1 MC/DC variant(s) of Tests.Logical.MCDC.Xor</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

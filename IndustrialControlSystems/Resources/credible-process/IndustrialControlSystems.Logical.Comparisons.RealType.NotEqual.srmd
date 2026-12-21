@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Not equal (!=) -- effects and offered quantities: real-notequal.continuous: y; real-notequal.sampled: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Not equal (!=) -- behaviours and offered quantities: real-notequal.continuous: y; real-notequal.sampled: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">real-notequal.continuous: Ts = 0; eps = 1e-6</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">real-notequal.sampled: Ts = 0.1 s; eps = 1e-6</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:ClassificationEntry>
@@ -12,6 +12,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">real-notequal.continuous/comparison: report sec 3.8; Tests.Logical.Comparisons.RealComparisons</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">real-notequal.sampled/comparison: report sec 3.8; Tests.Logical.Comparisons.RealComparisons</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

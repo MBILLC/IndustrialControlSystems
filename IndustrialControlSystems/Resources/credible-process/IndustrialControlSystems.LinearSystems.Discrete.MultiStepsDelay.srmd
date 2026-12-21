@@ -3,12 +3,12 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.LinearSystems.Discrete.MultiStepsDelay</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Multistep time delay -- effects and offered quantities: multidelay-discrete.n-samples: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Multistep time delay -- behaviours and offered quantities: multidelay-discrete.n-samples: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">multidelay-discrete.n-samples: N = 3; continuous ramp input</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-discrete.mtmd</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">multidelay-discrete.n-samples/z-inverse-n: report sec 3.6; Tests.LinearSystems.DiscreteDelay</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

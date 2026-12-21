@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.LinearSystems.Discrete.Functions">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.LinearSystems.Discrete.Functions</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Functions -- behaviours and offered quantities: recurrence.integrator: y; recurrence.first-order: y; recurrence.lead-lag: y; recurrence.derivative: y; recurrence.complex-poles: y; recurrence.two-poles-two-zeroes: y; functions covered: f1Pole, f1p1z, f2p2z, fCmplx, fDerivator, fIntegrator</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">recurrence.integrator: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">recurrence.first-order: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">recurrence.lead-lag: alfa = 1 (BE), 0 (FE), 0.5 (TU); one set of arguments with Ts = 0.1 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">recurrence.derivative: alfa = 1 (BE), 0.5 (TU); one set of arguments with Ts = 0.1 s, k = 1 and 3; alfa = 0 is refused (assert)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">recurrence.complex-poles: alfa = 1 (BE), 0.5 (TU): one set of arguments; alfa = 0 (FE): steady state only</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">recurrence.two-poles-two-zeroes: alfa = 1, 0, 0.5; Ts = 0.01 s; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; called through the block LinearSystems.Discrete.TwoPolesTwoZeroes</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">fDerivator refuses alfa = 0 (assert): a pure derivative has no Forward Euler recurrence</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">fCmplx with alfa = 0 is checked at the steady state only</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">f2p2z is checked through its block, within a band</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-discrete.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">recurrence.integrator/textbook-recurrence: report sec 3.6; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">recurrence.first-order/textbook-recurrence: report sec 3.6; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">recurrence.lead-lag/textbook-recurrence: report sec 3.6; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">recurrence.derivative/textbook-recurrence: report sec 3.6; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">recurrence.complex-poles/textbook-recurrence: report sec 3.6; Tests.FunctionChecks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">recurrence.two-poles-two-zeroes/within-band-of-continuous: report sec 3.6; Tests.LinearSystems.TwoPolesTwoZeroesDiscrete</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

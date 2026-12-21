@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.PI</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Integral controller -- effects and offered quantities: pi-controller.initialisation: CS; pi-controller.continuous-law: CS; pi-controller.sampled-law: CS; pi-controller.output-limits: CS; pi-controller.tracking: CS; pi-controller.saturation-flags: satHI, satLOW; pi-controller.gain-scheduling: CS</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Integral controller -- behaviours and offered quantities: pi-controller.initialisation: CS; pi-controller.continuous-law: CS; pi-controller.sampled-law: CS; pi-controller.output-limits: CS; pi-controller.tracking: CS; pi-controller.saturation-flags: satHI, satLOW; pi-controller.gain-scheduling: CS</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.initialisation/cs-start: CS_start = 0 or FBstart = 0.4; Kp = 2, Ti = 5 s</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.initialisation/nonzero-cs-start: CS_start = 0.3</stc:ClassificationEntry>
@@ -32,6 +32,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.gain-scheduling/scheduled-gains-used: report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

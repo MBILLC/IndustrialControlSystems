@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.LogicalOperations.FlipFlopSR</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Model of a Set-reset Flip Flop -- effects and offered quantities: flipflop-sr.logic: y1, y2</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Model of a Set-reset Flip Flop -- behaviours and offered quantities: flipflop-sr.logic: y1, y2</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">flipflop-sr.logic: Ts = 0.1 s (sampled only); q_start false and true</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">flipflop-sr.logic/set-dominant: setDominant = true</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: Ts = 0 is not supported</stc:ClassificationEntry>
@@ -13,6 +13,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">flipflop-sr.logic/reset-dominant: report sec 3.8; Tests.Logical.MCDC.FlipFlopSR.Base; Tests.BugFixes.FlipFlopSRDominance; 1 MC/DC variant(s) of Tests.Logical.MCDC.FlipFlopSR</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">flipflop-sr.logic/set-dominant: report sec 3.8; Tests.BugFixes.FlipFlopSRDominance</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

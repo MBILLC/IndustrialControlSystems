@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.MathOperations.RealType.Signals.SmoothToothSignal">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.MathOperations.RealType.Signals.SmoothToothSignal</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Smooth tooth Set Point generator, driven by signals -- behaviours and offered quantities: smoothtooth-signal.output: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-signal.output: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-signal.output/passes-inputs-on: distinct values of every parameter; alfa = 0, 1 and one value between</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-signals.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/passes-inputs-on: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/limit-cases: report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

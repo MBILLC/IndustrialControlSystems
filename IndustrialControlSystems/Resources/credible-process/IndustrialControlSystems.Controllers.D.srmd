@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.D</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Real derivative controller -- effects and offered quantities: d-controller.initialisation: CS; d-controller.continuous-law: CS; d-controller.sampled-law: CS; d-controller.output-limits: CS; d-controller.tracking: CS; d-controller.saturation-flags: satHI, satLOW</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Real derivative controller -- behaviours and offered quantities: d-controller.initialisation: CS; d-controller.continuous-law: CS; d-controller.sampled-law: CS; d-controller.output-limits: CS; d-controller.tracking: CS; d-controller.saturation-flags: satHI, satLOW</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">d-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">d-controller.initialisation/cs-start: CS_start = 0; Td = 1 s, N = 5</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">d-controller.initialisation/nonzero-cs-start: CS_start = 0.3; bias 0.2</stc:ClassificationEntry>
@@ -30,6 +30,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">d-controller.tracking/cs-equals-tr: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">d-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

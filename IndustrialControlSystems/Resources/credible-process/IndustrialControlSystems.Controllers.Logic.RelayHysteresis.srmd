@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.Logic.RelayHysteresis</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Relay with hysteresis -- effects and offered quantities: relay-hysteresis.switching-continuous: y; relay-hysteresis.switching-sampled: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Relay with hysteresis -- behaviours and offered quantities: relay-hysteresis.switching-continuous: y; relay-hysteresis.switching-sampled: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">relay-hysteresis.switching-continuous: Ts = 0; ThL = -0.3, ThH = 0.3</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">relay-hysteresis.switching-sampled: Ts = 0.1 s; ThL = -0.3, ThH = 0.3</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">no hysteresis by default (Relay: none; RelayHysteresis: ThL = ThH = 0): chatters on a noisy or slowly crossing input</stc:ClassificationEntry>
@@ -12,6 +12,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">relay-hysteresis.switching-continuous/switching-law: report sec 3.4; Tests.Controllers.MCDC.Logic.RelayHysteresis.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.RelayHysteresis</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">relay-hysteresis.switching-sampled/switching-law: report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.RelayHysteresis</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

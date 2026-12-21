@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.LinearSystems.Discrete.TransferFunction">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.LinearSystems.Discrete.TransferFunction</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use"> Model of a generic rational transfer function
+  [a(m)*s^m + a(m-1)*s^(m-1) + ... + a(1)*s + a(0) ]/[b(n)*s^n + b(n-1)*s^(n-1) + ... + b(1)*s + b(0) ]  -- behaviours and offered quantities: tf-discrete.response: y; tf-discrete.initialisation: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">tf-discrete.response: Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">tf-discrete.initialisation: initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-discrete.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">tf-discrete.response/within-band-of-continuous: report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">tf-discrete.initialisation/start-values: report sec 3.6; Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base; 7 MC/DC variant(s) of Tests.LinearSystems.MCDC.DiscreteTransferFunction</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

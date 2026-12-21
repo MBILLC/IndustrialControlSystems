@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-pid-controllers" GUID="ac3cccf1-b966-4e25-98b7-efb9890c444e">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-pid-controllers" GUID="63774608-1576-4519-be77-d2abc91158fa">
   <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="ac3cccf1-b966-4e25-98b7-efb9890c444e" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-pid-controllers" description="generated: family pid-controllers: The industrial P, I, D, PI, PD and PID controllers, each continuous (Ts = 0) or sampled (Ts &gt; 0, BE/FE/TU), with tracking, bias, output limits and anti-windup, gain scheduling (P, PI, I) and CS_start initialisation; and the base class that maps the discretisation method to alfa and defaults the conditional inputs." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-pid-controllers" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
@@ -103,6 +106,7 @@
       <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="family.id">pid-controllers</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-pid-controllers</stc:ClassificationEntry>
     </stc:Classification>
   </mtmd:GeneralInformation>
@@ -147,140 +151,140 @@
   <mtmd:RequirementsPhase>
     <mtmd:DefineModelRequirements>
       <stc:Input>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-D" xlink:type="simple" xlink:href="#model-D" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.I" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.I" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.P" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.P" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-PD" xlink:type="simple" xlink:href="#model-PD" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-PI" xlink:type="simple" xlink:href="#model-PI" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-PID" xlink:type="simple" xlink:href="#model-PID" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-D" xlink:type="simple" xlink:href="#model-D" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.I" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.I" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.P" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.P" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-PD" xlink:type="simple" xlink:href="#model-PD" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-PI" xlink:type="simple" xlink:href="#model-PI" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-PID" xlink:type="simple" xlink:href="#model-PID" description="generated: the classes whose behaviours are the requirements"/>
       </stc:Input>
       <stc:Procedure>
-        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
-          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.initialisation" description="generated: effect d-controller.initialisation on D">
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.initialisation" description="generated: behaviour d-controller.initialisation on D">
           <stc:Content>D shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.continuous-law" description="generated: effect d-controller.continuous-law on D">
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.continuous-law" description="generated: behaviour d-controller.continuous-law on D">
           <stc:Content>D shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.sampled-law" description="generated: effect d-controller.sampled-law on D">
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.sampled-law" description="generated: behaviour d-controller.sampled-law on D">
           <stc:Content>D shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.output-limits" description="generated: effect d-controller.output-limits on D">
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.output-limits" description="generated: behaviour d-controller.output-limits on D">
           <stc:Content>D shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.tracking" description="generated: effect d-controller.tracking on D">
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.tracking" description="generated: behaviour d-controller.tracking on D">
           <stc:Content>D shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.saturation-flags" description="generated: effect d-controller.saturation-flags on D">
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.saturation-flags" description="generated: behaviour d-controller.saturation-flags on D">
           <stc:Content>D shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.initialisation" description="generated: effect i-controller.initialisation on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.initialisation" description="generated: behaviour i-controller.initialisation on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.continuous-law" description="generated: effect i-controller.continuous-law on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.continuous-law" description="generated: behaviour i-controller.continuous-law on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.sampled-law" description="generated: effect i-controller.sampled-law on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.sampled-law" description="generated: behaviour i-controller.sampled-law on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.output-limits" description="generated: effect i-controller.output-limits on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.output-limits" description="generated: behaviour i-controller.output-limits on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.tracking" description="generated: effect i-controller.tracking on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.tracking" description="generated: behaviour i-controller.tracking on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.saturation-flags" description="generated: effect i-controller.saturation-flags on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.saturation-flags" description="generated: behaviour i-controller.saturation-flags on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.gain-scheduling" description="generated: effect i-controller.gain-scheduling on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.gain-scheduling" description="generated: behaviour i-controller.gain-scheduling on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.bias" description="generated: effect i-controller.bias on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.bias" description="generated: behaviour i-controller.bias on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: useBIAS = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.continuous-law" description="generated: effect p-controller.continuous-law on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.continuous-law" description="generated: behaviour p-controller.continuous-law on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.sampled-law" description="generated: effect p-controller.sampled-law on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.sampled-law" description="generated: behaviour p-controller.sampled-law on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.output-limits" description="generated: effect p-controller.output-limits on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.output-limits" description="generated: behaviour p-controller.output-limits on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.tracking" description="generated: effect p-controller.tracking on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.tracking" description="generated: behaviour p-controller.tracking on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.saturation-flags" description="generated: effect p-controller.saturation-flags on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.saturation-flags" description="generated: behaviour p-controller.saturation-flags on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.gain-scheduling" description="generated: effect p-controller.gain-scheduling on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.gain-scheduling" description="generated: behaviour p-controller.gain-scheduling on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: useGS = true; scheduled Kp_GS = 4; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.initialisation" description="generated: effect pd-controller.initialisation on PD">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.initialisation" description="generated: behaviour pd-controller.initialisation on PD">
           <stc:Content>PD shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.continuous-law" description="generated: effect pd-controller.continuous-law on PD">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.continuous-law" description="generated: behaviour pd-controller.continuous-law on PD">
           <stc:Content>PD shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.sampled-law" description="generated: effect pd-controller.sampled-law on PD">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.sampled-law" description="generated: behaviour pd-controller.sampled-law on PD">
           <stc:Content>PD shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.output-limits" description="generated: effect pd-controller.output-limits on PD">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.output-limits" description="generated: behaviour pd-controller.output-limits on PD">
           <stc:Content>PD shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.tracking" description="generated: effect pd-controller.tracking on PD">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.tracking" description="generated: behaviour pd-controller.tracking on PD">
           <stc:Content>PD shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.saturation-flags" description="generated: effect pd-controller.saturation-flags on PD">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.saturation-flags" description="generated: behaviour pd-controller.saturation-flags on PD">
           <stc:Content>PD shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.initialisation" description="generated: effect pi-controller.initialisation on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.initialisation" description="generated: behaviour pi-controller.initialisation on PI">
           <stc:Content>PI shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.continuous-law" description="generated: effect pi-controller.continuous-law on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.continuous-law" description="generated: behaviour pi-controller.continuous-law on PI">
           <stc:Content>PI shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.sampled-law" description="generated: effect pi-controller.sampled-law on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.sampled-law" description="generated: behaviour pi-controller.sampled-law on PI">
           <stc:Content>PI shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.output-limits" description="generated: effect pi-controller.output-limits on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.output-limits" description="generated: behaviour pi-controller.output-limits on PI">
           <stc:Content>PI shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.tracking" description="generated: effect pi-controller.tracking on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.tracking" description="generated: behaviour pi-controller.tracking on PI">
           <stc:Content>PI shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.saturation-flags" description="generated: effect pi-controller.saturation-flags on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.saturation-flags" description="generated: behaviour pi-controller.saturation-flags on PI">
           <stc:Content>PI shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.gain-scheduling" description="generated: effect pi-controller.gain-scheduling on PI">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.gain-scheduling" description="generated: behaviour pi-controller.gain-scheduling on PI">
           <stc:Content>PI shall provide CS over the domain: useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.initialisation" description="generated: effect pid-controller.initialisation on PID">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.initialisation" description="generated: behaviour pid-controller.initialisation on PID">
           <stc:Content>PID shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.continuous-law" description="generated: effect pid-controller.continuous-law on PID">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.continuous-law" description="generated: behaviour pid-controller.continuous-law on PID">
           <stc:Content>PID shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.sampled-law" description="generated: effect pid-controller.sampled-law on PID">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.sampled-law" description="generated: behaviour pid-controller.sampled-law on PID">
           <stc:Content>PID shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.output-limits" description="generated: effect pid-controller.output-limits on PID">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.output-limits" description="generated: behaviour pid-controller.output-limits on PID">
           <stc:Content>PID shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not; Tt = sqrt(Ti*Td) set explicitly in the test</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.tracking" description="generated: effect pid-controller.tracking on PID">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.tracking" description="generated: behaviour pid-controller.tracking on PID">
           <stc:Content>PID shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.saturation-flags" description="generated: effect pid-controller.saturation-flags on PID">
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.saturation-flags" description="generated: behaviour pid-controller.saturation-flags on PID">
           <stc:Content>PID shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
-          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelRequirements>
@@ -604,127 +608,127 @@
   <mtmd:DesignPhase>
     <mtmd:DefineModelDesignSpecification>
       <stc:Output>
-        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.initialisation" description="generated: effect d-controller.initialisation on D">
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.initialisation" description="generated: behaviour d-controller.initialisation on D">
           <stc:Content>D offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.continuous-law" description="generated: effect d-controller.continuous-law on D">
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.continuous-law" description="generated: behaviour d-controller.continuous-law on D">
           <stc:Content>D offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.sampled-law" description="generated: effect d-controller.sampled-law on D">
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.sampled-law" description="generated: behaviour d-controller.sampled-law on D">
           <stc:Content>D offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.output-limits" description="generated: effect d-controller.output-limits on D">
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.output-limits" description="generated: behaviour d-controller.output-limits on D">
           <stc:Content>D offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.tracking" description="generated: effect d-controller.tracking on D">
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.tracking" description="generated: behaviour d-controller.tracking on D">
           <stc:Content>D offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.saturation-flags" description="generated: effect d-controller.saturation-flags on D">
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.saturation-flags" description="generated: behaviour d-controller.saturation-flags on D">
           <stc:Content>D offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.initialisation" description="generated: effect i-controller.initialisation on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.initialisation" description="generated: behaviour i-controller.initialisation on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.continuous-law" description="generated: effect i-controller.continuous-law on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.continuous-law" description="generated: behaviour i-controller.continuous-law on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.sampled-law" description="generated: effect i-controller.sampled-law on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.sampled-law" description="generated: behaviour i-controller.sampled-law on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.output-limits" description="generated: effect i-controller.output-limits on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.output-limits" description="generated: behaviour i-controller.output-limits on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.tracking" description="generated: effect i-controller.tracking on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.tracking" description="generated: behaviour i-controller.tracking on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.saturation-flags" description="generated: effect i-controller.saturation-flags on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.saturation-flags" description="generated: behaviour i-controller.saturation-flags on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.gain-scheduling" description="generated: effect i-controller.gain-scheduling on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.gain-scheduling" description="generated: behaviour i-controller.gain-scheduling on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.bias" description="generated: effect i-controller.bias on IndustrialControlSystems.Controllers.I">
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.bias" description="generated: behaviour i-controller.bias on IndustrialControlSystems.Controllers.I">
           <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: useBIAS = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.continuous-law" description="generated: effect p-controller.continuous-law on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.continuous-law" description="generated: behaviour p-controller.continuous-law on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.sampled-law" description="generated: effect p-controller.sampled-law on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.sampled-law" description="generated: behaviour p-controller.sampled-law on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.output-limits" description="generated: effect p-controller.output-limits on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.output-limits" description="generated: behaviour p-controller.output-limits on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.tracking" description="generated: effect p-controller.tracking on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.tracking" description="generated: behaviour p-controller.tracking on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.saturation-flags" description="generated: effect p-controller.saturation-flags on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.saturation-flags" description="generated: behaviour p-controller.saturation-flags on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.gain-scheduling" description="generated: effect p-controller.gain-scheduling on IndustrialControlSystems.Controllers.P">
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.gain-scheduling" description="generated: behaviour p-controller.gain-scheduling on IndustrialControlSystems.Controllers.P">
           <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: useGS = true; scheduled Kp_GS = 4; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.initialisation" description="generated: effect pd-controller.initialisation on PD">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.initialisation" description="generated: behaviour pd-controller.initialisation on PD">
           <stc:Content>PD offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.continuous-law" description="generated: effect pd-controller.continuous-law on PD">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.continuous-law" description="generated: behaviour pd-controller.continuous-law on PD">
           <stc:Content>PD offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.sampled-law" description="generated: effect pd-controller.sampled-law on PD">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.sampled-law" description="generated: behaviour pd-controller.sampled-law on PD">
           <stc:Content>PD offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.output-limits" description="generated: effect pd-controller.output-limits on PD">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.output-limits" description="generated: behaviour pd-controller.output-limits on PD">
           <stc:Content>PD offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.tracking" description="generated: effect pd-controller.tracking on PD">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.tracking" description="generated: behaviour pd-controller.tracking on PD">
           <stc:Content>PD offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.saturation-flags" description="generated: effect pd-controller.saturation-flags on PD">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.saturation-flags" description="generated: behaviour pd-controller.saturation-flags on PD">
           <stc:Content>PD offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.initialisation" description="generated: effect pi-controller.initialisation on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.initialisation" description="generated: behaviour pi-controller.initialisation on PI">
           <stc:Content>PI offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.continuous-law" description="generated: effect pi-controller.continuous-law on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.continuous-law" description="generated: behaviour pi-controller.continuous-law on PI">
           <stc:Content>PI offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.sampled-law" description="generated: effect pi-controller.sampled-law on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.sampled-law" description="generated: behaviour pi-controller.sampled-law on PI">
           <stc:Content>PI offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.output-limits" description="generated: effect pi-controller.output-limits on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.output-limits" description="generated: behaviour pi-controller.output-limits on PI">
           <stc:Content>PI offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.tracking" description="generated: effect pi-controller.tracking on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.tracking" description="generated: behaviour pi-controller.tracking on PI">
           <stc:Content>PI offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.saturation-flags" description="generated: effect pi-controller.saturation-flags on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.saturation-flags" description="generated: behaviour pi-controller.saturation-flags on PI">
           <stc:Content>PI offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.gain-scheduling" description="generated: effect pi-controller.gain-scheduling on PI">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.gain-scheduling" description="generated: behaviour pi-controller.gain-scheduling on PI">
           <stc:Content>PI offers CS; validity domain: useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.initialisation" description="generated: effect pid-controller.initialisation on PID">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.initialisation" description="generated: behaviour pid-controller.initialisation on PID">
           <stc:Content>PID offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.continuous-law" description="generated: effect pid-controller.continuous-law on PID">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.continuous-law" description="generated: behaviour pid-controller.continuous-law on PID">
           <stc:Content>PID offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.sampled-law" description="generated: effect pid-controller.sampled-law on PID">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.sampled-law" description="generated: behaviour pid-controller.sampled-law on PID">
           <stc:Content>PID offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.output-limits" description="generated: effect pid-controller.output-limits on PID">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.output-limits" description="generated: behaviour pid-controller.output-limits on PID">
           <stc:Content>PID offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not; Tt = sqrt(Ti*Td) set explicitly in the test</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.tracking" description="generated: effect pid-controller.tracking on PID">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.tracking" description="generated: behaviour pid-controller.tracking on PID">
           <stc:Content>PID offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.saturation-flags" description="generated: effect pid-controller.saturation-flags on PID">
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.saturation-flags" description="generated: behaviour pid-controller.saturation-flags on PID">
           <stc:Content>PID offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
-          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelDesignSpecification>
@@ -908,45 +912,45 @@
   <mtmd:ImplementationPhase>
     <mtmd:ImplementModel>
       <stc:Input>
-        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.continuous-law" xlink:type="simple" xlink:href="#eff-d-controller.continuous-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.initialisation" xlink:type="simple" xlink:href="#eff-d-controller.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.output-limits" xlink:type="simple" xlink:href="#eff-d-controller.output-limits" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.sampled-law" xlink:type="simple" xlink:href="#eff-d-controller.sampled-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-d-controller.saturation-flags" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.tracking" xlink:type="simple" xlink:href="#eff-d-controller.tracking" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.bias" xlink:type="simple" xlink:href="#eff-i-controller.bias" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.continuous-law" xlink:type="simple" xlink:href="#eff-i-controller.continuous-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-i-controller.gain-scheduling" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.initialisation" xlink:type="simple" xlink:href="#eff-i-controller.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.output-limits" xlink:type="simple" xlink:href="#eff-i-controller.output-limits" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.sampled-law" xlink:type="simple" xlink:href="#eff-i-controller.sampled-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-i-controller.saturation-flags" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.tracking" xlink:type="simple" xlink:href="#eff-i-controller.tracking" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.continuous-law" xlink:type="simple" xlink:href="#eff-p-controller.continuous-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-p-controller.gain-scheduling" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.output-limits" xlink:type="simple" xlink:href="#eff-p-controller.output-limits" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.sampled-law" xlink:type="simple" xlink:href="#eff-p-controller.sampled-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-p-controller.saturation-flags" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.tracking" xlink:type="simple" xlink:href="#eff-p-controller.tracking" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pd-controller.continuous-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.initialisation" xlink:type="simple" xlink:href="#eff-pd-controller.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.output-limits" xlink:type="simple" xlink:href="#eff-pd-controller.output-limits" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pd-controller.sampled-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pd-controller.saturation-flags" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.tracking" xlink:type="simple" xlink:href="#eff-pd-controller.tracking" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pi-controller.continuous-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-pi-controller.gain-scheduling" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.initialisation" xlink:type="simple" xlink:href="#eff-pi-controller.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.output-limits" xlink:type="simple" xlink:href="#eff-pi-controller.output-limits" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pi-controller.sampled-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pi-controller.saturation-flags" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.tracking" xlink:type="simple" xlink:href="#eff-pi-controller.tracking" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pid-controller.continuous-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.initialisation" xlink:type="simple" xlink:href="#eff-pid-controller.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.output-limits" xlink:type="simple" xlink:href="#eff-pid-controller.output-limits" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pid-controller.sampled-law" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pid-controller.saturation-flags" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.tracking" xlink:type="simple" xlink:href="#eff-pid-controller.tracking" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.continuous-law" xlink:type="simple" xlink:href="#eff-d-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.initialisation" xlink:type="simple" xlink:href="#eff-d-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.output-limits" xlink:type="simple" xlink:href="#eff-d-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.sampled-law" xlink:type="simple" xlink:href="#eff-d-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-d-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.tracking" xlink:type="simple" xlink:href="#eff-d-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.bias" xlink:type="simple" xlink:href="#eff-i-controller.bias" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.continuous-law" xlink:type="simple" xlink:href="#eff-i-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-i-controller.gain-scheduling" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.initialisation" xlink:type="simple" xlink:href="#eff-i-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.output-limits" xlink:type="simple" xlink:href="#eff-i-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.sampled-law" xlink:type="simple" xlink:href="#eff-i-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-i-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.tracking" xlink:type="simple" xlink:href="#eff-i-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.continuous-law" xlink:type="simple" xlink:href="#eff-p-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-p-controller.gain-scheduling" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.output-limits" xlink:type="simple" xlink:href="#eff-p-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.sampled-law" xlink:type="simple" xlink:href="#eff-p-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-p-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.tracking" xlink:type="simple" xlink:href="#eff-p-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pd-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.initialisation" xlink:type="simple" xlink:href="#eff-pd-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.output-limits" xlink:type="simple" xlink:href="#eff-pd-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pd-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pd-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.tracking" xlink:type="simple" xlink:href="#eff-pd-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pi-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-pi-controller.gain-scheduling" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.initialisation" xlink:type="simple" xlink:href="#eff-pi-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.output-limits" xlink:type="simple" xlink:href="#eff-pi-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pi-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pi-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.tracking" xlink:type="simple" xlink:href="#eff-pi-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pid-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.initialisation" xlink:type="simple" xlink:href="#eff-pid-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.output-limits" xlink:type="simple" xlink:href="#eff-pid-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pid-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pid-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.tracking" xlink:type="simple" xlink:href="#eff-pid-controller.tracking" description="generated: the behaviours the class implements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
@@ -1124,7 +1128,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family pid-controllers: 6 class(es) with records of 7, 39 effect(s), 53 claim(s) -- referents closed-form 53; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family pid-controllers: 6 class(es) with records of 7, 39 behaviour(s), 53 claim(s) -- referents closed-form 53; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

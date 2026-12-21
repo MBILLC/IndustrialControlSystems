@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Controllers.I">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Integral controller -- behaviours and offered quantities: i-controller.initialisation: CS; i-controller.continuous-law: CS; i-controller.sampled-law: CS; i-controller.output-limits: CS; i-controller.tracking: CS; i-controller.saturation-flags: satHI, satLOW; i-controller.gain-scheduling: CS; i-controller.bias: CS</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.initialisation/cs-start: CS_start = 0; T = 5 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.initialisation/nonzero-cs-start: CS_start = 0.3; bias 0.2</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.continuous-law: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.sampled-law: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.output-limits: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.output-limits/clamped-and-recovers: AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.tracking: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.tracking/bias-not-added: useTS = true; useBIAS = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.tracking/bumpless-release: closed loop; one release at 85 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.saturation-flags: useSAT = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.gain-scheduling: useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.bias: useBIAS = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">i-controller.bias/disturbance-feedforward: closed loop with the plant of TestI_bias; one disturbance step</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">CSmin and CSmax are not applied unless AntiWindup = true (default false)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-pid-controllers.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.initialisation/cs-start: report sec 3.1; Tests.Controllers.MCDC.I.Base; 19 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.initialisation/nonzero-cs-start: report sec 3.1; Tests.Controllers.TestInit_CSstart</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.continuous-law/ideal-transfer-function: report sec 3.1; Tests.Controllers.MCDC.I.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.sampled-law/within-band-of-continuous-ideal: report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.output-limits/clamped-and-recovers: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.output-limits/not-applied-without-antiwindup: report sec 3.1; Tests.Controllers.MCDC.I.Base; 13 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.tracking/cs-equals-tr: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.tracking/bias-not-added: report sec 3.1; Tests.Controllers.TestTracking_bias</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.tracking/bumpless-release: report sec 3.1; Tests.Controllers.TestI_tracking</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.gain-scheduling/scheduled-gains-used: report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.bias/no-drift-at-zero-error: report sec 3.1; Tests.Controllers.TestI_biasNoDrift</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.bias/disturbance-feedforward: report sec 3.1; Tests.Controllers.TestI_bias</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

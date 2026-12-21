@@ -1,9 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-continuous" GUID="2993967a-cd88-45b5-b8ff-64e67bfd56fd">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-continuous" GUID="0d45368a-e262-4738-95c7-444b12d6ad7e">
   <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="2993967a-cd88-45b5-b8ff-64e67bfd56fd" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-linear-continuous" description="generated: family linear-continuous: First order, integrator, lead-lag, complex poles, two-poles-two-zeroes, general transfer function, pure delay and the Smith-predictor delay term, in continuous time." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-linear-continuous" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles / complexpoles-continuous.response: valid over 0 &lt;= xi &lt;= 1 (asserted), omegan &gt; 0; checked at xi = 0, 0.25, 0.3, 0.6, 0.8, 1 and omegan = 0.1 to 2 rad/s, with initial value and slope
+- IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles / complexpoles-continuous.response/closed-form: valid over step of 2 at 1 s; xi = 0, 0.3, 0.6, 0.8 (defaults) and 1
+- IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles / complexpoles-continuous.response/matches-msl-second-order: valid over xi = 0.25, omegan = 1.8 rad/s, mu = 1.7; 0.2 Hz sine with offset
+- IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles: xi outside 0 to 1 is refused (assert): no overdamped pair
 - IndustrialControlSystems.LinearSystems.Continuous.Delay / delay-continuous.response: valid over T = 1.5 s; 0.2 Hz unit sine
 - IndustrialControlSystems.LinearSystems.Continuous.Delay: fixed delay only; the tool interpolates the delay buffer
 - IndustrialControlSystems.LinearSystems.Continuous.FirstOrder / fo-continuous.response: valid over mu = 2, tau = 3 s, y_start = 0.5; step of 2 (linear in mu and the step height: stated, not swept)
@@ -25,6 +32,7 @@
       <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="family.id">linear-continuous</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
       <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-linear-continuous</stc:ClassificationEntry>
     </stc:Classification>
   </mtmd:GeneralInformation>
@@ -71,53 +79,58 @@
   <mtmd:RequirementsPhase>
     <mtmd:DefineModelRequirements>
       <stc:Input>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.Delay" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.Delay" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.LeadLag" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.LeadLag" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.TransferFunction" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.TransferFunction" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes" description="generated: the classes whose effects are the requirements"/>
-        <stc:ResourceReference id="input-DefineModelRequirements-model-SmithDelay" xlink:type="simple" xlink:href="#model-SmithDelay" description="generated: the classes whose effects are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.Delay" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.Delay" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.LeadLag" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.LeadLag" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.TransferFunction" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.TransferFunction" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-SmithDelay" xlink:type="simple" xlink:href="#model-SmithDelay" description="generated: the classes whose behaviours are the requirements"/>
       </stc:Input>
       <stc:Procedure>
-        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the effects">
-          <stc:Content>The model requirements are the __CMP_Effect annotations of the family's classes: each states what the class provides and the validity domain it holds over. A requirement's id is its effect's id; effect ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
-        <stc:Resource kind="requirement" type="text/plain" id="req-delay-continuous.response" description="generated: effect delay-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Delay">
+        <stc:Resource kind="requirement" type="text/plain" id="req-complexpoles-continuous.response" description="generated: behaviour complexpoles-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles shall provide y, dy over the domain: 0 &lt;= xi &lt;= 1 (asserted), omegan &gt; 0; checked at xi = 0, 0.25, 0.3, 0.6, 0.8, 1 and omegan = 0.1 to 2 rad/s, with initial value and slope</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-delay-continuous.response" description="generated: behaviour delay-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Delay">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.Delay shall provide y over the domain: T = 1.5 s; 0.2 Hz unit sine</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-fo-continuous.response" description="generated: effect fo-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.FirstOrder">
+        <stc:Resource kind="requirement" type="text/plain" id="req-fo-continuous.response" description="generated: behaviour fo-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.FirstOrder">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.FirstOrder shall provide y over the domain: mu = 2, tau = 3 s, y_start = 0.5; step of 2 (linear in mu and the step height: stated, not swept)</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-int-continuous.response" description="generated: effect int-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Integrator">
+        <stc:Resource kind="requirement" type="text/plain" id="req-int-continuous.response" description="generated: behaviour int-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Integrator">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.Integrator shall provide y over the domain: mu = 0.5, y_start = 1; step of 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-leadlag-continuous.response" description="generated: effect leadlag-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.LeadLag">
+        <stc:Resource kind="requirement" type="text/plain" id="req-leadlag-continuous.response" description="generated: behaviour leadlag-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.LeadLag">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.LeadLag shall provide y over the domain: mu = 2, T1 = 3 s, T2 = 5 s, initOutput = false, y_start = 0.2; step of 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-smithdelay-continuous.response" description="generated: effect smithdelay-continuous.response on SmithDelay">
+        <stc:Resource kind="requirement" type="text/plain" id="req-smithdelay-continuous.response" description="generated: behaviour smithdelay-continuous.response on SmithDelay">
           <stc:Content>SmithDelay shall provide y over the domain: T = 1.5 s; 0.2 Hz unit sine</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-tf-continuous.response" description="generated: effect tf-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
+        <stc:Resource kind="requirement" type="text/plain" id="req-tf-continuous.response" description="generated: behaviour tf-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.TransferFunction shall provide y over the domain: proper and biproper num/den (den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}); unit step input</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-tf-continuous.initialisation" description="generated: effect tf-continuous.initialisation on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
+        <stc:Resource kind="requirement" type="text/plain" id="req-tf-continuous.initialisation" description="generated: behaviour tf-continuous.initialisation on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.TransferFunction shall provide y over the domain: initOutput, initSteadyState, initSteadyOutput (one at a time) or none</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="requirement" type="text/plain" id="req-tpz-continuous.response" description="generated: effect tpz-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes">
+        <stc:Resource kind="requirement" type="text/plain" id="req-tpz-continuous.response" description="generated: behaviour tpz-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes shall provide y over the domain: the parameter set of Tests.LinearSystems.TwoPolesTwoZeroesContinuous</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
-          <stc:Content>The model requirements are the effects (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its effect's id. Each is met through the claims on that effect, which are the test-case requirements.</stc:Content>
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelRequirements>
     <mtmd:DefineParameterRequirements>
       <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-complexpoles-continuous.response" xlink:type="simple" xlink:href="#req-complexpoles-continuous.response" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-delay-continuous.response" xlink:type="simple" xlink:href="#req-delay-continuous.response" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-fo-continuous.response" xlink:type="simple" xlink:href="#req-fo-continuous.response" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-int-continuous.response" xlink:type="simple" xlink:href="#req-int-continuous.response" description="generated: the requirements the parameters serve"/>
@@ -133,6 +146,7 @@
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" description="generated: parameter declarations of IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Continuous.Delay" description="generated: parameter declarations of IndustrialControlSystems.LinearSystems.Continuous.Delay" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.Delay"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" description="generated: parameter declarations of IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.FirstOrder"/>
         <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.LinearSystems.Continuous.Integrator" description="generated: parameter declarations of IndustrialControlSystems.LinearSystems.Continuous.Integrator" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.Integrator"/>
@@ -149,6 +163,7 @@
     </mtmd:DefineParameterRequirements>
     <mtmd:DefineTestCaseRequirements>
       <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-complexpoles-continuous.response" xlink:type="simple" xlink:href="#req-complexpoles-continuous.response" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-delay-continuous.response" xlink:type="simple" xlink:href="#req-delay-continuous.response" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fo-continuous.response" xlink:type="simple" xlink:href="#req-fo-continuous.response" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-continuous.response" xlink:type="simple" xlink:href="#req-int-continuous.response" description="generated: the requirements the test cases serve"/>
@@ -164,6 +179,12 @@
         </stc:Resource>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-complexpoles-continuous.response-closed-form" description="generated: test-case requirement met by claim complexpoles-continuous.response/closed-form">
+          <stc:Content>complexpoles-continuous.response/closed-form: accepted at chk_cpStep absTol 1e-5, relTol 1e-5; chk_cpFree absTol 1e-5, relTol 1e-5; chk_cpUndamped absTol 1e-5, relTol 1e-5; chk_cpDefault absTol 1e-5, relTol 1e-5; chk_cpCritical absTol 1e-5, relTol 1e-5; report sec 3.5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-complexpoles-continuous.response-matches-msl-second-order" description="generated: test-case requirement met by claim complexpoles-continuous.response/matches-msl-second-order">
+          <stc:Content>complexpoles-continuous.response/matches-msl-second-order: accepted at chk_msl absTol 1e-5, relTol 1e-5; chk_mslSlope absTol 1e-5, relTol 1e-5; report sec 3.5</stc:Content>
+        </stc:Resource>
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-delay-continuous.response-closed-form" description="generated: test-case requirement met by claim delay-continuous.response/closed-form">
           <stc:Content>delay-continuous.response/closed-form: accepted at chk_del absTol 1e-4; report sec 3.5</stc:Content>
         </stc:Resource>
@@ -195,6 +216,7 @@
     </mtmd:DefineTestCaseRequirements>
     <mtmd:VerifyRequirements>
       <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-complexpoles-continuous.response" xlink:type="simple" xlink:href="#req-complexpoles-continuous.response" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-delay-continuous.response" xlink:type="simple" xlink:href="#req-delay-continuous.response" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-fo-continuous.response" xlink:type="simple" xlink:href="#req-fo-continuous.response" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-int-continuous.response" xlink:type="simple" xlink:href="#req-int-continuous.response" description="generated: read for VerifyRequirements"/>
@@ -212,39 +234,48 @@
   <mtmd:DesignPhase>
     <mtmd:DefineModelDesignSpecification>
       <stc:Output>
-        <stc:Resource kind="specification" type="text/plain" id="eff-delay-continuous.response" description="generated: effect delay-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Delay">
+        <stc:Resource kind="specification" type="text/plain" id="eff-complexpoles-continuous.response" description="generated: behaviour complexpoles-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles offers y, dy; validity domain: 0 &lt;= xi &lt;= 1 (asserted), omegan &gt; 0; checked at xi = 0, 0.25, 0.3, 0.6, 0.8, 1 and omegan = 0.1 to 2 rad/s, with initial value and slope</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-delay-continuous.response" description="generated: behaviour delay-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Delay">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.Delay offers y; validity domain: T = 1.5 s; 0.2 Hz unit sine</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-fo-continuous.response" description="generated: effect fo-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.FirstOrder">
+        <stc:Resource kind="specification" type="text/plain" id="eff-fo-continuous.response" description="generated: behaviour fo-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.FirstOrder">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.FirstOrder offers y; validity domain: mu = 2, tau = 3 s, y_start = 0.5; step of 2 (linear in mu and the step height: stated, not swept)</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-int-continuous.response" description="generated: effect int-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Integrator">
+        <stc:Resource kind="specification" type="text/plain" id="eff-int-continuous.response" description="generated: behaviour int-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.Integrator">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.Integrator offers y; validity domain: mu = 0.5, y_start = 1; step of 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-leadlag-continuous.response" description="generated: effect leadlag-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.LeadLag">
+        <stc:Resource kind="specification" type="text/plain" id="eff-leadlag-continuous.response" description="generated: behaviour leadlag-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.LeadLag">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.LeadLag offers y; validity domain: mu = 2, T1 = 3 s, T2 = 5 s, initOutput = false, y_start = 0.2; step of 2</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-smithdelay-continuous.response" description="generated: effect smithdelay-continuous.response on SmithDelay">
+        <stc:Resource kind="specification" type="text/plain" id="eff-smithdelay-continuous.response" description="generated: behaviour smithdelay-continuous.response on SmithDelay">
           <stc:Content>SmithDelay offers y; validity domain: T = 1.5 s; 0.2 Hz unit sine</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-tf-continuous.response" description="generated: effect tf-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
+        <stc:Resource kind="specification" type="text/plain" id="eff-tf-continuous.response" description="generated: behaviour tf-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.TransferFunction offers y; validity domain: proper and biproper num/den (den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}); unit step input</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-tf-continuous.initialisation" description="generated: effect tf-continuous.initialisation on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
+        <stc:Resource kind="specification" type="text/plain" id="eff-tf-continuous.initialisation" description="generated: behaviour tf-continuous.initialisation on IndustrialControlSystems.LinearSystems.Continuous.TransferFunction">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.TransferFunction offers y; validity domain: initOutput, initSteadyState, initSteadyOutput (one at a time) or none</stc:Content>
         </stc:Resource>
-        <stc:Resource kind="specification" type="text/plain" id="eff-tpz-continuous.response" description="generated: effect tpz-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes">
+        <stc:Resource kind="specification" type="text/plain" id="eff-tpz-continuous.response" description="generated: behaviour tpz-continuous.response on IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes">
           <stc:Content>IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes offers y; validity domain: the parameter set of Tests.LinearSystems.TwoPolesTwoZeroesContinuous</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
         <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
-          <stc:Content>One specification per effect: what the class offers and the domain it holds over.</stc:Content>
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
         </stc:Resource>
       </stc:Rationale>
     </mtmd:DefineModelDesignSpecification>
     <mtmd:DefineTestCaseDesignSpecification>
       <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-complexpoles-continuous.response-closed-form" description="generated: claim complexpoles-continuous.response/closed-form">
+          <stc:Content>y is mu*omegan^2/(s^2 + 2*xi*omegan*s + omegan^2) of u from y(0) = y_start with slope dy_start: the free response and the step response equal their closed forms, undamped, underdamped and critically damped -- referent closed-form, accepted at chk_cpStep absTol 1e-5, relTol 1e-5; chk_cpFree absTol 1e-5, relTol 1e-5; chk_cpUndamped absTol 1e-5, relTol 1e-5; chk_cpDefault absTol 1e-5, relTol 1e-5; chk_cpCritical absTol 1e-5, relTol 1e-5; report sec 3.5; domain step of 2 at 1 s; xi = 0, 0.3, 0.6, 0.8 (defaults) and 1; evidence report sec 3.5; Tests.LinearSystems.ComplexPolesContinuous</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-complexpoles-continuous.response-matches-msl-second-order" description="generated: claim complexpoles-continuous.response/matches-msl-second-order">
+          <stc:Content>y and its slope equal those of the MSL 4.1.0 Modelica.Blocks.Continuous.SecondOrder with w = omegan, D = xi, k = mu and the same initial value and slope -- referent cross-model, accepted at chk_msl absTol 1e-5, relTol 1e-5; chk_mslSlope absTol 1e-5, relTol 1e-5; report sec 3.5; domain xi = 0.25, omegan = 1.8 rad/s, mu = 1.7; 0.2 Hz sine with offset; evidence report sec 3.5; Tests.LinearSystems.ComplexPolesContinuous</stc:Content>
+        </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-delay-continuous.response-closed-form" description="generated: claim delay-continuous.response/closed-form">
           <stc:Content>y(t) = u(t - T), and the input at the start for t &lt; T -- referent closed-form, accepted at chk_del absTol 1e-4; report sec 3.5; domain T = 1.5 s; 0.2 Hz unit sine; evidence report sec 3.5; Tests.LinearSystems.ContinuousClosedForms</stc:Content>
         </stc:Resource>
@@ -270,7 +301,7 @@
           <stc:Content>y(0) is 0 without an init flag (states 0; 1.5 biproper), y_start with initOutput, and the steady state for u = 1 with initSteadyState or initSteadyOutput -- referent closed-form, accepted at chkStart absTol 1e-3; report sec 3.5; domain initOutput, initSteadyState, initSteadyOutput (one at a time) or none; evidence report sec 3.5; Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base; 5 MC/DC variant(s) of Tests.LinearSystems.MCDC.ContinuousTransferFunction</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-tpz-continuous.response-matches-msl-transfer-function" description="generated: claim tpz-continuous.response/matches-msl-transfer-function">
-          <stc:Content>y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u realised by an MSL 4.1.0 TransferFunction -- referent cross-model, accepted at chk_T1 absTol 1e-4, relTol 1e-3; report sec 3.5; domain the parameter set of Tests.LinearSystems.TwoPolesTwoZeroesContinuous; evidence report sec 3.5; Tests.LinearSystems.TwoPolesTwoZeroesContinuous</stc:Content>
+          <stc:Content>y equals mu(1+sT1)(1+sT2)/(s(1+sT3)) of u, evaluated by an MSL 4.1.0 TransferFunction whose coefficients the test computes from mu, T1, T2 and T3 -- referent closed-form, accepted at chk_T1 absTol 1e-4, relTol 1e-3; report sec 3.5; domain the parameter set of Tests.LinearSystems.TwoPolesTwoZeroesContinuous; evidence report sec 3.5; Tests.LinearSystems.TwoPolesTwoZeroesContinuous</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>
@@ -281,7 +312,7 @@
     </mtmd:DefineTestCaseDesignSpecification>
     <mtmd:VerifyDesignSpecification>
       <stc:Input>
-        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-delay-continuous.response" xlink:type="simple" xlink:href="#eff-delay-continuous.response" description="generated: read for VerifyDesignSpecification"/>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-complexpoles-continuous.response" xlink:type="simple" xlink:href="#eff-complexpoles-continuous.response" description="generated: read for VerifyDesignSpecification"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-linear-continuous.md"/>
@@ -291,19 +322,21 @@
   <mtmd:ImplementationPhase>
     <mtmd:ImplementModel>
       <stc:Input>
-        <stc:ResourceReference id="input-ImplementModel-eff-delay-continuous.response" xlink:type="simple" xlink:href="#eff-delay-continuous.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-fo-continuous.response" xlink:type="simple" xlink:href="#eff-fo-continuous.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-int-continuous.response" xlink:type="simple" xlink:href="#eff-int-continuous.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-leadlag-continuous.response" xlink:type="simple" xlink:href="#eff-leadlag-continuous.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-smithdelay-continuous.response" xlink:type="simple" xlink:href="#eff-smithdelay-continuous.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-tf-continuous.initialisation" xlink:type="simple" xlink:href="#eff-tf-continuous.initialisation" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-tf-continuous.response" xlink:type="simple" xlink:href="#eff-tf-continuous.response" description="generated: the effects the class implements"/>
-        <stc:ResourceReference id="input-ImplementModel-eff-tpz-continuous.response" xlink:type="simple" xlink:href="#eff-tpz-continuous.response" description="generated: the effects the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-complexpoles-continuous.response" xlink:type="simple" xlink:href="#eff-complexpoles-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-delay-continuous.response" xlink:type="simple" xlink:href="#eff-delay-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fo-continuous.response" xlink:type="simple" xlink:href="#eff-fo-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-int-continuous.response" xlink:type="simple" xlink:href="#eff-int-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-leadlag-continuous.response" xlink:type="simple" xlink:href="#eff-leadlag-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-smithdelay-continuous.response" xlink:type="simple" xlink:href="#eff-smithdelay-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-tf-continuous.initialisation" xlink:type="simple" xlink:href="#eff-tf-continuous.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-tf-continuous.response" xlink:type="simple" xlink:href="#eff-tf-continuous.response" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-tpz-continuous.response" xlink:type="simple" xlink:href="#eff-tpz-continuous.response" description="generated: the behaviours the class implements"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Continuous.Delay" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.Delay"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.FirstOrder"/>
         <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" description="generated" source="modelica://IndustrialControlSystems.LinearSystems.Continuous.Integrator"/>
@@ -320,6 +353,8 @@
     </mtmd:ImplementModel>
     <mtmd:ImplementTestCase>
       <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-complexpoles-continuous.response-closed-form" xlink:type="simple" xlink:href="#claim-complexpoles-continuous.response-closed-form" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-complexpoles-continuous.response-matches-msl-second-order" xlink:type="simple" xlink:href="#claim-complexpoles-continuous.response-matches-msl-second-order" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-delay-continuous.response-closed-form" xlink:type="simple" xlink:href="#claim-delay-continuous.response-closed-form" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-fo-continuous.response-closed-form" xlink:type="simple" xlink:href="#claim-fo-continuous.response-closed-form" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-int-continuous.response-closed-form" xlink:type="simple" xlink:href="#claim-int-continuous.response-closed-form" description="generated: the claims the test establishes"/>
@@ -334,6 +369,7 @@
         <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
       </stc:Procedure>
       <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ComplexPolesContinuous" description="generated" source="modelica://Tests.LinearSystems.ComplexPolesContinuous"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-ContinuousClosedForms" description="generated" source="modelica://Tests.LinearSystems.ContinuousClosedForms"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-LeadLagInitOutput" description="generated" source="modelica://Tests.BugFixes.LeadLagInitOutput"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Tests.LinearSystems.MCDC.ContinuousTransferFunction.Base"/>
@@ -352,6 +388,7 @@
     </mtmd:ImplementTestCase>
     <mtmd:IntegrateSimulation>
       <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Continuous.Delay" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.Delay" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.FirstOrder" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.LinearSystems.Continuous.Integrator" description="generated: the classes integrated"/>
@@ -361,6 +398,7 @@
         <stc:ResourceReference id="input-IntegrateSimulation-model-SmithDelay" xlink:type="simple" xlink:href="#model-SmithDelay" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-Biproper" xlink:type="simple" xlink:href="#test-Biproper" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ComplexPolesContinuous" xlink:type="simple" xlink:href="#test-ComplexPolesContinuous" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-ContinuousClosedForms" xlink:type="simple" xlink:href="#test-ContinuousClosedForms" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-InitOutput" xlink:type="simple" xlink:href="#test-InitOutput" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-InitSteadyOutput" xlink:type="simple" xlink:href="#test-InitSteadyOutput" description="generated: the tests integrated"/>
@@ -392,7 +430,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family linear-continuous: 7 class(es) with records of 8, 8 effect(s), 9 claim(s) -- referents closed-form 7, cross-model 2; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family linear-continuous: 8 class(es) with records of 8, 9 behaviour(s), 11 claim(s) -- referents closed-form 9, cross-model 2; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

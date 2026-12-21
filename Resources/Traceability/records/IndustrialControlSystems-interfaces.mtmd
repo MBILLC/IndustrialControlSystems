@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-interfaces" GUID="162044de-0c65-423b-b970-194ec108b505">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-interfaces" GUID="edf0519d-9d14-4340-a278-46084544fe36">
   <mtmd:GeneralInformation>
     <stc:DerivationChain>
       <stc:DerivationChainEntry GUID="2ac30eb8-5829-4798-a00c-326cd28b3b88" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-19T06:47:37Z"/>
+      <stc:DerivationChainEntry GUID="162044de-0c65-423b-b970-194ec108b505" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
     </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-interfaces" description="generated: family interfaces: Partial models that declare only connectors and parameters (no behavioural equations) and the partial function signatures that blocks redeclare. Their level is their own and never constrains a task." source="Resources/Traceability/families.yaml"/>
     <stc:Classification type="org.credible-process.core">
@@ -77,7 +78,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Structural family interfaces: 16 class(es); 0 connector(s) carry their one claim, the cut set, checked statically (csp modelica validate) and implicitly by the 0 class use(s) listed above; the rest carry no claims by rule (the validator refuses an evidence record on a partial model, enumeration, function or package, and on a model marked __CMP_Structural). Quality assurance is those checks plus the family lint (csp modelica families --lint) and the gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Structural family interfaces: 16 class(es); 0 connector(s) carry their one claim, the cut set, checked statically (csp modelica validate) and implicitly by the 0 class use(s) listed above; the rest carry no claims by rule (the validator refuses an evidence record on a partial class, record, enumeration or package without functions, and on a model marked __CMP_Structural; the family lint refuses one on any class of a structural family). Quality assurance is those checks plus the family lint (csp modelica families --lint) and the gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

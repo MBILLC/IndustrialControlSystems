@@ -3,7 +3,7 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCmixedMode</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">PI controller with Auto Tuning algorithm - mixed continuous/discrete time version - -- effects and offered quantities: at-mixed.relay-tuning: CS, K, TI; at-mixed.pi-mode: CS</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">PI controller with Auto Tuning algorithm - mixed continuous/discrete time version - -- behaviours and offered quantities: at-mixed.relay-tuning: CS, K, TI; at-mixed.pi-mode: CS</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">at-mixed.relay-tuning: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">at-mixed.relay-tuning/bumpless-return-to-pi: plant 1/(s+1)^3; bias 0.3; set point 0.5; one tuning</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">at-mixed.pi-mode: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:ClassificationEntry>
@@ -25,6 +25,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">at-mixed.pi-mode/clamped-and-recovers: report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">at-mixed.pi-mode/not-applied-without-antiwindup: report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-19</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>
