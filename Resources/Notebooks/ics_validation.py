@@ -18,6 +18,7 @@ by Resources/Traceability/pilot/write_annotations.py; each section first confirm
 with the __CMP_Establishes records in the test models, so the report and the records cannot drift.
 """
 import hashlib
+import html
 import json
 import os
 import pathlib
@@ -316,12 +317,14 @@ def show_parameters():
                 continue
             cls = ".".join(f.relative_to(_ROOT / "IndustrialControlSystems" / pkg).with_suffix("").parts)
             for name, default, rng, desc in _parameters(f):
-                rows.append({"class": cls, "parameter": name, "default": default, "valid range": rng, "meaning": desc})
+                rows.append({"class": cls, "parameter": name, "default": html.escape(default),
+                             "valid range": html.escape(rng), "meaning": html.escape(desc)})
                 counts[0] += 1
                 counts[1] += rng != "not checked"
         table(pd.DataFrame(rows), f"{pkg}: parameters declared in each class",
               note="A class also has the parameters of the class it extends (the Interfaces classes). "
-                   "'not checked': neither min/max nor an assertion limits the value.")
+                   "'not checked': neither min/max nor an assertion limits the value. A default that is a "
+                   "formula of other parameters is computed and normally left as it is.")
     print(f"{counts[0]} parameters; {counts[1]} with a range in the declaration, an assertion or a closed set of values")
 
 
