@@ -38,6 +38,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.bias/no-drift-at-zero-error: report sec 3.1; Tests.Controllers.TestI_biasNoDrift</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">i-controller.bias/disturbance-feedforward: report sec 3.1; Tests.Controllers.TestI_bias</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

@@ -54,8 +54,8 @@ equation
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "2026-12-21T20:32:00Z",
-      semanticHash = "1c42ded95f19c01b9ea04dbfd3cdf56e16687331bd935011f49241372f1b4ff1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "6979f83b86024c9aacbd9ef70f8e76ef2c58a0736f5fca2fe589b6b142d7f2b3",
       effects = {
         __CMP_Effect(
           id = "smithdelay-continuous.response",

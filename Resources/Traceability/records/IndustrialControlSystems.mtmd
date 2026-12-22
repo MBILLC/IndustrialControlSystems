@@ -1,20 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems" GUID="cc4130a2-4bc4-4e16-be74-24c90610c3f7">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems" GUID="b2a363bd-e032-44ee-842e-d90bd76a48c9">
   <mtmd:GeneralInformation>
     <stc:DerivationChain>
       <stc:DerivationChainEntry GUID="1cf9dce0-7dd0-4fb9-92e2-6480c519be6c" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-19T06:47:37Z"/>
+      <stc:DerivationChainEntry GUID="f2db926e-5576-4497-b433-5a4ec4ce32e4" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
       <stc:DerivationChainEntry GUID="53c12436-444e-4be1-89c0-c9e20a072bf5" description="generated: family record autotuning" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
       <stc:DerivationChainEntry GUID="4b0c2b22-4249-4dd1-ba2a-158c3bd58e25" description="generated: family record blocks-relays" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
       <stc:DerivationChainEntry GUID="4296f6c8-1b62-465a-9902-15b0de29e0d7" description="generated: family record digital-pid" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
       <stc:DerivationChainEntry GUID="edf0519d-9d14-4340-a278-46084544fe36" description="generated: family record interfaces" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
-      <stc:DerivationChainEntry GUID="0d45368a-e262-4738-95c7-444b12d6ad7e" description="generated: family record linear-continuous" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
-      <stc:DerivationChainEntry GUID="a895c1b8-4ca1-49a0-9e23-8b2556e4835a" description="generated: family record linear-discrete" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="3b616c92-db54-4094-8551-5d591794047c" description="generated: family record linear-continuous" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="e6b00c11-c484-4a89-9490-be0713ed76af" description="generated: family record linear-discrete" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
       <stc:DerivationChainEntry GUID="241b9f3f-b1a6-4ccd-b77f-6b95e5d981c4" description="generated: family record logic-comparisons" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
-      <stc:DerivationChainEntry GUID="ea70b897-e4f0-45db-9df1-9e7740c3570e" description="generated: family record math-operations" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="4ac085f3-bf01-432a-a337-b2623af47e49" description="generated: family record math-operations" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
       <stc:DerivationChainEntry GUID="63774608-1576-4519-be77-d2abc91158fa" description="generated: family record pid-controllers" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
-      <stc:DerivationChainEntry GUID="8ecaad00-eb0b-4a59-9d62-86f863efcca0" description="generated: family record signals" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
+      <stc:DerivationChainEntry GUID="6e836a04-d150-4a0e-abd3-068976e8468d" description="generated: family record signals" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
       <stc:DerivationChainEntry GUID="4b3c8139-0337-46ce-8696-c8f2f3273643" description="generated: family record timers-counters" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-09-06T00:00:00Z"/>
-      <stc:DerivationChainEntry GUID="f2db926e-5576-4497-b433-5a4ec4ce32e4" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+      <stc:DerivationChainEntry GUID="cc4130a2-4bc4-4e16-be74-24c90610c3f7" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-22T00:14:39Z"/>
     </stc:DerivationChain>
     <stc:Resource kind="document" type="text/plain" id="gi-config" description="generated" source="credible-process.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="gi-families" description="generated" source="Resources/Traceability/families.yaml"/>
@@ -171,7 +172,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Library: 85 class(es) with records, 245 claim(s) across 11 family record(s) (DerivationChain); 0 library-wide report section(s). The release gate is Resources/Traceability/gate.sh. Gathered evidence; the release decision is the owner's.</stc:Content>
+          <stc:Content>Library: 85 class(es) with records, 246 claim(s) across 11 family record(s) (DerivationChain); 0 library-wide report section(s). The release gate is Resources/Traceability/gate.sh. Gathered evidence; the release decision is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

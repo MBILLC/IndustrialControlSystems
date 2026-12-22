@@ -1,15 +1,20 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-discrete" GUID="a895c1b8-4ca1-49a0-9e23-8b2556e4835a">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-discrete" GUID="e6b00c11-c484-4a89-9490-be0713ed76af">
   <mtmd:GeneralInformation>
     <stc:DerivationChain>
       <stc:DerivationChainEntry GUID="839ff583-7fe3-40ed-afec-a304247293f8" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+      <stc:DerivationChainEntry GUID="a895c1b8-4ca1-49a0-9e23-8b2556e4835a" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-22T00:14:39Z"/>
     </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-linear-discrete" description="generated: family linear-discrete: The sampled counterparts of the linear systems, the multi-step delay, the BE/FE/TU recurrence functions, the discretisation-method type and the base class that maps it to alfa." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-linear-discrete" description="generated: the validity domains and limitations the stated level assumes">
       <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
 - IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles / complexpoles-discrete.equilibrium: valid over started at equilibrium with zero slope
-- IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles: only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)
+- IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles / complexpoles-discrete.response: valid over BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles
+- IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles: the response is checked with two parameter sets and complex discrete poles; real discrete poles (large omegan*Ts) are not checked
+- IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles: Forward Euler is unstable for omegan*Ts &gt; 2*xi (|p|^2 = 1 - 2*xi*omegan*Ts + (omegan*Ts)^2)
+- IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles: xi outside 0 to 1 is refused (assert)
 - IndustrialControlSystems.LinearSystems.Discrete.Delay / delay-discrete.one-sample: valid over Ts as in the test; ramp input, continuous or held
+- IndustrialControlSystems.LinearSystems.Discrete.Delay: Ts = 0 is refused (assert): Ts is the delay time and must be greater than 0; shown by the regression case LinearSystems_DiscreteDelay_Refuse_Delay_Ts_Zero, not by this report
 - IndustrialControlSystems.LinearSystems.Discrete.FirstOrder / fo-discrete.recurrence: valid over Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples
 - IndustrialControlSystems.LinearSystems.Discrete.FirstOrder: sampled only (default Ts = 0.01 s); the input is read at the samples without an anti-alias filter
 - IndustrialControlSystems.LinearSystems.Discrete.FirstOrder: Forward Euler can be unstable for Ts comparable to the fastest time constant
@@ -20,6 +25,7 @@
 - IndustrialControlSystems.LinearSystems.Discrete.LeadLag: sampled only (default Ts = 0.01 s); the input is read at the samples without an anti-alias filter
 - IndustrialControlSystems.LinearSystems.Discrete.LeadLag: Forward Euler can be unstable for Ts comparable to the fastest time constant
 - MultiStepsDelay / multidelay-discrete.n-samples: valid over N = 3; continuous ramp input
+- MultiStepsDelay: Ts = 0 and N &lt; 1 are refused (assert): the delay time N*Ts must be greater than 0; Ts = 0 is shown by the regression case LinearSystems_DiscreteDelay_Refuse_MultiStepsDelay_Ts_Zero, not by this report
 - IndustrialControlSystems.LinearSystems.Discrete.TransferFunction / tf-discrete.response: valid over Ts = 0.01 s; BE (default), FE, TU; den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}; unit step
 - IndustrialControlSystems.LinearSystems.Discrete.TransferFunction / tf-discrete.initialisation: valid over initOutput, initSteadyState, initSteadyOutput (one at a time) or none; Ts = 0.01 s
 - IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes / tpz-discrete.response: valid over Ts = 0.01 s; BE, FE, TU; mu = 1, T1 = 2, T2 = 0.03, T3 = 0.5; unit step and 0.5 Hz sine (TU)
@@ -118,6 +124,9 @@
         <stc:Resource kind="requirement" type="text/plain" id="req-complexpoles-discrete.equilibrium" description="generated: behaviour complexpoles-discrete.equilibrium on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles shall provide y over the domain: started at equilibrium with zero slope</stc:Content>
         </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-complexpoles-discrete.response" description="generated: behaviour complexpoles-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles shall provide y over the domain: BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles</stc:Content>
+        </stc:Resource>
         <stc:Resource kind="requirement" type="text/plain" id="req-delay-discrete.one-sample" description="generated: behaviour delay-discrete.one-sample on IndustrialControlSystems.LinearSystems.Discrete.Delay">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Delay shall provide y over the domain: Ts as in the test; ramp input, continuous or held</stc:Content>
         </stc:Resource>
@@ -170,6 +179,7 @@
     <mtmd:DefineParameterRequirements>
       <stc:Input>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-complexpoles-discrete.equilibrium" xlink:type="simple" xlink:href="#req-complexpoles-discrete.equilibrium" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-complexpoles-discrete.response" xlink:type="simple" xlink:href="#req-complexpoles-discrete.response" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-delay-discrete.one-sample" xlink:type="simple" xlink:href="#req-delay-discrete.one-sample" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-fo-discrete.recurrence" xlink:type="simple" xlink:href="#req-fo-discrete.recurrence" description="generated: the requirements the parameters serve"/>
         <stc:ResourceReference id="input-DefineParameterRequirements-req-int-discrete.recurrence" xlink:type="simple" xlink:href="#req-int-discrete.recurrence" description="generated: the requirements the parameters serve"/>
@@ -210,6 +220,7 @@
     <mtmd:DefineTestCaseRequirements>
       <stc:Input>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-complexpoles-discrete.equilibrium" xlink:type="simple" xlink:href="#req-complexpoles-discrete.equilibrium" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-complexpoles-discrete.response" xlink:type="simple" xlink:href="#req-complexpoles-discrete.response" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-delay-discrete.one-sample" xlink:type="simple" xlink:href="#req-delay-discrete.one-sample" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fo-discrete.recurrence" xlink:type="simple" xlink:href="#req-fo-discrete.recurrence" description="generated: the requirements the test cases serve"/>
         <stc:ResourceReference id="input-DefineTestCaseRequirements-req-int-discrete.recurrence" xlink:type="simple" xlink:href="#req-int-discrete.recurrence" description="generated: the requirements the test cases serve"/>
@@ -233,6 +244,9 @@
       <stc:Output>
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-complexpoles-discrete.equilibrium-stays-at-y-start" description="generated: test-case requirement met by claim complexpoles-discrete.equilibrium/stays-at-y-start">
           <stc:Content>complexpoles-discrete.equilibrium/stays-at-y-start: accepted at chkRest absTol 1e-9; report sec 3.6</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-complexpoles-discrete.response-closed-form-step-response" description="generated: test-case requirement met by claim complexpoles-discrete.response/closed-form-step-response">
+          <stc:Content>complexpoles-discrete.response/closed-form-step-response: accepted at chk1_BE absTol 1e-9; chk1_FE absTol 1e-9; chk1_TU absTol 1e-9; chk2_BE absTol 1e-9; chk2_FE absTol 1e-9; chk2_TU absTol 1e-9; report sec 3.6</stc:Content>
         </stc:Resource>
         <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-delay-discrete.one-sample-z-inverse" description="generated: test-case requirement met by claim delay-discrete.one-sample/z-inverse">
           <stc:Content>delay-discrete.one-sample/z-inverse: accepted at chk_disc absTol 1e-9; chk_cont absTol 1e-9; report sec 3.6</stc:Content>
@@ -281,6 +295,7 @@
     <mtmd:VerifyRequirements>
       <stc:Input>
         <stc:ResourceReference id="input-VerifyRequirements-req-complexpoles-discrete.equilibrium" xlink:type="simple" xlink:href="#req-complexpoles-discrete.equilibrium" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-complexpoles-discrete.response" xlink:type="simple" xlink:href="#req-complexpoles-discrete.response" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-delay-discrete.one-sample" xlink:type="simple" xlink:href="#req-delay-discrete.one-sample" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-fo-discrete.recurrence" xlink:type="simple" xlink:href="#req-fo-discrete.recurrence" description="generated: read for VerifyRequirements"/>
         <stc:ResourceReference id="input-VerifyRequirements-req-int-discrete.recurrence" xlink:type="simple" xlink:href="#req-int-discrete.recurrence" description="generated: read for VerifyRequirements"/>
@@ -306,6 +321,9 @@
       <stc:Output>
         <stc:Resource kind="specification" type="text/plain" id="eff-complexpoles-discrete.equilibrium" description="generated: behaviour complexpoles-discrete.equilibrium on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles offers y; validity domain: started at equilibrium with zero slope</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-complexpoles-discrete.response" description="generated: behaviour complexpoles-discrete.response on IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles offers y; validity domain: BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles</stc:Content>
         </stc:Resource>
         <stc:Resource kind="specification" type="text/plain" id="eff-delay-discrete.one-sample" description="generated: behaviour delay-discrete.one-sample on IndustrialControlSystems.LinearSystems.Discrete.Delay">
           <stc:Content>IndustrialControlSystems.LinearSystems.Discrete.Delay offers y; validity domain: Ts as in the test; ramp input, continuous or held</stc:Content>
@@ -360,6 +378,9 @@
       <stc:Output>
         <stc:Resource kind="testcase" type="text/plain" id="claim-complexpoles-discrete.equilibrium-stays-at-y-start" description="generated: claim complexpoles-discrete.equilibrium/stays-at-y-start">
           <stc:Content>started at equilibrium with zero initial slope y stays at y_start -- referent closed-form, accepted at chkRest absTol 1e-9; report sec 3.6; domain started at equilibrium with zero slope; evidence report sec 3.6; Tests.BugFixes.ComplexPolesDiscreteSlope</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-complexpoles-discrete.response-closed-form-step-response" description="generated: claim complexpoles-discrete.response/closed-form-step-response">
+          <stc:Content>at every sample y follows the generalised-Euler discretisation of mu/(1 + 2*xi*s/omegan + (s/omegan)^2) (s = (z - 1)/(Ts*(a*z + 1 - a)), a = 1 BE, 0 FE, 0.5 TU): the step response from rest equals the sum of the residues of H(z)*z^k/(z - 1), written in the test from the definition, not from fCmplx -- referent closed-form, accepted at chk1_BE absTol 1e-9; chk1_FE absTol 1e-9; chk1_TU absTol 1e-9; chk2_BE absTol 1e-9; chk2_FE absTol 1e-9; chk2_TU absTol 1e-9; report sec 3.6; domain BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles; evidence report sec 3.6; Tests.LinearSystems.ComplexPolesDiscrete</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-delay-discrete.one-sample-z-inverse" description="generated: claim delay-discrete.one-sample/z-inverse">
           <stc:Content>Y(z) = z^-1 U(z): on [k Ts, (k+1) Ts) y is the input sampled at (k-1) Ts, for a continuous input and for one held by a ZeroOrderHold offset by half a period -- referent closed-form, accepted at chk_disc absTol 1e-9; chk_cont absTol 1e-9; report sec 3.6; domain Ts as in the test; ramp input, continuous or held; evidence report sec 3.6; Tests.LinearSystems.DiscreteDelay</stc:Content>
@@ -423,6 +444,7 @@
     <mtmd:ImplementModel>
       <stc:Input>
         <stc:ResourceReference id="input-ImplementModel-eff-complexpoles-discrete.equilibrium" xlink:type="simple" xlink:href="#eff-complexpoles-discrete.equilibrium" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-complexpoles-discrete.response" xlink:type="simple" xlink:href="#eff-complexpoles-discrete.response" description="generated: the behaviours the class implements"/>
         <stc:ResourceReference id="input-ImplementModel-eff-delay-discrete.one-sample" xlink:type="simple" xlink:href="#eff-delay-discrete.one-sample" description="generated: the behaviours the class implements"/>
         <stc:ResourceReference id="input-ImplementModel-eff-fo-discrete.recurrence" xlink:type="simple" xlink:href="#eff-fo-discrete.recurrence" description="generated: the behaviours the class implements"/>
         <stc:ResourceReference id="input-ImplementModel-eff-int-discrete.recurrence" xlink:type="simple" xlink:href="#eff-int-discrete.recurrence" description="generated: the behaviours the class implements"/>
@@ -467,6 +489,7 @@
     <mtmd:ImplementTestCase>
       <stc:Input>
         <stc:ResourceReference id="input-ImplementTestCase-claim-complexpoles-discrete.equilibrium-stays-at-y-start" xlink:type="simple" xlink:href="#claim-complexpoles-discrete.equilibrium-stays-at-y-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-complexpoles-discrete.response-closed-form-step-response" xlink:type="simple" xlink:href="#claim-complexpoles-discrete.response-closed-form-step-response" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-delay-discrete.one-sample-z-inverse" xlink:type="simple" xlink:href="#claim-delay-discrete.one-sample-z-inverse" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-fo-discrete.recurrence-closed-form-step-response" xlink:type="simple" xlink:href="#claim-fo-discrete.recurrence-closed-form-step-response" description="generated: the claims the test establishes"/>
         <stc:ResourceReference id="input-ImplementTestCase-claim-int-discrete.recurrence-closed-form-step-response" xlink:type="simple" xlink:href="#claim-int-discrete.recurrence-closed-form-step-response" description="generated: the claims the test establishes"/>
@@ -487,6 +510,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-ComplexPolesDiscreteSlope" description="generated" source="modelica://Tests.BugFixes.ComplexPolesDiscreteSlope"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ComplexPolesDiscrete" description="generated" source="modelica://Tests.LinearSystems.ComplexPolesDiscrete"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-DiscreteDelay" description="generated" source="modelica://Tests.LinearSystems.DiscreteDelay"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-DiscreteClosedForms" description="generated" source="modelica://Tests.LinearSystems.DiscreteClosedForms"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Tests.LinearSystems.MCDC.DiscreteTransferFunction.Base"/>
@@ -525,6 +549,7 @@
         <stc:ResourceReference id="input-IntegrateSimulation-model-MultiStepsDelay" xlink:type="simple" xlink:href="#model-MultiStepsDelay" description="generated: the classes integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-Biproper" xlink:type="simple" xlink:href="#test-Biproper" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ComplexPolesDiscrete" xlink:type="simple" xlink:href="#test-ComplexPolesDiscrete" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-ComplexPolesDiscreteSlope" xlink:type="simple" xlink:href="#test-ComplexPolesDiscreteSlope" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-DiscreteClosedForms" xlink:type="simple" xlink:href="#test-DiscreteClosedForms" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-DiscreteDelay" xlink:type="simple" xlink:href="#test-DiscreteDelay" description="generated: the tests integrated"/>
@@ -560,7 +585,7 @@
       </stc:Procedure>
       <stc:Output>
         <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
-          <stc:Content>Family linear-discrete: 9 class(es) with records of 11, 15 behaviour(s), 15 claim(s) -- referents closed-form 14, cross-model 1; function package IndustrialControlSystems.LinearSystems.Discrete.Functions covers 6 function(s), 0 explained; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+          <stc:Content>Family linear-discrete: 9 class(es) with records of 11, 16 behaviour(s), 16 claim(s) -- referents closed-form 15, cross-model 1; function package IndustrialControlSystems.LinearSystems.Discrete.Functions covers 6 function(s), 0 explained; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
         </stc:Resource>
       </stc:Output>
       <stc:Rationale>

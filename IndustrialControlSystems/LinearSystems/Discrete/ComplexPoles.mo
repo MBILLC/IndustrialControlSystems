@@ -99,8 +99,8 @@ equation
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "2026-12-21T20:32:00Z",
-      semanticHash = "cf1ff2d5bb8bc679898c9480b05c6198357672ec2ff74719816ce38a198f3596",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "be06f157a41a5f5fad3a2c23875fff0463ad4e26231547ccf9664d91833d3def",
       effects = {
         __CMP_Effect(
           id = "complexpoles-discrete.equilibrium",

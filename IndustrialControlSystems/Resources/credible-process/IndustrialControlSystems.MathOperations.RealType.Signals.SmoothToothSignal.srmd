@@ -8,12 +8,12 @@
     <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-signal.output/passes-inputs-on: distinct values of every parameter; alfa = 0, 1 and one value between</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.excluded-use">the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">ENdown before ENup, a fall that starts before the end of the rise, and a negative wait_s or wait_d are refused (assert); shown by the regression cases MathOperations_SmoothToothTiming_Refuse*, not by this report</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-signals.mtmd</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/passes-inputs-on: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/passes-inputs-on: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/limit-cases: report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

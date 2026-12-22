@@ -13,6 +13,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">flipflop-sr.logic/reset-dominant: report sec 3.8; Tests.Logical.MCDC.FlipFlopSR.Base; Tests.BugFixes.FlipFlopSRDominance; 1 MC/DC variant(s) of Tests.Logical.MCDC.FlipFlopSR</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">flipflop-sr.logic/set-dominant: report sec 3.8; Tests.BugFixes.FlipFlopSRDominance</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

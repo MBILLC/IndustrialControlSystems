@@ -5,10 +5,11 @@
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.intended-use">Multistep time delay -- behaviours and offered quantities: multidelay-discrete.n-samples: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">multidelay-discrete.n-samples: N = 3; continuous ramp input</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">Ts = 0 and N &lt; 1 are refused (assert): the delay time N*Ts must be greater than 0; Ts = 0 is shown by the regression case LinearSystems_DiscreteDelay_Refuse_MultiStepsDelay_Ts_Zero, not by this report</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-discrete.mtmd</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">multidelay-discrete.n-samples/z-inverse-n: report sec 3.6; Tests.LinearSystems.DiscreteDelay</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

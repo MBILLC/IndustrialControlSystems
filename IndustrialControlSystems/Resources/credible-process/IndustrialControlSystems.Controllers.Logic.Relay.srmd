@@ -12,6 +12,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">relay.switching-continuous/switching-law: report sec 3.4; Tests.Controllers.MCDC.Logic.Relay.Base</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">relay.switching-sampled/switching-law: report sec 3.4; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.Relay</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

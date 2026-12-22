@@ -18,6 +18,6 @@
     <stc:ClassificationEntry keyword="cou.evidence-note">blk-i.output-limits/clamped-and-recovers: report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.I</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">blk-i.output-limits/not-applied-without-antiwindup: report sec 3.4; Tests.Controllers.MCDC.Blocks.I.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.I</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

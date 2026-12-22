@@ -90,8 +90,8 @@ equation
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "2026-12-21T20:32:00Z",
-      semanticHash = "439ba9ce1f01fb90213a44edfe622fd4e18199af81f713ac52762e790826ecfc",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "707712459cf92b5c98cc97c71485599f866f5d3d04100242b00fb3a9c2e13239",
       effects = {
         __CMP_Effect(
           id = "smoothtooth.output",

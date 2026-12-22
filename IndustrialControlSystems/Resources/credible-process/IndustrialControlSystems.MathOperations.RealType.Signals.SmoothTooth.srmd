@@ -8,12 +8,13 @@
     <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth.output/passes-inputs-on: distinct values of every parameter; alfa = 0, 1 and one value between</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.excluded-use">m = 0 with different levels is refused (assert); a negative m disables the check that td is after the end of the rise</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">a negative m is refused (assert): m is the size of the slope; shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative, not by this report</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-signals.mtmd</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth.output/passes-inputs-on: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth.output/passes-inputs-on: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth.output/limit-cases: report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

@@ -3,13 +3,17 @@
   <stc:Classification type="org.credible-process.library-cou">
     <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.intended-use">Process with complex poles -- behaviours and offered quantities: complexpoles-discrete.equilibrium: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Process with complex poles -- behaviours and offered quantities: complexpoles-discrete.equilibrium: y; complexpoles-discrete.response: y</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">complexpoles-discrete.equilibrium: started at equilibrium with zero slope</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.excluded-use">only the equilibrium of the block is checked; its recurrence fCmplx is checked as a function (BE, TU)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">complexpoles-discrete.response: BE, FE, TU; Ts = 0.1 s, mu = 2, xi = 0.3, omegan = 2 rad/s (omegan*Ts = 0.2) and Ts = 0.4 s, mu = 1.5, xi = 0.7, omegan = 1.2 rad/s (omegan*Ts = 0.48); from rest; unit step between two samples; complex discrete poles</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the response is checked with two parameter sets and complex discrete poles; real discrete poles (large omegan*Ts) are not checked</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">Forward Euler is unstable for omegan*Ts &gt; 2*xi (|p|^2 = 1 - 2*xi*omegan*Ts + (omegan*Ts)^2)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">xi outside 0 to 1 is refused (assert)</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-discrete.mtmd</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">complexpoles-discrete.equilibrium/stays-at-y-start: report sec 3.6; Tests.BugFixes.ComplexPolesDiscreteSlope</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">complexpoles-discrete.response/closed-form-step-response: report sec 3.6; Tests.LinearSystems.ComplexPolesDiscrete</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-21</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
   </stc:Classification>
 </srmd:SimulationResourceMetaData>

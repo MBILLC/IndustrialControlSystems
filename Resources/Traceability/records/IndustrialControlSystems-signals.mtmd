@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-signals" GUID="8ecaad00-eb0b-4a59-9d62-86f863efcca0">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-signals" GUID="6e836a04-d150-4a0e-abd3-068976e8468d">
   <mtmd:GeneralInformation>
     <stc:DerivationChain>
       <stc:DerivationChainEntry GUID="e4f1a883-0e46-4c13-bd44-9dc34962d5d8" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+      <stc:DerivationChainEntry GUID="8ecaad00-eb0b-4a59-9d62-86f863efcca0" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-22T00:14:39Z"/>
     </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-signals" description="generated: family signals: Smooth step and tooth set-point generators with parabolic junctions, their obsolete misspelled aliases, and the filtered noise generator." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-signals" description="generated: the validity domains and limitations the stated level assumes">
@@ -24,12 +25,13 @@
 - SmoothTooth / smoothtooth.output/passes-inputs-on: valid over distinct values of every parameter; alfa = 0, 1 and one value between
 - SmoothTooth: alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report
 - SmoothTooth: a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report
-- SmoothTooth: m = 0 with different levels is refused (assert); a negative m disables the check that td is after the end of the rise
+- SmoothTooth: td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report
+- SmoothTooth: a negative m is refused (assert): m is the size of the slope; shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative, not by this report
 - SmoothToothSignal / smoothtooth-signal.output: valid over 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0
 - SmoothToothSignal / smoothtooth-signal.output/passes-inputs-on: valid over distinct values of every parameter; alfa = 0, 1 and one value between
 - SmoothToothSignal: alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report
 - SmoothToothSignal: a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report
-- SmoothToothSignal: the fall starts from u[2] whatever the rise has reached: ENdown before the end of the rise makes the output jump
+- SmoothToothSignal: ENdown before ENup, a fall that starts before the end of the rise, and a negative wait_s or wait_d are refused (assert); shown by the regression cases MathOperations_SmoothToothTiming_Refuse*, not by this report
 - noiseGen / noisegen.statistics: valid over amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples
 - noiseGen: pseudo-random, deterministic for a given seed; only the mean and the range are verified, not the spectrum</stc:Content>
     </stc:Resource>
@@ -275,13 +277,13 @@
           <stc:Content>the obsolete name gives the output of SmoothToothSignal for the same parameters: the same expected value holds -- referent closed-form, accepted at chk_toothSigOld absTol 1e-8; report sec 3.10; domain as SmoothToothSignal, which it extends; one parameter set; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth.output-passes-inputs-on" description="generated: claim smoothtooth.output/passes-inputs-on">
-          <stc:Content>y changes from yin to yfin from ts and back from td with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_tooth absTol 1e-8; chk_tooth0 absTol 1e-8; chk_tooth1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:Content>
+          <stc:Content>y changes from yin to yfin from ts and back from td with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_tooth absTol 1e-8; chk_tooth0 absTol 1e-8; chk_tooth1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth.output-limit-cases" description="generated: claim smoothtooth.output/limit-cases">
           <stc:Content>with equal levels y is that constant, also with m = 0 -- referent closed-form, accepted at chk_toothEqual absTol 1e-12; chk_toothEqualFlat absTol 1e-12; report sec 3.10; domain 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0; evidence report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth-signal.output-passes-inputs-on" description="generated: claim smoothtooth-signal.output/passes-inputs-on">
-          <stc:Content>y changes from u[1] to u[2] from wait_s after the rising edge of ENup and back from wait_d after the rising edge of ENdown with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_toothSig absTol 1e-8; chk_toothSig0 absTol 1e-8; chk_toothSig1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits</stc:Content>
+          <stc:Content>y changes from u[1] to u[2] from wait_s after the rising edge of ENup and back from wait_d after the rising edge of ENdown with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function) -- referent closed-form, accepted at chk_toothSig absTol 1e-8; chk_toothSig0 absTol 1e-8; chk_toothSig1 absTol 1e-8; report sec 3.10; domain distinct values of every parameter; alfa = 0, 1 and one value between; evidence report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming</stc:Content>
         </stc:Resource>
         <stc:Resource kind="testcase" type="text/plain" id="claim-smoothtooth-signal.output-limit-cases" description="generated: claim smoothtooth-signal.output/limit-cases">
           <stc:Content>with equal levels y is that constant, and with m = 0 y holds the initial value -- referent closed-form, accepted at chk_toothSigEqual absTol 1e-12; chk_toothSigFlat absTol 1e-12; report sec 3.10; domain 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0; evidence report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:Content>
@@ -355,6 +357,7 @@
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothAlfaLimits" description="generated" source="modelica://Tests.MathOperations.SmoothAlfaLimits"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothSignalBlocks" description="generated" source="modelica://Tests.MathOperations.SmoothSignalBlocks"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothSignalEdgeCases" description="generated" source="modelica://Tests.MathOperations.SmoothSignalEdgeCases"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SmoothToothTiming" description="generated" source="modelica://Tests.MathOperations.SmoothToothTiming"/>
         <stc:Resource kind="testcase" type="text/x-modelica" id="test-NoiseGenZeroMean" description="generated" source="modelica://Tests.BugFixes.NoiseGenZeroMean"/>
       </stc:Output>
       <stc:Rationale>
@@ -376,6 +379,7 @@
         <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothAlfaLimits" xlink:type="simple" xlink:href="#test-SmoothAlfaLimits" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothSignalBlocks" xlink:type="simple" xlink:href="#test-SmoothSignalBlocks" description="generated: the tests integrated"/>
         <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothSignalEdgeCases" xlink:type="simple" xlink:href="#test-SmoothSignalEdgeCases" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SmoothToothTiming" xlink:type="simple" xlink:href="#test-SmoothToothTiming" description="generated: the tests integrated"/>
       </stc:Input>
       <stc:Procedure>
         <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>

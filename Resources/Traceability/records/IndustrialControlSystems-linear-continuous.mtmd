@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-continuous" GUID="0d45368a-e262-4738-95c7-444b12d6ad7e">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-linear-continuous" GUID="3b616c92-db54-4094-8551-5d591794047c">
   <mtmd:GeneralInformation>
     <stc:DerivationChain>
       <stc:DerivationChainEntry GUID="2993967a-cd88-45b5-b8ff-64e67bfd56fd" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+      <stc:DerivationChainEntry GUID="0d45368a-e262-4738-95c7-444b12d6ad7e" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-22T00:14:39Z"/>
     </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-linear-continuous" description="generated: family linear-continuous: First order, integrator, lead-lag, complex poles, two-poles-two-zeroes, general transfer function, pure delay and the Smith-predictor delay term, in continuous time." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-linear-continuous" description="generated: the validity domains and limitations the stated level assumes">
@@ -13,6 +14,7 @@
 - IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles: xi outside 0 to 1 is refused (assert): no overdamped pair
 - IndustrialControlSystems.LinearSystems.Continuous.Delay / delay-continuous.response: valid over T = 1.5 s; 0.2 Hz unit sine
 - IndustrialControlSystems.LinearSystems.Continuous.Delay: fixed delay only; the tool interpolates the delay buffer
+- IndustrialControlSystems.LinearSystems.Continuous.Delay: T = 0 is refused (assert): the delay time must be greater than 0; shown by the regression case LinearSystems_ContinuousClosedForms_Refuse_Delay_T_Zero, not by this report
 - IndustrialControlSystems.LinearSystems.Continuous.FirstOrder / fo-continuous.response: valid over mu = 2, tau = 3 s, y_start = 0.5; step of 2 (linear in mu and the step height: stated, not swept)
 - IndustrialControlSystems.LinearSystems.Continuous.Integrator / int-continuous.response: valid over mu = 0.5, y_start = 1; step of 2
 - IndustrialControlSystems.LinearSystems.Continuous.LeadLag / leadlag-continuous.response: valid over mu = 2, T1 = 3 s, T2 = 5 s, initOutput = false, y_start = 0.2; step of 2
@@ -20,6 +22,7 @@
 - IndustrialControlSystems.LinearSystems.Continuous.LeadLag: T1 = T2 is refused (assert)
 - IndustrialControlSystems.LinearSystems.Continuous.LeadLag: y_start is the lag state, not the output, unless initOutput = true
 - SmithDelay / smithdelay-continuous.response: valid over T = 1.5 s; 0.2 Hz unit sine
+- SmithDelay: T = 0 is refused (assert): the delay time must be greater than 0; shown by the regression case LinearSystems_ContinuousClosedForms_Refuse_SmithDelay_T_Zero, not by this report
 - IndustrialControlSystems.LinearSystems.Continuous.TransferFunction / tf-continuous.response: valid over proper and biproper num/den (den {2, 1}, {4, 2}; num {1}, {2}, {3, 1}); unit step input
 - IndustrialControlSystems.LinearSystems.Continuous.TransferFunction / tf-continuous.initialisation: valid over initOutput, initSteadyState, initSteadyOutput (one at a time) or none
 - IndustrialControlSystems.LinearSystems.Continuous.TransferFunction: with no init flag set the states start from 0 (tool default): set one of initOutput, initSteadyState, initSteadyOutput

@@ -79,8 +79,8 @@ equation
 </dl></html>"),
     __CMP_Evidence(
       schema = "0.1",
-      updated = "2026-12-21T20:32:00Z",
-      semanticHash = "17d71f7f5e4801cabc03b9af04468da35f2f78f494c6dc680000d335fa14c8fa",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "e55bfb445869e11e9e8164464e27366cdfd46230f3dfaeaaaff4a330442db5f5",
       effects = {
         __CMP_Effect(
           id = "complexpoles-continuous.response",
