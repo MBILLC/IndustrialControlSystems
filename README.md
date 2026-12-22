@@ -50,7 +50,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 ## Releases
 
-- IndustrialControlSystems v2.0.4 (unreleased): a bug fix in the smooth-step set-point function (limit cases only); checks that refuse `alfa` outside 0 to 1, a smooth tooth that falls before its rise has ended and a delay time of 0; a Claude skill in `Resources/skills`; documentation fixes
+- IndustrialControlSystems v2.0.4 (2026-12-22): a bug fix in the smooth-step set-point function (limit cases only); checks that refuse `alfa` outside 0 to 1, a smooth tooth that falls before its rise has ended and a delay time of 0; a Claude skill in `Resources/skills`; credibility records and report; documentation fixes
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
@@ -59,9 +59,9 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 
-### Version 2.0.4 (unreleased)
+### Version 2.0.4 (2026-12-22)
 
-A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1, except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the simulation with an assertion that names the class and the values: a smooth-step parameter `alfa` outside 0 to 1, a smooth tooth whose fall starts before its rise has ended, and a delay time of 0.
+A bug fix in the smooth-step set-point function, documentation, a Claude skill and credibility records. The simulation results are those of 2.0.1, except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the simulation with an assertion that names the class and the values: a smooth-step parameter `alfa` outside 0 to 1, a smooth tooth whose fall starts before its rise has ended, and a delay time of 0.
 
 - The library ships a skill for Claude Code in `IndustrialControlSystems/Resources/skills/industrial-control-systems` (see "Using the Claude skill" above).
 - The documentation of `Logical.Timers.Interfaces.BaseResidualTimer` said that the delay timers set `tr = PV` when `Q` is true; they set `tr = 0` when `Q` is true and `tr = PV` while idle, as the code does.
@@ -73,6 +73,8 @@ A bug fix in the smooth-step set-point function, documentation, and a Claude ski
 - Behaviour change: a delay time must be greater than 0, as the draft of the Modelica Language Specification 3.8 requires for `delay()` (3.6 still admits 0). `LinearSystems.Continuous.Delay` and `SmithDelay` refuse `T = 0` (before, `T >= 0` was asserted), `Discrete.Delay` refuses `Ts = 0`, its delay time, and `MultiStepsDelay` refuses `Ts = 0` and has `N(min=1)`. No model, example, application or test used a delay time of 0.
 - The icons of `LinearSystems.Continuous.ComplexPoles`, `LinearSystems.Discrete.ComplexPoles` and `Controllers.Blocks.ComplexPoles` showed the denominator `1+s*xi/w + (s/w)^2`; they show `1+2*xi*s/w + (s/w)^2`, as the equations compute. The assertion message of the two LinearSystems blocks reads "Damping coefficient" (it read "Dumping").
 - Tests: new self-checking tests of the smooth-step blocks (`Tests.MathOperations.SmoothSignalBlocks`, `SmoothSignalEdgeCases`, `SmoothSignalNegativeStart`, `SmoothAlfaLimits`) and of the continuous `ComplexPoles` (`Tests.LinearSystems.ComplexPolesContinuous`); `Tests.FunctionChecks` covers the fixed cases. `Tests.LinearSystems.ComplexPolesDiscrete` checks the step response of the discrete `ComplexPoles` for Backward Euler, Forward Euler and Tustin against the closed form of its discretisation, and `Tests.MathOperations.SmoothToothTiming` the timing of the smooth tooth; regression cases that must fail show the refused values.
+- The repository holds the records of the Credible Modeling Process (CMP) for the library and each of its families (`Resources/Traceability`, all at credibility level CL1), a credibility report in three notebooks (`Resources/Notebooks`, also on the [library site](https://industrialcontrol.modelbased.cloud)) and a gate that checks them (`Resources/Traceability/gate.sh`). The classes of `IndustrialControlSystems` and `Tests` carry the vendor annotations `__CMP_*` that these records are built from; a tool without CMP support ignores them.
+- The regression suite (the `regression_cases.yaml` of `IndustrialControlSystems` and of `Tests`, 355 cases) runs on Modelon Impact from GitHub Actions (`.github/workflows/regression.yml`).
 - No conversion is needed from 2.0.3 (`noneFromVersion="2.0.3"`).
 
 ### Version 2.0.3 (2026-12-04)

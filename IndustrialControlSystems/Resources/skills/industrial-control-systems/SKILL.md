@@ -2,7 +2,7 @@
 name: industrial-control-systems
 description: >
   Use when CHOOSING, CONFIGURING or WIRING blocks of the IndustrialControlSystems Modelica library
-  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.3): P/PI/PD/PID controllers with
+  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.4): P/PI/PD/PID controllers with
   tracking, bias, anti-windup and gain scheduling, digital 2-dof PIDs with manual/forbid modes and
   time-division output, relay PI autotuners, linear systems, relays, timers, counters, logic,
   fixed-point math; or when a loop built from them misbehaves (no saturation, windup, bump or
