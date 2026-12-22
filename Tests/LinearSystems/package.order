@@ -7,4 +7,8 @@ testDelay
 TwoPolesTwoZeroesContinuous
 TwoPolesTwoZeroesDiscrete
 DiscreteDelay
+ContinuousClosedForms
+ComplexPolesContinuous
+DiscreteClosedForms
+ComplexPolesDiscrete
 MCDC

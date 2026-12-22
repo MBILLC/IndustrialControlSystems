@@ -47,7 +47,38 @@ info="
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "0fda163d4a0db7c7c51b5561921c1518d1ccf34676aca120c08d963f5f23356e",
+      effects = {
+        __CMP_Effect(
+          id = "int-mult.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; operands of both signs and zero (six segments)",
+          claims = {
+            __CMP_Claim(
+              id = "int-mult.continuous/operation",
+              referent = "closed-form",
+              statement = "y is a*b, with the expected values computed outside Modelica",
+              tolerance = "chk_mult_c (exact); report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.IntegerOperations")
+          }),
+        __CMP_Effect(
+          id = "int-mult.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; operands of both signs and zero (six segments)",
+          claims = {
+            __CMP_Claim(
+              id = "int-mult.sampled/operation",
+              referent = "closed-form",
+              statement = "y is a*b, with the expected values computed outside Modelica",
+              tolerance = "chk_mult_s (exact); report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.IntegerOperations")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Mult;

@@ -2613,6 +2613,74 @@ cases:
     modifiers: {}
     variables: [time, tf.y, tf_FE.y, tf_BE.y, tf_TU.y]
 
+  - name: LinearSystems_ComplexPolesContinuous
+    # 6 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.LinearSystems.ComplexPolesContinuous
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 2000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, cpStep.y, cpFree.y, cpUndamped.y, cpDefault.y, cpCritical.y, cpSine.y, passed]
+
+  - name: LinearSystems_ComplexPolesDiscrete
+    # 6 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.LinearSystems.ComplexPolesDiscrete
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, cp1_BE.y, cp1_FE.y, cp1_TU.y, cp2_BE.y, cp2_FE.y, cp2_TU.y, passed]
+
+  - name: LinearSystems_ContinuousClosedForms
+    # 5 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, fo.y, int.y, ll.y, del.y, smith.y, passed]
+
+  - name: LinearSystems_ContinuousClosedForms_Refuse_Delay_T_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {del.T: 0}
+    variables: [time]
+    expect_failure: '\bDelay: the delay time T = 0(\.0*)? s must be greater than 0'
+
+  - name: LinearSystems_ContinuousClosedForms_Refuse_SmithDelay_T_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {smith.T: 0}
+    variables: [time]
+    expect_failure: 'SmithDelay: the delay time T = 0(\.0*)? s must be greater than 0'
+
+  - name: LinearSystems_DiscreteClosedForms
+    # 9 library component(s), first 6 recorded; self-checking (passed)
+    enabled: true
+    model: Tests.LinearSystems.DiscreteClosedForms
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 400
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, fo_BE.y, fo_FE.y, fo_TU.y, int_BE.y, int_FE.y, int_TU.y, passed]
+
   - name: LinearSystems_DiscreteDelay
     # 3 library component(s); self-checking (passed)
     enabled: true
@@ -2623,6 +2691,30 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, delay_disc.y, delay_cont.y, delay_multi.y, passed]
+
+  - name: LinearSystems_DiscreteDelay_Refuse_Delay_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteDelay
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {delay_disc.Ts: 0}
+    variables: [time]
+    expect_failure: 'Discrete\.Delay: the sampling time Ts = 0(\.0*)? s, which is the delay time, must be greater than 0'
+
+  - name: LinearSystems_DiscreteDelay_Refuse_MultiStepsDelay_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteDelay
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {delay_multi.Ts: 0}
+    variables: [time]
+    expect_failure: 'MultiStepsDelay: the sampling time Ts = 0(\.0*)? s must be greater than 0'
 
   - name: LinearSystems_MCDC_ContinuousTransferFunction_Base
     # 1 library component(s); self-checking (passed)
@@ -3470,3 +3562,286 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, smoothStep.y, smoothTooth_alpha_01.y, smoothStepSignal.y, smoothToothSignal.y, noiseGen.y, smoothTooth_alpha_04.y]
+
+  - name: MathOperations_SmoothAlfaLimits
+    # 8 library component(s), first 6 recorded; self-checking (passed)
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, step0.y, stepSig0.y, tooth0.y, toothSig0.y, step1.y, stepSig1.y, passed]
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_alfa_fSmoothStep_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {alfa_fSmoothStep: 1.2}
+    variables: [time]
+    expect_failure: 'Functions\.fSmoothStep: alfa = 1\.20* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_alfa_f_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {alfa_f: 1.2}
+    variables: [time]
+    expect_failure: 'Functions\.fSmoothStep: alfa = 1\.20* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_step0_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {step0.alfa: 1.2}
+    variables: [time]
+    expect_failure: 'SmoothStep: alfa = 1\.20* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_stepSig0_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {stepSig0.alfa: 1.2}
+    variables: [time]
+    expect_failure: 'SmoothStepSignal: alfa = 1\.20* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_tooth0_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {tooth0.alfa: 1.2}
+    variables: [time]
+    expect_failure: 'SmoothTooth: alfa = 1\.20* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_toothSig0_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {toothSig0.alfa: 1.2}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: alfa = 1\.20* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_alfa_fSmoothStep_Below0
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {alfa_fSmoothStep: -0.1}
+    variables: [time]
+    expect_failure: 'Functions\.fSmoothStep: alfa = -0\.10* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_alfa_f_Below0
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {alfa_f: -0.1}
+    variables: [time]
+    expect_failure: 'Functions\.fSmoothStep: alfa = -0\.10* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_step0_Below0
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {step0.alfa: -0.1}
+    variables: [time]
+    expect_failure: 'SmoothStep: alfa = -0\.10* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_stepSig0_Below0
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {stepSig0.alfa: -0.1}
+    variables: [time]
+    expect_failure: 'SmoothStepSignal: alfa = -0\.10* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_tooth0_Below0
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {tooth0.alfa: -0.1}
+    variables: [time]
+    expect_failure: 'SmoothTooth: alfa = -0\.10* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothAlfaLimits_Refuse_toothSig0_Below0
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothAlfaLimits
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 240
+    rtol: 1.0e-8
+    modifiers: {toothSig0.alfa: -0.1}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: alfa = -0\.10* is outside its valid range 0 to 1'
+
+  - name: MathOperations_SmoothSignalBlocks
+    # 6 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.MathOperations.SmoothSignalBlocks
+    start_time: 0.0
+    final_time: 30.0
+    ncp: 600
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, step.y, stepSig.y, tooth.y, toothSig.y, toothOld.y, toothSigOld.y, passed]
+
+  - name: MathOperations_SmoothSignalEdgeCases
+    # 9 library component(s), first 6 recorded; self-checking (passed)
+    enabled: true
+    model: Tests.MathOperations.SmoothSignalEdgeCases
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, stepEqual.y, stepFlat.y, stepFlatRamp.y, stepSigEqual.y, stepSigFlat.y, toothEqual.y, passed]
+
+  - name: MathOperations_SmoothSignalNegativeStart
+    # 5 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.MathOperations.SmoothSignalNegativeStart
+    start_time: -3.0
+    final_time: 8.0
+    ncp: 220
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, stepNeg.y, stepPos.y, stepSig.y, tooth.y, toothSig.y, passed]
+
+  - name: MathOperations_SmoothToothTiming
+    # 2 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, toothSig.y, tooth.y, passed]
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tDown_DuringRise
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tDown: 3}
+    variables: [time]
+    expect_failure: '(SmoothToothSignal|f): the fall starts at td = 3(\.0*)? s, before the end of the rise'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tDown_BeforeENup
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tDown: 0.5}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: the fall starts at td = 0\.50* s, before the end of the rise \(ENdown came before ENup\)'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_td_f_DuringRise
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {td_f: 3}
+    variables: [time]
+    expect_failure: '\bf: the fall starts at td = 3(\.0*)? s, before the end of the rise'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tooth.td: 3.5}
+    variables: [time]
+    expect_failure: 'SmoothTooth: the fall starts at td = 3\.50* s, before the end of the rise'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {tooth.m: -0.1}
+    variables: [time]
+    expect_failure: 'SmoothTooth: m = -0\.10* is the size of the slope of the ramps and must be >= 0'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_wait_s_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {toothSig.wait_s: -0.5}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: wait_s = -0\.50* s and wait_d = 0(\.0*)? s must not be negative'
+
+  - name: MathOperations_SmoothToothTiming_Refuse_wait_d_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.SmoothToothTiming
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {toothSig.wait_d: -0.5}
+    variables: [time]
+    expect_failure: 'SmoothToothSignal: wait_s = 0(\.0*)? s and wait_d = -0\.50* s must not be negative'

@@ -1,0 +1,666 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-blocks-relays" GUID="4b0c2b22-4249-4dd1-ba2a-158c3bd58e25">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="2d82450f-5432-49a1-8b00-eaf0b7465f0a" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
+    <stc:Resource kind="document" type="text/markdown" id="gi-blocks-relays" description="generated: family blocks-relays: Controllers.Blocks (P, I, FO, LeadLAG, ComplexPoles) with tracking and limiter, their tracking base class, and the Relay and RelayHysteresis on/off controllers." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-blocks-relays" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles / blk-complexpoles.law: valid over continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + s + s^2))
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles / blk-complexpoles.tracking: valid over useTS = true
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles / blk-complexpoles.output-limits: valid over Ymin = 0 &lt; Ymax = 1
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles / blk-complexpoles.output-limits/clamped-and-recovers: valid over AntiWindup = true
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles / blk-complexpoles.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles: continuous only (no Ts)
+- IndustrialControlSystems.Controllers.Blocks.ComplexPoles: Ymin and Ymax act only with AntiWindup = true
+- FO / blk-fo.law: valid over continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + 2 s))
+- FO / blk-fo.tracking: valid over useTS = true
+- FO / blk-fo.output-limits: valid over Ymin = 0 &lt; Ymax = 1
+- FO / blk-fo.output-limits/clamped-and-recovers: valid over AntiWindup = true
+- FO / blk-fo.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- FO: continuous only (no Ts)
+- FO: Ymin and Ymax act only with AntiWindup = true
+- IndustrialControlSystems.Controllers.Blocks.I / blk-i.law: valid over continuous only; AntiWindup = false; useTS = false; one parameter set (1/(5 s))
+- IndustrialControlSystems.Controllers.Blocks.I / blk-i.tracking: valid over useTS = true
+- IndustrialControlSystems.Controllers.Blocks.I / blk-i.output-limits: valid over Ymin = 0 &lt; Ymax = 1
+- IndustrialControlSystems.Controllers.Blocks.I / blk-i.output-limits/clamped-and-recovers: valid over AntiWindup = true
+- IndustrialControlSystems.Controllers.Blocks.I / blk-i.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- IndustrialControlSystems.Controllers.Blocks.I: continuous only (no Ts)
+- IndustrialControlSystems.Controllers.Blocks.I: Ymin and Ymax act only with AntiWindup = true
+- LeadLAG / blk-leadlag.law: valid over continuous only; AntiWindup = false; useTS = false; one parameter set (2(1 + 2 s)/(1 + s))
+- LeadLAG / blk-leadlag.tracking: valid over useTS = true
+- LeadLAG / blk-leadlag.output-limits: valid over Ymin = 0 &lt; Ymax = 1
+- LeadLAG / blk-leadlag.output-limits/clamped-and-recovers: valid over AntiWindup = true
+- LeadLAG / blk-leadlag.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- LeadLAG: continuous only (no Ts)
+- LeadLAG: Ymin and Ymax act only with AntiWindup = true
+- IndustrialControlSystems.Controllers.Blocks.P / blk-p.law: valid over continuous only; AntiWindup = false; useTS = false; one parameter set (2 (gain))
+- IndustrialControlSystems.Controllers.Blocks.P / blk-p.tracking: valid over useTS = true
+- IndustrialControlSystems.Controllers.Blocks.P / blk-p.output-limits: valid over Ymin = 0 &lt; Ymax = 1
+- IndustrialControlSystems.Controllers.Blocks.P / blk-p.output-limits/clamped-and-recovers: valid over AntiWindup = true
+- IndustrialControlSystems.Controllers.Blocks.P / blk-p.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- IndustrialControlSystems.Controllers.Blocks.P: continuous only (no Ts)
+- IndustrialControlSystems.Controllers.Blocks.P: Ymin and Ymax act only with AntiWindup = true
+- Relay / relay.switching-continuous: valid over Ts = 0; Th = 0.3
+- Relay / relay.switching-sampled: valid over Ts = 0.1 s; Th = 0.3
+- Relay: no hysteresis by default (Relay: none; RelayHysteresis: ThL = ThH = 0): chatters on a noisy or slowly crossing input
+- RelayHysteresis / relay-hysteresis.switching-continuous: valid over Ts = 0; ThL = -0.3, ThH = 0.3
+- RelayHysteresis / relay-hysteresis.switching-sampled: valid over Ts = 0.1 s; ThL = -0.3, ThH = 0.3
+- RelayHysteresis: no hysteresis by default (Relay: none; RelayHysteresis: ThL = ThH = 0): chatters on a noisy or slowly crossing input</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">blocks-relays</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-blocks-relays</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-blocks-relays" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Block" description="generated: the documentation of Block" source="modelica://IndustrialControlSystems.Controllers.Interfaces.Block"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" description="generated: the documentation of IndustrialControlSystems.Controllers.Blocks.ComplexPoles" source="modelica://IndustrialControlSystems.Controllers.Blocks.ComplexPoles"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-FO" description="generated: the documentation of FO" source="modelica://IndustrialControlSystems.Controllers.Blocks.FO"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.Blocks.I" description="generated: the documentation of IndustrialControlSystems.Controllers.Blocks.I" source="modelica://IndustrialControlSystems.Controllers.Blocks.I"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-LeadLAG" description="generated: the documentation of LeadLAG" source="modelica://IndustrialControlSystems.Controllers.Blocks.LeadLAG"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.Blocks.P" description="generated: the documentation of IndustrialControlSystems.Controllers.Blocks.P" source="modelica://IndustrialControlSystems.Controllers.Blocks.P"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Relay" description="generated: the documentation of Relay" source="modelica://IndustrialControlSystems.Controllers.Logic.Relay"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-RelayHysteresis" description="generated: the documentation of RelayHysteresis" source="modelica://IndustrialControlSystems.Controllers.Logic.RelayHysteresis"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Block" xlink:type="simple" xlink:href="#doc-Block" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-FO" xlink:type="simple" xlink:href="#doc-FO" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.Blocks.I" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.Blocks.I" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.Blocks.P" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.Blocks.P" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-LeadLAG" xlink:type="simple" xlink:href="#doc-LeadLAG" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Relay" xlink:type="simple" xlink:href="#doc-Relay" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-RelayHysteresis" xlink:type="simple" xlink:href="#doc-RelayHysteresis" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-blocks-relays.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-FO" xlink:type="simple" xlink:href="#model-FO" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.Blocks.I" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.Blocks.I" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.Blocks.P" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.Blocks.P" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-LeadLAG" xlink:type="simple" xlink:href="#model-LeadLAG" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Relay" xlink:type="simple" xlink:href="#model-Relay" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-RelayHysteresis" xlink:type="simple" xlink:href="#model-RelayHysteresis" description="generated: the classes whose behaviours are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-complexpoles.law" description="generated: behaviour blk-complexpoles.law on IndustrialControlSystems.Controllers.Blocks.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.ComplexPoles shall provide y over the domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + s + s^2))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-complexpoles.tracking" description="generated: behaviour blk-complexpoles.tracking on IndustrialControlSystems.Controllers.Blocks.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.ComplexPoles shall provide y over the domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-complexpoles.output-limits" description="generated: behaviour blk-complexpoles.output-limits on IndustrialControlSystems.Controllers.Blocks.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.ComplexPoles shall provide y over the domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-fo.law" description="generated: behaviour blk-fo.law on FO">
+          <stc:Content>FO shall provide y over the domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + 2 s))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-fo.tracking" description="generated: behaviour blk-fo.tracking on FO">
+          <stc:Content>FO shall provide y over the domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-fo.output-limits" description="generated: behaviour blk-fo.output-limits on FO">
+          <stc:Content>FO shall provide y over the domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-i.law" description="generated: behaviour blk-i.law on IndustrialControlSystems.Controllers.Blocks.I">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.I shall provide y over the domain: continuous only; AntiWindup = false; useTS = false; one parameter set (1/(5 s))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-i.tracking" description="generated: behaviour blk-i.tracking on IndustrialControlSystems.Controllers.Blocks.I">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.I shall provide y over the domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-i.output-limits" description="generated: behaviour blk-i.output-limits on IndustrialControlSystems.Controllers.Blocks.I">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.I shall provide y over the domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-leadlag.law" description="generated: behaviour blk-leadlag.law on LeadLAG">
+          <stc:Content>LeadLAG shall provide y over the domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2(1 + 2 s)/(1 + s))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-leadlag.tracking" description="generated: behaviour blk-leadlag.tracking on LeadLAG">
+          <stc:Content>LeadLAG shall provide y over the domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-leadlag.output-limits" description="generated: behaviour blk-leadlag.output-limits on LeadLAG">
+          <stc:Content>LeadLAG shall provide y over the domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-p.law" description="generated: behaviour blk-p.law on IndustrialControlSystems.Controllers.Blocks.P">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.P shall provide y over the domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2 (gain))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-p.tracking" description="generated: behaviour blk-p.tracking on IndustrialControlSystems.Controllers.Blocks.P">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.P shall provide y over the domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-blk-p.output-limits" description="generated: behaviour blk-p.output-limits on IndustrialControlSystems.Controllers.Blocks.P">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.P shall provide y over the domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-relay.switching-continuous" description="generated: behaviour relay.switching-continuous on Relay">
+          <stc:Content>Relay shall provide y over the domain: Ts = 0; Th = 0.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-relay.switching-sampled" description="generated: behaviour relay.switching-sampled on Relay">
+          <stc:Content>Relay shall provide y over the domain: Ts = 0.1 s; Th = 0.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-relay-hysteresis.switching-continuous" description="generated: behaviour relay-hysteresis.switching-continuous on RelayHysteresis">
+          <stc:Content>RelayHysteresis shall provide y over the domain: Ts = 0; ThL = -0.3, ThH = 0.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-relay-hysteresis.switching-sampled" description="generated: behaviour relay-hysteresis.switching-sampled on RelayHysteresis">
+          <stc:Content>RelayHysteresis shall provide y over the domain: Ts = 0.1 s; ThL = -0.3, ThH = 0.3</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-complexpoles.law" xlink:type="simple" xlink:href="#req-blk-complexpoles.law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-complexpoles.output-limits" xlink:type="simple" xlink:href="#req-blk-complexpoles.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-complexpoles.tracking" xlink:type="simple" xlink:href="#req-blk-complexpoles.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-fo.law" xlink:type="simple" xlink:href="#req-blk-fo.law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-fo.output-limits" xlink:type="simple" xlink:href="#req-blk-fo.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-fo.tracking" xlink:type="simple" xlink:href="#req-blk-fo.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-i.law" xlink:type="simple" xlink:href="#req-blk-i.law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-i.output-limits" xlink:type="simple" xlink:href="#req-blk-i.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-i.tracking" xlink:type="simple" xlink:href="#req-blk-i.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-leadlag.law" xlink:type="simple" xlink:href="#req-blk-leadlag.law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-leadlag.output-limits" xlink:type="simple" xlink:href="#req-blk-leadlag.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-leadlag.tracking" xlink:type="simple" xlink:href="#req-blk-leadlag.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-p.law" xlink:type="simple" xlink:href="#req-blk-p.law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-p.output-limits" xlink:type="simple" xlink:href="#req-blk-p.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-blk-p.tracking" xlink:type="simple" xlink:href="#req-blk-p.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-relay-hysteresis.switching-continuous" xlink:type="simple" xlink:href="#req-relay-hysteresis.switching-continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-relay-hysteresis.switching-sampled" xlink:type="simple" xlink:href="#req-relay-hysteresis.switching-sampled" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-relay.switching-continuous" xlink:type="simple" xlink:href="#req-relay.switching-continuous" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-relay.switching-sampled" xlink:type="simple" xlink:href="#req-relay.switching-sampled" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" description="generated: parameter declarations of IndustrialControlSystems.Controllers.Blocks.ComplexPoles" source="modelica://IndustrialControlSystems.Controllers.Blocks.ComplexPoles"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-FO" description="generated: parameter declarations of FO" source="modelica://IndustrialControlSystems.Controllers.Blocks.FO"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Controllers.Blocks.I" description="generated: parameter declarations of IndustrialControlSystems.Controllers.Blocks.I" source="modelica://IndustrialControlSystems.Controllers.Blocks.I"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-LeadLAG" description="generated: parameter declarations of LeadLAG" source="modelica://IndustrialControlSystems.Controllers.Blocks.LeadLAG"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Controllers.Blocks.P" description="generated: parameter declarations of IndustrialControlSystems.Controllers.Blocks.P" source="modelica://IndustrialControlSystems.Controllers.Blocks.P"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Relay" description="generated: parameter declarations of Relay" source="modelica://IndustrialControlSystems.Controllers.Logic.Relay"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-RelayHysteresis" description="generated: parameter declarations of RelayHysteresis" source="modelica://IndustrialControlSystems.Controllers.Logic.RelayHysteresis"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-complexpoles.law" xlink:type="simple" xlink:href="#req-blk-complexpoles.law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-complexpoles.output-limits" xlink:type="simple" xlink:href="#req-blk-complexpoles.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-complexpoles.tracking" xlink:type="simple" xlink:href="#req-blk-complexpoles.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-fo.law" xlink:type="simple" xlink:href="#req-blk-fo.law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-fo.output-limits" xlink:type="simple" xlink:href="#req-blk-fo.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-fo.tracking" xlink:type="simple" xlink:href="#req-blk-fo.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-i.law" xlink:type="simple" xlink:href="#req-blk-i.law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-i.output-limits" xlink:type="simple" xlink:href="#req-blk-i.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-i.tracking" xlink:type="simple" xlink:href="#req-blk-i.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-leadlag.law" xlink:type="simple" xlink:href="#req-blk-leadlag.law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-leadlag.output-limits" xlink:type="simple" xlink:href="#req-blk-leadlag.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-leadlag.tracking" xlink:type="simple" xlink:href="#req-blk-leadlag.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-p.law" xlink:type="simple" xlink:href="#req-blk-p.law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-p.output-limits" xlink:type="simple" xlink:href="#req-blk-p.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-blk-p.tracking" xlink:type="simple" xlink:href="#req-blk-p.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-relay-hysteresis.switching-continuous" xlink:type="simple" xlink:href="#req-relay-hysteresis.switching-continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-relay-hysteresis.switching-sampled" xlink:type="simple" xlink:href="#req-relay-hysteresis.switching-sampled" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-relay.switching-continuous" xlink:type="simple" xlink:href="#req-relay.switching-continuous" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-relay.switching-sampled" xlink:type="simple" xlink:href="#req-relay.switching-sampled" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-complexpoles.law-matches-msl-reference" description="generated: test-case requirement met by claim blk-complexpoles.law/matches-msl-reference">
+          <stc:Content>blk-complexpoles.law/matches-msl-reference: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-complexpoles.tracking-y-equals-tr" description="generated: test-case requirement met by claim blk-complexpoles.tracking/y-equals-tr">
+          <stc:Content>blk-complexpoles.tracking/y-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-complexpoles.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim blk-complexpoles.output-limits/clamped-and-recovers">
+          <stc:Content>blk-complexpoles.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-complexpoles.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim blk-complexpoles.output-limits/not-applied-without-antiwindup">
+          <stc:Content>blk-complexpoles.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-fo.law-matches-msl-reference" description="generated: test-case requirement met by claim blk-fo.law/matches-msl-reference">
+          <stc:Content>blk-fo.law/matches-msl-reference: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-fo.tracking-y-equals-tr" description="generated: test-case requirement met by claim blk-fo.tracking/y-equals-tr">
+          <stc:Content>blk-fo.tracking/y-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-fo.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim blk-fo.output-limits/clamped-and-recovers">
+          <stc:Content>blk-fo.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-fo.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim blk-fo.output-limits/not-applied-without-antiwindup">
+          <stc:Content>blk-fo.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-i.law-matches-msl-reference" description="generated: test-case requirement met by claim blk-i.law/matches-msl-reference">
+          <stc:Content>blk-i.law/matches-msl-reference: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-i.tracking-y-equals-tr" description="generated: test-case requirement met by claim blk-i.tracking/y-equals-tr">
+          <stc:Content>blk-i.tracking/y-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-i.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim blk-i.output-limits/clamped-and-recovers">
+          <stc:Content>blk-i.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-i.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim blk-i.output-limits/not-applied-without-antiwindup">
+          <stc:Content>blk-i.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-leadlag.law-matches-msl-reference" description="generated: test-case requirement met by claim blk-leadlag.law/matches-msl-reference">
+          <stc:Content>blk-leadlag.law/matches-msl-reference: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-leadlag.tracking-y-equals-tr" description="generated: test-case requirement met by claim blk-leadlag.tracking/y-equals-tr">
+          <stc:Content>blk-leadlag.tracking/y-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-leadlag.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim blk-leadlag.output-limits/clamped-and-recovers">
+          <stc:Content>blk-leadlag.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-leadlag.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim blk-leadlag.output-limits/not-applied-without-antiwindup">
+          <stc:Content>blk-leadlag.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-p.law-matches-msl-reference" description="generated: test-case requirement met by claim blk-p.law/matches-msl-reference">
+          <stc:Content>blk-p.law/matches-msl-reference: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-p.tracking-y-equals-tr" description="generated: test-case requirement met by claim blk-p.tracking/y-equals-tr">
+          <stc:Content>blk-p.tracking/y-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-p.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim blk-p.output-limits/clamped-and-recovers">
+          <stc:Content>blk-p.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-blk-p.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim blk-p.output-limits/not-applied-without-antiwindup">
+          <stc:Content>blk-p.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-relay.switching-continuous-switching-law" description="generated: test-case requirement met by claim relay.switching-continuous/switching-law">
+          <stc:Content>relay.switching-continuous/switching-law: accepted at chkRelay absTol 1e-9; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-relay.switching-sampled-switching-law" description="generated: test-case requirement met by claim relay.switching-sampled/switching-law">
+          <stc:Content>relay.switching-sampled/switching-law: accepted at chkRelay absTol 1e-9; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-relay-hysteresis.switching-continuous-switching-law" description="generated: test-case requirement met by claim relay-hysteresis.switching-continuous/switching-law">
+          <stc:Content>relay-hysteresis.switching-continuous/switching-law: accepted at chkRelay absTol 1e-9; report sec 3.4</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-relay-hysteresis.switching-sampled-switching-law" description="generated: test-case requirement met by claim relay-hysteresis.switching-sampled/switching-law">
+          <stc:Content>relay-hysteresis.switching-sampled/switching-law: accepted at chkRelay absTol 1e-9; report sec 3.4</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-complexpoles.law" xlink:type="simple" xlink:href="#req-blk-complexpoles.law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-complexpoles.output-limits" xlink:type="simple" xlink:href="#req-blk-complexpoles.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-complexpoles.tracking" xlink:type="simple" xlink:href="#req-blk-complexpoles.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-fo.law" xlink:type="simple" xlink:href="#req-blk-fo.law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-fo.output-limits" xlink:type="simple" xlink:href="#req-blk-fo.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-fo.tracking" xlink:type="simple" xlink:href="#req-blk-fo.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-i.law" xlink:type="simple" xlink:href="#req-blk-i.law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-i.output-limits" xlink:type="simple" xlink:href="#req-blk-i.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-i.tracking" xlink:type="simple" xlink:href="#req-blk-i.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-leadlag.law" xlink:type="simple" xlink:href="#req-blk-leadlag.law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-leadlag.output-limits" xlink:type="simple" xlink:href="#req-blk-leadlag.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-leadlag.tracking" xlink:type="simple" xlink:href="#req-blk-leadlag.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-p.law" xlink:type="simple" xlink:href="#req-blk-p.law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-p.output-limits" xlink:type="simple" xlink:href="#req-blk-p.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-blk-p.tracking" xlink:type="simple" xlink:href="#req-blk-p.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-relay-hysteresis.switching-continuous" xlink:type="simple" xlink:href="#req-relay-hysteresis.switching-continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-relay-hysteresis.switching-sampled" xlink:type="simple" xlink:href="#req-relay-hysteresis.switching-sampled" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-relay.switching-continuous" xlink:type="simple" xlink:href="#req-relay.switching-continuous" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-relay.switching-sampled" xlink:type="simple" xlink:href="#req-relay.switching-sampled" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-blocks-relays.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-complexpoles.law" description="generated: behaviour blk-complexpoles.law on IndustrialControlSystems.Controllers.Blocks.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.ComplexPoles offers y; validity domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + s + s^2))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-complexpoles.tracking" description="generated: behaviour blk-complexpoles.tracking on IndustrialControlSystems.Controllers.Blocks.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.ComplexPoles offers y; validity domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-complexpoles.output-limits" description="generated: behaviour blk-complexpoles.output-limits on IndustrialControlSystems.Controllers.Blocks.ComplexPoles">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.ComplexPoles offers y; validity domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-fo.law" description="generated: behaviour blk-fo.law on FO">
+          <stc:Content>FO offers y; validity domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + 2 s))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-fo.tracking" description="generated: behaviour blk-fo.tracking on FO">
+          <stc:Content>FO offers y; validity domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-fo.output-limits" description="generated: behaviour blk-fo.output-limits on FO">
+          <stc:Content>FO offers y; validity domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-i.law" description="generated: behaviour blk-i.law on IndustrialControlSystems.Controllers.Blocks.I">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.I offers y; validity domain: continuous only; AntiWindup = false; useTS = false; one parameter set (1/(5 s))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-i.tracking" description="generated: behaviour blk-i.tracking on IndustrialControlSystems.Controllers.Blocks.I">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.I offers y; validity domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-i.output-limits" description="generated: behaviour blk-i.output-limits on IndustrialControlSystems.Controllers.Blocks.I">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.I offers y; validity domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-leadlag.law" description="generated: behaviour blk-leadlag.law on LeadLAG">
+          <stc:Content>LeadLAG offers y; validity domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2(1 + 2 s)/(1 + s))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-leadlag.tracking" description="generated: behaviour blk-leadlag.tracking on LeadLAG">
+          <stc:Content>LeadLAG offers y; validity domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-leadlag.output-limits" description="generated: behaviour blk-leadlag.output-limits on LeadLAG">
+          <stc:Content>LeadLAG offers y; validity domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-p.law" description="generated: behaviour blk-p.law on IndustrialControlSystems.Controllers.Blocks.P">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.P offers y; validity domain: continuous only; AntiWindup = false; useTS = false; one parameter set (2 (gain))</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-p.tracking" description="generated: behaviour blk-p.tracking on IndustrialControlSystems.Controllers.Blocks.P">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.P offers y; validity domain: useTS = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-blk-p.output-limits" description="generated: behaviour blk-p.output-limits on IndustrialControlSystems.Controllers.Blocks.P">
+          <stc:Content>IndustrialControlSystems.Controllers.Blocks.P offers y; validity domain: Ymin = 0 &lt; Ymax = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-relay.switching-continuous" description="generated: behaviour relay.switching-continuous on Relay">
+          <stc:Content>Relay offers y; validity domain: Ts = 0; Th = 0.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-relay.switching-sampled" description="generated: behaviour relay.switching-sampled on Relay">
+          <stc:Content>Relay offers y; validity domain: Ts = 0.1 s; Th = 0.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-relay-hysteresis.switching-continuous" description="generated: behaviour relay-hysteresis.switching-continuous on RelayHysteresis">
+          <stc:Content>RelayHysteresis offers y; validity domain: Ts = 0; ThL = -0.3, ThH = 0.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-relay-hysteresis.switching-sampled" description="generated: behaviour relay-hysteresis.switching-sampled on RelayHysteresis">
+          <stc:Content>RelayHysteresis offers y; validity domain: Ts = 0.1 s; ThL = -0.3, ThH = 0.3</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-complexpoles.law-matches-msl-reference" description="generated: claim blk-complexpoles.law/matches-msl-reference">
+          <stc:Content>without limits and tracking y equals 2/(1 + s + s^2) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step -- referent cross-model, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4; domain continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + s + s^2)); evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.ComplexPoles.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-complexpoles.tracking-y-equals-tr" description="generated: claim blk-complexpoles.tracking/y-equals-tr">
+          <stc:Content>with TS true y equals TR (limited with AntiWindup) from 1 s after TS rises -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.4; domain useTS = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.ComplexPoles</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-complexpoles.output-limits-clamped-and-recovers" description="generated: claim blk-complexpoles.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true y stays within [Ymin, Ymax] and leaves Ymax within 3 s of the input reversal -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.4; domain AntiWindup = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.ComplexPoles</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-complexpoles.output-limits-not-applied-without-antiwindup" description="generated: claim blk-complexpoles.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: y goes above Ymax and below Ymin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4; domain AntiWindup = false; evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.ComplexPoles.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.ComplexPoles</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-fo.law-matches-msl-reference" description="generated: claim blk-fo.law/matches-msl-reference">
+          <stc:Content>without limits and tracking y equals 2/(1 + 2 s) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step -- referent cross-model, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4; domain continuous only; AntiWindup = false; useTS = false; one parameter set (2/(1 + 2 s)); evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.FO.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-fo.tracking-y-equals-tr" description="generated: claim blk-fo.tracking/y-equals-tr">
+          <stc:Content>with TS true y equals TR (limited with AntiWindup) from 1 s after TS rises -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.4; domain useTS = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.FO</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-fo.output-limits-clamped-and-recovers" description="generated: claim blk-fo.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true y stays within [Ymin, Ymax] and leaves Ymax within 3 s of the input reversal -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.4; domain AntiWindup = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.FO</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-fo.output-limits-not-applied-without-antiwindup" description="generated: claim blk-fo.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: y goes above Ymax and below Ymin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4; domain AntiWindup = false; evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.FO.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.FO</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-i.law-matches-msl-reference" description="generated: claim blk-i.law/matches-msl-reference">
+          <stc:Content>without limits and tracking y equals 1/(5 s) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4; domain continuous only; AntiWindup = false; useTS = false; one parameter set (1/(5 s)); evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.I.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-i.tracking-y-equals-tr" description="generated: claim blk-i.tracking/y-equals-tr">
+          <stc:Content>with TS true y equals TR (limited with AntiWindup) from 1 s after TS rises -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.4; domain useTS = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-i.output-limits-clamped-and-recovers" description="generated: claim blk-i.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true y stays within [Ymin, Ymax] and leaves Ymax within 3 s of the input reversal -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.4; domain AntiWindup = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-i.output-limits-not-applied-without-antiwindup" description="generated: claim blk-i.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: y goes above Ymax and below Ymin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4; domain AntiWindup = false; evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.I.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-leadlag.law-matches-msl-reference" description="generated: claim blk-leadlag.law/matches-msl-reference">
+          <stc:Content>without limits and tracking y equals 2(1 + 2 s)/(1 + s) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4; domain continuous only; AntiWindup = false; useTS = false; one parameter set (2(1 + 2 s)/(1 + s)); evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.LeadLAG.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-leadlag.tracking-y-equals-tr" description="generated: claim blk-leadlag.tracking/y-equals-tr">
+          <stc:Content>with TS true y equals TR (limited with AntiWindup) from 1 s after TS rises -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.4; domain useTS = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.LeadLAG</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-leadlag.output-limits-clamped-and-recovers" description="generated: claim blk-leadlag.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true y stays within [Ymin, Ymax] and leaves Ymax within 3 s of the input reversal -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.4; domain AntiWindup = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.LeadLAG</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-leadlag.output-limits-not-applied-without-antiwindup" description="generated: claim blk-leadlag.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: y goes above Ymax and below Ymin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4; domain AntiWindup = false; evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.LeadLAG.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.LeadLAG</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-p.law-matches-msl-reference" description="generated: claim blk-p.law/matches-msl-reference">
+          <stc:Content>without limits and tracking y equals 2 (gain) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4; domain continuous only; AntiWindup = false; useTS = false; one parameter set (2 (gain)); evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.P.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-p.tracking-y-equals-tr" description="generated: claim blk-p.tracking/y-equals-tr">
+          <stc:Content>with TS true y equals TR (limited with AntiWindup) from 1 s after TS rises -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.4; domain useTS = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-p.output-limits-clamped-and-recovers" description="generated: claim blk-p.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true y stays within [Ymin, Ymax] and leaves Ymax within 3 s of the input reversal -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.4; domain AntiWindup = true; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-blk-p.output-limits-not-applied-without-antiwindup" description="generated: claim blk-p.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: y goes above Ymax and below Ymin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.4; domain AntiWindup = false; evidence report sec 3.4; Tests.Controllers.MCDC.Blocks.P.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-relay.switching-continuous-switching-law" description="generated: claim relay.switching-continuous/switching-law">
+          <stc:Content>y = Ymax where u &gt;= Th and Ymin elsewhere (no hysteresis), away from the thresholds by more than the input moves in one sample -- referent closed-form, accepted at chkRelay absTol 1e-9; report sec 3.4; domain Ts = 0; Th = 0.3; evidence report sec 3.4; Tests.Controllers.MCDC.Logic.Relay.Base</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-relay.switching-sampled-switching-law" description="generated: claim relay.switching-sampled/switching-law">
+          <stc:Content>y = Ymax where u &gt;= Th and Ymin elsewhere (no hysteresis), away from the thresholds by more than the input moves in one sample -- referent closed-form, accepted at chkRelay absTol 1e-9; report sec 3.4; domain Ts = 0.1 s; Th = 0.3; evidence report sec 3.4; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.Relay</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-relay-hysteresis.switching-continuous-switching-law" description="generated: claim relay-hysteresis.switching-continuous/switching-law">
+          <stc:Content>y = Ymax after u reached ThH, Ymin after u reached ThL, and initState before either, with initState false and true, away from the thresholds by more than the input moves in one sample -- referent closed-form, accepted at chkRelay absTol 1e-9; report sec 3.4; domain Ts = 0; ThL = -0.3, ThH = 0.3; evidence report sec 3.4; Tests.Controllers.MCDC.Logic.RelayHysteresis.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.RelayHysteresis</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-relay-hysteresis.switching-sampled-switching-law" description="generated: claim relay-hysteresis.switching-sampled/switching-law">
+          <stc:Content>y = Ymax after u reached ThH, Ymin after u reached ThL, and initState before either, with initState false and true, away from the thresholds by more than the input moves in one sample -- referent closed-form, accepted at chkRelay absTol 1e-9; report sec 3.4; domain Ts = 0.1 s; ThL = -0.3, ThH = 0.3; evidence report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Logic.RelayHysteresis</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-blk-complexpoles.law" xlink:type="simple" xlink:href="#eff-blk-complexpoles.law" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-blocks-relays.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-complexpoles.law" xlink:type="simple" xlink:href="#eff-blk-complexpoles.law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-complexpoles.output-limits" xlink:type="simple" xlink:href="#eff-blk-complexpoles.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-complexpoles.tracking" xlink:type="simple" xlink:href="#eff-blk-complexpoles.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-fo.law" xlink:type="simple" xlink:href="#eff-blk-fo.law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-fo.output-limits" xlink:type="simple" xlink:href="#eff-blk-fo.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-fo.tracking" xlink:type="simple" xlink:href="#eff-blk-fo.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-i.law" xlink:type="simple" xlink:href="#eff-blk-i.law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-i.output-limits" xlink:type="simple" xlink:href="#eff-blk-i.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-i.tracking" xlink:type="simple" xlink:href="#eff-blk-i.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-leadlag.law" xlink:type="simple" xlink:href="#eff-blk-leadlag.law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-leadlag.output-limits" xlink:type="simple" xlink:href="#eff-blk-leadlag.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-leadlag.tracking" xlink:type="simple" xlink:href="#eff-blk-leadlag.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-p.law" xlink:type="simple" xlink:href="#eff-blk-p.law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-p.output-limits" xlink:type="simple" xlink:href="#eff-blk-p.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-blk-p.tracking" xlink:type="simple" xlink:href="#eff-blk-p.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-relay-hysteresis.switching-continuous" xlink:type="simple" xlink:href="#eff-relay-hysteresis.switching-continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-relay-hysteresis.switching-sampled" xlink:type="simple" xlink:href="#eff-relay-hysteresis.switching-sampled" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-relay.switching-continuous" xlink:type="simple" xlink:href="#eff-relay.switching-continuous" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-relay.switching-sampled" xlink:type="simple" xlink:href="#eff-relay.switching-sampled" description="generated: the behaviours the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" description="generated" source="modelica://IndustrialControlSystems.Controllers.Blocks.ComplexPoles"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-FO" description="generated" source="modelica://IndustrialControlSystems.Controllers.Blocks.FO"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Controllers.Blocks.I" description="generated" source="modelica://IndustrialControlSystems.Controllers.Blocks.I"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-LeadLAG" description="generated" source="modelica://IndustrialControlSystems.Controllers.Blocks.LeadLAG"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Controllers.Blocks.P" description="generated" source="modelica://IndustrialControlSystems.Controllers.Blocks.P"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Relay" description="generated" source="modelica://IndustrialControlSystems.Controllers.Logic.Relay"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-RelayHysteresis" description="generated" source="modelica://IndustrialControlSystems.Controllers.Logic.RelayHysteresis"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-complexpoles.law-matches-msl-reference" xlink:type="simple" xlink:href="#claim-blk-complexpoles.law-matches-msl-reference" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-complexpoles.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-blk-complexpoles.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-complexpoles.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-blk-complexpoles.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-complexpoles.tracking-y-equals-tr" xlink:type="simple" xlink:href="#claim-blk-complexpoles.tracking-y-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-fo.law-matches-msl-reference" xlink:type="simple" xlink:href="#claim-blk-fo.law-matches-msl-reference" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-fo.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-blk-fo.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-fo.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-blk-fo.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-fo.tracking-y-equals-tr" xlink:type="simple" xlink:href="#claim-blk-fo.tracking-y-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-i.law-matches-msl-reference" xlink:type="simple" xlink:href="#claim-blk-i.law-matches-msl-reference" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-i.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-blk-i.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-i.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-blk-i.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-i.tracking-y-equals-tr" xlink:type="simple" xlink:href="#claim-blk-i.tracking-y-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-leadlag.law-matches-msl-reference" xlink:type="simple" xlink:href="#claim-blk-leadlag.law-matches-msl-reference" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-leadlag.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-blk-leadlag.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-leadlag.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-blk-leadlag.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-leadlag.tracking-y-equals-tr" xlink:type="simple" xlink:href="#claim-blk-leadlag.tracking-y-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-p.law-matches-msl-reference" xlink:type="simple" xlink:href="#claim-blk-p.law-matches-msl-reference" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-p.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-blk-p.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-p.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-blk-p.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-blk-p.tracking-y-equals-tr" xlink:type="simple" xlink:href="#claim-blk-p.tracking-y-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-relay-hysteresis.switching-continuous-switching-law" xlink:type="simple" xlink:href="#claim-relay-hysteresis.switching-continuous-switching-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-relay-hysteresis.switching-sampled-switching-law" xlink:type="simple" xlink:href="#claim-relay-hysteresis.switching-sampled-switching-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-relay.switching-continuous-switching-law" xlink:type="simple" xlink:href="#claim-relay.switching-continuous-switching-law" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-relay.switching-sampled-switching-law" xlink:type="simple" xlink:href="#claim-relay.switching-sampled-switching-law" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Tests.Controllers.MCDC.Blocks.ComplexPoles.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Tracking" description="generated" source="modelica://Tests.Controllers.MCDC.Blocks.ComplexPoles.Tracking"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TrackingAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.Blocks.ComplexPoles.TrackingAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-AntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.Blocks.ComplexPoles.AntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Sampled" description="generated" source="modelica://Tests.Controllers.MCDC.Logic.Relay.Sampled"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-InitTrue" description="generated" source="modelica://Tests.Controllers.MCDC.Logic.RelayHysteresis.InitTrue"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledInitTrue" description="generated" source="modelica://Tests.Controllers.MCDC.Logic.RelayHysteresis.SampledInitTrue"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-FO" xlink:type="simple" xlink:href="#model-FO" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.Blocks.ComplexPoles" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Controllers.Blocks.I" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.Blocks.I" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Controllers.Blocks.P" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.Blocks.P" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-LeadLAG" xlink:type="simple" xlink:href="#model-LeadLAG" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Relay" xlink:type="simple" xlink:href="#model-Relay" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-RelayHysteresis" xlink:type="simple" xlink:href="#model-RelayHysteresis" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-AntiWindup" xlink:type="simple" xlink:href="#test-AntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-InitTrue" xlink:type="simple" xlink:href="#test-InitTrue" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Sampled" xlink:type="simple" xlink:href="#test-Sampled" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledInitTrue" xlink:type="simple" xlink:href="#test-SampledInitTrue" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Tracking" xlink:type="simple" xlink:href="#test-Tracking" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TrackingAntiWindup" xlink:type="simple" xlink:href="#test-TrackingAntiWindup" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.4" description="generated: report section 3.4: Process-like blocks and relays" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-3.4"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family blocks-relays: 7 class(es) with records of 8, 19 behaviour(s), 24 claim(s) -- referents closed-form 22, cross-model 2; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems-blocks-relays.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-blocks-relays.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

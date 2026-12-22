@@ -4,5 +4,9 @@ model SampledGainScheduling "P: gain-scheduling input on (Kp_GS = 4), sampled (T
   annotation (experiment(StopTime=40, Interval=0.01, Tolerance=1e-6), Documentation(info="<html>
 <p>P: gain-scheduling input on (Kp_GS = 4), sampled (Ts = 0.05). Configuration: <code>useGS=true, Ts=0.05</code>.</p>
 <p>MC/DC role: pairs with Sampled for useGS (output follows the scheduled gain).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"p-controller.gain-scheduling/scheduled-gains-used",
+                "p-controller.output-limits/not-applied-without-antiwindup"}));
 end SampledGainScheduling;

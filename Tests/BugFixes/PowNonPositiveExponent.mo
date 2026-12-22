@@ -18,5 +18,8 @@ accepts a non-zero base with a zero or negative exponent: <code>2^u2</code> with
 going from -1 to 1, and the sampled <code>0.5^(-2) = 4</code>. Up to version 2.0.0 the
 assertion was inverted and stopped the simulation at <code>t = 0</code> (any <code>u1 &ne; 0</code>
 with <code>u2 &le; 0</code>).</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"real-pow.continuous/non-positive-exponent"}));
 end PowNonPositiveExponent;

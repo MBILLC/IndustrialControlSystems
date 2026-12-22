@@ -51,7 +51,38 @@ info="
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "5201740ef1d90c8ba465312259fb2ebccca713b7e15081d1f0cc53b618e9a9cf",
+      effects = {
+        __CMP_Effect(
+          id = "nand-gate.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; 3 and 2 inputs",
+          claims = {
+            __CMP_Claim(
+              id = "nand-gate.continuous/truth-table",
+              referent = "closed-form",
+              statement = "y is the negated AND of the inputs for every combination",
+              tolerance = "chk_nand3c (exact); chk_nand2c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates")
+          }),
+        __CMP_Effect(
+          id = "nand-gate.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; 3 inputs",
+          claims = {
+            __CMP_Claim(
+              id = "nand-gate.sampled/truth-table",
+              referent = "closed-form",
+              statement = "y is the negated AND of the inputs for every combination, at the samples",
+              tolerance = "chk_nand3s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Nand;

@@ -22,7 +22,7 @@ model Expression "User defined real function"
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>"));
   parameter String fname = "F name"
@@ -51,7 +51,7 @@ consistent with the function <code>f</code>.</p>
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>"));
 equation
@@ -164,7 +164,50 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "9c041d7ee75266e6c9dd9dbd378ada9741de157d33a460ff3214937d772a26e9",
+      effects = {
+        __CMP_Effect(
+          id = "real-expression.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; floating point",
+          claims = {
+            __CMP_Claim(
+              id = "real-expression.continuous/operation",
+              referent = "closed-form",
+              statement = "y is the user function (here the sum of the inputs, 0 without inputs)",
+              tolerance = "chkY absTol 1e-9, relTol 1e-9; report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.MCDC.RealType.Expression.Base; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Expression")
+          }),
+        __CMP_Effect(
+          id = "real-expression.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; floating point",
+          claims = {
+            __CMP_Claim(
+              id = "real-expression.sampled/operation",
+              referent = "closed-form",
+              statement = "y is the user function (here the sum of the inputs, 0 without inputs)",
+              tolerance = "chkY absTol 1e-9, relTol 1e-9; report sec 3.9",
+              evidence = "report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Expression")
+          }),
+        __CMP_Effect(
+          id = "real-expression.fixed-point",
+          provides = {"y"},
+          domain = "FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "real-expression.fixed-point/quantised-and-saturated",
+              referent = "closed-form",
+              statement = "y is the user function (here the sum of the inputs, 0 without inputs) limited to the representable range and within the quantisation, and reaches a limit in the saturating phases",
+              tolerance = "chkY absTol 0.02, relTol 0.02; saturates (Witness); report sec 3.9",
+              evidence = "report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Expression")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Expression;

@@ -76,7 +76,26 @@ algorithm
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "567ef2046e24a5fdf05f6fcadfd0c2bc42a6044242f2871b28631cbb538f1882",
+      effects = {
+        __CMP_Effect(
+          id = "noisegen.statistics",
+          provides = {"y"},
+          domain = "amp = 1, Ts = 0.01 s, negligible filter time constant; 20000 samples",
+          claims = {
+            __CMP_Claim(
+              id = "noisegen.statistics/zero-mean-bounded",
+              referent = "closed-form",
+              statement = "the raw sample is uniform in [-amp/2, amp/2): the mean of 20000 samples is 0 within 0.01*amp and every sample is in [-amp/2, amp/2]",
+              tolerance = "passed of NoiseGenZeroMean; report sec 3.10",
+              evidence = "report sec 3.10; Tests.BugFixes.NoiseGenZeroMean")
+          })
+      },
+      limitations = {"pseudo-random, deterministic for a given seed; only the mean and the range are verified, not the spectrum"}));
 end noiseGen;

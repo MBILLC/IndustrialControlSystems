@@ -55,5 +55,9 @@ continuous plant output.</li>
 <li><code>delay_multi</code>: <a href=\"modelica://IndustrialControlSystems.LinearSystems.Discrete.MultiStepsDelay\">Discrete.MultiStepsDelay</a>
 with N = 3 and the continuous ramp: Y(z) = z<sup>-3</sup>U(z), so the output should be (k-3)Ts.</li></ul>
 <p>The verdict is <code>passed</code>.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"delay-discrete.one-sample/z-inverse",
+                "multidelay-discrete.n-samples/z-inverse-n"}));
 end DiscreteDelay;

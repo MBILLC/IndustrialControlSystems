@@ -1,0 +1,190 @@
+# Families of IndustrialControlSystems: every class outside library.excluded_dirs in exactly one family.
+# Split by referent (Resources/planning/CredibilitySurvey.md section 2), not by top-level package:
+# each family's classes are verified against the same kind of reference, one report section per family.
+# Qualified names: ICS has 30 short names shared by two or more classes (Controllers.P, Controllers.Blocks.P).
+# role: mathematical-algorithmic -- the classes compute a definition (control law, discretisation, logic,
+#   arithmetic, signal) and are right when they do; verification shows that, and calibration and validation
+#   do not apply (schemas extensions/modelica/docs/01; owner decision of 2026-12-21). Until then: physics.
+# level: CL1 for every family with claims, because CL2 and higher need the owner's signature and signing is
+#   on hold. It is not a ceiling of the evidence: the report states in chapter 6 the level each family's
+#   evidence supports. Every claim passed in the report run named in the records.
+# A function package is one member and stands for its functions; its record covers them. One package is in one
+#   family: MathOperations.RealType.Functions is in math-operations (it was split with signals until
+#   2026-12-21), because the package belongs to the Real arithmetic there and its functions compute Real
+#   numbers; the set-point blocks in signals claim only that they pass their inputs on to fSmoothStep and f.
+# interfaces: structural, CL1 is nominal (the schema accepts CL1-CL4 only; RotorDynamics does the same):
+# a structural family has no claims and its level never constrains a task.
+schema: 1
+families:
+  pid-controllers:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'PID-family controllers (P, I, D, PI, PD, PID)'
+    summary: 'The industrial P, I, D, PI, PD and PID controllers, each continuous (Ts = 0) or sampled (Ts > 0, BE/FE/TU), with tracking, bias, output limits and anti-windup, gain scheduling (P, PI, I) and CS_start initialisation; and the base class that maps the discretisation method to alfa and defaults the conditional inputs.'
+    classes:
+    - IndustrialControlSystems.Controllers.D
+    - IndustrialControlSystems.Controllers.I
+    - IndustrialControlSystems.Controllers.P
+    - IndustrialControlSystems.Controllers.PD
+    - IndustrialControlSystems.Controllers.PI
+    - IndustrialControlSystems.Controllers.PID
+    - IndustrialControlSystems.Controllers.Interfaces.Controller
+  digital-pid:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Digital two-degree-of-freedom PIDs'
+    summary: 'The incremental (velocity-form) digital PID_2dof and its time-division-output (PWM) variants, with manual, forbid-increment/decrement, tracking and bias modes; and the base class that defaults those mode inputs.'
+    classes:
+    - IndustrialControlSystems.Controllers.Digital.PID_2dof
+    - IndustrialControlSystems.Controllers.Digital.PID_2dof_TDO
+    - IndustrialControlSystems.Controllers.Digital.PID_2dof_TDO_FullyEventBased
+    - IndustrialControlSystems.Controllers.Digital.Interfaces.Controller
+  autotuning:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Relay autotuners for PI controllers'
+    summary: 'The relay-plus-integrator PI autotuners of Leva and Bonvini (2011): fully digital and mixed-mode, the oscillation test, the tuning formulas and the bumpless return to PI.'
+    classes:
+    - IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCdigital
+    - IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCmixedMode
+  blocks-relays:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Process-like blocks with tracking, and relays'
+    summary: 'Controllers.Blocks (P, I, FO, LeadLAG, ComplexPoles) with tracking and limiter, their tracking base class, and the Relay and RelayHysteresis on/off controllers.'
+    classes:
+    - IndustrialControlSystems.Controllers.Interfaces.Block
+    - IndustrialControlSystems.Controllers.Blocks.ComplexPoles
+    - IndustrialControlSystems.Controllers.Blocks.FO
+    - IndustrialControlSystems.Controllers.Blocks.I
+    - IndustrialControlSystems.Controllers.Blocks.LeadLAG
+    - IndustrialControlSystems.Controllers.Blocks.P
+    - IndustrialControlSystems.Controllers.Logic.Relay
+    - IndustrialControlSystems.Controllers.Logic.RelayHysteresis
+  linear-continuous:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Continuous-time linear systems'
+    summary: 'First order, integrator, lead-lag, complex poles, two-poles-two-zeroes, general transfer function, pure delay and the Smith-predictor delay term, in continuous time.'
+    classes:
+    - IndustrialControlSystems.LinearSystems.Continuous.ComplexPoles
+    - IndustrialControlSystems.LinearSystems.Continuous.Delay
+    - IndustrialControlSystems.LinearSystems.Continuous.FirstOrder
+    - IndustrialControlSystems.LinearSystems.Continuous.Integrator
+    - IndustrialControlSystems.LinearSystems.Continuous.LeadLag
+    - IndustrialControlSystems.LinearSystems.Continuous.SmithDelay
+    - IndustrialControlSystems.LinearSystems.Continuous.TransferFunction
+    - IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes
+  linear-discrete:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Sampled linear systems and discretisation'
+    summary: 'The sampled counterparts of the linear systems, the multi-step delay, the BE/FE/TU recurrence functions, the discretisation-method type and the base class that maps it to alfa.'
+    classes:
+    - IndustrialControlSystems.LinearSystems.Interfaces.DiscreteBaseBlock
+    - IndustrialControlSystems.LinearSystems.Discrete.ComplexPoles
+    - IndustrialControlSystems.LinearSystems.Discrete.Delay
+    - IndustrialControlSystems.LinearSystems.Discrete.FirstOrder
+    - IndustrialControlSystems.LinearSystems.Discrete.Integrator
+    - IndustrialControlSystems.LinearSystems.Discrete.LeadLag
+    - IndustrialControlSystems.LinearSystems.Discrete.MultiStepsDelay
+    - IndustrialControlSystems.LinearSystems.Discrete.TransferFunction
+    - IndustrialControlSystems.LinearSystems.Discrete.TwoPolesTwoZeroes
+    - IndustrialControlSystems.LinearSystems.Discrete.Functions
+    - IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod
+  timers-counters:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'PLC timers and counters'
+    summary: 'Sampled pulse and delay timers (rising/falling-edge variants, residual time), the up/down counter, and their edge, hold and timing functions.'
+    classes:
+    - IndustrialControlSystems.Logical.Timers.Timer_OffDelay
+    - IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Fedge
+    - IndustrialControlSystems.Logical.Timers.Timer_OffDelay_Redge
+    - IndustrialControlSystems.Logical.Timers.Timer_On
+    - IndustrialControlSystems.Logical.Timers.Timer_On_Redge
+    - IndustrialControlSystems.Logical.Timers.Functions
+    - IndustrialControlSystems.Logical.Counter.Counter
+    - IndustrialControlSystems.Logical.Counter.Functions
+  logic-comparisons:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Logic gates, flip-flop and comparisons'
+    summary: 'Sampled or continuous Boolean gates, the SR flip-flop (reset- or set-dominant), their Boolean functions, and the Real and Integer comparisons.'
+    classes:
+    - IndustrialControlSystems.Logical.LogicalOperations.And
+    - IndustrialControlSystems.Logical.LogicalOperations.FlipFlopSR
+    - IndustrialControlSystems.Logical.LogicalOperations.Nand
+    - IndustrialControlSystems.Logical.LogicalOperations.Nor
+    - IndustrialControlSystems.Logical.LogicalOperations.Not
+    - IndustrialControlSystems.Logical.LogicalOperations.Or
+    - IndustrialControlSystems.Logical.LogicalOperations.Xnor
+    - IndustrialControlSystems.Logical.LogicalOperations.Xor
+    - IndustrialControlSystems.Logical.LogicalOperations.Functions
+    - IndustrialControlSystems.Logical.Comparisons.RealType.Equal
+    - IndustrialControlSystems.Logical.Comparisons.RealType.Great
+    - IndustrialControlSystems.Logical.Comparisons.RealType.GreatEq
+    - IndustrialControlSystems.Logical.Comparisons.RealType.Less
+    - IndustrialControlSystems.Logical.Comparisons.RealType.LessEq
+    - IndustrialControlSystems.Logical.Comparisons.RealType.NotEqual
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.Equal
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.Great
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.GreatEq
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.Less
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.LessEq
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.NotEqual
+  math-operations:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Real and Integer arithmetic with optional fixed point'
+    summary: 'Add, Sub, Mult, Div, Pow, Mod and user Expression blocks on Real (optionally fixed-point, Nbit, scaleFactor) and Integer signals, and the Real functions: fixed-point conversion, smooth step and smooth tooth.'
+    classes:
+    - IndustrialControlSystems.MathOperations.RealType.Add
+    - IndustrialControlSystems.MathOperations.RealType.Div
+    - IndustrialControlSystems.MathOperations.RealType.Expression
+    - IndustrialControlSystems.MathOperations.RealType.Mult
+    - IndustrialControlSystems.MathOperations.RealType.Pow
+    - IndustrialControlSystems.MathOperations.RealType.Sub
+    - IndustrialControlSystems.MathOperations.RealType.Functions
+    - IndustrialControlSystems.MathOperations.IntegerType.Add
+    - IndustrialControlSystems.MathOperations.IntegerType.Div
+    - IndustrialControlSystems.MathOperations.IntegerType.Expression
+    - IndustrialControlSystems.MathOperations.IntegerType.Mod
+    - IndustrialControlSystems.MathOperations.IntegerType.Mult
+    - IndustrialControlSystems.MathOperations.IntegerType.Pow
+    - IndustrialControlSystems.MathOperations.IntegerType.Sub
+  signals:
+    role: mathematical-algorithmic
+    level: CL1
+    title: 'Set-point and test signals'
+    summary: 'Smooth step and tooth set-point generators with parabolic junctions, their obsolete misspelled aliases, and the filtered noise generator.'
+    classes:
+    - IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep
+    - IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal
+    - IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThooth
+    - IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThoothSignal
+    - IndustrialControlSystems.MathOperations.RealType.Signals.SmoothTooth
+    - IndustrialControlSystems.MathOperations.RealType.Signals.SmoothToothSignal
+    - IndustrialControlSystems.MathOperations.RealType.Signals.noiseGen
+  interfaces:
+    role: structural
+    level: CL1
+    title: 'Interfaces: connectors-only partial models and partial functions'
+    summary: 'Partial models that declare only connectors and parameters (no behavioural equations) and the partial function signatures that blocks redeclare. Their level is their own and never constrains a task.'
+    classes:
+    - IndustrialControlSystems.LinearSystems.Interfaces.BaseBlock
+    - IndustrialControlSystems.Controllers.Interfaces.BaseBlock
+    - IndustrialControlSystems.MathOperations.RealType.Interfaces.RealNinOperation
+    - IndustrialControlSystems.MathOperations.RealType.Interfaces.RealSimpleOperation
+    - IndustrialControlSystems.MathOperations.IntegerType.Interfaces.IntNinOperation
+    - IndustrialControlSystems.MathOperations.IntegerType.Interfaces.IntSimpleOperation
+    - IndustrialControlSystems.Logical.Timers.Interfaces.BaseResidualTimer
+    - IndustrialControlSystems.Logical.Timers.Interfaces.BaseTimer
+    - IndustrialControlSystems.Logical.LogicalOperations.Interfaces.LogicalBlock
+    - IndustrialControlSystems.Logical.LogicalOperations.Interfaces.LogicalBlock2x2
+    - IndustrialControlSystems.Logical.Counter.Interfaces.BaseCounter
+    - IndustrialControlSystems.Logical.Comparisons.RealType.Interfaces.RealComparison
+    - IndustrialControlSystems.Logical.Comparisons.IntegerType.Interfaces.IntComparison
+    - IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction
+    - IndustrialControlSystems.MathOperations.RealType.Functions.GeneralReScalingFunction
+    - IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction

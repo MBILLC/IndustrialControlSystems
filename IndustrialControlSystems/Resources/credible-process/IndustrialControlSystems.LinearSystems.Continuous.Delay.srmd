@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.LinearSystems.Continuous.Delay">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.LinearSystems.Continuous.Delay</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Time delay -- behaviours and offered quantities: delay-continuous.response: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">delay-continuous.response: T = 1.5 s; 0.2 Hz unit sine</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">fixed delay only; the tool interpolates the delay buffer</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">T = 0 is refused (assert): the delay time must be greater than 0; shown by the regression case LinearSystems_ContinuousClosedForms_Refuse_Delay_T_Zero, not by this report</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-linear-continuous.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">delay-continuous.response/closed-form: report sec 3.5; Tests.LinearSystems.ContinuousClosedForms</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

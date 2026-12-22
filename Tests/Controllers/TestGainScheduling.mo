@@ -104,5 +104,10 @@ equation
 <ul>
 <li>November 2026: added as a regression test for the 2.0.1 controller fixes (Hubertus Tummescheit).</li>
 </ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"i-controller.gain-scheduling/scheduled-gains-used",
+                "p-controller.gain-scheduling/scheduled-gains-used",
+                "pi-controller.gain-scheduling/scheduled-gains-used"}));
 end TestGainScheduling;

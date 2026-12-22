@@ -123,5 +123,10 @@ equation
 <ul>
 <li>November 2026: added as a regression test for the 2.0.1 controller fixes (Hubertus Tummescheit).</li>
 </ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"i-controller.tracking/bias-not-added",
+                "pi-controller.tracking/bias-not-added",
+                "pid-controller.tracking/bias-not-added"}));
 end TestTracking_bias;

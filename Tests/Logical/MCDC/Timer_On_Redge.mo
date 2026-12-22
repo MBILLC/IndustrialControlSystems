@@ -49,5 +49,8 @@ equation
 <p>MC/DC scenario of <a href=\"modelica://IndustrialControlSystems.Logical.Timers.Timer_On_Redge\">Timer_On_Redge</a> (no options; its decisions are run-time): S on [1.03, 6.03] (longer than PV = 2 s), [8.03, 9.03] (shorter) and [11.03, 16.03] with R on [13.03, 13.53]. Expected: ON timer on the rising edge: Q is true for PV after a rising edge of S, also if S falls; R ends it. The edge times and latches are stated independently in the test. Inputs switch between the samples of the timer (Ts = 0.01).</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkQ</code>: ON timer on the rising edge: Q is true for PV after a rising edge of S, also if S falls; R ends it</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"timer-on-redge.output/q-law"}));
 end Timer_On_Redge;

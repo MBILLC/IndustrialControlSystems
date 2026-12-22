@@ -99,7 +99,59 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "095821a92ff219e9dde735d2121c17081bdf73a1dbb95708d3e2b6cf22315948",
+      effects = {
+        __CMP_Effect(
+          id = "blk-leadlag.law",
+          provides = {"y"},
+          domain = "continuous only; AntiWindup = false; useTS = false; one parameter set (2(1 + 2 s)/(1 + s))",
+          claims = {
+            __CMP_Claim(
+              id = "blk-leadlag.law/matches-msl-reference",
+              referent = "closed-form",
+              statement = "without limits and tracking y equals 2(1 + 2 s)/(1 + s) of u as realised by MSL 4.1.0 Modelica.Blocks, from 0 before the first input step",
+              tolerance = "chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.4",
+              evidence = "report sec 3.4; Tests.Controllers.MCDC.Blocks.LeadLAG.Base")
+          }),
+        __CMP_Effect(
+          id = "blk-leadlag.tracking",
+          provides = {"y"},
+          domain = "useTS = true",
+          claims = {
+            __CMP_Claim(
+              id = "blk-leadlag.tracking/y-equals-tr",
+              referent = "closed-form",
+              statement = "with TS true y equals TR (limited with AntiWindup) from 1 s after TS rises",
+              tolerance = "chkTrack absTol 0.01; report sec 3.4",
+              evidence = "report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.LeadLAG")
+          }),
+        __CMP_Effect(
+          id = "blk-leadlag.output-limits",
+          provides = {"y"},
+          domain = "Ymin = 0 < Ymax = 1",
+          claims = {
+            __CMP_Claim(
+              id = "blk-leadlag.output-limits/clamped-and-recovers",
+              referent = "closed-form",
+              statement = "with AntiWindup = true y stays within [Ymin, Ymax] and leaves Ymax within 3 s of the input reversal",
+              tolerance = "limits (Never); recovers (Witness); report sec 3.4",
+              domain = "AntiWindup = true",
+              evidence = "report sec 3.4; 2 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.LeadLAG"),
+            __CMP_Claim(
+              id = "blk-leadlag.output-limits/not-applied-without-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = false the limits are not applied: y goes above Ymax and below Ymin",
+              tolerance = "exceedsMax (Witness); exceedsMin (Witness); report sec 3.4",
+              domain = "AntiWindup = false",
+              evidence = "report sec 3.4; Tests.Controllers.MCDC.Blocks.LeadLAG.Base; 1 MC/DC variant(s) of Tests.Controllers.MCDC.Blocks.LeadLAG")
+          })
+      },
+      limitations = {"continuous only (no Ts)",
+                      "Ymin and Ymax act only with AntiWindup = true"}));
 end LeadLAG;

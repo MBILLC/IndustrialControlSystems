@@ -63,7 +63,25 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "989596992ee34667795ab2e6ca7191f0b330bbbf6e1682b2d5e6e5152bc854e5",
+      effects = {
+        __CMP_Effect(
+          id = "fo-continuous.response",
+          provides = {"y"},
+          domain = "mu = 2, tau = 3 s, y_start = 0.5; step of 2 (linear in mu and the step height: stated, not swept)",
+          claims = {
+            __CMP_Claim(
+              id = "fo-continuous.response/closed-form",
+              referent = "closed-form",
+              statement = "y = mu/(1 + s*tau) of u from y(0) = y_start: the free decay and the step response equal their closed forms",
+              tolerance = "chk_fo absTol 1e-5, relTol 1e-5; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.ContinuousClosedForms")
+          })
+      }));
 end FirstOrder;

@@ -1,0 +1,16 @@
+# Pinned checkouts of the credible-process toolchain this repository's gate runs against.
+# Columns: name  git-url  commit. Resources/Traceability/setup-tooling.sh clones/fetches and checks
+# these out; csp modelica gate refuses to run if a clone's HEAD differs. Move a pin in the same
+# commit that first needs the newer toolchain, with a dated line here saying why.
+# 2026-12-18: pinned by csp modelica init to the toolchain it ran from.
+# 2026-12-19: tools to fb5c8b0 (library-onboarding): library.test_roots, so the sibling Tests library's
+#   __CMP_Establishes are read by validate, records and the gate. Awaiting the owner's PR.
+# 2026-12-19: tools to 889cf87 (library-onboarding head): CREDIBLE_IMPACT_LOCK per Impact call, HTTP timeouts.
+# 2026-12-21: tools to 2c1b8f8 and schemas to e04a8ee, together (role mathematical-algorithmic, evidence on
+#   function packages; the older schemas refuse family.role). Both commits are LOCAL: they await the owner's
+#   push (branches of the worktrees ~/GitHub/wt/tools-math-role and schemas-math-role), so setup-tooling.sh
+#   cannot fetch them from the URLs below until then.
+# 2026-12-21, after the report run: tools to 0de6ac2 and schemas to 7cf7c76, together (LEVEL-005: a claim or a reason
+#   for every class; the library record's signature from CL2 on; information lines no longer fail the gate). Also local.
+credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  0de6ac23c181b7c6ec349825fe1d73a9f2f495d3
+credible-process-schemas  https://github.com/MBILLC/credible-process-schemas.git  7cf7c7653e346be117d7339b05fe94909dc7d2e6

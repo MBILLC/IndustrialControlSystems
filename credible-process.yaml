@@ -1,0 +1,44 @@
+# Configuration of the credible-process Modelica extension for IndustrialControlSystems. Every path is relative to
+# this file. Written by csp modelica init on 2026-12-18; edit freely.
+schema: 1
+library:
+  root: IndustrialControlSystems
+  name: IndustrialControlSystems
+  excluded_dirs: [UserGuide, Applications]   # not component classes: no family, no record
+  # The test models are the sibling top-level library Tests (Tests/package.mo), not a package inside
+  # IndustrialControlSystems: read for __CMP_Establishes only (credible-process-tools fb5c8b0).
+  test_roots: [Tests]
+evidence:
+  families: Resources/Traceability/families.yaml
+  step_map: Resources/Traceability/step-map.yaml
+  sidecar_dir: Resources/Traceability/evidence
+  report_sections:                    # the credibility report's section map
+    file: Resources/Notebooks/ics_validation.py
+    symbol: SECTION_OF
+  notebook:                           # the report in parts, run in order
+    - Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb
+    - Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb
+    - Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb
+records:
+  dir: Resources/Traceability/records
+  archive_dir: Resources/Traceability/records/archive
+  tasks_dir: Resources/Traceability/tasks
+  reports_dir: Resources/Traceability/reports
+  keys_dir: Resources/Traceability/keys
+  gate: Resources/Traceability/gate.sh
+  library_record: IndustrialControlSystems.mtmd
+  family_record_pattern: "IndustrialControlSystems-{family}.mtmd"
+identity:                             # who signs the human CMP steps (never an agent)
+  name: "Hubertus Tummescheit"
+  organization: "Model Based Innovation LLC"
+  role: library owner
+  key_dir: ~/.credible
+impact:
+  workspace: ics-credibility
+  label: "[CalcVerify]"
+toolchain: {}                       # the gate uses the caller's interpreter (no local paths in this public repository)
+report:
+  brand: mbi                        # a preset (mbi, neutral) or {preset: .., primary: .., logo: ..}
+  label_prefix: "[IndustrialControlSystemsCredibility]"
+  carry: []                           # _S keys a later part reuses
+  pdf: Resources/Notebooks/IndustrialControlSystems_Credibility.pdf

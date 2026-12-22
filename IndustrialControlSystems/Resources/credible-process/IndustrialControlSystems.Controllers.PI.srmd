@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Controllers.PI">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Controllers.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Proportional + Integral controller -- behaviours and offered quantities: pi-controller.initialisation: CS; pi-controller.continuous-law: CS; pi-controller.sampled-law: CS; pi-controller.output-limits: CS; pi-controller.tracking: CS; pi-controller.saturation-flags: satHI, satLOW; pi-controller.gain-scheduling: CS</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.initialisation: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.initialisation/cs-start: CS_start = 0 or FBstart = 0.4; Kp = 2, Ti = 5 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.initialisation/nonzero-cs-start: CS_start = 0.3</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.continuous-law: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.sampled-law: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.output-limits: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.output-limits/clamped-and-recovers: AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.tracking: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.tracking/bias-not-added: useTS = true; useBIAS = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.saturation-flags: useSAT = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">pi-controller.gain-scheduling: useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">CSmin and CSmax are not applied unless AntiWindup = true (default false)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-pid-controllers.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.initialisation/cs-start: report sec 3.1; Tests.Controllers.MCDC.PI.Base; 21 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.initialisation/nonzero-cs-start: report sec 3.1; Tests.Controllers.TestInit_CSstart</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.continuous-law/ideal-transfer-function: report sec 3.1; Tests.Controllers.MCDC.PI.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.sampled-law/within-band-of-continuous-ideal: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.output-limits/clamped-and-recovers: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.output-limits/not-applied-without-antiwindup: report sec 3.1; Tests.Controllers.MCDC.PI.Base; 15 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.tracking/cs-equals-tr: report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.tracking/bias-not-added: report sec 3.1; Tests.Controllers.TestTracking_bias</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.saturation-flags/only-with-antiwindup: report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">pi-controller.gain-scheduling/scheduled-gains-used: report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

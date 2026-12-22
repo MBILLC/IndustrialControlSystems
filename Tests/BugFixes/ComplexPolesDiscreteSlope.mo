@@ -32,5 +32,8 @@ at <code>y_start</code>.</li>
 </ul>
 <p>Up to version 2.0.0, <code>dy_start</code> was used as the output two samples before the first
 sample, so both cases started with a large spurious transient.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"complexpoles-discrete.equilibrium/stays-at-y-start"}));
 end ComplexPolesDiscreteSlope;

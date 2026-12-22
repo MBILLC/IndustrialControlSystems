@@ -50,5 +50,8 @@ reset on [13.03, 13.53]. Expected: <code>tr = PV</code> while the timer is idle 
 <code>tr</code> stays in [0, PV]. Up to version 2.0.0, <code>tr</code> stayed at PV once Q was true
 and decreased without bound while S was false. Check instants within 0.05 s of an input switch
 are skipped.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"timer-offdelay.output/residual-time"}));
 end TimerOffDelayResidualTime;

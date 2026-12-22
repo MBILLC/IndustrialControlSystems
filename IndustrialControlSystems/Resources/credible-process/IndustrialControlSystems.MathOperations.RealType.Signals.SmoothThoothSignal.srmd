@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThoothSignal">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.MathOperations.RealType.Signals.SmoothThoothSignal</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Obsolete: misspelled name of SmoothToothSignal, use SmoothToothSignal instead -- behaviours and offered quantities: obsolete-smoothtoothsignal.output: y; smoothtooth-signal.output: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">obsolete-smoothtoothsignal.output: as SmoothToothSignal, which it extends; one parameter set</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-signal.output: 0 &lt;= alfa &lt;= 1 (asserted); one parameter set per check; run from t = 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">smoothtooth-signal.output/passes-inputs-on: distinct values of every parameter; alfa = 0, 1 and one value between</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">obsolete: use SmoothToothSignal</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-signals.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">obsolete-smoothtoothsignal.output/same-as-renamed-block: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/passes-inputs-on: report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">smoothtooth-signal.output/limit-cases: report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

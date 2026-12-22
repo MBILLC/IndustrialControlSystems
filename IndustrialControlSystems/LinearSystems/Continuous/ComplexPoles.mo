@@ -16,7 +16,7 @@ initial equation
   y  = y_start;
   dy = dy_start;
 equation
-  assert(xi>= 0 and xi <= 1,"Dumping coefficient must be between 0 and 1.");
+  assert(xi>= 0 and xi <= 1,"Damping coefficient must be between 0 and 1.");
 
   dy = der(y);
   mu*u = y + 2*xi/omegan*dy + der(dy)/(omegan^2);
@@ -36,7 +36,7 @@ equation
           lineColor={0,0,0},
           fillColor={213,255,170},
           fillPattern=FillPattern.Solid,
-          textString="1+s*xi/w + (s/w)^2")}),Documentation(info="
+          textString="1+2*xi*s/w + (s/w)^2")}),Documentation(info="
   <HTML>
   <h4>Description</h4>
   <p>
@@ -74,7 +74,35 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "e55bfb445869e11e9e8164464e27366cdfd46230f3dfaeaaaff4a330442db5f5",
+      effects = {
+        __CMP_Effect(
+          id = "complexpoles-continuous.response",
+          provides = {"y",
+                      "dy"},
+          domain = "0 <= xi <= 1 (asserted), omegan > 0; checked at xi = 0, 0.25, 0.3, 0.6, 0.8, 1 and omegan = 0.1 to 2 rad/s, with initial value and slope",
+          claims = {
+            __CMP_Claim(
+              id = "complexpoles-continuous.response/closed-form",
+              referent = "closed-form",
+              statement = "y is mu*omegan^2/(s^2 + 2*xi*omegan*s + omegan^2) of u from y(0) = y_start with slope dy_start: the free response and the step response equal their closed forms, undamped, underdamped and critically damped",
+              tolerance = "chk_cpStep absTol 1e-5, relTol 1e-5; chk_cpFree absTol 1e-5, relTol 1e-5; chk_cpUndamped absTol 1e-5, relTol 1e-5; chk_cpDefault absTol 1e-5, relTol 1e-5; chk_cpCritical absTol 1e-5, relTol 1e-5; report sec 3.5",
+              domain = "step of 2 at 1 s; xi = 0, 0.3, 0.6, 0.8 (defaults) and 1",
+              evidence = "report sec 3.5; Tests.LinearSystems.ComplexPolesContinuous"),
+            __CMP_Claim(
+              id = "complexpoles-continuous.response/matches-msl-second-order",
+              referent = "cross-model",
+              statement = "y and its slope equal those of the MSL 4.1.0 Modelica.Blocks.Continuous.SecondOrder with w = omegan, D = xi, k = mu and the same initial value and slope",
+              tolerance = "chk_msl absTol 1e-5, relTol 1e-5; chk_mslSlope absTol 1e-5, relTol 1e-5; report sec 3.5",
+              domain = "xi = 0.25, omegan = 1.8 rad/s, mu = 1.7; 0.2 Hz sine with offset",
+              evidence = "report sec 3.5; Tests.LinearSystems.ComplexPolesContinuous")
+          })
+      },
+      limitations = {"xi outside 0 to 1 is refused (assert): no overdamped pair"}));
 end ComplexPoles;

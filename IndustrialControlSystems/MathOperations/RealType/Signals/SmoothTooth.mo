@@ -5,18 +5,22 @@ model SmoothTooth "Smooth tooth Set point generator"
     annotation(Dialog(group = "Smooth step"));
   parameter Real td = 29 "Initial falling time"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real alfa = 0.1
+  parameter Real alfa(min=0, max=1) = 0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yin = 0 "Output initial value"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yfin = 1 "Output final value"
     annotation(Dialog(group = "Smooth step"));
-  parameter Real m = 0.1 "Slope of the ramp"
+  parameter Real m(min=0) = 0.1 "Size of the slope of the ramps (not negative)"
     annotation(Dialog(group = "Smooth step"));
 equation
-  assert(alfa>=0 and alfa<=1,"alfa out of range [0,1]");
-  assert(td>ts+(abs(yin-yfin)/m)*(1+alfa),"you have to increase td");
+  assert(alfa>=0 and alfa<=1, "SmoothTooth: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
+  assert(m >= 0, "SmoothTooth: m = " + String(m) + " is the size of the slope of the ramps and must be >= 0 (yin and yfin give the direction)");
+  assert(if abs(m) > 0 then td>ts+(abs(yin-yfin)/m)*(1+alfa) else abs(yin-yfin) <= 0,
+    "SmoothTooth: the fall starts at td = " + String(td) + " s, before the end of the rise that starts at ts = " + String(ts)
+    + " s; td > ts + (1 + alfa)*|yfin - yin|/m is required (alfa = " + String(alfa) + ", m = " + String(m) + ", yin = "
+    + String(yin) + ", yfin = " + String(yfin) + "; with m = 0 the rise never ends: set m > 0)");
 
   y = if (time<td) then
          Functions.fSmoothStep(time,ts,alfa,m,yin,yfin) else
@@ -59,6 +63,14 @@ equation
   With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
   lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
   </p>
+  <p>
+  Limit cases: before <FONT FACE=Courier>ts</FONT> the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that constant.
+  <FONT FACE=Courier>m = 0</FONT> with different levels is refused (assertion), because the rise cannot end before <FONT FACE=Courier>td</FONT>. <FONT FACE=Courier>m</FONT> is the size of the slope
+  and must be &gt;= 0 (<FONT FACE=Courier>min = 0</FONT> and an assertion); until version 2.0.3 a negative <FONT FACE=Courier>m</FONT> was accepted and switched off the check that the rise ends before <FONT FACE=Courier>td</FONT>.
+  The fall must start after the end of the rise, <FONT FACE=Courier>td &gt; ts + (1 + alfa)*D/m</FONT>: otherwise an assertion
+  that names the values stops the simulation.
+  An assertion stops the simulation if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
+  </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
@@ -73,7 +85,36 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "707712459cf92b5c98cc97c71485599f866f5d3d04100242b00fb3a9c2e13239",
+      effects = {
+        __CMP_Effect(
+          id = "smoothtooth.output",
+          provides = {"y"},
+          domain = "0 <= alfa <= 1 (asserted); one parameter set per check; run from t = 0",
+          claims = {
+            __CMP_Claim(
+              id = "smoothtooth.output/passes-inputs-on",
+              referent = "closed-form",
+              statement = "y changes from yin to yfin from ts and back from td with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function)",
+              tolerance = "chk_tooth absTol 1e-8; chk_tooth0 absTol 1e-8; chk_tooth1 absTol 1e-8; report sec 3.10",
+              domain = "distinct values of every parameter; alfa = 0, 1 and one value between",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits; Tests.MathOperations.SmoothToothTiming"),
+            __CMP_Claim(
+              id = "smoothtooth.output/limit-cases",
+              referent = "closed-form",
+              statement = "with equal levels y is that constant, also with m = 0",
+              tolerance = "chk_toothEqual absTol 1e-12; chk_toothEqualFlat absTol 1e-12; report sec 3.10",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases")
+          })
+      },
+      limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
+                      "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report",
+                      "td before the end of the rise, and m = 0 with different levels, are refused (assert); shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_td_DuringRise, not by this report",
+                      "a negative m is refused (assert): m is the size of the slope; shown by the regression case MathOperations_SmoothToothTiming_Refuse_tooth_m_Negative, not by this report"}));
 end SmoothTooth;

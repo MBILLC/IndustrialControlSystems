@@ -107,7 +107,7 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>", info="<HTML>
   <h4>Description</h4>
@@ -138,5 +138,8 @@ equation
   <h4>Verdict</h4>
 <p><code>passed</code> is true when every check passed.</p>
 <ul><li><code>chkTrack</code>: while TS is true (40 s to 85 s), CS = TR</li><li><code>chkRelease</code>: the release at 85 s is bumpless: CS continues from TR = 0.6 with the integral action e/T = 0.2/s</li><li><code>chkPV</code>: the loop without tracking reaches the set point</li><li><code>chkPVtrack</code>: the loop with tracking reaches the set point after the release</li></ul>
-</HTML>"));
+</HTML>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"i-controller.tracking/bumpless-release"}));
 end TestI_tracking;

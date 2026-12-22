@@ -4,7 +4,7 @@ model SmoothStepSignal "Smooth step Set Point generator, driven by signals"
   Modelica.Blocks.Interfaces.BooleanInput ENup "Rising edge starts the transition" annotation (Placement(
         transformation(extent={{-100,40},{-60,80}}), iconTransformation(extent={{-100,40},
             {-60,80}})));
-  parameter Real alfa = 0.1
+  parameter Real alfa(min=0, max=1) = 0.1
     "Portion of time for parabolic junctions"
     annotation(Dialog(group = "Smooth step"));
   parameter Real yin = 0 "Output initial value"
@@ -23,6 +23,8 @@ protected
   discrete Boolean St(start=false) "Flag: transition started";
   Real StartTime(   start=0) "Time of the last rising edge of ENup [s]";
 equation
+  // here too: the assertion of fSmoothStep is reached only after the first rising edge of ENup
+  assert(alfa>=0 and alfa<=1, "SmoothStepSignal: alfa = " + String(alfa) + " is outside its valid range 0 to 1");
   En_d = ENup;
   when
       (pre(En_d)== false and En_d==true) then
@@ -74,6 +76,11 @@ equation
   With <FONT FACE=Courier>D = abs(yfin - yin)</FONT>, each parabolic junction lasts <FONT FACE=Courier>alfa*D/m</FONT> and the whole transition
   lasts <FONT FACE=Courier>(1 + alfa)*D/m</FONT> (see <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">fSmoothStep</a>).
   </p>
+  <p>
+  Limit cases: before the start of the transition the output is <FONT FACE=Courier>yin</FONT>, also at negative time; with <FONT FACE=Courier>yfin = yin</FONT> it is that
+  constant; with <FONT FACE=Courier>m = 0</FONT> it stays at <FONT FACE=Courier>yin</FONT>. An assertion stops the simulation
+  if <FONT FACE=Courier>alfa</FONT> is outside [0, 1].
+  </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
 <dl><dt>List of revisions:</dt>
@@ -88,7 +95,35 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "4cd70a912ff8b00746ac32b16fbd41f3c485945d180c5126d931fd12dda5a247",
+      effects = {
+        __CMP_Effect(
+          id = "smoothstep-signal.output",
+          provides = {"y"},
+          domain = "0 <= alfa <= 1 (asserted); one parameter set per check; run from t = 0",
+          claims = {
+            __CMP_Claim(
+              id = "smoothstep-signal.output/passes-inputs-on",
+              referent = "closed-form",
+              statement = "y changes from yin to yfin from delay after the rising edge of ENup with the slope m and the junctions of alfa: the parameters and inputs reach the smooth-step function correctly (expected value: a superposition of four parabolas, not the function)",
+              tolerance = "chk_stepSig absTol 1e-8; chk_stepSig0 absTol 1e-8; chk_stepSig1 absTol 1e-8; report sec 3.10",
+              domain = "distinct values of every parameter; alfa = 0, 1 and one value between",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalBlocks; Tests.MathOperations.SmoothAlfaLimits"),
+            __CMP_Claim(
+              id = "smoothstep-signal.output/limit-cases",
+              referent = "closed-form",
+              statement = "with equal levels y is that constant, and with m = 0 y holds the initial value",
+              tolerance = "chk_stepSigEqual absTol 1e-12; chk_stepSigFlat absTol 1e-12; report sec 3.10",
+              evidence = "report sec 3.10; Tests.MathOperations.SmoothSignalEdgeCases")
+          })
+      },
+      limitations = {"alfa outside 0 to 1 stops the simulation (assert); shown by the regression cases MathOperations_SmoothAlfaLimits_Refuse*, not by this report",
+                      "a start before time 0 is shown by the regression case MathOperations_SmoothSignalNegativeStart, not by this report",
+                      "the parameter tin is not used"}));
 end SmoothStepSignal;

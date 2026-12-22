@@ -102,6 +102,49 @@ for _case in [
     OVERRIDES[_case] = {"rtol": 1e-9, "reason":
         "relay switching instants move with rtol; reference at 1e-9 so the 100x check runs at 1e-7"}
 
+# Cases that must be refused: the model runs with one parameter outside its valid range, and the
+# case passes when the simulation stops with a message matching the regex (ModCheck's
+# `expect_failure`, in ModCheck since commit a9c60c2). No reference is stored for them.
+# (case name suffix, modifiers, regex), keyed by model.
+EXPECTED_FAILURES = {
+    "Tests.MathOperations.SmoothAlfaLimits": [
+        (f"Refuse_{param.split('.')[0]}_{label}", {param: value},
+         rf"{cls}: alfa = {value}0* is outside its valid range 0 to 1".replace(".", r"\."))
+        for value, label in [(1.2, "Above1"), (-0.1, "Below0")]
+        for param, cls in [("alfa_fSmoothStep", "Functions.fSmoothStep"), ("alfa_f", "Functions.fSmoothStep"),
+                           ("step0.alfa", "SmoothStep"), ("stepSig0.alfa", "SmoothStepSignal"),
+                           ("tooth0.alfa", "SmoothTooth"), ("toothSig0.alfa", "SmoothToothSignal")]
+    ],
+    # the fall of a smooth tooth must start after the end of its rise (the rise here ends at 4 s); waits not negative
+    "Tests.MathOperations.SmoothToothTiming": [
+        ("Refuse_tDown_DuringRise", {"tDown": 3},
+         r"(SmoothToothSignal|f): the fall starts at td = 3(\.0*)? s, before the end of the rise"),
+        ("Refuse_tDown_BeforeENup", {"tDown": 0.5},
+         r"SmoothToothSignal: the fall starts at td = 0\.50* s, before the end of the rise \(ENdown came before ENup\)"),
+        ("Refuse_td_f_DuringRise", {"td_f": 3},
+         r"\bf: the fall starts at td = 3(\.0*)? s, before the end of the rise"),
+        ("Refuse_tooth_td_DuringRise", {"tooth.td": 3.5},
+         r"SmoothTooth: the fall starts at td = 3\.50* s, before the end of the rise"),
+        ("Refuse_tooth_m_Negative", {"tooth.m": -0.1},
+         r"SmoothTooth: m = -0\.10* is the size of the slope of the ramps and must be >= 0"),
+        ("Refuse_wait_s_Negative", {"toothSig.wait_s": -0.5},
+         r"SmoothToothSignal: wait_s = -0\.50* s and wait_d = 0(\.0*)? s must not be negative"),
+        ("Refuse_wait_d_Negative", {"toothSig.wait_d": -0.5},
+         r"SmoothToothSignal: wait_s = 0(\.0*)? s and wait_d = -0\.50* s must not be negative"),
+    ],
+    # a delay time must be greater than 0
+    "Tests.LinearSystems.ContinuousClosedForms": [
+        ("Refuse_Delay_T_Zero", {"del.T": 0}, r"\bDelay: the delay time T = 0(\.0*)? s must be greater than 0"),
+        ("Refuse_SmithDelay_T_Zero", {"smith.T": 0}, r"SmithDelay: the delay time T = 0(\.0*)? s must be greater than 0"),
+    ],
+    "Tests.LinearSystems.DiscreteDelay": [
+        ("Refuse_Delay_Ts_Zero", {"delay_disc.Ts": 0},
+         r"Discrete\.Delay: the sampling time Ts = 0(\.0*)? s, which is the delay time, must be greater than 0"),
+        ("Refuse_MultiStepsDelay_Ts_Zero", {"delay_multi.Ts": 0},
+         r"MultiStepsDelay: the sampling time Ts = 0(\.0*)? s must be greater than 0"),
+    ],
+}
+
 LIBRARY_SUBPACKAGES = {"Controllers", "LinearSystems", "Logical", "MathOperations"}
 
 EXPERIMENT_RE = re.compile(r"experiment\s*\(([^()]*)\)", re.S)
@@ -256,13 +299,17 @@ def build(lib, scan_dirs, header):
             cases[-1]["rtol"] = ov.get("rtol", cases[-1]["rtol"])
             cases[-1]["reason"] = ov["reason"]
             cases[-1]["extra"] = ov.get("extra", [])
+        for suffix, modifiers, regex in EXPECTED_FAILURES.get(cls, []):
+            cases.append({**cases[-1], "name": f"{case_name(cls, lib)}_{suffix}", "variables": ["time"],
+                          "modifiers": modifiers, "extra": [f"expect_failure: '{regex}'"],
+                          "note": "must be refused with this message; no reference"})
     lines = [header.rstrip(), f"library: {lib}", f"workspace: {WORKSPACE}",
              "custom_function: dynamic", "tolerance: 1.0e-3", "timeout_seconds: 600", "", "cases:"]
     for c in cases:
-        note = f"{c['n_comp']} library component(s)"
-        if c["n_comp"] > MAX_COMPONENT_SIGNALS:
+        note = c.get("note") or f"{c['n_comp']} library component(s)"
+        if c["n_comp"] > MAX_COMPONENT_SIGNALS and "note" not in c:
             note += f", first {MAX_COMPONENT_SIGNALS} recorded"
-        if c["passed"]:
+        if c["passed"] and "note" not in c:
             note += "; self-checking (passed)"
         lines += [
             f"  - name: {c['name']}",
@@ -274,7 +321,7 @@ def build(lib, scan_dirs, header):
             f"    final_time: {fmt(c['stop'])}",
             f"    ncp: {c['ncp']}",
             f"    rtol: {c['rtol']:.1e}".replace("e-0", "e-"),
-            "    modifiers: {}",
+            "    modifiers: {" + ", ".join(f"{k}: {v}" for k, v in c.get("modifiers", {}).items()) + "}",
             "    variables: [" + ", ".join(c["variables"]) + "]",
             *[f"    {e}" for e in c.get("extra", [])],
             "",
@@ -304,7 +351,7 @@ def main():
         nsig = sum(len(c["variables"]) - 1 for c in cases)
         print(f"{lib}: {len(cases)} cases, {nsig} signals -> {target.relative_to(ROOT)}")
         out[lib] = cases
-    empty = [c["model"] for cs in out.values() for c in cs if len(c["variables"]) == 1]
+    empty = [c["model"] for cs in out.values() for c in cs if len(c["variables"]) == 1 and "note" not in c]
     if empty:
         print("WARNING: no signal found for:", *empty, sep="\n  ")
         return 1

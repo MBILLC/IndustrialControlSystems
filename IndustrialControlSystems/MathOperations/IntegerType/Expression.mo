@@ -21,7 +21,7 @@ model Expression "User defined function integer function"
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
 </dl></html>"));
   parameter String fname = "F name"
@@ -72,7 +72,37 @@ info="
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "6c1133a3c188a0e3c44ed3343ff9233b81b605c7676027dd500881f9344b81fd",
+      effects = {
+        __CMP_Effect(
+          id = "int-expression.continuous",
+          provides = {"y"},
+          domain = "Ts = 0",
+          claims = {
+            __CMP_Claim(
+              id = "int-expression.continuous/operation",
+              referent = "closed-form",
+              statement = "y is the user function (here the sum of the squares of the inputs)",
+              tolerance = "chkY absTol 0.5; report sec 3.9",
+              evidence = "report sec 3.9; Tests.MathOperations.MCDC.IntegerType.Expression.Base")
+          }),
+        __CMP_Effect(
+          id = "int-expression.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s",
+          claims = {
+            __CMP_Claim(
+              id = "int-expression.sampled/operation",
+              referent = "closed-form",
+              statement = "y is the user function (here the sum of the squares of the inputs)",
+              tolerance = "chkY absTol 0.5; report sec 3.9",
+              evidence = "report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.IntegerType.Expression")
+          })
+      }));
 end Expression;

@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-interfaces" GUID="edf0519d-9d14-4340-a278-46084544fe36">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="2ac30eb8-5829-4798-a00c-326cd28b3b88" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-19T06:47:37Z"/>
+      <stc:DerivationChainEntry GUID="162044de-0c65-423b-b970-194ec108b505" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
+    <stc:Resource kind="document" type="text/markdown" id="gi-interfaces" description="generated: family interfaces: Partial models that declare only connectors and parameters (no behavioural equations) and the partial function signatures that blocks redeclare. Their level is their own and never constrains a task." source="Resources/Traceability/families.yaml"/>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">structural</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">interfaces</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-interfaces" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.LinearSystems.Interfaces.BaseBlock" description="generated: the documentation of IndustrialControlSystems.LinearSystems.Interfaces.BaseBlock" source="modelica://IndustrialControlSystems.LinearSystems.Interfaces.BaseBlock"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.Interfaces.BaseBlock" description="generated: the documentation of IndustrialControlSystems.Controllers.Interfaces.BaseBlock" source="modelica://IndustrialControlSystems.Controllers.Interfaces.BaseBlock"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-RealNinOperation" description="generated: the documentation of RealNinOperation" source="modelica://IndustrialControlSystems.MathOperations.RealType.Interfaces.RealNinOperation"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-RealSimpleOperation" description="generated: the documentation of RealSimpleOperation" source="modelica://IndustrialControlSystems.MathOperations.RealType.Interfaces.RealSimpleOperation"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IntNinOperation" description="generated: the documentation of IntNinOperation" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Interfaces.IntNinOperation"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IntSimpleOperation" description="generated: the documentation of IntSimpleOperation" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Interfaces.IntSimpleOperation"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-BaseResidualTimer" description="generated: the documentation of BaseResidualTimer" source="modelica://IndustrialControlSystems.Logical.Timers.Interfaces.BaseResidualTimer"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-BaseTimer" description="generated: the documentation of BaseTimer" source="modelica://IndustrialControlSystems.Logical.Timers.Interfaces.BaseTimer"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-LogicalBlock" description="generated: the documentation of LogicalBlock" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Interfaces.LogicalBlock"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-LogicalBlock2x2" description="generated: the documentation of LogicalBlock2x2" source="modelica://IndustrialControlSystems.Logical.LogicalOperations.Interfaces.LogicalBlock2x2"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-BaseCounter" description="generated: the documentation of BaseCounter" source="modelica://IndustrialControlSystems.Logical.Counter.Interfaces.BaseCounter"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-RealComparison" description="generated: the documentation of RealComparison" source="modelica://IndustrialControlSystems.Logical.Comparisons.RealType.Interfaces.RealComparison"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IntComparison" description="generated: the documentation of IntComparison" source="modelica://IndustrialControlSystems.Logical.Comparisons.IntegerType.Interfaces.IntComparison"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction" description="generated: the documentation of IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-GeneralReScalingFunction" description="generated: the documentation of GeneralReScalingFunction" source="modelica://IndustrialControlSystems.MathOperations.RealType.Functions.GeneralReScalingFunction"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction" description="generated: the documentation of IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction" source="modelica://IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-BaseCounter" xlink:type="simple" xlink:href="#doc-BaseCounter" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-BaseResidualTimer" xlink:type="simple" xlink:href="#doc-BaseResidualTimer" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-BaseTimer" xlink:type="simple" xlink:href="#doc-BaseTimer" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-GeneralReScalingFunction" xlink:type="simple" xlink:href="#doc-GeneralReScalingFunction" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.Interfaces.BaseBlock" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.Interfaces.BaseBlock" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.LinearSystems.Interfaces.BaseBlock" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.LinearSystems.Interfaces.BaseBlock" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.IntegerType.Functions.GeneralFunction" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.MathOperations.RealType.Functions.GeneralFunction" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IntComparison" xlink:type="simple" xlink:href="#doc-IntComparison" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IntNinOperation" xlink:type="simple" xlink:href="#doc-IntNinOperation" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IntSimpleOperation" xlink:type="simple" xlink:href="#doc-IntSimpleOperation" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-LogicalBlock" xlink:type="simple" xlink:href="#doc-LogicalBlock" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-LogicalBlock2x2" xlink:type="simple" xlink:href="#doc-LogicalBlock2x2" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-RealComparison" xlink:type="simple" xlink:href="#doc-RealComparison" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-RealNinOperation" xlink:type="simple" xlink:href="#doc-RealNinOperation" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-RealSimpleOperation" xlink:type="simple" xlink:href="#doc-RealSimpleOperation" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-interfaces.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Structural family interfaces: 16 class(es); 0 connector(s) carry their one claim, the cut set, checked statically (csp modelica validate) and implicitly by the 0 class use(s) listed above; the rest carry no claims by rule (the validator refuses an evidence record on a partial class, record, enumeration or package without functions, and on a model marked __CMP_Structural; the family lint refuses one on any class of a structural family). Quality assurance is those checks plus the family lint (csp modelica families --lint) and the gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Quality assurance for structure is the validator's connector checks, its refusal of any other claim on a structural class, the family lint, and the release gate. The verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-interfaces.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

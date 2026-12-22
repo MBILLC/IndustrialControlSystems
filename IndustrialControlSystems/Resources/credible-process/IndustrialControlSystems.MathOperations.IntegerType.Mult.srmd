@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.MathOperations.IntegerType.Mult">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.MathOperations.IntegerType.Mult</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Product of two integer numbers -- behaviours and offered quantities: int-mult.continuous: y; int-mult.sampled: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">int-mult.continuous: Ts = 0; operands of both signs and zero (six segments)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">int-mult.sampled: Ts = 0.1 s; operands of both signs and zero (six segments)</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-math-operations.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">int-mult.continuous/operation: report sec 3.9; Tests.MathOperations.IntegerOperations</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">int-mult.sampled/operation: report sec 3.9; Tests.MathOperations.IntegerOperations</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

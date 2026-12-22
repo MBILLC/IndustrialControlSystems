@@ -28,5 +28,8 @@ equation
 <p>Base of the MC/DC tests of <a href=\"modelica://IndustrialControlSystems.Logical.LogicalOperations.Or\">Or</a>: Boolean pulses of periods 2, 4, 8 s run through every input combination; the expected output is stated with <code>Modelica.Math.BooleanVectors</code>.</p>
 <p>Checks (each enabled only where it applies; <code>passed</code> is their conjunction):</p>
 <ul><li><code>chkY</code>: y = OR of all inputs, for every input combination (sampled: away from the input edges)</li></ul>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"or-gate.continuous/truth-table"}));
 end Base;

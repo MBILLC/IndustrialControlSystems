@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.Logical.LogicalOperations.Xnor">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.Logical.LogicalOperations.Xnor</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Model of a n-bit XNOR -- behaviours and offered quantities: xnor-gate.continuous: y; xnor-gate.sampled: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">xnor-gate.continuous: Ts = 0; 3 and 2 inputs</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">xnor-gate.sampled: Ts = 0.1 s; 3 inputs</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-logic-comparisons.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">xnor-gate.continuous/truth-table: report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">xnor-gate.sampled/truth-table: report sec 3.8; Tests.Logical.LogicalOperations.NegatedGates</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

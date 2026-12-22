@@ -4,5 +4,12 @@ SumSquare
 Mean
 reScale
 SetPointGeneration
+smoothProfile
+smoothStepJump
+SmoothAlfaLimits
+SmoothSignalBlocks
+SmoothSignalEdgeCases
+SmoothSignalNegativeStart
+SmoothToothTiming
 IntegerOperations
 MCDC

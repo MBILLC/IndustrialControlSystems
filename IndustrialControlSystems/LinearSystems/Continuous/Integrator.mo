@@ -60,7 +60,25 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "b63e35291b6e1b4d502a433a3363c4d96e066878555e405aefc3aff5a315cc7a",
+      effects = {
+        __CMP_Effect(
+          id = "int-continuous.response",
+          provides = {"y"},
+          domain = "mu = 0.5, y_start = 1; step of 2",
+          claims = {
+            __CMP_Claim(
+              id = "int-continuous.response/closed-form",
+              referent = "closed-form",
+              statement = "y = y_start + mu times the integral of u: constant, then a ramp of slope mu*h after a step of h",
+              tolerance = "chk_int absTol 1e-5, relTol 1e-5; report sec 3.5",
+              evidence = "report sec 3.5; Tests.LinearSystems.ContinuousClosedForms")
+          })
+      }));
 end Integrator;

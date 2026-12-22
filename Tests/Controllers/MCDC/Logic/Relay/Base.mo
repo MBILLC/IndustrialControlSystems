@@ -30,5 +30,8 @@ equation
 a sine of amplitude 1 and 0.2 Hz against the threshold 0.3.
 The expected output is stated independently;
 <code>chkRelay</code>: y = Ymax where u >= Th, Ymin elsewhere.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(
+      schema = "0.1",
+      claims = {"relay.switching-continuous/switching-law"}));
 end Base;

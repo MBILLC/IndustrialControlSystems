@@ -8,11 +8,14 @@ with functionality usually found in industrial controllers. Each block has two
 implementations, one continuous-time and one discrete-time.</p>
 <p>The first version of the library was presented at the 9th Modelica conference,
 held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica library competition award.</p>
-<p>Main authors: Marco Bonvini and Alberto Leva 2010-2012.</p>
+<p>Main authors: Marco Bonvini and Alberto Leva (Politecnico di Milano) 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
 <h4>Version 2.0.4 (unreleased)</h4>
-<p>Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.</p>
+<p>A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1,
+except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the
+simulation with an assertion that names the class and the values: a smooth-step parameter <code>alfa</code> outside 0 to 1, a
+smooth tooth whose fall starts before its rise has ended, and a delay time of 0.</p>
 <ul>
 <li>The library ships a skill for Claude Code, Anthropic's coding agent, in
 <code>IndustrialControlSystems/Resources/skills/industrial-control-systems</code>: how to choose, configure and wire the blocks
@@ -26,6 +29,44 @@ that use a class. Install it by copying or linking the folder into <code>~/.clau
 and <code>Timer_OffDelay_Redge</code> does.</li>
 <li>The copyright notice in <code>LICENSE.md</code> and <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>
 names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.</li>
+<li>The copyright line of every class of <code>IndustrialControlSystems</code> and <code>Tests</code>, the author lines and the other documents of the repository name Alberto Leva (Politecnico di Milano), as the ownership rules of Italian universities require.</li>
+<li>Bug fix, <a href=\"modelica://IndustrialControlSystems.MathOperations.RealType.Functions.fSmoothStep\">MathOperations.RealType.Functions.fSmoothStep</a> and the blocks that use it
+(<code>SmoothStep</code>, <code>SmoothStepSignal</code>, <code>SmoothTooth</code>, <code>SmoothToothSignal</code>). Results change only in these cases:
+<ul>
+<li>At a negative time before the start of the transition the output was the final value; it is now the initial value
+(simulations that start before time 0).</li>
+<li>Equal initial and final values divided by zero; the output is now that constant.</li>
+<li>A slope of 0 divided by zero; the output now holds the initial value. <code>SmoothTooth</code> still refuses a slope of 0 with
+different values, now with its assertion message.</li>
+<li>A pure ramp (<code>alfa=0</code>) returned 0 when it was evaluated exactly at its end; it now returns the final value.</li>
+</ul></li>
+<li>Behaviour change: the junction parameter <code>alfa</code> of <code>fSmoothStep</code>, <code>f</code> and the smooth-step blocks must be
+between 0 and 1 (<code>min=0, max=1</code>, and an assertion that names the class and the value). A value outside now stops the simulation.
+Before, a value above 1 gave an output with a jump (from <code>fSmoothStep</code>, <code>SmoothStepSignal</code> and
+<code>SmoothToothSignal</code>; <code>SmoothStep</code> and <code>SmoothTooth</code> already refused it), and a negative value was a pure
+ramp: use <code>alfa=0</code> for that.</li>
+<li>Behaviour change: the fall of a smooth tooth must start after its rise has ended, at or after
+<code>ts + (1 + alfa)*|yfin - yin|/|m|</code>. <code>MathOperations.RealType.Functions.f</code> and
+<code>SmoothToothSignal</code> now refuse a fall that starts earlier, and <code>SmoothToothSignal</code> also an <code>ENdown</code> edge before
+the <code>ENup</code> edge; before, the output jumped to the high level. <code>SmoothTooth</code> already refused it; its message now names
+the class, the values and the condition, and it now refuses a negative <code>m</code> (<code>min=0</code> and an assertion): <code>m</code> is the size
+of the slope, and a negative <code>m</code> switched the check off. The waits
+<code>wait_s</code> and <code>wait_d</code> of <code>SmoothToothSignal</code> must not be negative (<code>min=0</code> and an assertion). No model
+of the library or of <code>Tests</code> used such values.</li>
+<li>Behaviour change: a delay time must be greater than 0, as the draft of the Modelica Language Specification 3.8 requires
+for <code>delay()</code> (3.6 still admits 0). <code>LinearSystems.Continuous.Delay</code> and <code>SmithDelay</code> refuse
+<code>T = 0</code> (before, <code>T &gt;= 0</code> was asserted), <code>Discrete.Delay</code> refuses <code>Ts = 0</code>, its delay time, and
+<code>MultiStepsDelay</code> refuses <code>Ts = 0</code> and has <code>N(min=1)</code>. No model, example, application or test used a delay time of 0.</li>
+<li>The icons of <code>LinearSystems.Continuous.ComplexPoles</code>, <code>LinearSystems.Discrete.ComplexPoles</code> and
+<code>Controllers.Blocks.ComplexPoles</code> showed the denominator <code>1+s*xi/w + (s/w)^2</code>; they show
+<code>1+2*xi*s/w + (s/w)^2</code>, as the equations compute. The assertion message of the two LinearSystems blocks reads
+\"Damping coefficient\" (it read \"Dumping\").</li>
+<li>Tests: new self-checking tests of the smooth-step blocks
+(<code>Tests.MathOperations.SmoothSignalBlocks</code>, <code>SmoothSignalEdgeCases</code>, <code>SmoothSignalNegativeStart</code>, <code>SmoothAlfaLimits</code>) and of the
+continuous <code>ComplexPoles</code> (<code>Tests.LinearSystems.ComplexPolesContinuous</code>); <code>Tests.FunctionChecks</code> covers the fixed cases.
+<code>Tests.LinearSystems.ComplexPolesDiscrete</code> checks the step response of the discrete <code>ComplexPoles</code> for Backward Euler,
+Forward Euler and Tustin against the closed form of its discretisation, and <code>Tests.MathOperations.SmoothToothTiming</code> the timing
+of the smooth tooth; regression cases that must fail show the refused values.</li>
 <li>No conversion is needed from 2.0.3 (<code>noneFromVersion=\"2.0.3\"</code>).</li>
 </ul>
 
@@ -52,7 +93,7 @@ libraries instead of its own Modelica License. The documentation of every class 
 BSD 3-Clause License and links to the new license section
 <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">UserGuide.License</a>, which holds the
 license text (the same as <code>LICENSE.md</code>).</li>
-<li>The copyright notices of Marco Bonvini and Alberto Leva (in <code>LICENSE.md</code>, the license section and every class) cover 2010-2026.</li>
+<li>The copyright notices of Marco Bonvini and Alberto Leva (Politecnico di Milano) (in <code>LICENSE.md</code>, the license section and every class) cover 2010-2026.</li>
 <li>Two links in <code>Tests.Controllers.TestPI_tracking</code> and <code>TestPID_tracking</code> pointed to the
 old package name <code>ControlLibrary</code>; they point to <code>IndustrialControlSystems.Controllers</code>.</li>
 <li>No conversion is needed from 2.0.1 (<code>noneFromVersion=\"2.0.1\"</code>).</li>

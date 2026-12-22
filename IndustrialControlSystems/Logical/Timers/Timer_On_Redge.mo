@@ -86,7 +86,35 @@ info="
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "e0c91f31dda2687c0de9bddc6791a3435561e54e621051f78f3ea8fb06be5a3c",
+      effects = {
+        __CMP_Effect(
+          id = "timer-on-redge.output",
+          provides = {"Q",
+                      "tr"},
+          domain = "Ts = 0.01 s; PV = 2 s; inputs switching between samples",
+          claims = {
+            __CMP_Claim(
+              id = "timer-on-redge.output/q-law",
+              referent = "closed-form",
+              statement = "pulse timer on the rising edge: Q is true for PV after a rising edge of S, also if S falls; R ends it",
+              tolerance = "chkQ absTol 0.5; chkOnRQ absTol 0.5; report sec 3.7",
+              evidence = "report sec 3.7; Tests.Logical.MCDC.Timer_On_Redge; Tests.BugFixes.TimerOnEdgeBetweenSamples"),
+            __CMP_Claim(
+              id = "timer-on-redge.output/residual-time",
+              referent = "closed-form",
+              statement = "the residual time tr is PV minus the elapsed time while timing, 0 otherwise",
+              tolerance = "chkOnRTr absTol 0.025; report sec 3.7",
+              domain = "Ts = 0.01 s; one PV; the scenario of Tests.BugFixes.TimerOnEdgeBetweenSamples",
+              evidence = "report sec 3.7; Tests.BugFixes.TimerOnEdgeBetweenSamples")
+          })
+      },
+      limitations = {"sampled only: S is read every Ts, so a pulse that starts and ends between two samples is not seen",
+                      "the names differ from IEC 61131-3 (Timer_On is a pulse timer, Timer_OffDelay an on-delay)"}));
 end Timer_On_Redge;

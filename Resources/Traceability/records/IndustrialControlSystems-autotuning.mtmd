@@ -1,0 +1,388 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-autotuning" GUID="53c12436-444e-4be1-89c0-c9e20a072bf5">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="0ce6626b-4585-4468-b980-e3ec3497b186" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
+    <stc:Resource kind="document" type="text/markdown" id="gi-autotuning" description="generated: family autotuning: The relay-plus-integrator PI autotuners of Leva and Bonvini (2011): fully digital and mixed-mode, the oscillation test, the tuning formulas and the bumpless return to PI." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-autotuning" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- ATPIrelayNCdigital / at-digital.relay-tuning: valid over plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point
+- ATPIrelayNCdigital / at-digital.relay-tuning/bumpless-return-to-pi: valid over plant 1/(s+1)^3; bias 0.3; set point 0.5; one tuning
+- ATPIrelayNCdigital / at-digital.pi-mode: valid over PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s
+- ATPIrelayNCdigital / at-digital.pi-mode/tracking-cs-equals-tr: valid over useTS = true
+- ATPIrelayNCdigital / at-digital.pi-mode/bias-added: valid over useBIAS = true
+- ATPIrelayNCdigital / at-digital.pi-mode/clamped-and-recovers: valid over AntiWindup = true
+- ATPIrelayNCdigital / at-digital.pi-mode/not-applied-without-antiwindup: valid over AntiWindup = false
+- ATPIrelayNCdigital: Ts must be &gt; 0 (asserted) and ATreq must be driven: the test starts on its rising edge
+- ATPIrelayNCdigital: during the relay test CS ramps at +-slope without limits
+- ATPIrelayNCdigital: no abort: if PV never crosses SP or the period never settles the tuner stays in relay mode
+- ATPIrelayNCdigital: ignores CS_start; Kp and Ti are only the initial tuning
+- ATPIrelayNCdigital: verified on one plant, 1/(s+1)^3, at pm = 45 deg; the 20 % band is the method's describing-function approximation, not a device-exact tuning
+- ATPIrelayNCmixedMode / at-mixed.relay-tuning: valid over plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point
+- ATPIrelayNCmixedMode / at-mixed.relay-tuning/bumpless-return-to-pi: valid over plant 1/(s+1)^3; bias 0.3; set point 0.5; one tuning
+- ATPIrelayNCmixedMode / at-mixed.pi-mode: valid over PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s
+- ATPIrelayNCmixedMode / at-mixed.pi-mode/tracking-cs-equals-tr: valid over useTS = true
+- ATPIrelayNCmixedMode / at-mixed.pi-mode/bias-added: valid over useBIAS = true
+- ATPIrelayNCmixedMode / at-mixed.pi-mode/clamped-and-recovers: valid over AntiWindup = true
+- ATPIrelayNCmixedMode / at-mixed.pi-mode/not-applied-without-antiwindup: valid over AntiWindup = false
+- ATPIrelayNCmixedMode: Ts must be &gt; 0 (asserted) and ATreq must be driven: the test starts on its rising edge
+- ATPIrelayNCmixedMode: during the relay test CS ramps at +-slope without limits
+- ATPIrelayNCmixedMode: no abort: if PV never crosses SP or the period never settles the tuner stays in relay mode
+- ATPIrelayNCmixedMode: ignores CS_start; Kp and Ti are only the initial tuning
+- ATPIrelayNCmixedMode: verified on one plant, 1/(s+1)^3, at pm = 45 deg; the 20 % band is the method's describing-function approximation, not a device-exact tuning</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">autotuning</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-autotuning</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-autotuning" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-ATPIrelayNCdigital" description="generated: the documentation of ATPIrelayNCdigital" source="modelica://IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCdigital"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-ATPIrelayNCmixedMode" description="generated: the documentation of ATPIrelayNCmixedMode" source="modelica://IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCmixedMode"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-ATPIrelayNCdigital" xlink:type="simple" xlink:href="#doc-ATPIrelayNCdigital" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-ATPIrelayNCmixedMode" xlink:type="simple" xlink:href="#doc-ATPIrelayNCmixedMode" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-autotuning.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-ATPIrelayNCdigital" xlink:type="simple" xlink:href="#model-ATPIrelayNCdigital" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-ATPIrelayNCmixedMode" xlink:type="simple" xlink:href="#model-ATPIrelayNCmixedMode" description="generated: the classes whose behaviours are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-digital.relay-tuning" description="generated: behaviour at-digital.relay-tuning on ATPIrelayNCdigital">
+          <stc:Content>ATPIrelayNCdigital shall provide CS, K, TI over the domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-digital.pi-mode" description="generated: behaviour at-digital.pi-mode on ATPIrelayNCdigital">
+          <stc:Content>ATPIrelayNCdigital shall provide CS over the domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-mixed.relay-tuning" description="generated: behaviour at-mixed.relay-tuning on ATPIrelayNCmixedMode">
+          <stc:Content>ATPIrelayNCmixedMode shall provide CS, K, TI over the domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-at-mixed.pi-mode" description="generated: behaviour at-mixed.pi-mode on ATPIrelayNCmixedMode">
+          <stc:Content>ATPIrelayNCmixedMode shall provide CS over the domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-at-digital.pi-mode" xlink:type="simple" xlink:href="#req-at-digital.pi-mode" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-at-digital.relay-tuning" xlink:type="simple" xlink:href="#req-at-digital.relay-tuning" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-at-mixed.pi-mode" xlink:type="simple" xlink:href="#req-at-mixed.pi-mode" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-at-mixed.relay-tuning" xlink:type="simple" xlink:href="#req-at-mixed.relay-tuning" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-ATPIrelayNCdigital" description="generated: parameter declarations of ATPIrelayNCdigital" source="modelica://IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCdigital"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-ATPIrelayNCmixedMode" description="generated: parameter declarations of ATPIrelayNCmixedMode" source="modelica://IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCmixedMode"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-at-digital.pi-mode" xlink:type="simple" xlink:href="#req-at-digital.pi-mode" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-at-digital.relay-tuning" xlink:type="simple" xlink:href="#req-at-digital.relay-tuning" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-at-mixed.pi-mode" xlink:type="simple" xlink:href="#req-at-mixed.pi-mode" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-at-mixed.relay-tuning" xlink:type="simple" xlink:href="#req-at-mixed.relay-tuning" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-digital.relay-tuning-within-20pct-of-exact-crossover-design" description="generated: test-case requirement met by claim at-digital.relay-tuning/within-20pct-of-exact-crossover-design">
+          <stc:Content>at-digital.relay-tuning/within-20pct-of-exact-crossover-design: accepted at tuned (Witness); chkK relTol 0.2; chkTI relTol 0.2; report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-digital.relay-tuning-bumpless-return-to-pi" description="generated: test-case requirement met by claim at-digital.relay-tuning/bumpless-return-to-pi">
+          <stc:Content>at-digital.relay-tuning/bumpless-return-to-pi: accepted at passed of ATPIrelayNCdigitalBumpless; report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-digital.pi-mode-tracking-cs-equals-tr" description="generated: test-case requirement met by claim at-digital.pi-mode/tracking-cs-equals-tr">
+          <stc:Content>at-digital.pi-mode/tracking-cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-digital.pi-mode-bias-added" description="generated: test-case requirement met by claim at-digital.pi-mode/bias-added">
+          <stc:Content>at-digital.pi-mode/bias-added: accepted at biasStep (Witness); report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-digital.pi-mode-clamped-and-recovers" description="generated: test-case requirement met by claim at-digital.pi-mode/clamped-and-recovers">
+          <stc:Content>at-digital.pi-mode/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-digital.pi-mode-not-applied-without-antiwindup" description="generated: test-case requirement met by claim at-digital.pi-mode/not-applied-without-antiwindup">
+          <stc:Content>at-digital.pi-mode/not-applied-without-antiwindup: accepted at exceedsMax (Witness); report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-mixed.relay-tuning-within-20pct-of-exact-crossover-design" description="generated: test-case requirement met by claim at-mixed.relay-tuning/within-20pct-of-exact-crossover-design">
+          <stc:Content>at-mixed.relay-tuning/within-20pct-of-exact-crossover-design: accepted at tuned (Witness); chkK relTol 0.2; chkTI relTol 0.2; report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-mixed.relay-tuning-bumpless-return-to-pi" description="generated: test-case requirement met by claim at-mixed.relay-tuning/bumpless-return-to-pi">
+          <stc:Content>at-mixed.relay-tuning/bumpless-return-to-pi: accepted at passed of ATPIrelayNCmixedModeBumpless; report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-mixed.pi-mode-tracking-cs-equals-tr" description="generated: test-case requirement met by claim at-mixed.pi-mode/tracking-cs-equals-tr">
+          <stc:Content>at-mixed.pi-mode/tracking-cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-mixed.pi-mode-bias-added" description="generated: test-case requirement met by claim at-mixed.pi-mode/bias-added">
+          <stc:Content>at-mixed.pi-mode/bias-added: accepted at biasStep (Witness); report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-mixed.pi-mode-clamped-and-recovers" description="generated: test-case requirement met by claim at-mixed.pi-mode/clamped-and-recovers">
+          <stc:Content>at-mixed.pi-mode/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.3</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-at-mixed.pi-mode-not-applied-without-antiwindup" description="generated: test-case requirement met by claim at-mixed.pi-mode/not-applied-without-antiwindup">
+          <stc:Content>at-mixed.pi-mode/not-applied-without-antiwindup: accepted at exceedsMax (Witness); report sec 3.3</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-at-digital.pi-mode" xlink:type="simple" xlink:href="#req-at-digital.pi-mode" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-at-digital.relay-tuning" xlink:type="simple" xlink:href="#req-at-digital.relay-tuning" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-at-mixed.pi-mode" xlink:type="simple" xlink:href="#req-at-mixed.pi-mode" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-at-mixed.relay-tuning" xlink:type="simple" xlink:href="#req-at-mixed.relay-tuning" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-autotuning.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Input>
+        <stc:Resource kind="document" type="application/pdf" id="cites-EffHybPITuning" description="generated: cited by the documentation of ATPIrelayNCdigital" source="modelica://IndustrialControlSystems/Resources/References/EffHybPITuning.pdf"/>
+      </stc:Input>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-digital.relay-tuning" description="generated: behaviour at-digital.relay-tuning on ATPIrelayNCdigital">
+          <stc:Content>ATPIrelayNCdigital offers CS, K, TI; validity domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-digital.pi-mode" description="generated: behaviour at-digital.pi-mode on ATPIrelayNCdigital">
+          <stc:Content>ATPIrelayNCdigital offers CS; validity domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-mixed.relay-tuning" description="generated: behaviour at-mixed.relay-tuning on ATPIrelayNCmixedMode">
+          <stc:Content>ATPIrelayNCmixedMode offers CS, K, TI; validity domain: plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-at-mixed.pi-mode" description="generated: behaviour at-mixed.pi-mode on ATPIrelayNCmixedMode">
+          <stc:Content>ATPIrelayNCmixedMode offers CS; validity domain: PI mode after the tuning; CSmin = 0, CSmax = 1; Ts = 0.1 s</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-digital.relay-tuning-within-20pct-of-exact-crossover-design" description="generated: claim at-digital.relay-tuning/within-20pct-of-exact-crossover-design">
+          <stc:Content>the relay-plus-integrator test ends and the tuned K and TI are within 20 % of the values the tuning formulas give at the exact -90 deg point of the plant (w = tan 30 deg, |P| = 0.65): the band covers the describing-function estimate of that point -- referent closed-form, accepted at tuned (Witness); chkK relTol 0.2; chkTI relTol 0.2; report sec 3.3; domain plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point; evidence report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base; 5 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-digital.relay-tuning-bumpless-return-to-pi" description="generated: claim at-digital.relay-tuning/bumpless-return-to-pi">
+          <stc:Content>with a set point of 0.5 and a constant bias of 0.3 the tuning ends and CS never jumps by 0.05 or more between two controller samples, also at the start and at the end of the test -- referent closed-form, accepted at passed of ATPIrelayNCdigitalBumpless; report sec 3.3; domain plant 1/(s+1)^3; bias 0.3; set point 0.5; one tuning; evidence report sec 3.3; Tests.BugFixes.ATPIrelayNCdigitalBumpless</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-digital.pi-mode-tracking-cs-equals-tr" description="generated: claim at-digital.pi-mode/tracking-cs-equals-tr">
+          <stc:Content>in PI mode with TS true CS equals TR (limited with AntiWindup) -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.3; domain useTS = true; evidence report sec 3.3; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-digital.pi-mode-bias-added" description="generated: claim at-digital.pi-mode/bias-added">
+          <stc:Content>a bias step of 0.2 appears in CS -- referent closed-form, accepted at biasStep (Witness); report sec 3.3; domain useBIAS = true; evidence report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-digital.pi-mode-clamped-and-recovers" description="generated: claim at-digital.pi-mode/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] in PI mode under a load that needs CS = 1.6, and leaves CSmax soon after the load returns -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.3; domain AntiWindup = true; evidence report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-digital.pi-mode-not-applied-without-antiwindup" description="generated: claim at-digital.pi-mode/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the same load drives CS above CSmax -- referent closed-form, accepted at exceedsMax (Witness); report sec 3.3; domain AntiWindup = false; evidence report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-mixed.relay-tuning-within-20pct-of-exact-crossover-design" description="generated: claim at-mixed.relay-tuning/within-20pct-of-exact-crossover-design">
+          <stc:Content>the relay-plus-integrator test ends and the tuned K and TI are within 20 % of the values the tuning formulas give at the exact -90 deg point of the plant (w = tan 30 deg, |P| = 0.65): the band covers the describing-function estimate of that point -- referent closed-form, accepted at tuned (Witness); chkK relTol 0.2; chkTI relTol 0.2; report sec 3.3; domain plant 1/(s+1)^3; Ts = 0.1 s; pm = 45 deg; relay slope 0.02; ATreq at 60 s; one operating point; evidence report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base; 5 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-mixed.relay-tuning-bumpless-return-to-pi" description="generated: claim at-mixed.relay-tuning/bumpless-return-to-pi">
+          <stc:Content>with a set point of 0.5 and a constant bias of 0.3 the tuning ends and CS never jumps by 0.05 or more between two controller samples, also at the start and at the end of the test -- referent closed-form, accepted at passed of ATPIrelayNCmixedModeBumpless; report sec 3.3; domain plant 1/(s+1)^3; bias 0.3; set point 0.5; one tuning; evidence report sec 3.3; Tests.BugFixes.ATPIrelayNCmixedModeBumpless</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-mixed.pi-mode-tracking-cs-equals-tr" description="generated: claim at-mixed.pi-mode/tracking-cs-equals-tr">
+          <stc:Content>in PI mode with TS true CS equals TR (limited with AntiWindup) -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.3; domain useTS = true; evidence report sec 3.3; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-mixed.pi-mode-bias-added" description="generated: claim at-mixed.pi-mode/bias-added">
+          <stc:Content>a bias step of 0.2 appears in CS -- referent closed-form, accepted at biasStep (Witness); report sec 3.3; domain useBIAS = true; evidence report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-mixed.pi-mode-clamped-and-recovers" description="generated: claim at-mixed.pi-mode/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] in PI mode under a load that needs CS = 1.6, and leaves CSmax soon after the load returns -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.3; domain AntiWindup = true; evidence report sec 3.3; 2 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-at-mixed.pi-mode-not-applied-without-antiwindup" description="generated: claim at-mixed.pi-mode/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the same load drives CS above CSmax -- referent closed-form, accepted at exceedsMax (Witness); report sec 3.3; domain AntiWindup = false; evidence report sec 3.3; Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCmixedMode</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-at-digital.pi-mode" xlink:type="simple" xlink:href="#eff-at-digital.pi-mode" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-autotuning.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-digital.pi-mode" xlink:type="simple" xlink:href="#eff-at-digital.pi-mode" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-digital.relay-tuning" xlink:type="simple" xlink:href="#eff-at-digital.relay-tuning" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-mixed.pi-mode" xlink:type="simple" xlink:href="#eff-at-mixed.pi-mode" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-at-mixed.relay-tuning" xlink:type="simple" xlink:href="#eff-at-mixed.relay-tuning" description="generated: the behaviours the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-ATPIrelayNCdigital" description="generated" source="modelica://IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCdigital"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-ATPIrelayNCmixedMode" description="generated" source="modelica://IndustrialControlSystems.Controllers.AutoTuning.ATPIrelayNCmixedMode"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-digital.pi-mode-bias-added" xlink:type="simple" xlink:href="#claim-at-digital.pi-mode-bias-added" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-digital.pi-mode-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-at-digital.pi-mode-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-digital.pi-mode-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-at-digital.pi-mode-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-digital.pi-mode-tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-at-digital.pi-mode-tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-digital.relay-tuning-bumpless-return-to-pi" xlink:type="simple" xlink:href="#claim-at-digital.relay-tuning-bumpless-return-to-pi" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-digital.relay-tuning-within-20pct-of-exact-crossover-design" xlink:type="simple" xlink:href="#claim-at-digital.relay-tuning-within-20pct-of-exact-crossover-design" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-mixed.pi-mode-bias-added" xlink:type="simple" xlink:href="#claim-at-mixed.pi-mode-bias-added" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-mixed.pi-mode-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-at-mixed.pi-mode-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-mixed.pi-mode-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-at-mixed.pi-mode-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-mixed.pi-mode-tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-at-mixed.pi-mode-tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-mixed.relay-tuning-bumpless-return-to-pi" xlink:type="simple" xlink:href="#claim-at-mixed.relay-tuning-bumpless-return-to-pi" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-at-mixed.relay-tuning-within-20pct-of-exact-crossover-design" xlink:type="simple" xlink:href="#claim-at-mixed.relay-tuning-within-20pct-of-exact-crossover-design" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-AntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.AntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Bias" description="generated" source="modelica://Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Bias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Tracking" description="generated" source="modelica://Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.Tracking"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TrackingAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TrackingBias" description="generated" source="modelica://Tests.Controllers.MCDC.AutoTuning.ATPIrelayNCdigital.TrackingBias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ATPIrelayNCdigitalBumpless" description="generated" source="modelica://Tests.BugFixes.ATPIrelayNCdigitalBumpless"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ATPIrelayNCmixedModeBumpless" description="generated" source="modelica://Tests.BugFixes.ATPIrelayNCmixedModeBumpless"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-ATPIrelayNCdigital" xlink:type="simple" xlink:href="#model-ATPIrelayNCdigital" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-ATPIrelayNCmixedMode" xlink:type="simple" xlink:href="#model-ATPIrelayNCmixedMode" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ATPIrelayNCdigitalBumpless" xlink:type="simple" xlink:href="#test-ATPIrelayNCdigitalBumpless" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ATPIrelayNCmixedModeBumpless" xlink:type="simple" xlink:href="#test-ATPIrelayNCmixedModeBumpless" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-AntiWindup" xlink:type="simple" xlink:href="#test-AntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Bias" xlink:type="simple" xlink:href="#test-Bias" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Tracking" xlink:type="simple" xlink:href="#test-Tracking" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TrackingAntiWindup" xlink:type="simple" xlink:href="#test-TrackingAntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TrackingBias" xlink:type="simple" xlink:href="#test-TrackingBias" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.3" description="generated: report section 3.3: Relay autotuners" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-3.3"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family autotuning: 2 class(es) with records of 2, 4 behaviour(s), 12 claim(s) -- referents closed-form 12; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems-autotuning.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-autotuning.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

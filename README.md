@@ -50,7 +50,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 ## Releases
 
-- IndustrialControlSystems v2.0.4 (unreleased): a Claude skill in `Resources/skills`, one documentation fix; no model changes
+- IndustrialControlSystems v2.0.4 (unreleased): a bug fix in the smooth-step set-point function (limit cases only); checks that refuse `alfa` outside 0 to 1, a smooth tooth that falls before its rise has ended and a delay time of 0; a Claude skill in `Resources/skills`; documentation fixes
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
 - IndustrialControlSystems v2.0.1 (2026-12-04): Modelon Impact compatibility, MSL 4.1.0, controller bug fixes, documentation and regression tests; tests and examples moved to the separate library `Tests`, with self-checking and MC/DC tests
@@ -61,11 +61,18 @@ The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 
 ### Version 2.0.4 (unreleased)
 
-Documentation and a Claude skill; no model changes, the simulation results are those of 2.0.1.
+A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1, except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the simulation with an assertion that names the class and the values: a smooth-step parameter `alfa` outside 0 to 1, a smooth tooth whose fall starts before its rise has ended, and a delay time of 0.
 
 - The library ships a skill for Claude Code in `IndustrialControlSystems/Resources/skills/industrial-control-systems` (see "Using the Claude skill" above).
 - The documentation of `Logical.Timers.Interfaces.BaseResidualTimer` said that the delay timers set `tr = PV` when `Q` is true; they set `tr = 0` when `Q` is true and `tr = PV` while idle, as the code does.
 - The copyright notice in `LICENSE.md` and `UserGuide.License` names Alberto Leva with Politecnico di Milano, and Hubertus Tummescheit (Model Based Innovation LLC), a contributor since 2025.
+- The copyright line of every class of `IndustrialControlSystems` and `Tests`, the author lines and the other documents of the repository name Alberto Leva (Politecnico di Milano), as the ownership rules of Italian universities require.
+- Bug fix, `MathOperations.RealType.Functions.fSmoothStep` and the blocks that use it (`SmoothStep`, `SmoothStepSignal`, `SmoothTooth`, `SmoothToothSignal`). At a negative time before the start of the transition the output was the final value; it is now the initial value. Equal initial and final values divided by zero; the output is now that constant. A slope of 0 divided by zero; the output now holds the initial value (`SmoothTooth` still refuses a slope of 0 with different values, now with its assertion message). A pure ramp (`alfa=0`) returned 0 when it was evaluated exactly at its end; it now returns the final value.
+- Behaviour change: the junction parameter `alfa` of `fSmoothStep`, `f` and the smooth-step blocks must be between 0 and 1 (`min=0, max=1`, and an assertion that names the class and the value). A value outside now stops the simulation. Before, a value above 1 gave an output with a jump (from `fSmoothStep`, `SmoothStepSignal` and `SmoothToothSignal`; `SmoothStep` and `SmoothTooth` already refused it), and a negative value was a pure ramp: use `alfa=0` for that.
+- Behaviour change: the fall of a smooth tooth must start after its rise has ended, at or after `ts + (1 + alfa)*|yfin - yin|/|m|`. `MathOperations.RealType.Functions.f` and `SmoothToothSignal` now refuse a fall that starts earlier, and `SmoothToothSignal` also an `ENdown` edge before the `ENup` edge; before, the output jumped to the high level. `SmoothTooth` already refused it; its message now names the class, the values and the condition, and it now refuses a negative `m` (`min=0` and an assertion): `m` is the size of the slope, and a negative `m` switched the check off. The waits `wait_s` and `wait_d` of `SmoothToothSignal` must not be negative (`min=0` and an assertion). No model of the library or of `Tests` used such values.
+- Behaviour change: a delay time must be greater than 0, as the draft of the Modelica Language Specification 3.8 requires for `delay()` (3.6 still admits 0). `LinearSystems.Continuous.Delay` and `SmithDelay` refuse `T = 0` (before, `T >= 0` was asserted), `Discrete.Delay` refuses `Ts = 0`, its delay time, and `MultiStepsDelay` refuses `Ts = 0` and has `N(min=1)`. No model, example, application or test used a delay time of 0.
+- The icons of `LinearSystems.Continuous.ComplexPoles`, `LinearSystems.Discrete.ComplexPoles` and `Controllers.Blocks.ComplexPoles` showed the denominator `1+s*xi/w + (s/w)^2`; they show `1+2*xi*s/w + (s/w)^2`, as the equations compute. The assertion message of the two LinearSystems blocks reads "Damping coefficient" (it read "Dumping").
+- Tests: new self-checking tests of the smooth-step blocks (`Tests.MathOperations.SmoothSignalBlocks`, `SmoothSignalEdgeCases`, `SmoothSignalNegativeStart`, `SmoothAlfaLimits`) and of the continuous `ComplexPoles` (`Tests.LinearSystems.ComplexPolesContinuous`); `Tests.FunctionChecks` covers the fixed cases. `Tests.LinearSystems.ComplexPolesDiscrete` checks the step response of the discrete `ComplexPoles` for Backward Euler, Forward Euler and Tustin against the closed form of its discretisation, and `Tests.MathOperations.SmoothToothTiming` the timing of the smooth tooth; regression cases that must fail show the refused values.
 - No conversion is needed from 2.0.3 (`noneFromVersion="2.0.3"`).
 
 ### Version 2.0.3 (2026-12-04)
@@ -80,7 +87,7 @@ Documentation only; no model changes, the simulation results are those of 2.0.1.
 License only; no model changes, the simulation results are those of 2.0.1.
 
 - The library is licensed under the BSD 3-Clause License, which the Modelica Association now uses for its libraries instead of its own Modelica License. The documentation of every class of `IndustrialControlSystems` and `Tests` referred to the Modelica License; it now names the BSD 3-Clause License and links to the new license section `IndustrialControlSystems.UserGuide.License`, which holds the license text (the same as [LICENSE.md](LICENSE.md)).
-- The copyright notices of Marco Bonvini and Alberto Leva (in `LICENSE.md`, the license section and every class) cover 2010-2026.
+- The copyright notices of Marco Bonvini and Alberto Leva (Politecnico di Milano) (in `LICENSE.md`, the license section and every class) cover 2010-2026.
 - Two links in `Tests.Controllers.TestPI_tracking` and `TestPID_tracking` pointed to the old package name `ControlLibrary`; they point to `IndustrialControlSystems.Controllers`.
 - No conversion is needed from 2.0.1 (`noneFromVersion="2.0.1"`).
 
@@ -166,7 +173,7 @@ Adds gain scheduling to the analog P and PI controllers and fixes some Modelica 
 
 ## Main authors
 
-Marco Bonvini and Alberto Leva
+Marco Bonvini and Alberto Leva (Politecnico di Milano)
 
 Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit (Model Based Innovation LLC).
 

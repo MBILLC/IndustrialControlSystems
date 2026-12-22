@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<srmd:SimulationResourceMetaData xmlns:srmd="http://ssp-standard.org/SSPTraceability1/SimulationResourceMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" version="1.0" name="IndustrialControlSystems.MathOperations.RealType.Sub">
+  <stc:Classification type="org.credible-process.library-cou">
+    <stc:ClassificationEntry keyword="cou.model-id">IndustrialControlSystems.MathOperations.RealType.Sub</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.library">IndustrialControlSystems</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.intended-use">Difference of two real numbers -- behaviours and offered quantities: real-sub.continuous: y; real-sub.sampled: y; real-sub.fixed-point: y</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">real-sub.continuous: Ts = 0; floating point</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">real-sub.sampled: Ts = 0.1 s; floating point</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.validity-domain">real-sub.fixed-point: FixedPoint = true, Nbit = 16, scaleFactor = 100; Ts = 0 and 0.1 s</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-math-operations.mtmd</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">real-sub.continuous/operation: report sec 3.9; Tests.MathOperations.MCDC.RealType.Sub.Base</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">real-sub.sampled/operation: report sec 3.9; 1 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Sub</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.evidence-note">real-sub.fixed-point/quantised-and-saturated: report sec 3.9; 2 MC/DC variant(s) of Tests.MathOperations.MCDC.RealType.Sub</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-by">Hubertus Tummescheit, Model Based Innovation LLC, library owner</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.declared-on">2026-12-22</stc:ClassificationEntry>
+  </stc:Classification>
+</srmd:SimulationResourceMetaData>

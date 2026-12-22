@@ -43,7 +43,38 @@ info="
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "ddf2f446c21960c4fd17aa5885d6b4ca8a7f54cf36cd0c96f558751c29eadac1",
+      effects = {
+        __CMP_Effect(
+          id = "real-lesseq.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; eps = 1e-6",
+          claims = {
+            __CMP_Claim(
+              id = "real-lesseq.continuous/comparison",
+              referent = "closed-form",
+              statement = "y is the LessEq comparison of u1 and u2 exactly (inputs differing by eps/10 are ordered), for inputs below, equal to and above each other",
+              tolerance = "chk_lesseq_c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.RealComparisons")
+          }),
+        __CMP_Effect(
+          id = "real-lesseq.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; eps = 1e-6",
+          claims = {
+            __CMP_Claim(
+              id = "real-lesseq.sampled/comparison",
+              referent = "closed-form",
+              statement = "y is the LessEq comparison of u1 and u2 exactly (inputs differing by eps/10 are ordered), for inputs below, equal to and above each other",
+              tolerance = "chk_lesseq_s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.RealComparisons")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end LessEq;

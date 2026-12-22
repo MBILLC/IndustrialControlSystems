@@ -118,7 +118,100 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "70eae0435e3f935b60ef598b4ac8b163a1c0285d77d78310d0fff4aa65decabd",
+      effects = {
+        __CMP_Effect(
+          id = "pd-controller.initialisation",
+          provides = {"CS"},
+          domain = "CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts > 0",
+          claims = {
+            __CMP_Claim(
+              id = "pd-controller.initialisation/cs-start",
+              referent = "closed-form",
+              statement = "before the first set-point step CS equals CS_start (0 in the MC/DC tests), continuous and sampled, with and without the options",
+              tolerance = "chkStart absTol 1e-3; report sec 3.1",
+              domain = "CS_start = 0; Kp = 2, Td = 1 s, N = 5",
+              evidence = "report sec 3.1; Tests.Controllers.MCDC.PD.Base; 17 MC/DC variant(s) of Tests.Controllers.MCDC.PD")
+          }),
+        __CMP_Effect(
+          id = "pd-controller.continuous-law",
+          provides = {"CS"},
+          domain = "Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5",
+          claims = {
+            __CMP_Claim(
+              id = "pd-controller.continuous-law/ideal-transfer-function",
+              referent = "closed-form",
+              statement = "with Ts = 0, no limits and no tracking CS equals Kp*(1 + s*Td/(1 + s*Td/N))*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -> 1 -> -1.5 -> 0 (steps at 1.02, 15.02, 30.02 s)",
+              tolerance = "chkRef absTol 1e-3, relTol 1e-3; report sec 3.1",
+              evidence = "report sec 3.1; Tests.Controllers.MCDC.PD.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.PD")
+          }),
+        __CMP_Effect(
+          id = "pd-controller.sampled-law",
+          provides = {"CS"},
+          domain = "Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5",
+          claims = {
+            __CMP_Claim(
+              id = "pd-controller.sampled-law/within-band-of-continuous-ideal",
+              referent = "closed-form",
+              statement = "with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples",
+              tolerance = "chkRef absTol 0.05, relTol 0.05; report sec 3.1",
+              evidence = "report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.PD")
+          }),
+        __CMP_Effect(
+          id = "pd-controller.output-limits",
+          provides = {"CS"},
+          domain = "CSmin = 0 < CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not",
+          claims = {
+            __CMP_Claim(
+              id = "pd-controller.output-limits/clamped-and-recovers",
+              referent = "closed-form",
+              statement = "with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled",
+              tolerance = "limits (Never); recovers (Witness); report sec 3.1",
+              domain = "AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s",
+              evidence = "report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PD"),
+            __CMP_Claim(
+              id = "pd-controller.output-limits/not-applied-without-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin",
+              tolerance = "exceedsMax (Witness); exceedsMin (Witness); report sec 3.1",
+              domain = "AntiWindup = false",
+              evidence = "report sec 3.1; Tests.Controllers.MCDC.PD.Base; 11 MC/DC variant(s) of Tests.Controllers.MCDC.PD")
+          }),
+        __CMP_Effect(
+          id = "pd-controller.tracking",
+          provides = {"CS"},
+          domain = "useTS = true; TS true; Ts = 0 or Ts = 0.05 s",
+          claims = {
+            __CMP_Claim(
+              id = "pd-controller.tracking/cs-equals-tr",
+              referent = "closed-form",
+              statement = "while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias",
+              tolerance = "chkTrack absTol 0.01; report sec 3.1",
+              evidence = "report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PD")
+          }),
+        __CMP_Effect(
+          id = "pd-controller.saturation-flags",
+          provides = {"satHI",
+                      "satLOW"},
+          domain = "useSAT = true",
+          claims = {
+            __CMP_Claim(
+              id = "pd-controller.saturation-flags/only-with-antiwindup",
+              referent = "closed-form",
+              statement = "with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false",
+              tolerance = "satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1",
+              evidence = "report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PD")
+          })
+      },
+      limitations = {"CSmin and CSmax are not applied unless AntiWindup = true (default false)",
+                      "the sampled branch (Ts > 0) reads SP and PV by sample-and-hold, without an anti-alias filter",
+                      "the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm",
+                      "useGS has no effect: this class has no gain-scheduling inputs",
+                      "no integral state: on release from tracking CS steps from TR to the control law"}));
 end PD;

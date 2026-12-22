@@ -1,0 +1,1159 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-pid-controllers" GUID="63774608-1576-4519-be77-d2abc91158fa">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain>
+      <stc:DerivationChainEntry GUID="ac3cccf1-b966-4e25-98b7-efb9890c444e" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+    </stc:DerivationChain>
+    <stc:Resource kind="document" type="text/markdown" id="gi-pid-controllers" description="generated: family pid-controllers: The industrial P, I, D, PI, PD and PID controllers, each continuous (Ts = 0) or sampled (Ts &gt; 0, BE/FE/TU), with tracking, bias, output limits and anti-windup, gain scheduling (P, PI, I) and CS_start initialisation; and the base class that maps the discretisation method to alfa and defaults the conditional inputs." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-pid-controllers" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- D / d-controller.initialisation: valid over CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0
+- D / d-controller.initialisation/cs-start: valid over CS_start = 0; Td = 1 s, N = 5
+- D / d-controller.initialisation/nonzero-cs-start: valid over CS_start = 0.3; bias 0.2
+- D / d-controller.continuous-law: valid over Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Td = 1 s, N = 5
+- D / d-controller.sampled-law: valid over Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Td = 1 s, N = 5
+- D / d-controller.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not
+- D / d-controller.output-limits/clamped-and-recovers: valid over AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s
+- D / d-controller.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- D / d-controller.tracking: valid over useTS = true; TS true; Ts = 0 or Ts = 0.05 s
+- D / d-controller.saturation-flags: valid over useSAT = true
+- D: CSmin and CSmax are not applied unless AntiWindup = true (default false)
+- D: the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter
+- D: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
+- D: useGS has no effect: this class has no gain-scheduling inputs
+- D: no integral state: on release from tracking CS steps from TR to the control law
+- IndustrialControlSystems.Controllers.I / i-controller.initialisation: valid over CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0
+- IndustrialControlSystems.Controllers.I / i-controller.initialisation/cs-start: valid over CS_start = 0; T = 5 s
+- IndustrialControlSystems.Controllers.I / i-controller.initialisation/nonzero-cs-start: valid over CS_start = 0.3; bias 0.2
+- IndustrialControlSystems.Controllers.I / i-controller.continuous-law: valid over Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s
+- IndustrialControlSystems.Controllers.I / i-controller.sampled-law: valid over Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s
+- IndustrialControlSystems.Controllers.I / i-controller.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not
+- IndustrialControlSystems.Controllers.I / i-controller.output-limits/clamped-and-recovers: valid over AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s
+- IndustrialControlSystems.Controllers.I / i-controller.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- IndustrialControlSystems.Controllers.I / i-controller.tracking: valid over useTS = true; TS true; Ts = 0 or Ts = 0.05 s
+- IndustrialControlSystems.Controllers.I / i-controller.tracking/bias-not-added: valid over useTS = true; useBIAS = true
+- IndustrialControlSystems.Controllers.I / i-controller.tracking/bumpless-release: valid over closed loop; one release at 85 s
+- IndustrialControlSystems.Controllers.I / i-controller.saturation-flags: valid over useSAT = true
+- IndustrialControlSystems.Controllers.I / i-controller.gain-scheduling: valid over useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s
+- IndustrialControlSystems.Controllers.I / i-controller.bias: valid over useBIAS = true; Ts = 0 or Ts &gt; 0
+- IndustrialControlSystems.Controllers.I / i-controller.bias/disturbance-feedforward: valid over closed loop with the plant of TestI_bias; one disturbance step
+- IndustrialControlSystems.Controllers.I: CSmin and CSmax are not applied unless AntiWindup = true (default false)
+- IndustrialControlSystems.Controllers.I: the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter
+- IndustrialControlSystems.Controllers.I: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
+- IndustrialControlSystems.Controllers.P / p-controller.continuous-law: valid over Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2
+- IndustrialControlSystems.Controllers.P / p-controller.sampled-law: valid over Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2
+- IndustrialControlSystems.Controllers.P / p-controller.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not
+- IndustrialControlSystems.Controllers.P / p-controller.output-limits/clamped-and-recovers: valid over AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s
+- IndustrialControlSystems.Controllers.P / p-controller.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- IndustrialControlSystems.Controllers.P / p-controller.tracking: valid over useTS = true; TS true; Ts = 0 or Ts = 0.05 s
+- IndustrialControlSystems.Controllers.P / p-controller.saturation-flags: valid over useSAT = true
+- IndustrialControlSystems.Controllers.P / p-controller.gain-scheduling: valid over useGS = true; scheduled Kp_GS = 4; Ts = 0 or Ts = 0.05 s
+- IndustrialControlSystems.Controllers.P: CSmin and CSmax are not applied unless AntiWindup = true (default false)
+- IndustrialControlSystems.Controllers.P: the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter
+- IndustrialControlSystems.Controllers.P: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
+- IndustrialControlSystems.Controllers.P: no CS_start: the initial output is Kp*(SP - PV) + bias; use the bias to start at an operating point
+- IndustrialControlSystems.Controllers.P: no integral state: on release from tracking CS steps from TR to the control law
+- PD / pd-controller.initialisation: valid over CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0
+- PD / pd-controller.initialisation/cs-start: valid over CS_start = 0; Kp = 2, Td = 1 s, N = 5
+- PD / pd-controller.continuous-law: valid over Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5
+- PD / pd-controller.sampled-law: valid over Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5
+- PD / pd-controller.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not
+- PD / pd-controller.output-limits/clamped-and-recovers: valid over AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s
+- PD / pd-controller.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- PD / pd-controller.tracking: valid over useTS = true; TS true; Ts = 0 or Ts = 0.05 s
+- PD / pd-controller.saturation-flags: valid over useSAT = true
+- PD: CSmin and CSmax are not applied unless AntiWindup = true (default false)
+- PD: the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter
+- PD: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
+- PD: useGS has no effect: this class has no gain-scheduling inputs
+- PD: no integral state: on release from tracking CS steps from TR to the control law
+- PI / pi-controller.initialisation: valid over CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0
+- PI / pi-controller.initialisation/cs-start: valid over CS_start = 0 or FBstart = 0.4; Kp = 2, Ti = 5 s
+- PI / pi-controller.initialisation/nonzero-cs-start: valid over CS_start = 0.3
+- PI / pi-controller.continuous-law: valid over Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s
+- PI / pi-controller.sampled-law: valid over Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s
+- PI / pi-controller.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not
+- PI / pi-controller.output-limits/clamped-and-recovers: valid over AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s
+- PI / pi-controller.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- PI / pi-controller.tracking: valid over useTS = true; TS true; Ts = 0 or Ts = 0.05 s
+- PI / pi-controller.tracking/bias-not-added: valid over useTS = true; useBIAS = true
+- PI / pi-controller.saturation-flags: valid over useSAT = true
+- PI / pi-controller.gain-scheduling: valid over useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s
+- PI: CSmin and CSmax are not applied unless AntiWindup = true (default false)
+- PI: the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter
+- PI: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
+- PID / pid-controller.initialisation: valid over CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0
+- PID / pid-controller.initialisation/cs-start: valid over CS_start = 0; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1
+- PID / pid-controller.continuous-law: valid over Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1
+- PID / pid-controller.sampled-law: valid over Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1
+- PID / pid-controller.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not; Tt = sqrt(Ti*Td) set explicitly in the test
+- PID / pid-controller.output-limits/clamped-and-recovers: valid over AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; Tt = sqrt(Ti*Td)
+- PID / pid-controller.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
+- PID / pid-controller.tracking: valid over useTS = true; TS true; Ts = 0 or Ts = 0.05 s
+- PID / pid-controller.tracking/bias-not-added: valid over useTS = true; useBIAS = true
+- PID / pid-controller.saturation-flags: valid over useSAT = true
+- PID: CSmin and CSmax are not applied unless AntiWindup = true (default false)
+- PID: the sampled branch (Ts &gt; 0) reads SP and PV by sample-and-hold, without an anti-alias filter
+- PID: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
+- PID: useGS has no effect: this class has no gain-scheduling inputs
+- PID: default back-calculation time Tt = max(1e3*eps, sqrt(Ti*Td)) is at least 100 s with eps = 0.1, so the default PID still winds up: set Tt explicitly (only Tt = sqrt(Ti*Td) is verified)
+- PID: c = 1 (default) puts the derivative on the error: a set-point step gives a kick of Kp*N*c*dSP; use c = 0 for derivative on measurement</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL1</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">IndustrialControlSystems</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">pid-controllers</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-pid-controllers</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-pid-controllers" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-D" description="generated: the documentation of D" source="modelica://IndustrialControlSystems.Controllers.D"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.I" description="generated: the documentation of IndustrialControlSystems.Controllers.I" source="modelica://IndustrialControlSystems.Controllers.I"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.P" description="generated: the documentation of IndustrialControlSystems.Controllers.P" source="modelica://IndustrialControlSystems.Controllers.P"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-PD" description="generated: the documentation of PD" source="modelica://IndustrialControlSystems.Controllers.PD"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-PI" description="generated: the documentation of PI" source="modelica://IndustrialControlSystems.Controllers.PI"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-PID" description="generated: the documentation of PID" source="modelica://IndustrialControlSystems.Controllers.PID"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-IndustrialControlSystems.Controllers.Interfaces.Controller" description="generated: the documentation of IndustrialControlSystems.Controllers.Interfaces.Controller" source="modelica://IndustrialControlSystems.Controllers.Interfaces.Controller"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-D" xlink:type="simple" xlink:href="#doc-D" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.I" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.I" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.Interfaces.Controller" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.Interfaces.Controller" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-IndustrialControlSystems.Controllers.P" xlink:type="simple" xlink:href="#doc-IndustrialControlSystems.Controllers.P" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-PD" xlink:type="simple" xlink:href="#doc-PD" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-PI" xlink:type="simple" xlink:href="#doc-PI" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-PID" xlink:type="simple" xlink:href="#doc-PID" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/IndustrialControlSystems-pid-controllers.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-D" xlink:type="simple" xlink:href="#model-D" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.I" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.I" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-IndustrialControlSystems.Controllers.P" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.P" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-PD" xlink:type="simple" xlink:href="#model-PD" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-PI" xlink:type="simple" xlink:href="#model-PI" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-PID" xlink:type="simple" xlink:href="#model-PID" description="generated: the classes whose behaviours are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.initialisation" description="generated: behaviour d-controller.initialisation on D">
+          <stc:Content>D shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.continuous-law" description="generated: behaviour d-controller.continuous-law on D">
+          <stc:Content>D shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.sampled-law" description="generated: behaviour d-controller.sampled-law on D">
+          <stc:Content>D shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.output-limits" description="generated: behaviour d-controller.output-limits on D">
+          <stc:Content>D shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.tracking" description="generated: behaviour d-controller.tracking on D">
+          <stc:Content>D shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-d-controller.saturation-flags" description="generated: behaviour d-controller.saturation-flags on D">
+          <stc:Content>D shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.initialisation" description="generated: behaviour i-controller.initialisation on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.continuous-law" description="generated: behaviour i-controller.continuous-law on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.sampled-law" description="generated: behaviour i-controller.sampled-law on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.output-limits" description="generated: behaviour i-controller.output-limits on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.tracking" description="generated: behaviour i-controller.tracking on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.saturation-flags" description="generated: behaviour i-controller.saturation-flags on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.gain-scheduling" description="generated: behaviour i-controller.gain-scheduling on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-i-controller.bias" description="generated: behaviour i-controller.bias on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I shall provide CS over the domain: useBIAS = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.continuous-law" description="generated: behaviour p-controller.continuous-law on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.sampled-law" description="generated: behaviour p-controller.sampled-law on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.output-limits" description="generated: behaviour p-controller.output-limits on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.tracking" description="generated: behaviour p-controller.tracking on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.saturation-flags" description="generated: behaviour p-controller.saturation-flags on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-p-controller.gain-scheduling" description="generated: behaviour p-controller.gain-scheduling on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P shall provide CS over the domain: useGS = true; scheduled Kp_GS = 4; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.initialisation" description="generated: behaviour pd-controller.initialisation on PD">
+          <stc:Content>PD shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.continuous-law" description="generated: behaviour pd-controller.continuous-law on PD">
+          <stc:Content>PD shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.sampled-law" description="generated: behaviour pd-controller.sampled-law on PD">
+          <stc:Content>PD shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.output-limits" description="generated: behaviour pd-controller.output-limits on PD">
+          <stc:Content>PD shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.tracking" description="generated: behaviour pd-controller.tracking on PD">
+          <stc:Content>PD shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pd-controller.saturation-flags" description="generated: behaviour pd-controller.saturation-flags on PD">
+          <stc:Content>PD shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.initialisation" description="generated: behaviour pi-controller.initialisation on PI">
+          <stc:Content>PI shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.continuous-law" description="generated: behaviour pi-controller.continuous-law on PI">
+          <stc:Content>PI shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.sampled-law" description="generated: behaviour pi-controller.sampled-law on PI">
+          <stc:Content>PI shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.output-limits" description="generated: behaviour pi-controller.output-limits on PI">
+          <stc:Content>PI shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.tracking" description="generated: behaviour pi-controller.tracking on PI">
+          <stc:Content>PI shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.saturation-flags" description="generated: behaviour pi-controller.saturation-flags on PI">
+          <stc:Content>PI shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pi-controller.gain-scheduling" description="generated: behaviour pi-controller.gain-scheduling on PI">
+          <stc:Content>PI shall provide CS over the domain: useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.initialisation" description="generated: behaviour pid-controller.initialisation on PID">
+          <stc:Content>PID shall provide CS over the domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.continuous-law" description="generated: behaviour pid-controller.continuous-law on PID">
+          <stc:Content>PID shall provide CS over the domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.sampled-law" description="generated: behaviour pid-controller.sampled-law on PID">
+          <stc:Content>PID shall provide CS over the domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.output-limits" description="generated: behaviour pid-controller.output-limits on PID">
+          <stc:Content>PID shall provide CS over the domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not; Tt = sqrt(Ti*Td) set explicitly in the test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.tracking" description="generated: behaviour pid-controller.tracking on PID">
+          <stc:Content>PID shall provide CS over the domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-pid-controller.saturation-flags" description="generated: behaviour pid-controller.saturation-flags on PID">
+          <stc:Content>PID shall provide satHI, satLOW over the domain: useSAT = true</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-d-controller.continuous-law" xlink:type="simple" xlink:href="#req-d-controller.continuous-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-d-controller.initialisation" xlink:type="simple" xlink:href="#req-d-controller.initialisation" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-d-controller.output-limits" xlink:type="simple" xlink:href="#req-d-controller.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-d-controller.sampled-law" xlink:type="simple" xlink:href="#req-d-controller.sampled-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-d-controller.saturation-flags" xlink:type="simple" xlink:href="#req-d-controller.saturation-flags" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-d-controller.tracking" xlink:type="simple" xlink:href="#req-d-controller.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.bias" xlink:type="simple" xlink:href="#req-i-controller.bias" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.continuous-law" xlink:type="simple" xlink:href="#req-i-controller.continuous-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-i-controller.gain-scheduling" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.initialisation" xlink:type="simple" xlink:href="#req-i-controller.initialisation" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.output-limits" xlink:type="simple" xlink:href="#req-i-controller.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.sampled-law" xlink:type="simple" xlink:href="#req-i-controller.sampled-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.saturation-flags" xlink:type="simple" xlink:href="#req-i-controller.saturation-flags" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-i-controller.tracking" xlink:type="simple" xlink:href="#req-i-controller.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-p-controller.continuous-law" xlink:type="simple" xlink:href="#req-p-controller.continuous-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-p-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-p-controller.gain-scheduling" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-p-controller.output-limits" xlink:type="simple" xlink:href="#req-p-controller.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-p-controller.sampled-law" xlink:type="simple" xlink:href="#req-p-controller.sampled-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-p-controller.saturation-flags" xlink:type="simple" xlink:href="#req-p-controller.saturation-flags" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-p-controller.tracking" xlink:type="simple" xlink:href="#req-p-controller.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pd-controller.continuous-law" xlink:type="simple" xlink:href="#req-pd-controller.continuous-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pd-controller.initialisation" xlink:type="simple" xlink:href="#req-pd-controller.initialisation" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pd-controller.output-limits" xlink:type="simple" xlink:href="#req-pd-controller.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pd-controller.sampled-law" xlink:type="simple" xlink:href="#req-pd-controller.sampled-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pd-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pd-controller.saturation-flags" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pd-controller.tracking" xlink:type="simple" xlink:href="#req-pd-controller.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.continuous-law" xlink:type="simple" xlink:href="#req-pi-controller.continuous-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-pi-controller.gain-scheduling" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.initialisation" xlink:type="simple" xlink:href="#req-pi-controller.initialisation" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.output-limits" xlink:type="simple" xlink:href="#req-pi-controller.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.sampled-law" xlink:type="simple" xlink:href="#req-pi-controller.sampled-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pi-controller.saturation-flags" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pi-controller.tracking" xlink:type="simple" xlink:href="#req-pi-controller.tracking" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pid-controller.continuous-law" xlink:type="simple" xlink:href="#req-pid-controller.continuous-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pid-controller.initialisation" xlink:type="simple" xlink:href="#req-pid-controller.initialisation" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pid-controller.output-limits" xlink:type="simple" xlink:href="#req-pid-controller.output-limits" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pid-controller.sampled-law" xlink:type="simple" xlink:href="#req-pid-controller.sampled-law" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pid-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pid-controller.saturation-flags" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-pid-controller.tracking" xlink:type="simple" xlink:href="#req-pid-controller.tracking" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-D" description="generated: parameter declarations of D" source="modelica://IndustrialControlSystems.Controllers.D"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Controllers.I" description="generated: parameter declarations of IndustrialControlSystems.Controllers.I" source="modelica://IndustrialControlSystems.Controllers.I"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-IndustrialControlSystems.Controllers.P" description="generated: parameter declarations of IndustrialControlSystems.Controllers.P" source="modelica://IndustrialControlSystems.Controllers.P"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-PD" description="generated: parameter declarations of PD" source="modelica://IndustrialControlSystems.Controllers.PD"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-PI" description="generated: parameter declarations of PI" source="modelica://IndustrialControlSystems.Controllers.PI"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-PID" description="generated: parameter declarations of PID" source="modelica://IndustrialControlSystems.Controllers.PID"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-d-controller.continuous-law" xlink:type="simple" xlink:href="#req-d-controller.continuous-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-d-controller.initialisation" xlink:type="simple" xlink:href="#req-d-controller.initialisation" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-d-controller.output-limits" xlink:type="simple" xlink:href="#req-d-controller.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-d-controller.sampled-law" xlink:type="simple" xlink:href="#req-d-controller.sampled-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-d-controller.saturation-flags" xlink:type="simple" xlink:href="#req-d-controller.saturation-flags" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-d-controller.tracking" xlink:type="simple" xlink:href="#req-d-controller.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.bias" xlink:type="simple" xlink:href="#req-i-controller.bias" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.continuous-law" xlink:type="simple" xlink:href="#req-i-controller.continuous-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-i-controller.gain-scheduling" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.initialisation" xlink:type="simple" xlink:href="#req-i-controller.initialisation" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.output-limits" xlink:type="simple" xlink:href="#req-i-controller.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.sampled-law" xlink:type="simple" xlink:href="#req-i-controller.sampled-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.saturation-flags" xlink:type="simple" xlink:href="#req-i-controller.saturation-flags" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-i-controller.tracking" xlink:type="simple" xlink:href="#req-i-controller.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-p-controller.continuous-law" xlink:type="simple" xlink:href="#req-p-controller.continuous-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-p-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-p-controller.gain-scheduling" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-p-controller.output-limits" xlink:type="simple" xlink:href="#req-p-controller.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-p-controller.sampled-law" xlink:type="simple" xlink:href="#req-p-controller.sampled-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-p-controller.saturation-flags" xlink:type="simple" xlink:href="#req-p-controller.saturation-flags" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-p-controller.tracking" xlink:type="simple" xlink:href="#req-p-controller.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pd-controller.continuous-law" xlink:type="simple" xlink:href="#req-pd-controller.continuous-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pd-controller.initialisation" xlink:type="simple" xlink:href="#req-pd-controller.initialisation" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pd-controller.output-limits" xlink:type="simple" xlink:href="#req-pd-controller.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pd-controller.sampled-law" xlink:type="simple" xlink:href="#req-pd-controller.sampled-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pd-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pd-controller.saturation-flags" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pd-controller.tracking" xlink:type="simple" xlink:href="#req-pd-controller.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.continuous-law" xlink:type="simple" xlink:href="#req-pi-controller.continuous-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-pi-controller.gain-scheduling" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.initialisation" xlink:type="simple" xlink:href="#req-pi-controller.initialisation" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.output-limits" xlink:type="simple" xlink:href="#req-pi-controller.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.sampled-law" xlink:type="simple" xlink:href="#req-pi-controller.sampled-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pi-controller.saturation-flags" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pi-controller.tracking" xlink:type="simple" xlink:href="#req-pi-controller.tracking" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pid-controller.continuous-law" xlink:type="simple" xlink:href="#req-pid-controller.continuous-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pid-controller.initialisation" xlink:type="simple" xlink:href="#req-pid-controller.initialisation" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pid-controller.output-limits" xlink:type="simple" xlink:href="#req-pid-controller.output-limits" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pid-controller.sampled-law" xlink:type="simple" xlink:href="#req-pid-controller.sampled-law" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pid-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pid-controller.saturation-flags" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-pid-controller.tracking" xlink:type="simple" xlink:href="#req-pid-controller.tracking" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.initialisation-cs-start" description="generated: test-case requirement met by claim d-controller.initialisation/cs-start">
+          <stc:Content>d-controller.initialisation/cs-start: accepted at chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.initialisation-nonzero-cs-start" description="generated: test-case requirement met by claim d-controller.initialisation/nonzero-cs-start">
+          <stc:Content>d-controller.initialisation/nonzero-cs-start: accepted at chkDc absTol 1e-3; chkDdAW absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.continuous-law-ideal-transfer-function" description="generated: test-case requirement met by claim d-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>d-controller.continuous-law/ideal-transfer-function: accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.sampled-law-within-band-of-continuous-ideal" description="generated: test-case requirement met by claim d-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>d-controller.sampled-law/within-band-of-continuous-ideal: accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim d-controller.output-limits/clamped-and-recovers">
+          <stc:Content>d-controller.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim d-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>d-controller.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.tracking-cs-equals-tr" description="generated: test-case requirement met by claim d-controller.tracking/cs-equals-tr">
+          <stc:Content>d-controller.tracking/cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-d-controller.saturation-flags-only-with-antiwindup" description="generated: test-case requirement met by claim d-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>d-controller.saturation-flags/only-with-antiwindup: accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.initialisation-cs-start" description="generated: test-case requirement met by claim i-controller.initialisation/cs-start">
+          <stc:Content>i-controller.initialisation/cs-start: accepted at chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.initialisation-nonzero-cs-start" description="generated: test-case requirement met by claim i-controller.initialisation/nonzero-cs-start">
+          <stc:Content>i-controller.initialisation/nonzero-cs-start: accepted at chkIcAW absTol 1e-4; chkId absTol 1e-4; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.continuous-law-ideal-transfer-function" description="generated: test-case requirement met by claim i-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>i-controller.continuous-law/ideal-transfer-function: accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.sampled-law-within-band-of-continuous-ideal" description="generated: test-case requirement met by claim i-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>i-controller.sampled-law/within-band-of-continuous-ideal: accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim i-controller.output-limits/clamped-and-recovers">
+          <stc:Content>i-controller.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim i-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>i-controller.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.tracking-cs-equals-tr" description="generated: test-case requirement met by claim i-controller.tracking/cs-equals-tr">
+          <stc:Content>i-controller.tracking/cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.tracking-bias-not-added" description="generated: test-case requirement met by claim i-controller.tracking/bias-not-added">
+          <stc:Content>i-controller.tracking/bias-not-added: accepted at chkIc absTol 1e-3; chkId absTol 1e-6; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.tracking-bumpless-release" description="generated: test-case requirement met by claim i-controller.tracking/bumpless-release">
+          <stc:Content>i-controller.tracking/bumpless-release: accepted at chkTrack absTol 1e-3; chkRelease absTol 0.01; chkPV absTol 0.01; chkPVtrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.saturation-flags-only-with-antiwindup" description="generated: test-case requirement met by claim i-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>i-controller.saturation-flags/only-with-antiwindup: accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.gain-scheduling-scheduled-gains-used" description="generated: test-case requirement met by claim i-controller.gain-scheduling/scheduled-gains-used">
+          <stc:Content>i-controller.gain-scheduling/scheduled-gains-used: accepted at chkRef absTol 1e-3, relTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkIc absTol 1e-4; chkId absTol 1e-4; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.bias-no-drift-at-zero-error" description="generated: test-case requirement met by claim i-controller.bias/no-drift-at-zero-error">
+          <stc:Content>i-controller.bias/no-drift-at-zero-error: accepted at chkIc absTol 1e-6; chkIcAW absTol 1e-6; chkId absTol 1e-6; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-i-controller.bias-disturbance-feedforward" description="generated: test-case requirement met by claim i-controller.bias/disturbance-feedforward">
+          <stc:Content>i-controller.bias/disturbance-feedforward: accepted at chkBias absTol 0.01; chkCtrl absTol 0.01; chkNoCtrl absTol 0.01; disturbed (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.continuous-law-ideal-transfer-function" description="generated: test-case requirement met by claim p-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>p-controller.continuous-law/ideal-transfer-function: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.sampled-law-within-band-of-continuous-ideal" description="generated: test-case requirement met by claim p-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>p-controller.sampled-law/within-band-of-continuous-ideal: accepted at chkRef absTol 0.05, relTol 0.05; chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim p-controller.output-limits/clamped-and-recovers">
+          <stc:Content>p-controller.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim p-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>p-controller.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.tracking-cs-equals-tr" description="generated: test-case requirement met by claim p-controller.tracking/cs-equals-tr">
+          <stc:Content>p-controller.tracking/cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.saturation-flags-only-with-antiwindup" description="generated: test-case requirement met by claim p-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>p-controller.saturation-flags/only-with-antiwindup: accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-p-controller.gain-scheduling-scheduled-gains-used" description="generated: test-case requirement met by claim p-controller.gain-scheduling/scheduled-gains-used">
+          <stc:Content>p-controller.gain-scheduling/scheduled-gains-used: accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkPc absTol 1e-6; chkPd absTol 1e-6; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.initialisation-cs-start" description="generated: test-case requirement met by claim pd-controller.initialisation/cs-start">
+          <stc:Content>pd-controller.initialisation/cs-start: accepted at chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.continuous-law-ideal-transfer-function" description="generated: test-case requirement met by claim pd-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>pd-controller.continuous-law/ideal-transfer-function: accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.sampled-law-within-band-of-continuous-ideal" description="generated: test-case requirement met by claim pd-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>pd-controller.sampled-law/within-band-of-continuous-ideal: accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim pd-controller.output-limits/clamped-and-recovers">
+          <stc:Content>pd-controller.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim pd-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>pd-controller.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.tracking-cs-equals-tr" description="generated: test-case requirement met by claim pd-controller.tracking/cs-equals-tr">
+          <stc:Content>pd-controller.tracking/cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pd-controller.saturation-flags-only-with-antiwindup" description="generated: test-case requirement met by claim pd-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>pd-controller.saturation-flags/only-with-antiwindup: accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.initialisation-cs-start" description="generated: test-case requirement met by claim pi-controller.initialisation/cs-start">
+          <stc:Content>pi-controller.initialisation/cs-start: accepted at chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.initialisation-nonzero-cs-start" description="generated: test-case requirement met by claim pi-controller.initialisation/nonzero-cs-start">
+          <stc:Content>pi-controller.initialisation/nonzero-cs-start: accepted at chkPIcAW absTol 1e-4; chkPIdAW absTol 1e-4; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.continuous-law-ideal-transfer-function" description="generated: test-case requirement met by claim pi-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>pi-controller.continuous-law/ideal-transfer-function: accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.sampled-law-within-band-of-continuous-ideal" description="generated: test-case requirement met by claim pi-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>pi-controller.sampled-law/within-band-of-continuous-ideal: accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim pi-controller.output-limits/clamped-and-recovers">
+          <stc:Content>pi-controller.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim pi-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>pi-controller.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.tracking-cs-equals-tr" description="generated: test-case requirement met by claim pi-controller.tracking/cs-equals-tr">
+          <stc:Content>pi-controller.tracking/cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.tracking-bias-not-added" description="generated: test-case requirement met by claim pi-controller.tracking/bias-not-added">
+          <stc:Content>pi-controller.tracking/bias-not-added: accepted at chkPIc absTol 1e-6; chkPId absTol 1e-6; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.saturation-flags-only-with-antiwindup" description="generated: test-case requirement met by claim pi-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>pi-controller.saturation-flags/only-with-antiwindup: accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pi-controller.gain-scheduling-scheduled-gains-used" description="generated: test-case requirement met by claim pi-controller.gain-scheduling/scheduled-gains-used">
+          <stc:Content>pi-controller.gain-scheduling/scheduled-gains-used: accepted at chkRef absTol 1e-3, relTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkPIc absTol 1e-4; chkPId absTol 1e-4; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.initialisation-cs-start" description="generated: test-case requirement met by claim pid-controller.initialisation/cs-start">
+          <stc:Content>pid-controller.initialisation/cs-start: accepted at chkStart absTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.continuous-law-ideal-transfer-function" description="generated: test-case requirement met by claim pid-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>pid-controller.continuous-law/ideal-transfer-function: accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.sampled-law-within-band-of-continuous-ideal" description="generated: test-case requirement met by claim pid-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>pid-controller.sampled-law/within-band-of-continuous-ideal: accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.output-limits-clamped-and-recovers" description="generated: test-case requirement met by claim pid-controller.output-limits/clamped-and-recovers">
+          <stc:Content>pid-controller.output-limits/clamped-and-recovers: accepted at limits (Never); recovers (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.output-limits-not-applied-without-antiwindup" description="generated: test-case requirement met by claim pid-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>pid-controller.output-limits/not-applied-without-antiwindup: accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.tracking-cs-equals-tr" description="generated: test-case requirement met by claim pid-controller.tracking/cs-equals-tr">
+          <stc:Content>pid-controller.tracking/cs-equals-tr: accepted at chkTrack absTol 0.01; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.tracking-bias-not-added" description="generated: test-case requirement met by claim pid-controller.tracking/bias-not-added">
+          <stc:Content>pid-controller.tracking/bias-not-added: accepted at chkPIDc absTol 1e-6; chkPIDd absTol 1e-6; report sec 3.1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-pid-controller.saturation-flags-only-with-antiwindup" description="generated: test-case requirement met by claim pid-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>pid-controller.saturation-flags/only-with-antiwindup: accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-d-controller.continuous-law" xlink:type="simple" xlink:href="#req-d-controller.continuous-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-d-controller.initialisation" xlink:type="simple" xlink:href="#req-d-controller.initialisation" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-d-controller.output-limits" xlink:type="simple" xlink:href="#req-d-controller.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-d-controller.sampled-law" xlink:type="simple" xlink:href="#req-d-controller.sampled-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-d-controller.saturation-flags" xlink:type="simple" xlink:href="#req-d-controller.saturation-flags" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-d-controller.tracking" xlink:type="simple" xlink:href="#req-d-controller.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.bias" xlink:type="simple" xlink:href="#req-i-controller.bias" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.continuous-law" xlink:type="simple" xlink:href="#req-i-controller.continuous-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-i-controller.gain-scheduling" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.initialisation" xlink:type="simple" xlink:href="#req-i-controller.initialisation" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.output-limits" xlink:type="simple" xlink:href="#req-i-controller.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.sampled-law" xlink:type="simple" xlink:href="#req-i-controller.sampled-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.saturation-flags" xlink:type="simple" xlink:href="#req-i-controller.saturation-flags" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-i-controller.tracking" xlink:type="simple" xlink:href="#req-i-controller.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-p-controller.continuous-law" xlink:type="simple" xlink:href="#req-p-controller.continuous-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-p-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-p-controller.gain-scheduling" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-p-controller.output-limits" xlink:type="simple" xlink:href="#req-p-controller.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-p-controller.sampled-law" xlink:type="simple" xlink:href="#req-p-controller.sampled-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-p-controller.saturation-flags" xlink:type="simple" xlink:href="#req-p-controller.saturation-flags" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-p-controller.tracking" xlink:type="simple" xlink:href="#req-p-controller.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pd-controller.continuous-law" xlink:type="simple" xlink:href="#req-pd-controller.continuous-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pd-controller.initialisation" xlink:type="simple" xlink:href="#req-pd-controller.initialisation" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pd-controller.output-limits" xlink:type="simple" xlink:href="#req-pd-controller.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pd-controller.sampled-law" xlink:type="simple" xlink:href="#req-pd-controller.sampled-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pd-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pd-controller.saturation-flags" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pd-controller.tracking" xlink:type="simple" xlink:href="#req-pd-controller.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.continuous-law" xlink:type="simple" xlink:href="#req-pi-controller.continuous-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.gain-scheduling" xlink:type="simple" xlink:href="#req-pi-controller.gain-scheduling" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.initialisation" xlink:type="simple" xlink:href="#req-pi-controller.initialisation" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.output-limits" xlink:type="simple" xlink:href="#req-pi-controller.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.sampled-law" xlink:type="simple" xlink:href="#req-pi-controller.sampled-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pi-controller.saturation-flags" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pi-controller.tracking" xlink:type="simple" xlink:href="#req-pi-controller.tracking" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pid-controller.continuous-law" xlink:type="simple" xlink:href="#req-pid-controller.continuous-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pid-controller.initialisation" xlink:type="simple" xlink:href="#req-pid-controller.initialisation" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pid-controller.output-limits" xlink:type="simple" xlink:href="#req-pid-controller.output-limits" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pid-controller.sampled-law" xlink:type="simple" xlink:href="#req-pid-controller.sampled-law" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pid-controller.saturation-flags" xlink:type="simple" xlink:href="#req-pid-controller.saturation-flags" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-pid-controller.tracking" xlink:type="simple" xlink:href="#req-pid-controller.tracking" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/IndustrialControlSystems-pid-controllers.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.initialisation" description="generated: behaviour d-controller.initialisation on D">
+          <stc:Content>D offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.continuous-law" description="generated: behaviour d-controller.continuous-law on D">
+          <stc:Content>D offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.sampled-law" description="generated: behaviour d-controller.sampled-law on D">
+          <stc:Content>D offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.output-limits" description="generated: behaviour d-controller.output-limits on D">
+          <stc:Content>D offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.tracking" description="generated: behaviour d-controller.tracking on D">
+          <stc:Content>D offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-d-controller.saturation-flags" description="generated: behaviour d-controller.saturation-flags on D">
+          <stc:Content>D offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.initialisation" description="generated: behaviour i-controller.initialisation on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.continuous-law" description="generated: behaviour i-controller.continuous-law on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.sampled-law" description="generated: behaviour i-controller.sampled-law on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.output-limits" description="generated: behaviour i-controller.output-limits on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.tracking" description="generated: behaviour i-controller.tracking on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.saturation-flags" description="generated: behaviour i-controller.saturation-flags on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.gain-scheduling" description="generated: behaviour i-controller.gain-scheduling on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-i-controller.bias" description="generated: behaviour i-controller.bias on IndustrialControlSystems.Controllers.I">
+          <stc:Content>IndustrialControlSystems.Controllers.I offers CS; validity domain: useBIAS = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.continuous-law" description="generated: behaviour p-controller.continuous-law on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.sampled-law" description="generated: behaviour p-controller.sampled-law on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.output-limits" description="generated: behaviour p-controller.output-limits on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.tracking" description="generated: behaviour p-controller.tracking on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.saturation-flags" description="generated: behaviour p-controller.saturation-flags on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-p-controller.gain-scheduling" description="generated: behaviour p-controller.gain-scheduling on IndustrialControlSystems.Controllers.P">
+          <stc:Content>IndustrialControlSystems.Controllers.P offers CS; validity domain: useGS = true; scheduled Kp_GS = 4; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.initialisation" description="generated: behaviour pd-controller.initialisation on PD">
+          <stc:Content>PD offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.continuous-law" description="generated: behaviour pd-controller.continuous-law on PD">
+          <stc:Content>PD offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.sampled-law" description="generated: behaviour pd-controller.sampled-law on PD">
+          <stc:Content>PD offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.output-limits" description="generated: behaviour pd-controller.output-limits on PD">
+          <stc:Content>PD offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.tracking" description="generated: behaviour pd-controller.tracking on PD">
+          <stc:Content>PD offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pd-controller.saturation-flags" description="generated: behaviour pd-controller.saturation-flags on PD">
+          <stc:Content>PD offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.initialisation" description="generated: behaviour pi-controller.initialisation on PI">
+          <stc:Content>PI offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.continuous-law" description="generated: behaviour pi-controller.continuous-law on PI">
+          <stc:Content>PI offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.sampled-law" description="generated: behaviour pi-controller.sampled-law on PI">
+          <stc:Content>PI offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.output-limits" description="generated: behaviour pi-controller.output-limits on PI">
+          <stc:Content>PI offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.tracking" description="generated: behaviour pi-controller.tracking on PI">
+          <stc:Content>PI offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.saturation-flags" description="generated: behaviour pi-controller.saturation-flags on PI">
+          <stc:Content>PI offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pi-controller.gain-scheduling" description="generated: behaviour pi-controller.gain-scheduling on PI">
+          <stc:Content>PI offers CS; validity domain: useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.initialisation" description="generated: behaviour pid-controller.initialisation on PID">
+          <stc:Content>PID offers CS; validity domain: CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.continuous-law" description="generated: behaviour pid-controller.continuous-law on PID">
+          <stc:Content>PID offers CS; validity domain: Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.sampled-law" description="generated: behaviour pid-controller.sampled-law on PID">
+          <stc:Content>PID offers CS; validity domain: Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.output-limits" description="generated: behaviour pid-controller.output-limits on PID">
+          <stc:Content>PID offers CS; validity domain: CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, AntiWindup = false does not; Tt = sqrt(Ti*Td) set explicitly in the test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.tracking" description="generated: behaviour pid-controller.tracking on PID">
+          <stc:Content>PID offers CS; validity domain: useTS = true; TS true; Ts = 0 or Ts = 0.05 s</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-pid-controller.saturation-flags" description="generated: behaviour pid-controller.saturation-flags on PID">
+          <stc:Content>PID offers satHI, satLOW; validity domain: useSAT = true</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.initialisation-cs-start" description="generated: claim d-controller.initialisation/cs-start">
+          <stc:Content>before the first set-point step CS equals CS_start (0 in the MC/DC tests), continuous and sampled, with and without the options -- referent closed-form, accepted at chkStart absTol 1e-3; report sec 3.1; domain CS_start = 0; Td = 1 s, N = 5; evidence report sec 3.1; Tests.Controllers.MCDC.D.Base; 17 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.initialisation-nonzero-cs-start" description="generated: claim d-controller.initialisation/nonzero-cs-start">
+          <stc:Content>with CS_start = 0.3 and a bias of 0.2 the D controller starts at CS_start and decays to the bias with the filter time constant Td/N = 0.1 s (continuous); sampled with AntiWindup it starts at 0.25 and reaches 0.2 by t = 1 s -- referent closed-form, accepted at chkDc absTol 1e-3; chkDdAW absTol 1e-3; report sec 3.1; domain CS_start = 0.3; bias 0.2; evidence report sec 3.1; Tests.Controllers.TestInit_CSstart</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.continuous-law-ideal-transfer-function" description="generated: claim d-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>with Ts = 0, no limits and no tracking CS equals s*Td/(1 + s*Td/N)*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -&gt; 1 -&gt; -1.5 -&gt; 0 (steps at 1.02, 15.02, 30.02 s) -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1; domain Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Td = 1 s, N = 5; evidence report sec 3.1; Tests.Controllers.MCDC.D.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.sampled-law-within-band-of-continuous-ideal" description="generated: claim d-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples -- referent closed-form, accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1; domain Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Td = 1 s, N = 5; evidence report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.output-limits-clamped-and-recovers" description="generated: claim d-controller.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.1; domain AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.output-limits-not-applied-without-antiwindup" description="generated: claim d-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1; domain AntiWindup = false; evidence report sec 3.1; Tests.Controllers.MCDC.D.Base; 11 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.tracking-cs-equals-tr" description="generated: claim d-controller.tracking/cs-equals-tr">
+          <stc:Content>while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.1; domain useTS = true; TS true; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-d-controller.saturation-flags-only-with-antiwindup" description="generated: claim d-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false -- referent closed-form, accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1; domain useSAT = true; evidence report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.D</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.initialisation-cs-start" description="generated: claim i-controller.initialisation/cs-start">
+          <stc:Content>before the first set-point step CS equals CS_start (0 in the MC/DC tests), continuous and sampled, with and without the options -- referent closed-form, accepted at chkStart absTol 1e-3; report sec 3.1; domain CS_start = 0; T = 5 s; evidence report sec 3.1; Tests.Controllers.MCDC.I.Base; 19 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.initialisation-nonzero-cs-start" description="generated: claim i-controller.initialisation/nonzero-cs-start">
+          <stc:Content>with CS_start = 0.3 and a bias of 0.2 the integral controller starts at CS_start and ramps as 0.3 + 0.1 t (continuous with AntiWindup) and by 0.01 per sample (sampled) -- referent closed-form, accepted at chkIcAW absTol 1e-4; chkId absTol 1e-4; report sec 3.1; domain CS_start = 0.3; bias 0.2; evidence report sec 3.1; Tests.Controllers.TestInit_CSstart</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.continuous-law-ideal-transfer-function" description="generated: claim i-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>with Ts = 0, no limits and no tracking CS equals (1/(s*T))*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -&gt; 1 -&gt; -1.5 -&gt; 0 (steps at 1.02, 15.02, 30.02 s) -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1; domain Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; T = 5 s; evidence report sec 3.1; Tests.Controllers.MCDC.I.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.sampled-law-within-band-of-continuous-ideal" description="generated: claim i-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples -- referent closed-form, accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1; domain Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; T = 5 s; evidence report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.output-limits-clamped-and-recovers" description="generated: claim i-controller.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.1; domain AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.output-limits-not-applied-without-antiwindup" description="generated: claim i-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1; domain AntiWindup = false; evidence report sec 3.1; Tests.Controllers.MCDC.I.Base; 13 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.tracking-cs-equals-tr" description="generated: claim i-controller.tracking/cs-equals-tr">
+          <stc:Content>while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.1; domain useTS = true; TS true; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.tracking-bias-not-added" description="generated: claim i-controller.tracking/bias-not-added">
+          <stc:Content>in tracking mode CS equals TR = 0.3 and the bias input is not added, continuous and sampled -- referent closed-form, accepted at chkIc absTol 1e-3; chkId absTol 1e-6; report sec 3.1; domain useTS = true; useBIAS = true; evidence report sec 3.1; Tests.Controllers.TestTracking_bias</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.tracking-bumpless-release" description="generated: claim i-controller.tracking/bumpless-release">
+          <stc:Content>while TS is true CS equals TR, and on release CS continues from TR = 0.6 with the integral action e/T = 0.2 per second (bumpless), in closed loop on a process -- referent closed-form, accepted at chkTrack absTol 1e-3; chkRelease absTol 0.01; chkPV absTol 0.01; chkPVtrack absTol 0.01; report sec 3.1; domain closed loop; one release at 85 s; evidence report sec 3.1; Tests.Controllers.TestI_tracking</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.saturation-flags-only-with-antiwindup" description="generated: claim i-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false -- referent closed-form, accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1; domain useSAT = true; evidence report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.gain-scheduling-scheduled-gains-used" description="generated: claim i-controller.gain-scheduling/scheduled-gains-used">
+          <stc:Content>with useGS = true the scheduled gains replace the parameters in both branches: CS equals the ideal law with the scheduled values (continuous within 1e-3, sampled within the 0.05 + 5 % band), and the closed-form start-up values of TestGainScheduling hold -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkIc absTol 1e-4; chkId absTol 1e-4; report sec 3.1; domain useGS = true; scheduled T_GS = 2.5 s; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.I</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.bias-no-drift-at-zero-error" description="generated: claim i-controller.bias/no-drift-at-zero-error">
+          <stc:Content>with a bias and zero control error the integral controller output stays at 0: the bias does not make the integrator drift (continuous, continuous with AntiWindup, sampled) -- referent closed-form, accepted at chkIc absTol 1e-6; chkIcAW absTol 1e-6; chkId absTol 1e-6; report sec 3.1; domain useBIAS = true; Ts = 0 or Ts &gt; 0; evidence report sec 3.1; Tests.Controllers.TestI_biasNoDrift</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-i-controller.bias-disturbance-feedforward" description="generated: claim i-controller.bias/disturbance-feedforward">
+          <stc:Content>in closed loop on a first-order process, a measured disturbance fed to the bias input keeps PV at the set point, while without the bias the integral action restores it after the disturbance -- referent closed-form, accepted at chkBias absTol 0.01; chkCtrl absTol 0.01; chkNoCtrl absTol 0.01; disturbed (Witness); report sec 3.1; domain closed loop with the plant of TestI_bias; one disturbance step; evidence report sec 3.1; Tests.Controllers.TestI_bias</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.continuous-law-ideal-transfer-function" description="generated: claim p-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>with Ts = 0, no limits and no tracking CS equals Kp*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -&gt; 1 -&gt; -1.5 -&gt; 0 (steps at 1.02, 15.02, 30.02 s) -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; report sec 3.1; domain Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2; evidence report sec 3.1; Tests.Controllers.MCDC.P.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.sampled-law-within-band-of-continuous-ideal" description="generated: claim p-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples -- referent closed-form, accepted at chkRef absTol 0.05, relTol 0.05; chkStart absTol 1e-3; report sec 3.1; domain Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2; evidence report sec 3.1; 3 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.output-limits-clamped-and-recovers" description="generated: claim p-controller.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.1; domain AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.output-limits-not-applied-without-antiwindup" description="generated: claim p-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1; domain AntiWindup = false; evidence report sec 3.1; Tests.Controllers.MCDC.P.Base; 11 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.tracking-cs-equals-tr" description="generated: claim p-controller.tracking/cs-equals-tr">
+          <stc:Content>while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.1; domain useTS = true; TS true; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.saturation-flags-only-with-antiwindup" description="generated: claim p-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false -- referent closed-form, accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1; domain useSAT = true; evidence report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-p-controller.gain-scheduling-scheduled-gains-used" description="generated: claim p-controller.gain-scheduling/scheduled-gains-used">
+          <stc:Content>with useGS = true the scheduled gains replace the parameters in both branches: CS equals the ideal law with the scheduled values (continuous within 1e-3, sampled within the 0.05 + 5 % band), and the closed-form start-up values of TestGainScheduling hold -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkStart absTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkPc absTol 1e-6; chkPd absTol 1e-6; report sec 3.1; domain useGS = true; scheduled Kp_GS = 4; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.P</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.initialisation-cs-start" description="generated: claim pd-controller.initialisation/cs-start">
+          <stc:Content>before the first set-point step CS equals CS_start (0 in the MC/DC tests), continuous and sampled, with and without the options -- referent closed-form, accepted at chkStart absTol 1e-3; report sec 3.1; domain CS_start = 0; Kp = 2, Td = 1 s, N = 5; evidence report sec 3.1; Tests.Controllers.MCDC.PD.Base; 17 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.continuous-law-ideal-transfer-function" description="generated: claim pd-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>with Ts = 0, no limits and no tracking CS equals Kp*(1 + s*Td/(1 + s*Td/N))*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -&gt; 1 -&gt; -1.5 -&gt; 0 (steps at 1.02, 15.02, 30.02 s) -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1; domain Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Td = 1 s, N = 5; evidence report sec 3.1; Tests.Controllers.MCDC.PD.Base; 2 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.sampled-law-within-band-of-continuous-ideal" description="generated: claim pd-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples -- referent closed-form, accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1; domain Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Td = 1 s, N = 5; evidence report sec 3.1; 5 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.output-limits-clamped-and-recovers" description="generated: claim pd-controller.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.1; domain AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.output-limits-not-applied-without-antiwindup" description="generated: claim pd-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1; domain AntiWindup = false; evidence report sec 3.1; Tests.Controllers.MCDC.PD.Base; 11 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.tracking-cs-equals-tr" description="generated: claim pd-controller.tracking/cs-equals-tr">
+          <stc:Content>while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.1; domain useTS = true; TS true; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pd-controller.saturation-flags-only-with-antiwindup" description="generated: claim pd-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false -- referent closed-form, accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1; domain useSAT = true; evidence report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.initialisation-cs-start" description="generated: claim pi-controller.initialisation/cs-start">
+          <stc:Content>before the first set-point step CS equals CS_start (0 in the MC/DC tests; FBstart = 0.4 with initFromFBstart), continuous and sampled, with and without the options -- referent closed-form, accepted at chkStart absTol 1e-3; report sec 3.1; domain CS_start = 0 or FBstart = 0.4; Kp = 2, Ti = 5 s; evidence report sec 3.1; Tests.Controllers.MCDC.PI.Base; 21 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.initialisation-nonzero-cs-start" description="generated: claim pi-controller.initialisation/nonzero-cs-start">
+          <stc:Content>with CS_start = 0.3 the PI controller starts at CS_start and ramps as 0.3 + 0.5 t (continuous, AntiWindup) and reaches 0.7545 after the first sample (sampled, Backward Euler) -- referent closed-form, accepted at chkPIcAW absTol 1e-4; chkPIdAW absTol 1e-4; report sec 3.1; domain CS_start = 0.3; evidence report sec 3.1; Tests.Controllers.TestInit_CSstart</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.continuous-law-ideal-transfer-function" description="generated: claim pi-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>with Ts = 0, no limits and no tracking CS equals Kp*(1 + 1/(s*Ti))*(SP - PV) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -&gt; 1 -&gt; -1.5 -&gt; 0 (steps at 1.02, 15.02, 30.02 s) -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1; domain Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s; evidence report sec 3.1; Tests.Controllers.MCDC.PI.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.sampled-law-within-band-of-continuous-ideal" description="generated: claim pi-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples -- referent closed-form, accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1; domain Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.output-limits-clamped-and-recovers" description="generated: claim pi-controller.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.1; domain AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.output-limits-not-applied-without-antiwindup" description="generated: claim pi-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1; domain AntiWindup = false; evidence report sec 3.1; Tests.Controllers.MCDC.PI.Base; 15 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.tracking-cs-equals-tr" description="generated: claim pi-controller.tracking/cs-equals-tr">
+          <stc:Content>while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.1; domain useTS = true; TS true; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.tracking-bias-not-added" description="generated: claim pi-controller.tracking/bias-not-added">
+          <stc:Content>in tracking mode CS equals TR = 0.3 and the bias input is not added, continuous and sampled -- referent closed-form, accepted at chkPIc absTol 1e-6; chkPId absTol 1e-6; report sec 3.1; domain useTS = true; useBIAS = true; evidence report sec 3.1; Tests.Controllers.TestTracking_bias</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.saturation-flags-only-with-antiwindup" description="generated: claim pi-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false -- referent closed-form, accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1; domain useSAT = true; evidence report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pi-controller.gain-scheduling-scheduled-gains-used" description="generated: claim pi-controller.gain-scheduling/scheduled-gains-used">
+          <stc:Content>with useGS = true the scheduled gains replace the parameters in both branches: CS equals the ideal law with the scheduled values (continuous within 1e-3, sampled within the 0.05 + 5 % band), and the closed-form start-up values of TestGainScheduling hold -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; chkRef absTol 0.05, relTol 0.05; chkPIc absTol 1e-4; chkPId absTol 1e-4; report sec 3.1; domain useGS = true; scheduled Kp_GS = 4, Ti_GS = 2.5 s; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; Tests.Controllers.TestGainScheduling; 2 MC/DC variant(s) of Tests.Controllers.MCDC.PI</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.initialisation-cs-start" description="generated: claim pid-controller.initialisation/cs-start">
+          <stc:Content>before the first set-point step CS equals CS_start (0 in the MC/DC tests), continuous and sampled, with and without the options -- referent closed-form, accepted at chkStart absTol 1e-3; report sec 3.1; domain CS_start = 0; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1; evidence report sec 3.1; Tests.Controllers.MCDC.PID.Base; 19 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.continuous-law-ideal-transfer-function" description="generated: claim pid-controller.continuous-law/ideal-transfer-function">
+          <stc:Content>with Ts = 0, no limits and no tracking CS equals Kp*(b*SP - PV + (SP - PV)/(s*Ti) + s*Td/(1 + s*Td/N)*(c*SP - PV)) + bias, realised in the test by a MSL 4.1.0 Modelica.Blocks.Continuous.TransferFunction, at 1 s check instants over the sequence open loop, PV = 0, set point 0 -&gt; 1 -&gt; -1.5 -&gt; 0 (steps at 1.02, 15.02, 30.02 s) -- referent closed-form, accepted at chkRef absTol 1e-3, relTol 1e-3; report sec 3.1; domain Ts = 0; AntiWindup = false; useTS = false; linear in SP - PV and in the gains; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1; evidence report sec 3.1; Tests.Controllers.MCDC.PID.Base; 3 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.sampled-law-within-band-of-continuous-ideal" description="generated: claim pid-controller.sampled-law/within-band-of-continuous-ideal">
+          <stc:Content>with Ts = 0.05 s (Backward Euler, Forward Euler, Tustin) CS stays within 0.05 + 5 % of the continuous ideal law outside the 2 s after each set-point step: an approximation band, not exactness at the samples -- referent closed-form, accepted at chkRef absTol 0.05, relTol 0.05; report sec 3.1; domain Ts = 0.05 s with method BE (default), FE and TU; AntiWindup = false; useTS = false; Kp = 2, Ti = 5 s, Td = 1 s (and Td = 0), N = 5, b = c = 1; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.output-limits-clamped-and-recovers" description="generated: claim pid-controller.output-limits/clamped-and-recovers">
+          <stc:Content>with AntiWindup = true CS stays within [CSmin, CSmax] and leaves CSmax within 3 s of the set-point reversal (no wind-up), continuous and sampled -- referent closed-form, accepted at limits (Never); recovers (Witness); report sec 3.1; domain AntiWindup = true; CSmin = 0, CSmax = 1; Ts = 0 and Ts = 0.05 s; Tt = sqrt(Ti*Td); evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.output-limits-not-applied-without-antiwindup" description="generated: claim pid-controller.output-limits/not-applied-without-antiwindup">
+          <stc:Content>with AntiWindup = false the limits are not applied: CS goes above CSmax and below CSmin -- referent closed-form, accepted at exceedsMax (Witness); exceedsMin (Witness); report sec 3.1; domain AntiWindup = false; evidence report sec 3.1; Tests.Controllers.MCDC.PID.Base; 13 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.tracking-cs-equals-tr" description="generated: claim pid-controller.tracking/cs-equals-tr">
+          <stc:Content>while TS is true CS equals TR (limited to [CSmin, CSmax] with AntiWindup), from 1 s after TS rises, with TR inside and above the limits, also with a bias -- referent closed-form, accepted at chkTrack absTol 0.01; report sec 3.1; domain useTS = true; TS true; Ts = 0 or Ts = 0.05 s; evidence report sec 3.1; 6 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.tracking-bias-not-added" description="generated: claim pid-controller.tracking/bias-not-added">
+          <stc:Content>in tracking mode CS equals TR = 0.3 and the bias input is not added, continuous and sampled -- referent closed-form, accepted at chkPIDc absTol 1e-6; chkPIDd absTol 1e-6; report sec 3.1; domain useTS = true; useBIAS = true; evidence report sec 3.1; Tests.Controllers.TestTracking_bias</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-pid-controller.saturation-flags-only-with-antiwindup" description="generated: claim pid-controller.saturation-flags/only-with-antiwindup">
+          <stc:Content>with AntiWindup = true satHI and satLOW are raised when CS reaches CSmax and CSmin and never together; with AntiWindup = false they stay false -- referent closed-form, accepted at satNone (Never); satBoth (Never); satHigh (Witness); satLow (Witness); report sec 3.1; domain useSAT = true; evidence report sec 3.1; 4 MC/DC variant(s) of Tests.Controllers.MCDC.PID</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-d-controller.continuous-law" xlink:type="simple" xlink:href="#eff-d-controller.continuous-law" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/IndustrialControlSystems-pid-controllers.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.continuous-law" xlink:type="simple" xlink:href="#eff-d-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.initialisation" xlink:type="simple" xlink:href="#eff-d-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.output-limits" xlink:type="simple" xlink:href="#eff-d-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.sampled-law" xlink:type="simple" xlink:href="#eff-d-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-d-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-d-controller.tracking" xlink:type="simple" xlink:href="#eff-d-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.bias" xlink:type="simple" xlink:href="#eff-i-controller.bias" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.continuous-law" xlink:type="simple" xlink:href="#eff-i-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-i-controller.gain-scheduling" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.initialisation" xlink:type="simple" xlink:href="#eff-i-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.output-limits" xlink:type="simple" xlink:href="#eff-i-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.sampled-law" xlink:type="simple" xlink:href="#eff-i-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-i-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-i-controller.tracking" xlink:type="simple" xlink:href="#eff-i-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.continuous-law" xlink:type="simple" xlink:href="#eff-p-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-p-controller.gain-scheduling" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.output-limits" xlink:type="simple" xlink:href="#eff-p-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.sampled-law" xlink:type="simple" xlink:href="#eff-p-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-p-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-p-controller.tracking" xlink:type="simple" xlink:href="#eff-p-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pd-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.initialisation" xlink:type="simple" xlink:href="#eff-pd-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.output-limits" xlink:type="simple" xlink:href="#eff-pd-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pd-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pd-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pd-controller.tracking" xlink:type="simple" xlink:href="#eff-pd-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pi-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.gain-scheduling" xlink:type="simple" xlink:href="#eff-pi-controller.gain-scheduling" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.initialisation" xlink:type="simple" xlink:href="#eff-pi-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.output-limits" xlink:type="simple" xlink:href="#eff-pi-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pi-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pi-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pi-controller.tracking" xlink:type="simple" xlink:href="#eff-pi-controller.tracking" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.continuous-law" xlink:type="simple" xlink:href="#eff-pid-controller.continuous-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.initialisation" xlink:type="simple" xlink:href="#eff-pid-controller.initialisation" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.output-limits" xlink:type="simple" xlink:href="#eff-pid-controller.output-limits" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.sampled-law" xlink:type="simple" xlink:href="#eff-pid-controller.sampled-law" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.saturation-flags" xlink:type="simple" xlink:href="#eff-pid-controller.saturation-flags" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-pid-controller.tracking" xlink:type="simple" xlink:href="#eff-pid-controller.tracking" description="generated: the behaviours the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-D" description="generated" source="modelica://IndustrialControlSystems.Controllers.D"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Controllers.I" description="generated" source="modelica://IndustrialControlSystems.Controllers.I"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-IndustrialControlSystems.Controllers.P" description="generated" source="modelica://IndustrialControlSystems.Controllers.P"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-PD" description="generated" source="modelica://IndustrialControlSystems.Controllers.PD"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-PI" description="generated" source="modelica://IndustrialControlSystems.Controllers.PI"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-PID" description="generated" source="modelica://IndustrialControlSystems.Controllers.PID"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.continuous-law-ideal-transfer-function" xlink:type="simple" xlink:href="#claim-d-controller.continuous-law-ideal-transfer-function" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.initialisation-cs-start" xlink:type="simple" xlink:href="#claim-d-controller.initialisation-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.initialisation-nonzero-cs-start" xlink:type="simple" xlink:href="#claim-d-controller.initialisation-nonzero-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-d-controller.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-d-controller.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.sampled-law-within-band-of-continuous-ideal" xlink:type="simple" xlink:href="#claim-d-controller.sampled-law-within-band-of-continuous-ideal" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.saturation-flags-only-with-antiwindup" xlink:type="simple" xlink:href="#claim-d-controller.saturation-flags-only-with-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-d-controller.tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-d-controller.tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.bias-disturbance-feedforward" xlink:type="simple" xlink:href="#claim-i-controller.bias-disturbance-feedforward" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.bias-no-drift-at-zero-error" xlink:type="simple" xlink:href="#claim-i-controller.bias-no-drift-at-zero-error" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.continuous-law-ideal-transfer-function" xlink:type="simple" xlink:href="#claim-i-controller.continuous-law-ideal-transfer-function" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.gain-scheduling-scheduled-gains-used" xlink:type="simple" xlink:href="#claim-i-controller.gain-scheduling-scheduled-gains-used" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.initialisation-cs-start" xlink:type="simple" xlink:href="#claim-i-controller.initialisation-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.initialisation-nonzero-cs-start" xlink:type="simple" xlink:href="#claim-i-controller.initialisation-nonzero-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-i-controller.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-i-controller.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.sampled-law-within-band-of-continuous-ideal" xlink:type="simple" xlink:href="#claim-i-controller.sampled-law-within-band-of-continuous-ideal" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.saturation-flags-only-with-antiwindup" xlink:type="simple" xlink:href="#claim-i-controller.saturation-flags-only-with-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.tracking-bias-not-added" xlink:type="simple" xlink:href="#claim-i-controller.tracking-bias-not-added" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.tracking-bumpless-release" xlink:type="simple" xlink:href="#claim-i-controller.tracking-bumpless-release" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-i-controller.tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-i-controller.tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.continuous-law-ideal-transfer-function" xlink:type="simple" xlink:href="#claim-p-controller.continuous-law-ideal-transfer-function" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.gain-scheduling-scheduled-gains-used" xlink:type="simple" xlink:href="#claim-p-controller.gain-scheduling-scheduled-gains-used" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-p-controller.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-p-controller.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.sampled-law-within-band-of-continuous-ideal" xlink:type="simple" xlink:href="#claim-p-controller.sampled-law-within-band-of-continuous-ideal" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.saturation-flags-only-with-antiwindup" xlink:type="simple" xlink:href="#claim-p-controller.saturation-flags-only-with-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-p-controller.tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-p-controller.tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.continuous-law-ideal-transfer-function" xlink:type="simple" xlink:href="#claim-pd-controller.continuous-law-ideal-transfer-function" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.initialisation-cs-start" xlink:type="simple" xlink:href="#claim-pd-controller.initialisation-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-pd-controller.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-pd-controller.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.sampled-law-within-band-of-continuous-ideal" xlink:type="simple" xlink:href="#claim-pd-controller.sampled-law-within-band-of-continuous-ideal" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.saturation-flags-only-with-antiwindup" xlink:type="simple" xlink:href="#claim-pd-controller.saturation-flags-only-with-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pd-controller.tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-pd-controller.tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.continuous-law-ideal-transfer-function" xlink:type="simple" xlink:href="#claim-pi-controller.continuous-law-ideal-transfer-function" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.gain-scheduling-scheduled-gains-used" xlink:type="simple" xlink:href="#claim-pi-controller.gain-scheduling-scheduled-gains-used" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.initialisation-cs-start" xlink:type="simple" xlink:href="#claim-pi-controller.initialisation-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.initialisation-nonzero-cs-start" xlink:type="simple" xlink:href="#claim-pi-controller.initialisation-nonzero-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-pi-controller.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-pi-controller.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.sampled-law-within-band-of-continuous-ideal" xlink:type="simple" xlink:href="#claim-pi-controller.sampled-law-within-band-of-continuous-ideal" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.saturation-flags-only-with-antiwindup" xlink:type="simple" xlink:href="#claim-pi-controller.saturation-flags-only-with-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.tracking-bias-not-added" xlink:type="simple" xlink:href="#claim-pi-controller.tracking-bias-not-added" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pi-controller.tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-pi-controller.tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.continuous-law-ideal-transfer-function" xlink:type="simple" xlink:href="#claim-pid-controller.continuous-law-ideal-transfer-function" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.initialisation-cs-start" xlink:type="simple" xlink:href="#claim-pid-controller.initialisation-cs-start" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.output-limits-clamped-and-recovers" xlink:type="simple" xlink:href="#claim-pid-controller.output-limits-clamped-and-recovers" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.output-limits-not-applied-without-antiwindup" xlink:type="simple" xlink:href="#claim-pid-controller.output-limits-not-applied-without-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.sampled-law-within-band-of-continuous-ideal" xlink:type="simple" xlink:href="#claim-pid-controller.sampled-law-within-band-of-continuous-ideal" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.saturation-flags-only-with-antiwindup" xlink:type="simple" xlink:href="#claim-pid-controller.saturation-flags-only-with-antiwindup" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.tracking-bias-not-added" xlink:type="simple" xlink:href="#claim-pid-controller.tracking-bias-not-added" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-pid-controller.tracking-cs-equals-tr" xlink:type="simple" xlink:href="#claim-pid-controller.tracking-cs-equals-tr" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-AntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.D.AntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Tests.Controllers.MCDC.D.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Bias" description="generated" source="modelica://Tests.Controllers.MCDC.D.Bias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Sampled" description="generated" source="modelica://Tests.Controllers.MCDC.D.Sampled"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledBias" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledBias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledForwardEuler" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledForwardEuler"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledSaturation" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledSaturation"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledSaturationAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledSaturationAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledTracking" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledTracking"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledTrackingAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledTrackingAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledTrackingBias" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledTrackingBias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledTustin" description="generated" source="modelica://Tests.Controllers.MCDC.D.SampledTustin"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Saturation" description="generated" source="modelica://Tests.Controllers.MCDC.D.Saturation"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SaturationAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.D.SaturationAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Tracking" description="generated" source="modelica://Tests.Controllers.MCDC.D.Tracking"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TrackingAntiWindup" description="generated" source="modelica://Tests.Controllers.MCDC.D.TrackingAntiWindup"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TrackingBias" description="generated" source="modelica://Tests.Controllers.MCDC.D.TrackingBias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TestInit_CSstart" description="generated" source="modelica://Tests.Controllers.TestInit_CSstart"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-GainScheduling" description="generated" source="modelica://Tests.Controllers.MCDC.I.GainScheduling"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledGainScheduling" description="generated" source="modelica://Tests.Controllers.MCDC.I.SampledGainScheduling"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TestTracking_bias" description="generated" source="modelica://Tests.Controllers.TestTracking_bias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TestI_tracking" description="generated" source="modelica://Tests.Controllers.TestI_tracking"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TestGainScheduling" description="generated" source="modelica://Tests.Controllers.TestGainScheduling"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TestI_biasNoDrift" description="generated" source="modelica://Tests.Controllers.TestI_biasNoDrift"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TestI_bias" description="generated" source="modelica://Tests.Controllers.TestI_bias"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-InitFromFBstart" description="generated" source="modelica://Tests.Controllers.MCDC.PI.InitFromFBstart"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledInitFromFBstart" description="generated" source="modelica://Tests.Controllers.MCDC.PI.SampledInitFromFBstart"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-NoDerivative" description="generated" source="modelica://Tests.Controllers.MCDC.PID.NoDerivative"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SampledNoDerivative" description="generated" source="modelica://Tests.Controllers.MCDC.PID.SampledNoDerivative"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-D" xlink:type="simple" xlink:href="#model-D" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Controllers.I" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.I" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-IndustrialControlSystems.Controllers.P" xlink:type="simple" xlink:href="#model-IndustrialControlSystems.Controllers.P" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-PD" xlink:type="simple" xlink:href="#model-PD" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-PI" xlink:type="simple" xlink:href="#model-PI" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-PID" xlink:type="simple" xlink:href="#model-PID" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-AntiWindup" xlink:type="simple" xlink:href="#test-AntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Bias" xlink:type="simple" xlink:href="#test-Bias" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-GainScheduling" xlink:type="simple" xlink:href="#test-GainScheduling" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-InitFromFBstart" xlink:type="simple" xlink:href="#test-InitFromFBstart" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-NoDerivative" xlink:type="simple" xlink:href="#test-NoDerivative" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Sampled" xlink:type="simple" xlink:href="#test-Sampled" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledAntiWindup" xlink:type="simple" xlink:href="#test-SampledAntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledBias" xlink:type="simple" xlink:href="#test-SampledBias" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledForwardEuler" xlink:type="simple" xlink:href="#test-SampledForwardEuler" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledGainScheduling" xlink:type="simple" xlink:href="#test-SampledGainScheduling" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledInitFromFBstart" xlink:type="simple" xlink:href="#test-SampledInitFromFBstart" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledNoDerivative" xlink:type="simple" xlink:href="#test-SampledNoDerivative" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledSaturation" xlink:type="simple" xlink:href="#test-SampledSaturation" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledSaturationAntiWindup" xlink:type="simple" xlink:href="#test-SampledSaturationAntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledTracking" xlink:type="simple" xlink:href="#test-SampledTracking" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledTrackingAntiWindup" xlink:type="simple" xlink:href="#test-SampledTrackingAntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledTrackingBias" xlink:type="simple" xlink:href="#test-SampledTrackingBias" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SampledTustin" xlink:type="simple" xlink:href="#test-SampledTustin" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Saturation" xlink:type="simple" xlink:href="#test-Saturation" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SaturationAntiWindup" xlink:type="simple" xlink:href="#test-SaturationAntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TestGainScheduling" xlink:type="simple" xlink:href="#test-TestGainScheduling" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TestI_bias" xlink:type="simple" xlink:href="#test-TestI_bias" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TestI_biasNoDrift" xlink:type="simple" xlink:href="#test-TestI_biasNoDrift" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TestI_tracking" xlink:type="simple" xlink:href="#test-TestI_tracking" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TestInit_CSstart" xlink:type="simple" xlink:href="#test-TestInit_CSstart" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TestTracking_bias" xlink:type="simple" xlink:href="#test-TestTracking_bias" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Tracking" xlink:type="simple" xlink:href="#test-Tracking" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TrackingAntiWindup" xlink:type="simple" xlink:href="#test-TrackingAntiWindup" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TrackingBias" xlink:type="simple" xlink:href="#test-TrackingBias" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/ics_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.1" description="generated: report section 3.1: PID-family controllers" source="Resources/Notebooks/IndustrialControlSystems_Credibility_Part1.ipynb#sec-3.1"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family pid-controllers: 6 class(es) with records of 7, 39 behaviour(s), 53 claim(s) -- referents closed-form 53; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/IndustrialControlSystems-pid-controllers.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment>
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/IndustrialControlSystems-pid-controllers.md"/>
+      </stc:Procedure>
+    </mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

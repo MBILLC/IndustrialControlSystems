@@ -9,6 +9,7 @@ initial equation
   y = y_start;
   pre(u_s) = y_start;
 equation
+  assert(Ts > 0, "Discrete.Delay: the sampling time Ts = " + String(Ts) + " s, which is the delay time, must be greater than 0");
   when sample(0,Ts) then
     y = pre(u_s);
     u_s = u;
@@ -38,11 +39,12 @@ equation
   discrete variable and outputs the value stored at the previous instant, so the
   delay is one sampling period whether the input is continuous-time or already
   sampled.  The output is <code>y_start</code> during the first sampling period.
+  The sampling time <code>Ts</code> is the delay time and must be greater than 0: an assertion stops the simulation otherwise.
   </p>
   <h4>Parameters</h4>
   <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
     <tr><th>Name</th><th>Default</th><th>Description</th></tr>
-    <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s]</td></tr>
+    <tr><td>Ts</td><td>(from DiscreteBaseBlock)</td><td>Sampling time [s], the delay time; must be greater than 0</td></tr>
     <tr><td>y_start</td><td>0</td><td>Initial value of the output y</td></tr>
   </table>
   </HTML>", revisions="<html>
@@ -59,7 +61,26 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "272add426e24e6c8f27b85045a4586f0c779204191a30aa6478667df375e2e22",
+      effects = {
+        __CMP_Effect(
+          id = "delay-discrete.one-sample",
+          provides = {"y"},
+          domain = "Ts as in the test; ramp input, continuous or held",
+          claims = {
+            __CMP_Claim(
+              id = "delay-discrete.one-sample/z-inverse",
+              referent = "closed-form",
+              statement = "Y(z) = z^-1 U(z): on [k Ts, (k+1) Ts) y is the input sampled at (k-1) Ts, for a continuous input and for one held by a ZeroOrderHold offset by half a period",
+              tolerance = "chk_disc absTol 1e-9; chk_cont absTol 1e-9; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.DiscreteDelay")
+          })
+      },
+      limitations = {"Ts = 0 is refused (assert): Ts is the delay time and must be greater than 0; shown by the regression case LinearSystems_DiscreteDelay_Refuse_Delay_Ts_Zero, not by this report"}));
 end Delay;

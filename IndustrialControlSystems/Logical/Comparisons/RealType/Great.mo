@@ -43,7 +43,38 @@ info="
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "f4fd18ef1e3253330bb557ca48e0a5b84a6e137a2af54d1301c30a1b77684ce0",
+      effects = {
+        __CMP_Effect(
+          id = "real-great.continuous",
+          provides = {"y"},
+          domain = "Ts = 0; eps = 1e-6",
+          claims = {
+            __CMP_Claim(
+              id = "real-great.continuous/comparison",
+              referent = "closed-form",
+              statement = "y is the Great comparison of u1 and u2 exactly (inputs differing by eps/10 are ordered), for inputs below, equal to and above each other",
+              tolerance = "chk_great_c (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.RealComparisons")
+          }),
+        __CMP_Effect(
+          id = "real-great.sampled",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; eps = 1e-6",
+          claims = {
+            __CMP_Claim(
+              id = "real-great.sampled/comparison",
+              referent = "closed-form",
+              statement = "y is the Great comparison of u1 and u2 exactly (inputs differing by eps/10 are ordered), for inputs below, equal to and above each other",
+              tolerance = "chk_great_s (exact); report sec 3.8",
+              evidence = "report sec 3.8; Tests.Logical.Comparisons.RealComparisons")
+          })
+      },
+      limitations = {"default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop"}));
 end Great;

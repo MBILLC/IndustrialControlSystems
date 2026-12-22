@@ -71,7 +71,27 @@ equation
 <dd>Via Ponzio 34/5</dd>
 <dd>20133 Milano - ITALIA -<br/></dd>
 <dt><b>Copyright:</b> </dt>
-<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva.<br/></dd>
+<dd>Copyright &copy; 2010-2026, Marco Bonvini and Alberto Leva (Politecnico di Milano).<br/></dd>
 <dd><i>The IndustrialControlSystems package is <b>free</b> software; it can be redistributed and/or modified under the terms of the <a href=\"modelica://IndustrialControlSystems.UserGuide.License\">BSD 3-Clause License</a>.</i><br/></dd>
-</dl></html>"));
+</dl></html>"),
+    __CMP_Evidence(
+      schema = "0.1",
+      updated = "2026-12-22T00:13:00Z",
+      semanticHash = "8ac05e549c53567136135179befe0ce11ae117d43484fce4554b2ed367439f21",
+      effects = {
+        __CMP_Effect(
+          id = "int-discrete.recurrence",
+          provides = {"y"},
+          domain = "Ts = 0.1 s; BE, FE, TU; one parameter set (Tests.LinearSystems.DiscreteClosedForms); step between two samples",
+          claims = {
+            __CMP_Claim(
+              id = "int-discrete.recurrence/closed-form-step-response",
+              referent = "closed-form",
+              statement = "at every sample y follows the generalised-Euler discretisation of mu/s (s = (z - 1)/(Ts*(a*z + 1 - a)), a = 1 BE, 0 FE, 0.5 TU): the step response equals the closed form of the recurrence",
+              tolerance = "chk_int_BE absTol 1e-9; chk_int_FE absTol 1e-9; chk_int_TU absTol 1e-9; report sec 3.6",
+              evidence = "report sec 3.6; Tests.LinearSystems.DiscreteClosedForms")
+          })
+      },
+      limitations = {"sampled only (default Ts = 0.01 s); the input is read at the samples without an anti-alias filter",
+                      "Forward Euler can be unstable for Ts comparable to the fastest time constant"}));
 end Integrator;
