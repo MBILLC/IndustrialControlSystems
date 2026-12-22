@@ -36,8 +36,7 @@ identity:                             # who signs the human CMP steps (never an 
 impact:
   workspace: ics-credibility
   label: "[CalcVerify]"
-toolchain:
-  python: /home/hubertustummescheit/GitHub/wt/venv-ics/bin/python
+toolchain: {}                       # the gate uses the caller's interpreter (no local paths in this public repository)
 report:
   brand: mbi                        # a preset (mbi, neutral) or {preset: .., primary: .., logo: ..}
   label_prefix: "[IndustrialControlSystemsCredibility]"
