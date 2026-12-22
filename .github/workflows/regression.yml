@@ -121,7 +121,7 @@ jobs:
             echo "::warning::No MODELON_AUTO_TOKEN secret: the Impact server must already be running."
             exit 0
           fi
-          pip install "modelon-auto @ git+https://x-access-token:${TOKEN}@github.com/MBILLC/modelon-auto@v0.1.0"
+          pip install "modelon-auto @ git+https://x-access-token:${TOKEN}@github.com/MBILLC/modelon-auto@v0.1.1"   # 0.1.1: stop_server works without a browser
 
       - name: Start the Impact server if it is stopped
         id: server
