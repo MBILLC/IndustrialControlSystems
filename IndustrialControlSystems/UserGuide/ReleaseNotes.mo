@@ -11,8 +11,8 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva (Politecnico di Milano) 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
-<h4>Version 2.0.4 (unreleased)</h4>
-<p>A bug fix in the smooth-step set-point function, documentation, and a Claude skill. The simulation results are those of 2.0.1,
+<h4>Version 2.0.4 (2026-12-22)</h4>
+<p>A bug fix in the smooth-step set-point function, documentation, a Claude skill and credibility records. The simulation results are those of 2.0.1,
 except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the
 simulation with an assertion that names the class and the values: a smooth-step parameter <code>alfa</code> outside 0 to 1, a
 smooth tooth whose fall starts before its rise has ended, and a delay time of 0.</p>
@@ -67,6 +67,13 @@ continuous <code>ComplexPoles</code> (<code>Tests.LinearSystems.ComplexPolesCont
 <code>Tests.LinearSystems.ComplexPolesDiscrete</code> checks the step response of the discrete <code>ComplexPoles</code> for Backward Euler,
 Forward Euler and Tustin against the closed form of its discretisation, and <code>Tests.MathOperations.SmoothToothTiming</code> the timing
 of the smooth tooth; regression cases that must fail show the refused values.</li>
+<li>The repository holds the records of the Credible Modeling Process (CMP) for the library and each of its families
+(<code>Resources/Traceability</code>, all at credibility level CL1), a credibility report in three notebooks
+(<code>Resources/Notebooks</code>, also on the <a href=\"https://industrialcontrol.modelbased.cloud\">library site</a>) and a gate that checks them
+(<code>Resources/Traceability/gate.sh</code>). The classes of <code>IndustrialControlSystems</code> and <code>Tests</code> carry the vendor
+annotations <code>__CMP_*</code> that these records are built from; a tool without CMP support ignores them.</li>
+<li>The regression suite (the <code>regression_cases.yaml</code> of <code>IndustrialControlSystems</code> and of <code>Tests</code>, 355 cases) runs on
+Modelon Impact from GitHub Actions (<code>.github/workflows/regression.yml</code>).</li>
 <li>No conversion is needed from 2.0.3 (<code>noneFromVersion=\"2.0.3\"</code>).</li>
 </ul>
 
