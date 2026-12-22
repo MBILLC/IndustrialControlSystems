@@ -335,6 +335,14 @@
    "Tests.BugFixes.ComplexPolesDiscreteSlope"
   ]
  },
+ "complexpoles-discrete.response/closed-form-step-response": {
+  "checks": 6,
+  "failures": [],
+  "ok": true,
+  "tests": [
+   "Tests.LinearSystems.ComplexPolesDiscrete"
+  ]
+ },
  "count-function.step/transition-table": {
   "checks": 1,
   "failures": [],
@@ -2180,11 +2188,12 @@
   ]
  },
  "smoothtooth-function.profile/closed-form": {
-  "checks": 1,
+  "checks": 2,
   "failures": [],
   "ok": true,
   "tests": [
-   "Tests.FunctionChecks"
+   "Tests.FunctionChecks",
+   "Tests.MathOperations.SmoothToothTiming"
   ]
  },
  "smoothtooth-signal.output/limit-cases": {
@@ -2196,12 +2205,13 @@
   ]
  },
  "smoothtooth-signal.output/passes-inputs-on": {
-  "checks": 3,
+  "checks": 4,
   "failures": [],
   "ok": true,
   "tests": [
    "Tests.MathOperations.SmoothAlfaLimits",
-   "Tests.MathOperations.SmoothSignalBlocks"
+   "Tests.MathOperations.SmoothSignalBlocks",
+   "Tests.MathOperations.SmoothToothTiming"
   ]
  },
  "smoothtooth.output/limit-cases": {
@@ -2213,12 +2223,13 @@
   ]
  },
  "smoothtooth.output/passes-inputs-on": {
-  "checks": 3,
+  "checks": 4,
   "failures": [],
   "ok": true,
   "tests": [
    "Tests.MathOperations.SmoothAlfaLimits",
-   "Tests.MathOperations.SmoothSignalBlocks"
+   "Tests.MathOperations.SmoothSignalBlocks",
+   "Tests.MathOperations.SmoothToothTiming"
   ]
  },
  "tf-continuous.initialisation/start-values": {
