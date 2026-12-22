@@ -80,12 +80,17 @@ jobs:
   # Documentation never starts a regression run (ModCheck model_change.py): a push whose watched
   # files changed only documentation -- the Documentation annotation, description strings,
   # comments, the __CMP_* annotations, Markdown, images -- skips the regression job, before any
-  # server is started. A run started by hand always runs. Unsure (a new branch, a base commit
-  # not in the clone) means run.
+  # server is started. A push that changes only this workflow file is a short run (scope=smoke).
+  # Holding: with the repository variable REGRESSION_HOLD=true, or [skip regression] in a commit
+  # message of the push, a push does not run; several planned changes then get one run at the
+  # end, started by hand (gh variable delete REGRESSION_HOLD; gh workflow run regression.yml).
+  # A run started by hand always runs. Unsure (a new branch, a base commit not in the clone)
+  # means a full run.
   scope:
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.decide.outputs.run }}
+      scope: ${{ steps.decide.outputs.scope }}
     steps:
       - name: Check out this repository with its history
         if: github.event_name == 'push'
@@ -109,20 +114,42 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
+          HOLD: ${{ vars.REGRESSION_HOLD }}
         run: |
           if [ "$EVENT" != push ]; then
-            echo "started by hand ($EVENT): the regression runs"
-            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "started by hand ($EVENT): the regression runs as asked"
+            { echo "run=true"; echo "scope=full"; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # the push trigger's paths: a file the workflow does not watch decides nothing
+          # The push trigger's paths: a file the workflow does not watch decides nothing. A change
+          # to this workflow file only (documentation aside) is scope=smoke: a short run.
+          GITHUB_OUTPUT="$RUNNER_TEMP/scope.out" \
           python3 ModCheck/ModCheck/Resources/ModCheck/model_change.py --repo lib \
             --base "$BEFORE" --head "$GITHUB_SHA" \
             --path IndustrialControlSystems \
             --path Tests \
             --path .impact \
             --path .github/workflows/regression.yml \
+            --smoke-path .github/workflows/regression.yml \
             --github-output
+          scope=$(sed -n 's/^scope=//p' "$RUNNER_TEMP/scope.out")
+          # Holding runs: several planned changes get one run at the end, started by hand.
+          held=""
+          if [ "$HOLD" = true ]; then
+            held="the repository variable REGRESSION_HOLD is true"
+          elif python3 -c 'import json, os
+          print("\n".join(c.get("message", "") for c in
+                          json.load(open(os.environ["GITHUB_EVENT_PATH"])).get("commits", [])))' \
+               | grep -qiF '[skip regression]'; then
+            held="a commit message of this push says [skip regression]"
+          fi
+          if [ -n "$held" ] && [ "$scope" != none ]; then
+            echo "::notice::Regression held ($scope): $held. Start it by hand when the changes are in."
+            echo "Held: $held." >> "$GITHUB_STEP_SUMMARY"
+            scope=none
+          fi
+          { if [ "$scope" = none ]; then echo "run=false"; else echo "run=true"; fi
+            echo "scope=$scope"; } >> "$GITHUB_OUTPUT"
 
   regression:
     needs: scope
