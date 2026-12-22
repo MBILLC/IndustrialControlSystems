@@ -53,3 +53,11 @@ ModelicaStandardLibrary-4.1.0/
 # IndustrialControlSystems/Resources/Testing/export_references.py, ~150 MB)
 IndustrialControlSystems/Resources/Testing/Export/
 /Resources/Notebooks/.ics_run_cache.json
+
+# ModCheck regression workflow (.github/workflows/regression.yml): the copies of the case
+# lists pointed at the CI workspace, and what a run writes in the checkout
+ci_regression_cases.yaml
+/ModCheck/
+/reports/
+/regression.log
+/errors.log

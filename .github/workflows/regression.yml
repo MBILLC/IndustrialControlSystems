@@ -1,0 +1,232 @@
+# The ModCheck regression suite for IndustrialControlSystems, run on a Modelon Impact server
+# from GitHub Actions: the library's Applications examples (10 cases) and the Tests library
+# (313 cases) against the reference results stored in the repository.
+#
+# Runs on every push to master that touches the library, the tests, the case lists or
+# references, .impact/ or this file -- the Applications examples only (the 313-case Tests run
+# is hours long; see below) -- and by hand.
+#
+# Start it by hand from the Actions tab (regression -> Run workflow) or from a shell:
+#   gh workflow run regression.yml --repo MBILLC/IndustrialControlSystems
+#   gh workflow run regression.yml --repo MBILLC/IndustrialControlSystems -f config=applications -f case=Applications_ControlStrategies_LeadLagFilter
+#
+# What it does: checks out the chosen commit and MBILLC/ModCheck, imports the repository
+# (the projects IndustrialControlSystems and Tests) into a throwaway Impact workspace
+# (ci-industrialcontrol-<run>-<attempt>), runs regression_testing.py on the chosen case
+# list(s) against the references in the repository, uploads the reports, and deletes the
+# workspace again -- also when the run failed or was cancelled.
+#
+# Case lists (input `config`):
+#   applications  IndustrialControlSystems/Resources/regression_cases.yaml  (10 cases)
+#   tests         Tests/Resources/regression_cases.yaml                     (313 cases)
+#   both          both, one after the other
+#
+# Secrets (repository settings -> Secrets and variables -> Actions):
+#   IMPACT_API_KEY      your Modelon Impact API key (~/.impact/api.key); the simulations run on
+#                       YOUR Impact server, which has one compiler worker: a CI run and
+#                       interactive work at the same time slow each other down.
+#   MODCHECK_READ_TOKEN a fine-grained token with Contents: read on MBILLC/ModCheck (private).
+#   MODELON_AUTO_TOKEN  a fine-grained token with Contents: read on MBILLC/modelon-auto
+#                       (private). It lets the run start a STOPPED server (through the
+#                       JupyterHub API with the same key) and stop it again at the end, only
+#                       when this run started it and no other ci- workspace is in use.
+#                       Without it the run warns and needs the server running already.
+#
+# Run time: one case is a compile plus a simulation, about 1-2 minutes on the one compiler
+# worker, so `applications` takes roughly 15-20 minutes and `tests` several hours
+# (313 cases, hence the push default and the 6 h job limit). Cases that fail the 600 s
+# per-case timeout in the case list count as failures.
+#
+# The reports are uploaded as reports/<list>/ (reports/applications/, reports/tests/), each
+# an HtmlReports bundle -- the form a later step can attach to the documentation site
+# (MBILLC/IndustrialControlSystems-site, tools/attach_report.py).
+name: regression
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "IndustrialControlSystems/**"
+      - "Tests/**"
+      - ".impact/**"
+      - ".github/workflows/regression.yml"
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Case list
+        type: choice
+        options: [applications, tests, both]
+        default: both
+      case:
+        description: Only this case (empty = every enabled case)
+        type: string
+        default: ""
+      rtol_factor:
+        description: Re-simulate at this factor x each case's rtol
+        type: string
+        default: "100"
+      modcheck_ref:
+        description: ModCheck branch, tag or commit
+        type: string
+        default: main
+      report_format:
+        description: Report format
+        type: choice
+        options: [html, html-interactive]
+        default: html
+
+# Only one regression at a time in this repository: the Impact server has one compiler
+# worker. Runs of other repositories are told apart by their ci-<repo>- workspaces.
+concurrency:
+  group: impact-regression
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      MODELON_IMPACT_CLIENT_URL: https://impact.modelon.cloud
+      MODELON_IMPACT_CLIENT_API_KEY: ${{ secrets.IMPACT_API_KEY }}
+      WORKSPACE: ci-industrialcontrol-${{ github.run_number }}-${{ github.run_attempt }}
+      MPLBACKEND: Agg
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out ModCheck
+        uses: actions/checkout@v4
+        with:
+          repository: MBILLC/ModCheck
+          ref: ${{ inputs.modcheck_ref || 'main' }}
+          token: ${{ secrets.MODCHECK_READ_TOKEN }}
+          path: ModCheck
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ModCheck/requirements.txt
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ModCheck/requirements.txt
+
+      - name: Install modelon-auto (starts a stopped Impact server)
+        env:
+          TOKEN: ${{ secrets.MODELON_AUTO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::No MODELON_AUTO_TOKEN secret: the Impact server must already be running."
+            exit 0
+          fi
+          pip install "modelon-auto @ git+https://x-access-token:${TOKEN}@github.com/MBILLC/modelon-auto@v0.1.0"
+
+      - name: Start the Impact server if it is stopped
+        id: server
+        shell: python
+        run: |
+          import os
+          try:
+              import impact_session
+          except ImportError:
+              state = "modelon-auto not installed: not checked"
+          else:
+              state = impact_session.ensure_server(os.environ["MODELON_IMPACT_CLIENT_API_KEY"],
+                                                   os.environ["MODELON_IMPACT_CLIENT_URL"])
+          print(f"Impact server: {state}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"started={'true' if state == 'started' else 'false'}\n")
+
+      - name: Create the workspace and import this commit
+        shell: bash
+        run: |
+          # A clean copy of the repository: the ModCheck checkout and the run's own output
+          # (reports, logs) are not part of the project to import.
+          mkdir -p "$RUNNER_TEMP/project"
+          tar --exclude=./ModCheck --exclude=./.git --exclude=./reports -cf - . | tar -xf - -C "$RUNNER_TEMP/project"
+          python ModCheck/ModCheck/Resources/ModCheck/impact_ci_workspace.py create "$WORKSPACE" "$RUNNER_TEMP/project"
+
+      - name: Run the regression suite
+        shell: bash   # = bash -eo pipefail: a failing harness is not hidden by the tee
+        env:
+          CONFIG: ${{ inputs.config }}
+          CASE: ${{ inputs.case }}
+          RTOL_FACTOR: ${{ inputs.rtol_factor }}
+          REPORT_FORMAT: ${{ inputs.report_format }}
+        run: |
+          # The inputs are empty when the run was not started from the form: a push runs
+          # the Applications examples only (the Tests run takes hours).
+          CONFIG=${CONFIG:-applications}
+          RTOL_FACTOR=${RTOL_FACTOR:-100}
+          REPORT_FORMAT=${REPORT_FORMAT:-html}
+          declare -A LIST=([applications]=IndustrialControlSystems/Resources/regression_cases.yaml
+                           [tests]=Tests/Resources/regression_cases.yaml)
+          if [ "$CONFIG" = both ]; then lists="applications tests"; else lists="$CONFIG"; fi
+          status=0
+          ran=0
+          for l in $lists; do
+            src="${LIST[$l]}"
+            [ -n "$src" ] || { echo "::error::unknown case list '$l'"; exit 1; }
+            # With --case, only the list that holds that case runs it.
+            if [ -n "$CASE" ] && ! grep -q "^  - name: ${CASE}\$" "$src"; then
+              echo "case $CASE is not in $l: skipped"
+              continue
+            fi
+            ran=$((ran+1))
+            # A copy beside the original, so --ref-dir still finds ReferenceResults/ there.
+            # Both lists are called regression_cases.yaml, so the copy and the report folder
+            # carry the list's name.
+            ci="$(dirname "$src")/ci_$(basename "$src")"
+            python ModCheck/ModCheck/Resources/ModCheck/impact_ci_workspace.py point "$WORKSPACE" "$src" "$ci"
+            args=(--config "$ci" --rtol-factor "$RTOL_FACTOR" --report-format "$REPORT_FORMAT"
+                  --html-report-dir "$GITHUB_WORKSPACE/reports/$l"
+                  --error-log "$GITHUB_WORKSPACE/errors.log")
+            [ -n "$CASE" ] && args+=(--case "$CASE")
+            echo "::group::$l"
+            python ModCheck/ModCheck/Resources/ModCheck/regression_testing.py "${args[@]}" 2>&1 | tee -a "$GITHUB_WORKSPACE/regression.log" || status=1
+            echo "::endgroup::"
+          done
+          # The last lines of the log, on the run's summary page.
+          if [ -f regression.log ]; then
+            { echo '### Regression'; echo '```'; tail -25 regression.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ "$ran" -gt 0 ] || { echo "::error::no case list ran (case '$CASE' is in none of $lists)"; exit 1; }
+          exit $status
+
+      - name: Upload the reports and the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report-${{ github.run_number }}
+          retention-days: 10
+          if-no-files-found: warn
+          path: |
+            regression.log
+            errors.log
+            reports/
+
+      - name: Delete the workspace
+        if: always()
+        run: python ModCheck/ModCheck/Resources/ModCheck/impact_ci_workspace.py delete "$WORKSPACE"
+
+      - name: Stop the Impact server again (only if this run started it and no other CI run uses it)
+        if: always() && steps.server.outputs.started == 'true'
+        shell: python
+        run: |
+          import os
+          import impact_session
+          url = os.environ["MODELON_IMPACT_CLIENT_URL"]
+          key = os.environ["MODELON_IMPACT_CLIENT_API_KEY"]
+          try:
+              from modelon.impact.client import Client
+              others = [w.id for w in Client(url=url, interactive=False).get_workspaces()
+                        if w.id.startswith("ci-")]
+          except Exception as exc:   # cannot tell: leave the server running
+              print(f"::notice::Could not list the server's workspaces ({exc}): the server is left running.")
+          else:
+              if others:
+                  print(f"::notice::Another CI run still uses the server ({', '.join(others)}): it is left running.")
+              else:
+                  impact_session.stop_server(key, url)
