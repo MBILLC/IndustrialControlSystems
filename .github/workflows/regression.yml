@@ -81,8 +81,8 @@ jobs:
   # files changed only documentation -- the Documentation annotation, description strings,
   # comments, the __CMP_* annotations, Markdown, images -- skips the regression job, before any
   # server is started. A push that changes only this workflow file is a short run (scope=smoke).
-  # Holding: with the repository variable REGRESSION_HOLD=true, or [skip regression] in a commit
-  # message of the push, a push does not run; several planned changes then get one run at the
+  # Holding: with the repository variable REGRESSION_HOLD=true, or [skip regression] in the message
+  # of the push's newest commit (for a merge: in the pull request's title), a push does not run; several planned changes then get one run at the
   # end, started by hand (gh variable delete REGRESSION_HOLD; gh workflow run regression.yml).
   # A run started by hand always runs. Unsure (a new branch, a base commit not in the clone)
   # means a full run.
@@ -138,10 +138,12 @@ jobs:
           if [ "$HOLD" = true ]; then
             held="the repository variable REGRESSION_HOLD is true"
           elif python3 -c 'import json, os
-          print("\n".join(c.get("message", "") for c in
-                          json.load(open(os.environ["GITHUB_EVENT_PATH"])).get("commits", [])))' \
+          print((json.load(open(os.environ["GITHUB_EVENT_PATH"])).get("head_commit") or {}).get("message", ""))' \
                | grep -qiF '[skip regression]'; then
-            held="a commit message of this push says [skip regression]"
+            # Only the newest commit of the push counts, as for GitHub's own skip-ci token: for a
+            # merge that is the merge commit, which carries the pull request's title. A commit
+            # inside the pull request that only mentions the token holds nothing.
+            held="the newest commit of this push says [skip regression]"
           fi
           if [ -n "$held" ] && [ "$scope" != none ]; then
             echo "::notice::Regression held ($scope): $held. Start it by hand when the changes are in."
