@@ -296,7 +296,7 @@ def _parameters(path):
         default = re.sub(r"\bIndustrialControlSystems\.(?:\w+\.)*discrMethod\.", "", re.sub(r"\s+", " ", default))
         name = p.group("name")
         rng = [f"{k} {v}" for k, v in re.findall(r"\b(min|max)\s*=\s*([^,)]+)", mods)]
-        rng += ["asserted: " + re.sub(r"\s+", " ", a.strip()) for a in asserts if re.search(r"\b%s\b" % name, a)]
+        rng += ["asserted: " + re.sub(r"\s+", " ", a.strip()) for a in asserts if re.search(r"\b%s(_act)?\b" % name, a)]   # X_act: the active value of X
         typ = p.group("type").rsplit(".", 1)[-1]
         if typ == "Boolean":
             rng = ["true or false"]

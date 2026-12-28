@@ -60,6 +60,8 @@ equation
   end if;
   Kp_act = Kp_in;
   Ti_act = Ti_in;
+  assert(Ti_act > 0, "Controllers.PI: the integral time Ti = " + String(Ti_act)
+    + " s must be greater than 0 (with useGS = true: the input Ti_GS)");
 
   if Ts > 0 then
     // Discrete time controller

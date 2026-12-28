@@ -11,6 +11,25 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva (Politecnico di Milano) 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
+<h4>Next version (unreleased)</h4>
+<p><b>Behaviour change: models that ran may now stop.</b> The controllers check four kinds of parameter values. A value that is not valid
+now stops the simulation with an assertion that names the class and the value. Before, the model ran to its end with a wrong
+control signal, except for <code>Ts = 0</code>, which stopped it with a message of the tool that did not name the cause. The results of
+valid models do not change.</p>
+<ul>
+<li><code>Controllers.Digital</code> (<code>PID_2dof</code>, <code>PID_2dof_TDO</code>, <code>PID_2dof_TDO_FullyEventBased</code>): the sampling
+time <code>Ts</code> must be greater than 0. The default stays 0, so <code>Ts</code> has to be set.</li>
+<li>Order of the limits: with <code>AntiWindup = true</code>, <code>CSmin</code> must not be greater than <code>CSmax</code> (<code>P</code>,
+<code>PI</code>, <code>PD</code>, <code>PID</code>, <code>I</code>, <code>D</code>, the autotuners and the digital controllers), and
+<code>Ymin</code> not greater than <code>Ymax</code> (<code>Controllers.Blocks</code>). <code>PID_2dof_TDO</code> and
+<code>PID_2dof_TDO_FullyEventBased</code> check it also with <code>AntiWindup = false</code>, because their output switches between the
+limits. Equal limits are accepted. A model that sets only one limit has the default for the other one: 0 for the minimum, 1 for the maximum.</li>
+<li><code>Controllers.PI</code>: the integral time must be greater than 0, as in <code>PID</code>. With <code>useGS = true</code> the input
+<code>Ti_GS</code> is checked during the whole simulation.</li>
+<li><code>Controllers.PD</code> and <code>Controllers.D</code>: the derivative time <code>Td</code> must not be negative, as in <code>PID</code>.</li>
+<li>Tests: ten regression cases that must stop with these messages. No model of the library or of <code>Tests</code> used such values.</li>
+</ul>
+
 <h4>Version 2.0.4 (2026-12-22)</h4>
 <p>A bug fix in the smooth-step set-point function, documentation, a Claude skill and credibility records. The simulation results are those of 2.0.1,
 except for the smooth-step cases listed below. Behaviour changes: parameter values that gave a wrong output now stop the

@@ -25,6 +25,7 @@ initial equation
   end if;
 
 equation
+  assert(Td >= 0, "Controllers.D: the derivative time Td = " + String(Td) + " s must not be negative");
 
   if Ts > 0 then
     // Discrete time controller
