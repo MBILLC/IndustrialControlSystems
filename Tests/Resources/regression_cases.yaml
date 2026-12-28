@@ -587,6 +587,18 @@ cases:
     modifiers: {}
     variables: [time, dut.y, passed]
 
+  - name: Controllers_MCDC_Blocks_P_AntiWindup_Refuse_Limits_Swapped
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.P.AntiWindup
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {Ymin: 2}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks: Ymin = 2(\.\d+)? must not be greater than Ymax = 1(\.\d+)?'
+
   - name: Controllers_MCDC_Blocks_P_Base
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -641,6 +653,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.CS, passed]
+
+  - name: Controllers_MCDC_D_Base_Refuse_Td_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.D.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Td: -1}
+    variables: [time]
+    expect_failure: 'Controllers\.D: the derivative time Td = -1(\.\d+)? s must not be negative'
 
   - name: Controllers_MCDC_D_Bias
     # 1 library component(s); self-checking (passed)
@@ -829,6 +853,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_Digital_PID_2dof_AntiWindup_Refuse_Limits_Swapped
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof.AntiWindup
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {CSmin: 2}
+    variables: [time]
+    expect_failure: 'Controllers\.Digital: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+
   - name: Controllers_MCDC_Digital_PID_2dof_Base
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -839,6 +875,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.CS, passed]
+
+  - name: Controllers_MCDC_Digital_PID_2dof_Base_Refuse_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Ts: 0}
+    variables: [time]
+    expect_failure: 'Controllers\.Digital: the sampling time Ts = 0(\.\d+)? s must be greater than 0'
 
   - name: Controllers_MCDC_Digital_PID_2dof_Bias
     # 1 library component(s); self-checking (passed)
@@ -961,6 +1009,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_Base_Refuse_Limits_Swapped
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {CSmin: 2}
+    variables: [time]
+    expect_failure: 'PID_2dof_TDO: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+
   - name: Controllers_MCDC_Digital_PID_2dof_TDO_Bias
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1081,6 +1141,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.CS, passed]
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Base_Refuse_Limits_Swapped
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {CSmin: 2}
+    variables: [time]
+    expect_failure: 'PID_2dof_TDO_FullyEventBased: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
 
   - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Bias
     # 1 library component(s); self-checking (passed)
@@ -1478,6 +1550,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_P_AntiWindup_Refuse_Limits_Swapped
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.P.AntiWindup
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {CSmin: 2}
+    variables: [time]
+    expect_failure: 'Controllers: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+
   - name: Controllers_MCDC_P_Base
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1687,6 +1771,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_PD_Base_Refuse_Td_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.PD.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Td: -1}
+    variables: [time]
+    expect_failure: 'Controllers\.PD: the derivative time Td = -1(\.\d+)? s must not be negative'
+
   - name: Controllers_MCDC_PD_Bias
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1885,6 +1981,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_PI_Base_Refuse_Ti_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.PI.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Ti: -5}
+    variables: [time]
+    expect_failure: 'Controllers\.PI: the integral time Ti = -5(\.\d+)? s must be greater than 0'
+
   - name: Controllers_MCDC_PI_Bias
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1906,6 +2014,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.CS, passed]
+
+  - name: Controllers_MCDC_PI_GainScheduling_Refuse_Ti_GS_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.PI.GainScheduling
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {TiGS: -2.5}
+    variables: [time]
+    expect_failure: 'Controllers\.PI: the integral time Ti = -2\.50* s must be greater than 0'
 
   - name: Controllers_MCDC_PI_InitFromFBstart
     # 1 library component(s); self-checking (passed)
