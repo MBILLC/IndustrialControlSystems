@@ -31,6 +31,10 @@ info="
   All blocks are continuous-time (they have no sampling time parameter). In tracking mode
   (TS = true) the output follows TR and the internal states follow it with the small time
   constant eps, so that the return to normal operation is bumpless.
+  <br/><br/>
+  The time constants T, Tp and eps and the natural frequency omega must be greater than 0: an assertion stops the
+  simulation otherwise. An unstable pole (a negative time constant) is modelled with
+  <a href=\"modelica://IndustrialControlSystems.LinearSystems.Continuous.TransferFunction\">LinearSystems.Continuous.TransferFunction</a>.
   </p>
   </HTML>",
           revisions="<html>

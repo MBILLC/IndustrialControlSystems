@@ -1,7 +1,7 @@
 within IndustrialControlSystems.LinearSystems.Interfaces;
 partial model DiscreteBaseBlock "Partial discrete time block interfaces"
   extends BaseBlock;
-  parameter Real Ts= 0.01 "Sampling time [s]"
+  parameter Real Ts(min=Modelica.Constants.small) = 0.01 "Sampling time [s]"
     annotation(Dialog(group = "Discretisation"));
   parameter IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod method=
       IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod.BE
@@ -10,6 +10,8 @@ partial model DiscreteBaseBlock "Partial discrete time block interfaces"
 protected
   Real alfa "discretisation coefficient";
 equation
+  assert(Ts > Modelica.Constants.small, "LinearSystems.Discrete: the sampling time Ts = " + String(Ts)
+    + " s must be greater than 0: the blocks of this package have no continuous version");
   if method == IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod.BE then
     alfa = 1;
   elseif method == IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod.FE then

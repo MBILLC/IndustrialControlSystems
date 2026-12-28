@@ -3,7 +3,7 @@ model D "Real derivative controller"
   extends Interfaces.Controller;
   parameter Real Td = 1 "Derivative time"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
-  parameter Real N =  10 "Limitation of the derivative action"
+  parameter Real N(min=Modelica.Constants.small) = 10 "Limitation of the derivative action"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   Real Fin "Filtered input";
   Real satin "input of the saturation block";
@@ -26,6 +26,8 @@ initial equation
 
 equation
   assert(Td >= 0, "Controllers.D: the derivative time Td = " + String(Td) + " s must not be negative");
+  assert(N > Modelica.Constants.small, "Controllers.D: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
 
   if Ts > 0 then
     // Discrete time controller

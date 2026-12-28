@@ -1,6 +1,6 @@
 within IndustrialControlSystems.MathOperations.RealType.Signals;
 model noiseGen "Noise generator"
-  extends Interfaces.RealNinOperation(final useInputs=false, final FixedPoint=false, final Nbit = 1, final scaleFactor = 1, final MAX = 1, final MIN = 0);
+  extends Interfaces.RealNinOperation(Ts(min=Modelica.Constants.small), final useInputs=false, final FixedPoint=false, final Nbit = 1, final scaleFactor = 1, final MAX = 1, final MIN = 0);
   parameter Real amp = 0.01 "Amplitude"
     annotation(Evaluate = true, Dialog(group = "Noise generator"));
   parameter Real Tf = 1 "First order filter time constant"
@@ -17,6 +17,8 @@ protected
   discrete Real X "PRNG state variable";
   discrete Real U "Unscaled random sample";
 equation
+  assert(Ts > Modelica.Constants.small, "RealType.Signals.noiseGen: the sampling time Ts = " + String(Ts)
+    + " s must be greater than 0: the generator has no continuous version");
   // No Fixed Point here
   Ufp = zeros(nInput);
   Yfp = 0;

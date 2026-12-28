@@ -2,13 +2,16 @@ within IndustrialControlSystems.Controllers.Blocks;
 model FO "First Order process with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
   parameter Real mu = 1 "Gain of the system" annotation(Evaluate = true);
-  parameter Real T = 1 "Pole time constant" annotation(Evaluate = true);
+  parameter Real T(min=Modelica.Constants.small) = 1 "Pole time constant" annotation(Evaluate = true);
   parameter Real y_start = 0 "output initial value" annotation(Evaluate = true);
 protected
   Real Y "output before saturation";
 initial equation
   Y = y_start;
 equation
+  assert(T > Modelica.Constants.small, "Controllers.Blocks.FO: the time constant T = " + String(T)
+    + " s must be greater than 0");
+
   if not ts then
     if AntiWindup then
       y = min(Ymax,max(Ymin,Y));

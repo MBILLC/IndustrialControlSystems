@@ -2,17 +2,20 @@ within IndustrialControlSystems.Controllers.Blocks;
 model LeadLAG "Lead lag process with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
   parameter Real mu = 1 "Gain of the system" annotation(Evaluate = true);
-  parameter Real Tp = 1 "Pole time constant" annotation(Evaluate = true);
+  parameter Real Tp(min=Modelica.Constants.small) = 1 "Pole time constant" annotation(Evaluate = true);
   parameter Real Tz = 2 "Zero time constant" annotation(Evaluate = true);
   parameter Real y_start = 0 "output initial value" annotation(Evaluate = true);
 protected
   Real Y "output before saturation";
   Real uF "input filtered";
-  parameter Real K1 = mu*(Tp - Tz)/Tp "first gain";
+  parameter Real K1 = if Tp > Modelica.Constants.small then mu*(Tp - Tz)/Tp else 0
+    "first gain (0 is a placeholder where Tp is not positive: the assert reports it)";
   parameter Real K2 = Tz/(Tp - Tz) "second gain";
 initial equation
   y = y_start;
 equation
+  assert(Tp > Modelica.Constants.small, "Controllers.Blocks.LeadLAG: the pole time constant Tp = " + String(Tp)
+    + " s must be greater than 0");
   // assert that Td <> Tp
   assert(abs(Tp - Tz)>1e-4, "Td and Tp must be different!");
 

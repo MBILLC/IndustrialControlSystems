@@ -1,7 +1,7 @@
 within IndustrialControlSystems.LinearSystems.Continuous;
 model FirstOrder "First order process: mu/(1+tau*s)"
   extends Interfaces.BaseBlock;
-  parameter Real tau = 2 "pole's time constant"
+  parameter Real tau(min=Modelica.Constants.small) = 2 "pole's time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
@@ -10,6 +10,8 @@ model FirstOrder "First order process: mu/(1+tau*s)"
 initial equation
   y = y_start;
 equation
+  assert(tau > Modelica.Constants.small, "Continuous.FirstOrder: the time constant tau = " + String(tau)
+    + " s must be greater than 0");
   y + tau*der(y) = mu*u;
   annotation (Icon(graphics={
         Text(

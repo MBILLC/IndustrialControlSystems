@@ -1,7 +1,7 @@
 within IndustrialControlSystems.Controllers;
 model I "Integral controller"
   extends Interfaces.Controller;
-  parameter Real T = 1 "Integral time"
+  parameter Real T(min=Modelica.Constants.small) = 1 "Integral time"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   Real T_act "Actual integral time";
   Real Iout "output of the Integral block";
@@ -35,6 +35,8 @@ equation
     T_in = T;
   end if;
   T_act = T_in;
+  assert(T_act > Modelica.Constants.small, "Controllers.I: the integral time T = " + String(T_act)
+    + " s must be greater than 0 (with useGS = true: the input T_GS)");
   if Ts > 0 then
     // Discrete time controller
     when sample(0,Ts) then

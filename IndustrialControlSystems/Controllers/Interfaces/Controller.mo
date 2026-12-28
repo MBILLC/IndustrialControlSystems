@@ -22,7 +22,7 @@ partial model Controller "Partial interface for a generic controller"
     annotation(Evaluate = true, Dialog(group = "Saturation"));
   parameter Real CS_start = 0 "output initial value"
     annotation(Evaluate = true, Dialog(group = "Initialisation"));
-  parameter Real eps = 1e-1 "small time constant that represents the time for switching 
+  parameter Real eps(min=Modelica.Constants.small) = 1e-1 "small time constant that represents the time for switching 
                             between auto and tracking mode"  annotation(Evaluate=true);
   parameter Boolean useTS = false
     "=true, if TS and TR inputs are enabled"
@@ -94,6 +94,8 @@ protected
 equation
   assert(not AntiWindup or CSmin <= CSmax, "Controllers: CSmin = " + String(CSmin) + " must not be greater than CSmax = "
     + String(CSmax) + ": the output cannot respect both limits");
+  assert(eps > Modelica.Constants.small, "Controllers: the tracking time constant eps = " + String(eps)
+    + " s must be greater than 0");
 
   // definition of the discretising coefficient
   if method == IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod.BE then

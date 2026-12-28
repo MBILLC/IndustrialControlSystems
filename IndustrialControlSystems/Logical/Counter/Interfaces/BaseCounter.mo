@@ -1,6 +1,6 @@
 within IndustrialControlSystems.Logical.Counter.Interfaces;
 partial model BaseCounter "Partial interface of a generic counter"
-  parameter Real Ts = 0.01 "Sampling time [s]";
+  parameter Real Ts(min=Modelica.Constants.small) = 0.01 "Sampling time [s]";
   parameter Integer Max = 999 "module of counter";
   Modelica.Blocks.Interfaces.BooleanInput CU
     "Count Up: The counter is incremented by 1 if the signal state changes from 0 to 1"
@@ -35,6 +35,9 @@ partial model BaseCounter "Partial interface of a generic counter"
     "Status of the counter: false after a reset or when CV = 0"
     annotation (Placement(transformation(extent={{80,-40},{100,-20}}),
         iconTransformation(extent={{80,-40},{100,-20}})));
+equation
+  assert(Ts > Modelica.Constants.small, "Logical.Counter: the sampling time Ts = " + String(Ts)
+    + " s must be greater than 0: a counter has no continuous version");
   annotation (Icon(graphics={
         Rectangle(
           extent={{-100,100},{100,-100}},

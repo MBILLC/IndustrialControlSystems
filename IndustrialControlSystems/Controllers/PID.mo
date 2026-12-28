@@ -11,7 +11,7 @@ model PID
     annotation(Evaluate = true);
   parameter Real Td = 1 "Derivative time"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
-  parameter Real N =  10 "Derivative filter ratio"
+  parameter Real N(min=Modelica.Constants.small) = 10 "Derivative filter ratio"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   parameter Real b = 1
     "Set point weighting for the proportional action"
@@ -53,6 +53,8 @@ equation
   assert(Ti>0, "Integral time must be positive");
   assert(Tt>0, "Reset time must be positive");
   assert(Td>=0,"derivative time must be >= 0");
+  assert(N > Modelica.Constants.small, "Controllers.PID: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
 
   if Ts > 0 then
     // Discrete time controller

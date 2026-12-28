@@ -1,13 +1,16 @@
 within IndustrialControlSystems.Controllers.Blocks;
 model I "Integrator with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
-  parameter Real T = 1 "Integral time" annotation(Evaluate = true);
+  parameter Real T(min=Modelica.Constants.small) = 1 "Integral time" annotation(Evaluate = true);
   parameter Real y_start = 0 "State initial value" annotation(Evaluate = true);
 protected
   Real Y "Internal integrator state (anti-windup)";
 initial equation
   y = y_start;
 equation
+  assert(T > Modelica.Constants.small, "Controllers.Blocks.I: the integral time T = " + String(T)
+    + " s must be greater than 0");
+
   if AntiWindup then
     if not ts then
       der(Y) = 1/T*u + 1/eps*(y - Y);

@@ -11,6 +11,8 @@ protected
 initial equation
   pre(state) = initState;
 equation
+  assert(ThL <= ThH, "RelayHysteresis: the low threshold ThL = " + String(ThL) + " must not be greater than the high threshold ThH = "
+    + String(ThH) + ": between the two both switching conditions would hold");
   if Ts > 0 then
     // Discrete time relay
     when sample(0,Ts) then
@@ -77,7 +79,8 @@ equation
   If the sampling time parameter <FONT FACE=Courier>Ts</FONT> is less or equal to zero, ( <FONT FACE=Courier>Ts &lt;= 0</FONT> )
   The continuous time version is used, otherwise the discrete time one, in which the switching conditions are
   checked at the sampling instants <FONT FACE=Courier>sample(0, Ts)</FONT>. The initial state is given by
-  <FONT FACE=Courier>initState</FONT> (true: output Ymax). ThL should be lower than ThH (both default to 0).
+  <FONT FACE=Courier>initState</FONT> (true: output Ymax). ThL must not be greater than ThH: an assertion
+  stops the simulation otherwise. Equal thresholds (both default to 0) are accepted and give no hysteresis.
   
   </p>
   </HTML>",
