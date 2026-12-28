@@ -12,7 +12,7 @@ model TDOEqualLimits "PIDs with time division output and CSmin = CSmax: the outp
   Tests.Utilities.CheckReal chkTdo(actual=tdo.CS, expected=lim, absTol=1e-9, tStart=0.005, dt=0.01) "Constant output";
   Tests.Utilities.CheckReal chkTdoAW(actual=tdoAW.CS, expected=lim, absTol=1e-9, tStart=0.005, dt=0.01) "Constant output";
   Tests.Utilities.CheckReal chkFeb(actual=feb.CS, expected=lim, absTol=1e-9, tStart=0.005, dt=0.01) "Constant output";
-  Tests.Utilities.Witness moves(u=abs(tdo.cs - lim) > 0.5) "The controller itself is active: its internal signal moves";
+  Tests.Utilities.Witness moves(u=tdo.cs > 1.5) "The controller itself is active: its internal signal moves";
   Boolean passed = chkTdo.passed and chkTdoAW.passed and chkFeb.passed and moves.passed
     "true if every check in this test passed";
   annotation (
