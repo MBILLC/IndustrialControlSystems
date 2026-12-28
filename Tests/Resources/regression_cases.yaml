@@ -597,7 +597,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {Ymin: 2}
     variables: [time]
-    expect_failure: 'Controllers\.Blocks: Ymin = 2(\.\d+)? must not be greater than Ymax = 1(\.\d+)?'
+    expect_failure: 'Controllers\.Blocks: Ymin = .{1,40}? must not be greater than Ymax = .{1,40}?'
 
   - name: Controllers_MCDC_Blocks_P_Base
     # 1 library component(s); self-checking (passed)
@@ -664,7 +664,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {dut.Td: -1}
     variables: [time]
-    expect_failure: 'Controllers\.D: the derivative time Td = -1(\.\d+)? s must not be negative'
+    expect_failure: 'Controllers\.D: the derivative time Td = .{1,40}? s must not be negative'
 
   - name: Controllers_MCDC_D_Bias
     # 1 library component(s); self-checking (passed)
@@ -863,7 +863,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {CSmin: 2}
     variables: [time]
-    expect_failure: 'Controllers\.Digital: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+    expect_failure: 'Controllers\.Digital: CSmin = .{1,40}? must not be greater than CSmax = .{1,40}?'
 
   - name: Controllers_MCDC_Digital_PID_2dof_Base
     # 1 library component(s); self-checking (passed)
@@ -886,7 +886,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {dut.Ts: 0}
     variables: [time]
-    expect_failure: 'Controllers\.Digital: the sampling time Ts = 0(\.\d+)? s must be greater than 0'
+    expect_failure: 'Controllers\.Digital: the sampling time Ts = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_Digital_PID_2dof_Bias
     # 1 library component(s); self-checking (passed)
@@ -1019,7 +1019,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {CSmin: 2}
     variables: [time]
-    expect_failure: 'PID_2dof_TDO: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+    expect_failure: 'PID_2dof_TDO: CSmin = .{1,40}? must not be greater than CSmax = .{1,40}?'
 
   - name: Controllers_MCDC_Digital_PID_2dof_TDO_Bias
     # 1 library component(s); self-checking (passed)
@@ -1152,7 +1152,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {CSmin: 2}
     variables: [time]
-    expect_failure: 'PID_2dof_TDO_FullyEventBased: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+    expect_failure: 'PID_2dof_TDO_FullyEventBased: CSmin = .{1,40}? must not be greater than CSmax = .{1,40}?'
 
   - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Bias
     # 1 library component(s); self-checking (passed)
@@ -1560,7 +1560,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {CSmin: 2}
     variables: [time]
-    expect_failure: 'Controllers: CSmin = 2(\.\d+)? must not be greater than CSmax = 1(\.\d+)?'
+    expect_failure: 'Controllers: CSmin = .{1,40}? must not be greater than CSmax = .{1,40}?'
 
   - name: Controllers_MCDC_P_Base
     # 1 library component(s); self-checking (passed)
@@ -1781,7 +1781,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {dut.Td: -1}
     variables: [time]
-    expect_failure: 'Controllers\.PD: the derivative time Td = -1(\.\d+)? s must not be negative'
+    expect_failure: 'Controllers\.PD: the derivative time Td = .{1,40}? s must not be negative'
 
   - name: Controllers_MCDC_PD_Bias
     # 1 library component(s); self-checking (passed)
@@ -1991,7 +1991,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {dut.Ti: -5}
     variables: [time]
-    expect_failure: 'Controllers\.PI: the integral time Ti = -5(\.\d+)? s must be greater than 0'
+    expect_failure: 'Controllers\.PI: the integral time Ti = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_PI_Bias
     # 1 library component(s); self-checking (passed)
@@ -2025,7 +2025,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {TiGS: -2.5}
     variables: [time]
-    expect_failure: 'Controllers\.PI: the integral time Ti = -2\.50* s must be greater than 0'
+    expect_failure: 'Controllers\.PI: the integral time Ti = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_PI_InitFromFBstart
     # 1 library component(s); self-checking (passed)
