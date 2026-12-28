@@ -2,7 +2,7 @@
 name: industrial-control-systems
 description: >
   Use when CHOOSING, CONFIGURING or WIRING blocks of the IndustrialControlSystems Modelica library
-  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.4): P/PI/PD/PID controllers with
+  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.5): P/PI/PD/PID controllers with
   tracking, bias, anti-windup and gain scheduling, digital 2-dof PIDs with manual/forbid modes and
   time-division output, relay PI autotuners, linear systems, relays, timers, counters, logic,
   fixed-point math; or when a loop built from them misbehaves (no saturation, windup, bump or
@@ -26,7 +26,7 @@ set — tracking, bias, bumpless start, autotuning, incremental digital PIDs, PL
 **one block that is continuous (`Ts=0`) or sampled (`Ts>0`) by a single parameter**, so a loop can
 be designed in continuous time and checked as the digital implementation without rewiring.
 
-Grounded on IndustrialControlSystems **2.0.4** (MBILLC), MSL 4.1.0. Everything below was read
+Grounded on IndustrialControlSystems **2.0.5** (MBILLC), MSL 4.1.0. Everything below was read
 from the source. The source of this skill is the library's
 `IndustrialControlSystems/Resources/skills/industrial-control-systems`.
 
@@ -46,7 +46,7 @@ always equivalent.
    the autotuners ignore `CS_start`) and the derivative kick at a set-point step (§4.2) are where
    this library most often differs from what was intended.
 4. Check the version, in the directory that holds `IndustrialControlSystems/`:
-   `grep -o 'version="[0-9.]*"' IndustrialControlSystems/package.mo`. This skill describes 2.0.4;
+   `grep -o 'version="[0-9.]*"' IndustrialControlSystems/package.mo`. This skill describes 2.0.5;
    on another version read the class source before relying on a statement here.
 
 ---
