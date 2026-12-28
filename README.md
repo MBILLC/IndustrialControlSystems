@@ -71,7 +71,7 @@ The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
 - a sampling time `Ts` of 0 or less in the blocks that exist only sampled (`LinearSystems.Discrete`, timers, counters, `FlipFlopSR`, `noiseGen`);
 - `ThL` greater than `ThH` in `RelayHysteresis`, and a `scaleFactor` of 0 or less with `FixedPoint = true`.
 
-Two bugs are fixed: the continuous `PD` with `Td = 0` did not translate and is now a proportional controller, and `PID_2dof_TDO` with `CSmin = CSmax` divided by zero and now gives the constant output. Other results of valid models do not change. No conversion is needed from 2.0.5 (`noneFromVersion="2.0.5"`).
+Two bugs are fixed: the continuous `PD` with `Td = 0` did not translate and is now a proportional controller, and `PID_2dof_TDO` with `CSmin = CSmax` divided by zero and now gives the constant output. Other results of valid models do not change. The claims in the credibility report now link to their source, tests and checks. No conversion is needed from 2.0.5 (`noneFromVersion="2.0.5"`).
 
 ### Version 2.0.5 (2026-12-28)
 

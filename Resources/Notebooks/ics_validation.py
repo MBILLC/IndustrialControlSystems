@@ -145,6 +145,129 @@ def _save(results):
     _RESULTS_FILE.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
+# ------------------------------------------------------------------ links from a claim to its evidence
+# The links point to the release tag of the version in package.mo, so that they show the files this report
+# was run on; they work once that tag exists. A target that is not in the files stops the report.
+_VERSION = re.search(r'^\s*version\s*=\s*"([^"]+)"', (_ROOT / "IndustrialControlSystems/package.mo").read_text(encoding="utf-8"),
+                     re.M).group(1)
+_BLOB = f"https://github.com/MBILLC/IndustrialControlSystems/blob/v{_VERSION}/"
+_TEST_REPORT = "https://industrialcontrol.modelbased.cloud/tests/"
+_STRING = r'"((?:[^"\\]|\\.)*)"'
+_RECORDS, _CASES = {}, {}
+
+
+def _claim_records():
+    """{claim id: (file, line, statement)} of every __CMP_Claim in the class files."""
+    if not _RECORDS:
+        for f in sorted((_ROOT / "IndustrialControlSystems").rglob("*.mo")):
+            text = f.read_text(encoding="utf-8")
+            for part in re.finditer(r"__CMP_Claim\s*\((.*?)(?=__CMP_Claim\s*\(|\Z)", text, re.S):
+                cid = re.search(r"\bid\s*=\s*" + _STRING, part.group(1))
+                said = re.search(r"\bstatement\s*=\s*" + _STRING, part.group(1))
+                if cid and said:
+                    _RECORDS[cid.group(1)] = (f, text.count("\n", 0, part.start()) + 1,
+                                              re.sub(r"\\(.)", r"\1", said.group(1)))
+    return _RECORDS
+
+
+def _base_classes(f):
+    """The files of the Tests classes that a test model extends."""
+    scope = f.relative_to(_ROOT).parent.parts
+    for name in re.findall(r"^\s*extends\s+\.?([\w.]+)", f.read_text(encoding="utf-8"), re.M):
+        for k in range(len(scope), -1, -1):
+            base = _ROOT.joinpath(*scope[:k], *name.split(".")).with_suffix(".mo")
+            if base.is_file() and _ROOT / "Tests" in base.parents:
+                yield base
+                break
+
+
+def _check_line(test, chk):
+    """(file, line) that declares a check, in the test model or its base class; for a flag, that sets it."""
+    if chk == "passed" or chk.startswith("ok_"):
+        pat = re.compile(r"^\s*(?:Boolean\s+)?%s\s*:?=" % re.escape(chk))
+    else:
+        pat = re.compile(r"^\s*(?:(?:final|protected|public)\s+)?[A-Z][\w.]*\s+%s\s*(?:\(|\"|;|$)" % re.escape(chk))
+    todo, seen = [_test_file(test)], set()
+    while todo:
+        f = todo.pop(0)
+        if f in seen:
+            continue
+        seen.add(f)
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if pat.match(line):
+                return f, n
+        todo.extend(_base_classes(f))
+    raise LookupError(f"{test}: no declaration of {chk}")
+
+
+def _case_name(test):
+    """The regression case that runs a test model as it is: no modifiers, no expected failure."""
+    if not _CASES:
+        import yaml
+        listed = yaml.safe_load((_ROOT / "Tests/Resources/regression_cases.yaml").read_text(encoding="utf-8"))["cases"]
+        for c in listed:
+            if not c.get("expect_failure") and not c.get("modifiers"):
+                _CASES.setdefault(c["model"], c["name"])
+    return _CASES[test]
+
+
+def _source_url(f, line=None):
+    return _BLOB + f.relative_to(_ROOT).as_posix() + (f"#L{line}" if line else "")
+
+
+def _link(url, text):
+    return f'<a href="{html.escape(url, quote=True)}">{html.escape(text)}</a>'
+
+
+def _ratio(res, chk):
+    """Largest error / tolerance of a check, None for one without a tolerance (Boolean, Integer, flag)."""
+    return res.get(chk + ".maxRatio")
+
+
+def _claim_cell(cid, outcome):
+    """HTML of a claim: linked id, statement, and a fold-out with every test and check.
+
+    outcome is [(test, check, ok, reason, ratio)]. Lists, not tables: the website counts table rows."""
+    f, line, statement = _claim_records()[cid]
+    tests = {}
+    for t, chk, ok, why, ratio in outcome:
+        if not ok:
+            state = f'<span class="rd-fail">failed: {html.escape(why)}</span>'
+        else:
+            state = "passed, exact" if ratio is None else f"passed, error / tolerance {ratio:.2g}"
+        tests.setdefault(t, []).append(f"<li>{_link(_source_url(*_check_line(t, chk)), chk)}: {state}</li>")
+    items = "".join(
+        f'<li>{_link(_source_url(_test_file(t)), t)} ({_link(_TEST_REPORT + _case_name(t).lower() + "/", "test report")})'
+        f'<ul>{"".join(checks)}</ul></li>' for t, checks in tests.items())
+    failed = "".join(f'<div class="rd-fail">{html.escape(t.replace("Tests.", "") + ": " + why)}</div>'
+                     for t, _, ok, why, _ in outcome if not ok)
+    return (f"<div>{_link(_source_url(f, line), cid)}</div><div>{html.escape(statement)}</div>{failed}"
+            f"<details><summary>{len(tests)} test(s), {len(outcome)} check(s)</summary><ul>{items}</ul></details>")
+
+
+def _claims_table(sec, outcomes):
+    """One row per claim, {claim id: outcome}; every verdict is recorded on the scoreboard. True if all hold."""
+    rows, failures = [], []
+    for cid, outcome in outcomes.items():
+        bad = [f"{cid}: {t.replace('Tests.', '')}: {why}" for t, _, ok, why, _ in outcome if not ok]
+        ratios = [r for *_, r in outcome if r is not None]
+        rows.append({"claim": _claim_cell(cid, outcome),
+                     "checks passed": f"{len(outcome) - len(bad)} of {len(outcome)}",
+                     "largest error / tolerance": f"{max(ratios):.2g}" if ratios else "exact",
+                     "verdict": verdict(not bad)})
+        failures += bad
+    note = ("Every check is read at the end of its run: enabled in that configuration, at least one instant "
+            "evaluated (CheckRealWhile), and passed. Largest error / tolerance: the largest error at any check "
+            "instant of any check of the claim, divided by the tolerance of that check; a check passes up to 1. "
+            "'exact': the checks compare Boolean or Integer values or are flags, so there is no such number. "
+            "The evidence for a claim is the check in the test model, run for this report. The linked test report "
+            "shows separate regression runs of the same models against stored results. ")
+    if failures:
+        note += "Failures: " + html.escape(" | ".join(failures[:40]) + (" ..." if len(failures) > 40 else ""))
+    table(pd.DataFrame(rows), f"{sec} - claims and their establishing tests", note=note)
+    return not failures
+
+
 def _verify_section(sec):
     """Run every establishing test of the section's claims; one row per claim on the scoreboard."""
     claims = {c: v for c, v in _CLAIMS.items() if v["section"] == sec}
@@ -155,23 +278,16 @@ def _verify_section(sec):
         have = {c for c in _establishes(t) if _CLAIMS.get(c, {}).get("section") == sec}
         if want != have:
             drift.append(t)
-    rows, notes, results = [], [], {}
+    outcomes, results = {}, {}
     n_runs_failed = 0
     for t in tests:
         if "error" in _run_test(t):
             n_runs_failed += 1
     for cid, v in sorted(claims.items()):
-        bad, n = [], 0
-        for t, chks in v["tests"].items():
-            res = _run_test(t)
-            for chk in chks:
-                n += 1
-                ok, why = _check(res, chk)
-                if not ok:
-                    bad.append("%s: %s" % (t.replace("Tests.", ""), why))
-        results[cid] = {"ok": not bad, "checks": n, "failures": bad, "tests": sorted(v["tests"])}
-        rows.append((f"{cid} ({len(v['tests'])} test(s), {n} check(s))", len(bad), 0))
-        notes.extend(f"{cid}: {b}" for b in bad)
+        outcomes[cid] = [(t, chk, *_check(_run_test(t), chk), _ratio(_run_test(t), chk))
+                         for t, chks in v["tests"].items() for chk in chks]
+        bad = ["%s: %s" % (t.replace("Tests.", ""), why) for t, _, ok, why, _ in outcomes[cid] if not ok]
+        results[cid] = {"ok": not bad, "checks": len(outcomes[cid]), "failures": bad, "tests": sorted(v["tests"])}
     _save(results)
     kpis([("claims", len(claims), ""), ("establishing tests run", len(tests), ""),
           ("checks read", sum(r["checks"] for r in results.values()), ""),
@@ -179,12 +295,7 @@ def _verify_section(sec):
     ok_map = check_table([("__CMP_Establishes records that disagree with ics_claims.json", len(drift), 0)],
                          f"{sec} - claim map against the test models' records", 0, absolute=True,
                          cols=("count", "allowed"), note=", ".join(drift))
-    note = ("Every check is read at the end of its run: enabled in that configuration, at least one "
-            "instant evaluated (CheckRealWhile), and passed. ")
-    if notes:
-        note += "Failures: " + " | ".join(notes[:40]) + (" ..." if len(notes) > 40 else "")
-    ok = check_table(rows, f"{sec} - claims and their establishing tests (failed checks per claim)", 0,
-                     absolute=True, cols=("failed checks", "allowed"), note=note)
+    ok = _claims_table(sec, outcomes)
     return ok and ok_map
 
 

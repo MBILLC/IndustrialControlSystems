@@ -37,6 +37,8 @@ controller; <code>CS_start</code> has no effect then, because there is no state.
 constant.</li>
 <li>Tests: 39 more regression cases that must stop with these messages, and the self-checking tests <code>Tests.BugFixes.PDNoDerivative</code> and
 <code>TDOEqualLimits</code>. No model of the library or of <code>Tests</code> used a refused value.</li>
+<li>Credibility report: every claim in the tables of sections 3.1 to 3.10 now shows its statement and links to its source, to the tests
+and checks that establish it, and to the page of each test in the online test report.</li>
 <li>No conversion is needed from 2.0.5 (<code>noneFromVersion=\"2.0.5\"</code>).</li>
 </ul>
 
