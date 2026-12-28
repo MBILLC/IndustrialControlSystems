@@ -89,6 +89,29 @@ cases:
     modifiers: {}
     variables: [time, noise.y, passed]
 
+  - name: BugFixes_NoiseGenZeroMean_Refuse_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.BugFixes.NoiseGenZeroMean
+    start_time: 0.0
+    final_time: 200.0
+    ncp: 2000
+    rtol: 1.0e-8
+    modifiers: {noise.Ts: 0}
+    variables: [time]
+    expect_failure: 'Signals\.noiseGen: the sampling time Ts = .{1,40}? s must be greater than 0'
+
+  - name: BugFixes_PDNoDerivative
+    # 5 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.PDNoDerivative
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, pd.CS, p.CS, pdStart.CS, pdOpt.CS, pOpt.CS, passed]
+
   - name: BugFixes_PowNonPositiveExponent
     # 2 library component(s); self-checking (passed)
     enabled: true
@@ -99,6 +122,17 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y, dutSampled.y, passed]
+
+  - name: BugFixes_TDOEqualLimits
+    # 3 library component(s); self-checking (passed)
+    enabled: true
+    model: Tests.BugFixes.TDOEqualLimits
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 300
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, tdo.CS, tdoAW.CS, feb.CS, passed]
 
   - name: BugFixes_TimerOffDelayEdgeResidualTime
     # 2 library component(s); self-checking (passed)
@@ -416,6 +450,42 @@ cases:
     modifiers: {}
     variables: [time, dut.y, passed]
 
+  - name: Controllers_MCDC_Blocks_ComplexPoles_Base_Refuse_omega_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.ComplexPoles.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.omega: -1}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks\.ComplexPoles: the natural frequency omega = .{1,40}? rad/s must be greater than 0'
+
+  - name: Controllers_MCDC_Blocks_ComplexPoles_Base_Refuse_xi_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.ComplexPoles.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.xi: -0.5}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks\.ComplexPoles: the damping ratio xi = .{1,40}? must be between 0 and 1'
+
+  - name: Controllers_MCDC_Blocks_ComplexPoles_Base_Refuse_xi_Above1
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.ComplexPoles.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.xi: 2}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks\.ComplexPoles: the damping ratio xi = .{1,40}? must be between 0 and 1'
+
   - name: Controllers_MCDC_Blocks_ComplexPoles_Tracking
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -462,6 +532,18 @@ cases:
     modifiers: {}
     variables: [time, dut.y, passed]
 
+  - name: Controllers_MCDC_Blocks_FO_Base_Refuse_T_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.FO.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.T: -2}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks\.FO: the time constant T = .{1,40}? s must be greater than 0'
+
   - name: Controllers_MCDC_Blocks_FO_Tracking
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -472,6 +554,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y, passed]
+
+  - name: Controllers_MCDC_Blocks_FO_Tracking_Refuse_eps_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.FO.Tracking
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.eps: -0.1}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks: the tracking time constant eps = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_Blocks_FO_TrackingAntiWindup
     # 1 library component(s); self-checking (passed)
@@ -505,6 +599,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y, passed]
+
+  - name: Controllers_MCDC_Blocks_I_Base_Refuse_T_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.I.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.T: -5}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks\.I: the integral time T = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_Blocks_I_Tracking
     # 1 library component(s); self-checking (passed)
@@ -551,6 +657,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y, passed]
+
+  - name: Controllers_MCDC_Blocks_LeadLAG_Base_Refuse_Tp_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Blocks.LeadLAG.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Tp: -1}
+    variables: [time]
+    expect_failure: 'Controllers\.Blocks\.LeadLAG: the pole time constant Tp = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_Blocks_LeadLAG_Tracking
     # 1 library component(s); self-checking (passed)
@@ -665,6 +783,18 @@ cases:
     modifiers: {dut.Td: -1}
     variables: [time]
     expect_failure: 'Controllers\.D: the derivative time Td = .{1,40}? s must not be negative'
+
+  - name: Controllers_MCDC_D_Base_Refuse_N_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.D.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.N: -10}
+    variables: [time]
+    expect_failure: 'Controllers\.D: the derivative filter ratio N = .{1,40}? must be greater than 0'
 
   - name: Controllers_MCDC_D_Bias
     # 1 library component(s); self-checking (passed)
@@ -888,6 +1018,42 @@ cases:
     variables: [time]
     expect_failure: 'Controllers\.Digital: the sampling time Ts = .{1,40}? s must be greater than 0'
 
+  - name: Controllers_MCDC_Digital_PID_2dof_Base_Refuse_Ti_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Ti: -5}
+    variables: [time]
+    expect_failure: '\bPID_2dof: the integral time Ti = .{1,40}? s must be greater than 0'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_Base_Refuse_Td_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {Td: -1}
+    variables: [time]
+    expect_failure: '\bPID_2dof: the derivative time Td = .{1,40}? s must not be negative'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_Base_Refuse_N_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.N: -5}
+    variables: [time]
+    expect_failure: '\bPID_2dof: the derivative filter ratio N = .{1,40}? must be greater than 0'
+
   - name: Controllers_MCDC_Digital_PID_2dof_Bias
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1020,6 +1186,54 @@ cases:
     modifiers: {CSmin: 2}
     variables: [time]
     expect_failure: 'PID_2dof_TDO: CSmin = .{1,40}? must not be greater than CSmax = .{1,40}?'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_Base_Refuse_Ti_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Ti: -5}
+    variables: [time]
+    expect_failure: '\bPID_2dof_TDO: the integral time Ti = .{1,40}? s must be greater than 0'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_Base_Refuse_Td_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {Td: -1}
+    variables: [time]
+    expect_failure: '\bPID_2dof_TDO: the derivative time Td = .{1,40}? s must not be negative'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_Base_Refuse_N_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.N: -5}
+    variables: [time]
+    expect_failure: '\bPID_2dof_TDO: the derivative filter ratio N = .{1,40}? must be greater than 0'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_Base_Refuse_TDsteps_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.TDsteps: 0}
+    variables: [time]
+    expect_failure: 'PID_2dof_TDO: the number of steps TDsteps = .{1,40}? must be at least 1'
 
   - name: Controllers_MCDC_Digital_PID_2dof_TDO_Bias
     # 1 library component(s); self-checking (passed)
@@ -1154,6 +1368,42 @@ cases:
     variables: [time]
     expect_failure: 'PID_2dof_TDO_FullyEventBased: CSmin = .{1,40}? must not be greater than CSmax = .{1,40}?'
 
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Base_Refuse_Ti_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Ti: -5}
+    variables: [time]
+    expect_failure: '\bPID_2dof_TDO_FullyEventBased: the integral time Ti = .{1,40}? s must be greater than 0'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Base_Refuse_Td_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {Td: -1}
+    variables: [time]
+    expect_failure: '\bPID_2dof_TDO_FullyEventBased: the derivative time Td = .{1,40}? s must not be negative'
+
+  - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Base_Refuse_N_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.N: -5}
+    variables: [time]
+    expect_failure: '\bPID_2dof_TDO_FullyEventBased: the derivative filter ratio N = .{1,40}? must be greater than 0'
+
   - name: Controllers_MCDC_Digital_PID_2dof_TDO_FullyEventBased_Bias
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1275,6 +1525,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_I_Base_Refuse_T_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.I.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.T: -1}
+    variables: [time]
+    expect_failure: 'Controllers\.I: the integral time T = .{1,40}? s must be greater than 0'
+
   - name: Controllers_MCDC_I_Bias
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -1296,6 +1558,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.CS, passed]
+
+  - name: Controllers_MCDC_I_GainScheduling_Refuse_T_GS_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.I.GainScheduling
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {TGS: -2.5}
+    variables: [time]
+    expect_failure: 'Controllers\.I: the integral time T = .{1,40}? s must be greater than 0'
 
   - name: Controllers_MCDC_I_Sampled
     # 1 library component(s); self-checking (passed)
@@ -1505,6 +1779,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y, passed]
+
+  - name: Controllers_MCDC_Logic_RelayHysteresis_Base_Refuse_Thresholds_Swapped
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.Logic.RelayHysteresis.Base
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 2400
+    rtol: 1.0e-8
+    modifiers: {ThL: 0.5}
+    variables: [time]
+    expect_failure: 'RelayHysteresis: the low threshold ThL = .{1,40}? must not be greater than the high threshold ThH = .{1,40}?'
 
   - name: Controllers_MCDC_Logic_RelayHysteresis_InitTrue
     # 1 library component(s); self-checking (passed)
@@ -1782,6 +2068,18 @@ cases:
     modifiers: {dut.Td: -1}
     variables: [time]
     expect_failure: 'Controllers\.PD: the derivative time Td = .{1,40}? s must not be negative'
+
+  - name: Controllers_MCDC_PD_Base_Refuse_N_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.PD.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.N: -10}
+    variables: [time]
+    expect_failure: 'Controllers\.PD: the derivative filter ratio N = .{1,40}? must be greater than 0'
 
   - name: Controllers_MCDC_PD_Bias
     # 1 library component(s); self-checking (passed)
@@ -2203,6 +2501,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CS, passed]
 
+  - name: Controllers_MCDC_PI_Tracking_Refuse_eps_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.PI.Tracking
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.eps: -0.1}
+    variables: [time]
+    expect_failure: 'Controllers: the tracking time constant eps = .{1,40}? s must be greater than 0'
+
   - name: Controllers_MCDC_PI_TrackingAntiWindup
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -2246,6 +2556,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.CS, passed]
+
+  - name: Controllers_MCDC_PID_Base_Refuse_N_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Controllers.MCDC.PID.Base
+    start_time: 0.0
+    final_time: 40.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.N: -10}
+    variables: [time]
+    expect_failure: 'Controllers\.PID: the derivative filter ratio N = .{1,40}? must be greater than 0'
 
   - name: Controllers_MCDC_PID_Bias
     # 1 library component(s); self-checking (passed)
@@ -2744,6 +3066,18 @@ cases:
     modifiers: {}
     variables: [time, cpStep.y, cpFree.y, cpUndamped.y, cpDefault.y, cpCritical.y, cpSine.y, passed]
 
+  - name: LinearSystems_ComplexPolesContinuous_Refuse_omegan_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ComplexPolesContinuous
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 2000
+    rtol: 1.0e-10
+    modifiers: {cpStep.omegan: -2}
+    variables: [time]
+    expect_failure: 'Continuous\.ComplexPoles: the natural frequency omegan = .{1,40}? rad/s must be greater than 0'
+
   - name: LinearSystems_ComplexPolesDiscrete
     # 6 library component(s); self-checking (passed)
     enabled: true
@@ -2754,6 +3088,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, cp1_BE.y, cp1_FE.y, cp1_TU.y, cp2_BE.y, cp2_FE.y, cp2_TU.y, passed]
+
+  - name: LinearSystems_ComplexPolesDiscrete_Refuse_omegan_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ComplexPolesDiscrete
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 400
+    rtol: 1.0e-8
+    modifiers: {cp1_BE.omegan: -2}
+    variables: [time]
+    expect_failure: 'Discrete\.ComplexPoles: the natural frequency omegan = .{1,40}? rad/s must be greater than 0'
 
   - name: LinearSystems_ContinuousClosedForms
     # 5 library component(s); self-checking (passed)
@@ -2790,6 +3136,30 @@ cases:
     variables: [time]
     expect_failure: 'SmithDelay: the delay time T = 0(\.0*)? s must be greater than 0'
 
+  - name: LinearSystems_ContinuousClosedForms_Refuse_FirstOrder_tau_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {fo.tau: -3}
+    variables: [time]
+    expect_failure: 'Continuous\.FirstOrder: the time constant tau = .{1,40}? s must be greater than 0'
+
+  - name: LinearSystems_ContinuousClosedForms_Refuse_LeadLag_T2_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.ContinuousClosedForms
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {ll.T2: -5}
+    variables: [time]
+    expect_failure: 'Continuous\.LeadLag: the pole time constant T2 = .{1,40}? s must be greater than 0'
+
   - name: LinearSystems_DiscreteClosedForms
     # 9 library component(s), first 6 recorded; self-checking (passed)
     enabled: true
@@ -2800,6 +3170,42 @@ cases:
     rtol: 1.0e-10
     modifiers: {}
     variables: [time, fo_BE.y, fo_FE.y, fo_TU.y, int_BE.y, int_FE.y, int_TU.y, passed]
+
+  - name: LinearSystems_DiscreteClosedForms_Refuse_FirstOrder_tau_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteClosedForms
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 400
+    rtol: 1.0e-10
+    modifiers: {fo_BE.tau: -0.5}
+    variables: [time]
+    expect_failure: 'Discrete\.FirstOrder: the time constant tau = .{1,40}? s must be greater than 0'
+
+  - name: LinearSystems_DiscreteClosedForms_Refuse_LeadLag_T2_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteClosedForms
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 400
+    rtol: 1.0e-10
+    modifiers: {ll_BE.T2: -0.5}
+    variables: [time]
+    expect_failure: 'Discrete\.LeadLag: the pole time constant T2 = .{1,40}? s must be greater than 0'
+
+  - name: LinearSystems_DiscreteClosedForms_Refuse_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.DiscreteClosedForms
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 400
+    rtol: 1.0e-10
+    modifiers: {fo_BE.Ts: 0}
+    variables: [time]
+    expect_failure: 'LinearSystems\.Discrete: the sampling time Ts = .{1,40}? s must be greater than 0'
 
   - name: LinearSystems_DiscreteDelay
     # 3 library component(s); self-checking (passed)
@@ -2834,7 +3240,7 @@ cases:
     rtol: 1.0e-8
     modifiers: {delay_multi.Ts: 0}
     variables: [time]
-    expect_failure: 'MultiStepsDelay: the sampling time Ts = 0(\.0*)? s must be greater than 0'
+    expect_failure: '(MultiStepsDelay|LinearSystems\.Discrete): the sampling time Ts = 0(\.0*)? s must be greater than 0'
 
   - name: LinearSystems_MCDC_ContinuousTransferFunction_Base
     # 1 library component(s); self-checking (passed)
@@ -3001,6 +3407,18 @@ cases:
     modifiers: {}
     variables: [time, tptz_T1.y, tptz_T1eq1.y, passed]
 
+  - name: LinearSystems_TwoPolesTwoZeroesContinuous_Refuse_T3_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.TwoPolesTwoZeroesContinuous
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 2000
+    rtol: 1.0e-10
+    modifiers: {tptz_T1.T3: -10}
+    variables: [time]
+    expect_failure: 'Continuous\.TwoPolesTwoZeroes: the pole time constant T3 = .{1,40}? s must be greater than 0'
+
   - name: LinearSystems_TwoPolesTwoZeroesDiscrete
     # 4 library component(s); self-checking (passed)
     enabled: true
@@ -3011,6 +3429,18 @@ cases:
     rtol: 1.0e-10
     modifiers: {}
     variables: [time, step_BE.y, step_FE.y, step_TU.y, sine_TU.y, passed]
+
+  - name: LinearSystems_TwoPolesTwoZeroesDiscrete_Refuse_T3_Negative
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.LinearSystems.TwoPolesTwoZeroesDiscrete
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 5000
+    rtol: 1.0e-10
+    modifiers: {step_BE.T3: -0.5}
+    variables: [time]
+    expect_failure: 'Discrete\.TwoPolesTwoZeroes: the pole time constant T3 = .{1,40}? s must be greater than 0'
 
   - name: LinearSystems_testDelay
     # 3 library component(s)
@@ -3144,6 +3574,18 @@ cases:
     modifiers: {}
     variables: [time, dut.CV, passed]
 
+  - name: Logical_MCDC_Counter_Refuse_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Logical.MCDC.Counter
+    start_time: 0.0
+    final_time: 16.0
+    ncp: 3200
+    rtol: 1.0e-8
+    modifiers: {dut.Ts: 0}
+    variables: [time]
+    expect_failure: 'Logical\.Counter: the sampling time Ts = .{1,40}? s must be greater than 0'
+
   - name: Logical_MCDC_FlipFlopSR_Base
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -3154,6 +3596,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y*, passed]
+
+  - name: Logical_MCDC_FlipFlopSR_Base_Refuse_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Logical.MCDC.FlipFlopSR.Base
+    start_time: 0.0
+    final_time: 8.5
+    ncp: 1700
+    rtol: 1.0e-8
+    modifiers: {dut.Ts: 0}
+    variables: [time]
+    expect_failure: 'Logical\.LogicalOperations: the sampling time Ts = .{1,40}? s must be greater than 0'
 
   - name: Logical_MCDC_FlipFlopSR_InitTrue
     # 1 library component(s); self-checking (passed)
@@ -3264,6 +3718,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.Q, passed]
+
+  - name: Logical_MCDC_Timer_On_Refuse_Ts_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.Logical.MCDC.Timer_On
+    start_time: 0.0
+    final_time: 20.0
+    ncp: 4000
+    rtol: 1.0e-8
+    modifiers: {dut.Ts: 0}
+    variables: [time]
+    expect_failure: 'Logical\.Timers: the sampling time Ts = .{1,40}? s must be greater than 0'
 
   - name: Logical_MCDC_Timer_On_Redge
     # 1 library component(s); self-checking (passed)
@@ -3419,6 +3885,18 @@ cases:
     modifiers: {}
     variables: [time, dut.y, passed]
 
+  - name: MathOperations_MCDC_RealType_Add_FixedPoint_Refuse_scaleFactor_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.MCDC.RealType.Add.FixedPoint
+    start_time: 0.0
+    final_time: 4.5
+    ncp: 900
+    rtol: 1.0e-8
+    modifiers: {dut.scaleFactor: 0}
+    variables: [time]
+    expect_failure: 'MathOperations\.RealType: the scale factor scaleFactor = .{1,40}? must be greater than 0'
+
   - name: MathOperations_MCDC_RealType_Add_Sampled
     # 1 library component(s); self-checking (passed)
     enabled: true
@@ -3506,6 +3984,18 @@ cases:
     rtol: 1.0e-8
     modifiers: {}
     variables: [time, dut.y, passed]
+
+  - name: MathOperations_MCDC_RealType_Expression_FixedPoint_Refuse_scaleFactor_Zero
+    # must be refused with this message; no reference
+    enabled: true
+    model: Tests.MathOperations.MCDC.RealType.Expression.FixedPoint
+    start_time: 0.0
+    final_time: 4.5
+    ncp: 900
+    rtol: 1.0e-8
+    modifiers: {dut.scaleFactor: 0}
+    variables: [time]
+    expect_failure: 'MathOperations\.RealType\.Expression: the scale factor scaleFactor = .{1,40}? must be greater than 0|violating min constraint: \S+ <= dut\.scaleFactor, has value: 0'
 
   - name: MathOperations_MCDC_RealType_Expression_NoInputs
     # 1 library component(s); self-checking (passed)

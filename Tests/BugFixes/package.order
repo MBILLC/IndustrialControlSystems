@@ -9,3 +9,5 @@ ATPIrelayNCdigitalBumpless
 TimerOnEdgeBetweenSamples
 TimerOffDelayEdgeResidualTime
 CheckRealWhileEnable
+PDNoDerivative
+TDOEqualLimits
