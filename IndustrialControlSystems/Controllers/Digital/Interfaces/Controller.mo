@@ -7,7 +7,7 @@ partial model Controller "Partial interface for a digital controller"
   Boolean man "manual enabling signal";
   Boolean F_inc "forbidden increment signal";
   Boolean F_dec "forbidden decrement signal";
-  parameter Real Ts = 0 "Sampling time"
+  parameter Real Ts = 0 "Sampling time (to be set: it must be greater than 0)"
     annotation(Evaluate = true, Dialog(group = "Discretisation"));
   parameter Boolean AntiWindup = false
     "Flag that enables the antiwindup feature"
@@ -116,6 +116,10 @@ public
         transformation(extent={{80,-70},{100,-50}}), iconTransformation(
           extent={{80,-70},{100,-50}})));
 equation
+  assert(Ts > 0, "Controllers.Digital: the sampling time Ts = " + String(Ts)
+    + " s must be greater than 0: a digital controller has no continuous version");
+  assert(not AntiWindup or CSmin <= CSmax, "Controllers.Digital: CSmin = " + String(CSmin)
+    + " must not be greater than CSmax = " + String(CSmax) + ": the output cannot respect both limits");
 
   // conditional connectors
   connect(TR_in, TR);
@@ -193,7 +197,8 @@ equation
   
   <h4>AntiWindUp mode</h4>
   If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
-  at the values specified by <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>.
+  at the values specified by <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>. The simulation then stops with an error if
+  <FONT FACE=Courier>CSmin</FONT> is greater than <FONT FACE=Courier>CSmax</FONT>.
   
   <h4>Tracking mode</h4>
   If the boolean flag <FONT FACE=Courier>useTS</FONT> is true, the inputs <FONT FACE=Courier>TS</FONT> and <FONT FACE=Courier>TR</FONT> are enabled.<br>
@@ -215,6 +220,8 @@ equation
   </p>
   <h4>Discretisation</h4>
   The controller is implemented directly through an algorithm, that represents the discretised version of the continuous time controller.
+  It runs only at the samples, so the sampling time <FONT FACE=Courier>Ts</FONT> has to be set: with the default 0, or a negative value,
+  the simulation stops with an error.
   </p>
   </HTML>",
       revisions="<html>

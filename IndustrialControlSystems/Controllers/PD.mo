@@ -30,6 +30,7 @@ initial equation
   end if;
 
 equation
+  assert(Td >= 0, "Controllers.PD: the derivative time Td = " + String(Td) + " s must not be negative");
 
   if Ts > 0 then
     // Discrete time controller
@@ -124,7 +125,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "70eae0435e3f935b60ef598b4ac8b163a1c0285d77d78310d0fff4aa65decabd",
+      semanticHash = "5fb278aef92dcec9b4c519adb61524f69e12894293e2a70d23fbc52bfdbbae46",
       effects = {
         __CMP_Effect(
           id = "pd-controller.initialisation",

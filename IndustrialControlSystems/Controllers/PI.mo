@@ -60,6 +60,8 @@ equation
   end if;
   Kp_act = Kp_in;
   Ti_act = Ti_in;
+  assert(Ti_act > 0, "Controllers.PI: the integral time Ti = " + String(Ti_act)
+    + " s must be greater than 0 (with useGS = true: the input Ti_GS)");
 
   if Ts > 0 then
     // Discrete time controller
@@ -174,7 +176,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "df52707d25ae8693674d937b7eb8e0f54c8ce7e9fae57ee7385251b95845017c",
+      semanticHash = "522466df851fa08016a5d3a316327e822ec3259e16820b8db64739c27de540f5",
       effects = {
         __CMP_Effect(
           id = "pi-controller.initialisation",

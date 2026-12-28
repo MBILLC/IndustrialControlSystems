@@ -1,9 +1,9 @@
 # The ModCheck regression suite for IndustrialControlSystems, run on a Modelon Impact server
 # from GitHub Actions: the library's Applications examples (10 cases) and the Tests library
-# (345 cases) against the reference results stored in the repository.
+# (355 cases) against the reference results stored in the repository.
 #
 # Runs on every push to master that touches the library, the tests, the case lists or
-# references, .impact/ or this file -- the Applications examples only (the 345-case Tests run
+# references, .impact/ or this file -- the Applications examples only (the 355-case Tests run
 # takes over an hour; see below) -- and by hand. A push that changes only documentation does
 # not run it (the scope job: documentation never starts a regression run).
 #
@@ -19,7 +19,7 @@
 #
 # Case lists (input `config`):
 #   applications  IndustrialControlSystems/Resources/regression_cases.yaml  (10 cases)
-#   tests         Tests/Resources/regression_cases.yaml                     (345 cases)
+#   tests         Tests/Resources/regression_cases.yaml                     (355 cases)
 #   both          both, one after the other
 #
 # Secrets (repository settings -> Secrets and variables -> Actions):
@@ -34,8 +34,8 @@
 #                       Without it the run warns and needs the server running already.
 #
 # Run time: one case is a compile plus a simulation on the one compiler worker; ModCheck
-# submits the cases in batches of 12 and may pause between batches. Measured on 2026-12-22:
-# `both` (355 cases, 898 checks) took about 70 minutes, most of it the Tests list, hence
+# submits the cases in batches of 12 and may pause between batches. Measured on 2026-12-28:
+# `both` (365 cases, 908 checks) took about 70 minutes, most of it the Tests list, hence
 # the push default. The 6 h job limit leaves room for a slower server. Cases that fail the 600 s per-case timeout in the case list count as failures.
 #
 # The reports are uploaded as reports/<list>/ (reports/applications/, reports/tests/), each

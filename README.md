@@ -32,7 +32,7 @@ It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV a
 
 ### Continuous integration
 
-`.github/workflows/regression.yml` runs both regression suites on a Modelon Impact server: on every push to `master` that touches the libraries (the `Applications` examples only, since the 313 `Tests` cases take hours), and by hand from the Actions tab or with `gh workflow run regression.yml -f config=applications|tests|both [-f case=<case name>]`. Each run imports the checked-out commit into a throwaway Impact workspace, compares against the stored references, uploads the reports as `reports/<list>/`, and deletes the workspace. It needs three repository secrets: `IMPACT_API_KEY` (the Impact API key), `MODCHECK_READ_TOKEN` (read access to the private MBILLC/ModCheck) and `MODELON_AUTO_TOKEN` (read access to MBILLC/modelon-auto, which starts a stopped Impact server; optional if the server is already running).
+`.github/workflows/regression.yml` runs both regression suites on a Modelon Impact server: on every push to `master` that touches the libraries (the `Applications` examples only, since the 355 `Tests` cases take over an hour), and by hand from the Actions tab or with `gh workflow run regression.yml -f config=applications|tests|both [-f case=<case name>]`. Each run imports the checked-out commit into a throwaway Impact workspace, compares against the stored references, uploads the reports as `reports/<list>/`, and deletes the workspace. It needs three repository secrets: `IMPACT_API_KEY` (the Impact API key), `MODCHECK_READ_TOKEN` (read access to the private MBILLC/ModCheck) and `MODELON_AUTO_TOKEN` (read access to MBILLC/modelon-auto, which starts a stopped Impact server; optional if the server is already running).
 
 ## Using the Claude skill
 
@@ -50,6 +50,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 ## Releases
 
+- IndustrialControlSystems v2.0.5 (2026-12-28): the controllers refuse parameter values that gave a wrong control signal: `Ts` of 0 in the digital controllers, swapped output limits, an integral time of 0 or less in `PI`, a negative derivative time in `PD` and `D`; models that ran may now stop
 - IndustrialControlSystems v2.0.4 (2026-12-22): a bug fix in the smooth-step set-point function (limit cases only); checks that refuse `alfa` outside 0 to 1, a smooth tooth that falls before its rise has ended and a delay time of 0; a Claude skill in `Resources/skills`; credibility records and report; documentation fixes
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
 - IndustrialControlSystems v2.0.2 (2026-12-04): licensed under the BSD 3-Clause License; no model changes
@@ -58,6 +59,17 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 - IndustrialControlSystems v1.2.0 (2024-08-07)
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
+
+### Version 2.0.5 (2026-12-28)
+
+**Behaviour change: models that ran may now stop.** The controllers now refuse, with an assertion that names the class and the value:
+
+- a sampling time `Ts` of 0 or less in `Controllers.Digital` (the default stays 0, so `Ts` has to be set);
+- swapped output limits: `CSmin` greater than `CSmax`, or `Ymin` greater than `Ymax` in `Controllers.Blocks`, with `AntiWindup = true`; the two time-division-output PIDs check it always. Equal limits are accepted;
+- an integral time of 0 or less in `Controllers.PI`, also from the gain-scheduling input `Ti_GS`;
+- a negative derivative time in `Controllers.PD` and `Controllers.D`.
+
+Before, such a model ran to its end with a wrong control signal; only `Ts = 0` stopped it, with a message of the tool that did not name the cause. The results of valid models do not change. No conversion is needed from 2.0.4 (`noneFromVersion="2.0.4"`).
 
 ### Version 2.0.4 (2026-12-22)
 

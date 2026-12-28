@@ -145,6 +145,56 @@ EXPECTED_FAILURES = {
     ],
 }
 
+# The controllers' parameters: the sampling time of a digital controller, the order of the output limits, and the time
+# constants. A negative time constant is used because the model then runs to its end without the assertion.
+# Any value: a tool that refuses while it translates (OpenModelica) quotes the expression, not the number, and the
+# counter-test looks for the assert with a value of its own.
+_VAL = r".{1,40}?"
+EXPECTED_FAILURES.update({
+    "Tests.Controllers.MCDC.Digital.PID_2dof.Base": [
+        ("Refuse_Ts_Zero", {"dut.Ts": 0},
+         rf"Controllers\.Digital: the sampling time Ts = {_VAL} s must be greater than 0"),
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof.AntiWindup": [
+        ("Refuse_Limits_Swapped", {"CSmin": 2},
+         rf"Controllers\.Digital: CSmin = {_VAL} must not be greater than CSmax = {_VAL}"),
+    ],
+    # the time division output switches between the limits, so their order matters without AntiWindup too
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base": [
+        ("Refuse_Limits_Swapped", {"CSmin": 2},
+         rf"PID_2dof_TDO: CSmin = {_VAL} must not be greater than CSmax = {_VAL}"),
+    ],
+    "Tests.Controllers.MCDC.Digital.PID_2dof_TDO_FullyEventBased.Base": [
+        ("Refuse_Limits_Swapped", {"CSmin": 2},
+         rf"PID_2dof_TDO_FullyEventBased: CSmin = {_VAL} must not be greater than CSmax = {_VAL}"),
+    ],
+    "Tests.Controllers.MCDC.P.AntiWindup": [
+        ("Refuse_Limits_Swapped", {"CSmin": 2},
+         rf"Controllers: CSmin = {_VAL} must not be greater than CSmax = {_VAL}"),
+    ],
+    "Tests.Controllers.MCDC.Blocks.P.AntiWindup": [
+        ("Refuse_Limits_Swapped", {"Ymin": 2},
+         rf"Controllers\.Blocks: Ymin = {_VAL} must not be greater than Ymax = {_VAL}"),
+    ],
+    "Tests.Controllers.MCDC.PI.Base": [
+        ("Refuse_Ti_Negative", {"dut.Ti": -5},
+         rf"Controllers\.PI: the integral time Ti = {_VAL} s must be greater than 0"),
+    ],
+    # the scheduled Ti is checked, not the parameter Ti, which stays at 5 s here
+    "Tests.Controllers.MCDC.PI.GainScheduling": [
+        ("Refuse_Ti_GS_Negative", {"TiGS": -2.5},
+         rf"Controllers\.PI: the integral time Ti = {_VAL} s must be greater than 0"),
+    ],
+    "Tests.Controllers.MCDC.PD.Base": [
+        ("Refuse_Td_Negative", {"dut.Td": -1},
+         rf"Controllers\.PD: the derivative time Td = {_VAL} s must not be negative"),
+    ],
+    "Tests.Controllers.MCDC.D.Base": [
+        ("Refuse_Td_Negative", {"dut.Td": -1},
+         rf"Controllers\.D: the derivative time Td = {_VAL} s must not be negative"),
+    ],
+})
+
 LIBRARY_SUBPACKAGES = {"Controllers", "LinearSystems", "Logical", "MathOperations"}
 
 EXPERIMENT_RE = re.compile(r"experiment\s*\(([^()]*)\)", re.S)

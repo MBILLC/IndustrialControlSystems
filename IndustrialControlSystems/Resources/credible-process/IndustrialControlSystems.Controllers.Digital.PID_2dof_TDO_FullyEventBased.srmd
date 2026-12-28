@@ -12,7 +12,7 @@
     <stc:ClassificationEntry keyword="cou.validity-domain">pid-2dof-tdo-feb.output-limits/clamped-and-recovers: AntiWindup = true</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pid-2dof-tdo-feb.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">pid-2dof-tdo-feb.time-division-output: Ts = 0.1 s; fully event based</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts &gt; 0</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: Ts has to be set, the default Ts = 0 is refused (assert)</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">ignores CS_start: the output starts from 0 and moves by increments</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">verified only as an approximation band around the continuous law at Ts = 0.1 s</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">CSmin and CSmax are not applied unless AntiWindup = true</stc:ClassificationEntry>

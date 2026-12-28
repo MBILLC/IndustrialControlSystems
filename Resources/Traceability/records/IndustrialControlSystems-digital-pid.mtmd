@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-digital-pid" GUID="4296f6c8-1b62-465a-9902-15b0de29e0d7">
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="IndustrialControlSystems-digital-pid" GUID="5c965e27-28de-4736-9ce1-c5cdd205992d">
   <mtmd:GeneralInformation>
     <stc:DerivationChain>
       <stc:DerivationChainEntry GUID="31959f49-3732-49e8-b0be-25e897599d6b" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-21T20:33:34Z"/>
+      <stc:DerivationChainEntry GUID="4296f6c8-1b62-465a-9902-15b0de29e0d7" description="previous version of this record" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-28T18:50:37Z"/>
     </stc:DerivationChain>
     <stc:Resource kind="document" type="text/markdown" id="gi-digital-pid" description="generated: family digital-pid: The incremental (velocity-form) digital PID_2dof and its time-division-output (PWM) variants, with manual, forbid-increment/decrement, tracking and bias modes; and the base class that defaults those mode inputs." source="Resources/Traceability/families.yaml"/>
     <stc:Resource kind="document" type="text/plain" id="assumptions-digital-pid" description="generated: the validity domains and limitations the stated level assumes">
@@ -14,7 +15,7 @@
 - PID_2dof / pid-2dof.output-limits: valid over CSmin = 0 &lt; CSmax = 1; AntiWindup = true clamps, false does not; Ts = 0.1 s
 - PID_2dof / pid-2dof.output-limits/clamped-and-recovers: valid over AntiWindup = true
 - PID_2dof / pid-2dof.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
-- PID_2dof: sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts &gt; 0
+- PID_2dof: sampled only: Ts has to be set, the default Ts = 0 is refused (assert)
 - PID_2dof: ignores CS_start: the output starts from 0 and moves by increments
 - PID_2dof: verified only as an approximation band around the continuous law at Ts = 0.1 s
 - PID_2dof: CSmin and CSmax are not applied unless AntiWindup = true
@@ -26,7 +27,7 @@
 - PID_2dof_TDO / pid-2dof-tdo.output-limits/clamped-and-recovers: valid over AntiWindup = true
 - PID_2dof_TDO / pid-2dof-tdo.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
 - PID_2dof_TDO / pid-2dof-tdo.time-division-output: valid over Ts = 0.1 s; TDsteps = 100
-- PID_2dof_TDO: sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts &gt; 0
+- PID_2dof_TDO: sampled only: Ts has to be set, the default Ts = 0 is refused (assert)
 - PID_2dof_TDO: ignores CS_start: the output starts from 0 and moves by increments
 - PID_2dof_TDO: verified only as an approximation band around the continuous law at Ts = 0.1 s
 - PID_2dof_TDO: CSmin and CSmax are not applied unless AntiWindup = true
@@ -39,7 +40,7 @@
 - PID_2dof_TDO_FullyEventBased / pid-2dof-tdo-feb.output-limits/clamped-and-recovers: valid over AntiWindup = true
 - PID_2dof_TDO_FullyEventBased / pid-2dof-tdo-feb.output-limits/not-applied-without-antiwindup: valid over AntiWindup = false
 - PID_2dof_TDO_FullyEventBased / pid-2dof-tdo-feb.time-division-output: valid over Ts = 0.1 s; fully event based
-- PID_2dof_TDO_FullyEventBased: sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts &gt; 0
+- PID_2dof_TDO_FullyEventBased: sampled only: Ts has to be set, the default Ts = 0 is refused (assert)
 - PID_2dof_TDO_FullyEventBased: ignores CS_start: the output starts from 0 and moves by increments
 - PID_2dof_TDO_FullyEventBased: verified only as an approximation band around the continuous law at Ts = 0.1 s
 - PID_2dof_TDO_FullyEventBased: CSmin and CSmax are not applied unless AntiWindup = true</stc:Content>

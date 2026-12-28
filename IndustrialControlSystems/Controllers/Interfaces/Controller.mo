@@ -92,6 +92,8 @@ protected
   Modelica.Blocks.Interfaces.RealInput BIAS_in "Internal BIAS (0 if not useBIAS)";
   Real alfa "discretisation coefficient";
 equation
+  assert(not AntiWindup or CSmin <= CSmax, "Controllers: CSmin = " + String(CSmin) + " must not be greater than CSmax = "
+    + String(CSmax) + ": the output cannot respect both limits");
 
   // definition of the discretising coefficient
   if method == IndustrialControlSystems.LinearSystems.Discrete.Types.discrMethod.BE then
@@ -187,7 +189,8 @@ equation
   
   <h4>AntiWindUp mode</h4>
   If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
-  at the values specified by <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>.
+  at the values specified by <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>. The simulation then stops with an error if
+  <FONT FACE=Courier>CSmin</FONT> is greater than <FONT FACE=Courier>CSmax</FONT>.
   
   <h4>Tracking mode</h4>
   If the boolean flag <FONT FACE=Courier>useTS</FONT>, the inputs <FONT FACE=Courier>TS</FONT> and <FONT FACE=Courier>TR</FONT> are enabled.<br>

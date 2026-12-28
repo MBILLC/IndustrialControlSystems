@@ -37,6 +37,11 @@ protected
   Real cso "Previous control signal";
   Real StepsUp "TDO high-output duration [s]";
 
+equation
+  // the output switches between CSmin and CSmax, also without AntiWindup
+  assert(CSmin <= CSmax, "PID_2dof_TDO: CSmin = " + String(CSmin) + " must not be greater than CSmax = "
+    + String(CSmax) + ": the output switches between the two");
+
 algorithm
   when sample(0,Ts/TDsteps) then
 
@@ -200,7 +205,7 @@ algorithm
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "24a317ef6e9f6925c19921e56b6d5d567d07422f307732649962e215c3e843ac",
+      semanticHash = "c95e482ac3248853cdc5ad254a789c9b38df5ddc3e58d063000800e2eacf19e1",
       effects = {
         __CMP_Effect(
           id = "pid-2dof-tdo.incremental-law",
@@ -299,7 +304,7 @@ algorithm
               evidence = "report sec 3.2; Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base; 10 MC/DC variant(s) of Tests.Controllers.MCDC.Digital.PID_2dof_TDO")
           })
       },
-      limitations = {"sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts > 0",
+      limitations = {"sampled only: Ts has to be set, the default Ts = 0 is refused (assert)",
                       "ignores CS_start: the output starts from 0 and moves by increments",
                       "verified only as an approximation band around the continuous law at Ts = 0.1 s",
                       "CSmin and CSmax are not applied unless AntiWindup = true",

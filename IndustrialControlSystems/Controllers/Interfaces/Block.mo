@@ -38,6 +38,9 @@ protected
   Modelica.Blocks.Interfaces.RealInput TR_in "Internal TR (0 if not useTS)";
   Modelica.Blocks.Interfaces.BooleanInput TS_in "Internal TS (false if not useTS)";
 equation
+  assert(not AntiWindup or Ymin <= Ymax, "Controllers.Blocks: Ymin = " + String(Ymin) + " must not be greater than Ymax = "
+    + String(Ymax) + ": the output cannot respect both limits");
+
   connect(TR_in, TR);
   connect(TS_in, TS);
 
@@ -69,7 +72,8 @@ equation
   
   <h4>AntiWindUp mode</h4>
   If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>y</FONT> ) saturates
-  at the levels specified by <FONT FACE=Courier>Ymin</FONT> and <FONT FACE=Courier>Ymax</FONT>.
+  at the levels specified by <FONT FACE=Courier>Ymin</FONT> and <FONT FACE=Courier>Ymax</FONT>. The simulation then stops with an error if
+  <FONT FACE=Courier>Ymin</FONT> is greater than <FONT FACE=Courier>Ymax</FONT>.
   
   <h4>Tracking mode</h4>
   If the boolean flag <FONT FACE=Courier>useTS</FONT>, the inputs <FONT FACE=Courier>TS</FONT> and <FONT FACE=Courier>TR</FONT> are enabled.<br>

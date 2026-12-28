@@ -2,7 +2,7 @@
 name: industrial-control-systems
 description: >
   Use when CHOOSING, CONFIGURING or WIRING blocks of the IndustrialControlSystems Modelica library
-  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.4): P/PI/PD/PID controllers with
+  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.5): P/PI/PD/PID controllers with
   tracking, bias, anti-windup and gain scheduling, digital 2-dof PIDs with manual/forbid modes and
   time-division output, relay PI autotuners, linear systems, relays, timers, counters, logic,
   fixed-point math; or when a loop built from them misbehaves (no saturation, windup, bump or
@@ -26,7 +26,7 @@ set — tracking, bias, bumpless start, autotuning, incremental digital PIDs, PL
 **one block that is continuous (`Ts=0`) or sampled (`Ts>0`) by a single parameter**, so a loop can
 be designed in continuous time and checked as the digital implementation without rewiring.
 
-Grounded on IndustrialControlSystems **2.0.4** (MBILLC), MSL 4.1.0. Everything below was read
+Grounded on IndustrialControlSystems **2.0.5** (MBILLC), MSL 4.1.0. Everything below was read
 from the source. The source of this skill is the library's
 `IndustrialControlSystems/Resources/skills/industrial-control-systems`.
 
@@ -46,7 +46,7 @@ always equivalent.
    the autotuners ignore `CS_start`) and the derivative kick at a set-point step (§4.2) are where
    this library most often differs from what was intended.
 4. Check the version, in the directory that holds `IndustrialControlSystems/`:
-   `grep -o 'version="[0-9.]*"' IndustrialControlSystems/package.mo`. This skill describes 2.0.4;
+   `grep -o 'version="[0-9.]*"' IndustrialControlSystems/package.mo`. This skill describes 2.0.5;
    on another version read the class source before relying on a statement here.
 
 ---
@@ -63,7 +63,7 @@ branch (`Ts` is `Evaluate=true` on the controllers, so this is structural there)
 |---|---|---|
 | `Controllers.P/PI/PD/PID/I/D` (`Controllers.Interfaces.Controller`), `Controllers.Logic.Relay*` (`Controllers.Interfaces.BaseBlock`) | `0` | continuous |
 | `Controllers.Blocks.*` (`Controllers.Interfaces.Block`) | no `Ts` | continuous only |
-| `Controllers.Digital.*` (`Controllers.Digital.Interfaces.Controller`) | `0` | **invalid** — digital-only algorithms run `when sample(0,Ts)`; there is no assert, so **always set `Ts>0`** |
+| `Controllers.Digital.*` (`Controllers.Digital.Interfaces.Controller`) | `0` | **invalid** — digital-only algorithms run `when sample(0,Ts)`; an assertion stops the run, so **always set `Ts>0`** |
 | `Controllers.AutoTuning.*` | `0` | invalid — asserts `"Ts MUST be >0"` |
 | `LinearSystems.Discrete.*` (`LinearSystems.Interfaces.DiscreteBaseBlock`) | `0.01` | sampled at 100 Hz |
 | `Logical.Timers.*`, `Logical.Counter.*` | `0.01` | sampled |
@@ -111,7 +111,8 @@ with `Ymin`/`Ymax`), `AntiWindup=false` is the default and **then the output is 
 all** — `CSmin=0`, `CSmax=1` are ignored, and the `satHI`/`satLOW` outputs (`useSAT=true`) stay
 false forever. `AntiWindup=true` both clamps the output and enables the anti-windup mechanism.
 So: an actuator command in 0…1 needs `AntiWindup=true`; otherwise the plant receives values
-outside its range. The autotuners follow the same rule in PI mode, and `ATPIrelayNCmixedMode` also
+outside its range. With `AntiWindup=true` swapped limits (`CSmin > CSmax`, `Ymin > Ymax`) stop the run with an
+assertion; the two time-division-output PIDs check the order always. The autotuners follow the same rule in PI mode, and `ATPIrelayNCmixedMode` also
 limits `TR` while tracking with `AntiWindup=true`.
 
 How each controller winds down, which matters when choosing the gains (controller tuning, design).
@@ -182,7 +183,8 @@ proportional kick. `Td=0` removes the D path structurally (`Evaluate=true`).
 ### 4.3 Gain scheduling (`useGS=true`)
 `P` gets input `Kp_GS`, `PI` gets `Kp_GS` and `Ti_GS`, `I` gets `T_GS`. Both branches use the
 scheduled values (`Kp_act`, `Ti_act`, `T_act`; sampled: read at each sample), and a scheduled `PI`
-starts at `CS_start`. `PID`, `PD`, `D` have no
+starts at `CS_start`. The active integral time of `PI` (`Ti`, or `Ti_GS`) must stay greater than 0 during the
+whole run, or an assertion stops it. `PID`, `PD`, `D` have no
 gain-scheduling inputs (`useGS` is inherited but inert).
 
 ### 4.4 `PD` and `D`
@@ -339,7 +341,8 @@ check a configuration of a class, look for its variant there first; the generato
 | huge `CS` spike at a set-point step | derivative on error with `c=1`: `Kp·N·c·ΔSP` | `c=0`, ramp the set point |
 | bump at t=0 despite `CS_start` | digital PIDs and autotuners ignore `CS_start`; `PI`/`PID` with `AntiWindup` and `sat(CS_start) − bias` outside the limits (§3) | bias or tracking |
 | events every 0.1 s, slow run, staircase signals | a comparison/logic/math block at its default `Ts=0.1` | `Ts=0` (not possible for `FlipFlopSR`) |
-| digital controller output never changes / translation or event error | `Controllers.Digital.*` left at `Ts=0` | `Ts>0` |
+| run stops with "the sampling time Ts = 0 s must be greater than 0" | `Controllers.Digital.*` left at the default `Ts=0` | `Ts>0` |
+| run stops with "CSmin ... must not be greater than CSmax" (or `Ymin`, `Ymax`) | swapped limits, or only one limit set: the defaults are 0 and 1 | set both limits |
 | gain schedule has no effect | `PID`/`PD`/`D` have no GS inputs | a different structure |
 | autotuning never finishes, `iMode` stays 1 (`digital`) or 2 (`mixedMode`) | PV never crosses SP, or period never settles; no abort | larger `slope`, smaller load, filtered PV, check actuator range |
 | actuator driven far out of range during autotuning | relay+integrator ramp is not clamped | smaller `slope`, shorter test |

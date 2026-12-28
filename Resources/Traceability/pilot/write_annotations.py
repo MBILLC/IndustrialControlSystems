@@ -352,7 +352,7 @@ def digital_pid():
                       + ("1 s window" if cls == "PID_2dof_TDO" else "period") + " equals the limited control signal",
                       "checks pwmLevels, pwmMean (bounds in the Base), report sec 3.2", S)
             mcdc_establish(pkg, c, ["pwmLevels", "pwmMean"])
-        limitations(C, "sampled only: with the default Ts = 0 the algorithm does not run (no assert); set Ts > 0",
+        limitations(C, "sampled only: Ts has to be set, the default Ts = 0 is refused (assert)",
                     "ignores CS_start: the output starts from 0 and moves by increments",
                     "verified only as an approximation band around the continuous law at Ts = 0.1 s",
                     "CSmin and CSmax are not applied unless AntiWindup = true")
