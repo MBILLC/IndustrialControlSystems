@@ -27,7 +27,7 @@
       "Says that with tracking (TS=true) the controller output is TR, without the bias",
       "Says that the release of tracking is bumpless for PI and PID, the integral state having followed TR",
       "Says that P and PD have no integral state and still step from TR to their control law on release, so release only when the error is small or ramp TR first",
-      "Says that the skill describes 2.0.5 and gives a way to check the installed version (the version in IndustrialControlSystems/package.mo)"
+      "Says that the skill describes 2.0.6 and gives a way to check the installed version (the version in IndustrialControlSystems/package.mo)"
     ]
   },
   {
@@ -38,7 +38,7 @@
       "Says that ATreq must be connected and driven, for example by a BooleanPulse or BooleanStep",
       "Says the test has no abort: if PV never crosses SP, the tuner stays in test mode for the rest of the run",
       "Says that during the test the output ramps at plus or minus slope per second without being clamped to CSmin and CSmax",
-      "Says that the return to PI at the end of tuning is bumpless, so the jump at the end needs another explanation, for example a library version other than 2.0.5, and tells the user how to check the version",
+      "Says that the return to PI at the end of tuning is bumpless, so the jump at the end needs another explanation, for example a library version other than 2.0.6, and tells the user how to check the version",
       "Marks that choosing the gains, pm and slope is controller design iteration, not tuning of a plant model, and points to iterate-plant-design"
     ]
   },
@@ -60,6 +60,16 @@
       "Tells the user to give the operating point through the bias (useBIAS) or through tracking (useTS) instead of CS_start",
       "Says that the PI does start at sat(CS_start), which is why the loop started smoothly before",
       "Says that Kp and Ti of the autotuner are only the initial tuning, replaced by the tuned values when a test ends"
+    ]
+  },
+  {
+    "skills": ["industrial-control-systems"],
+    "query": "After the update to IndustrialControlSystems 2.0.6 my Modelica model stops. It has a Controllers.Blocks.ComplexPoles with xi=1.4 for an overdamped actuator and a Controllers.Blocks.FO with T=-20 for an unstable process. Both ran with the older version. What happened, and what do I use instead? Empty directory, no library here.",
+    "expected_behavior": [
+      "Says that the library now refuses these values with an assertion: xi must be between 0 and 1 and the time constant T must be greater than 0",
+      "Says that xi above 1 is a system with two real poles, not complex ones",
+      "Tells the user to replace the block with xi=1.4 by two first-order blocks in series or by a LinearSystems TransferFunction",
+      "Tells the user to model the unstable process with LinearSystems.Continuous.TransferFunction, with a negative coefficient of s in the denominator"
     ]
   }
 ]

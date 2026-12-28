@@ -1,9 +1,9 @@
 # The ModCheck regression suite for IndustrialControlSystems, run on a Modelon Impact server
 # from GitHub Actions: the library's Applications examples (10 cases) and the Tests library
-# (355 cases) against the reference results stored in the repository.
+# (396 cases) against the reference results stored in the repository.
 #
 # Runs on every push to master that touches the library, the tests, the case lists or
-# references, .impact/ or this file -- the Applications examples only (the 355-case Tests run
+# references, .impact/ or this file -- the Applications examples only (the 396-case Tests run
 # takes over an hour; see below) -- and by hand. A push that changes only documentation does
 # not run it (the scope job: documentation never starts a regression run).
 #
@@ -19,7 +19,7 @@
 #
 # Case lists (input `config`):
 #   applications  IndustrialControlSystems/Resources/regression_cases.yaml  (10 cases)
-#   tests         Tests/Resources/regression_cases.yaml                     (355 cases)
+#   tests         Tests/Resources/regression_cases.yaml                     (396 cases)
 #   both          both, one after the other
 #
 # Secrets (repository settings -> Secrets and variables -> Actions):

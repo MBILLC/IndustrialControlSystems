@@ -1,0 +1,6 @@
+id,decision,limit,source,reason,engineer,date
+IndustrialControlSystems.Controllers.PI/sibling-assert/Ti,none,,,"Already checked since 2.0.5: the assertion is on the active integral time Ti_act, which is Ti, or the input Ti_GS with useGS = true.",Hubertus Tummescheit,2026-12-28
+"IndustrialControlSystems.Controllers.Logic.Relay/min-max-order/Ymin,Ymax",none,,,"Ymin greater than Ymax is a reverse-acting relay, which can be meant.",Hubertus Tummescheit,2026-12-28
+"IndustrialControlSystems.Controllers.Logic.RelayHysteresis/min-max-order/Ymin,Ymax",none,,,"Ymin greater than Ymax is a reverse-acting relay, which can be meant.",Hubertus Tummescheit,2026-12-28
+IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep/sibling-assert/m,none,,,"The function ignores the sign of m, and m = 0 keeps the initial value.",Hubertus Tummescheit,2026-12-28
+IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal/sibling-assert/m,none,,,"The function ignores the sign of m, and m = 0 keeps the initial value.",Hubertus Tummescheit,2026-12-28

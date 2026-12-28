@@ -11,6 +11,35 @@ held in Munich 3-5 September 2012. The library won the 2nd prize at the Modelica
 <p>Main authors: Marco Bonvini and Alberto Leva (Politecnico di Milano) 2010-2012.</p>
 <p>Maintenance contributors: Thomas Beutlich, Francesco Casella, Peter Harman, Matthis Thorade, Martin Sjoelund, Dietmar Winkler, Hubertus Tummescheit.</p>
 
+<h4>Version 2.0.6 (2026-12-28)</h4>
+<p><b>Behaviour change: models that ran may now stop.</b> More parameter values are checked. A value that is not valid now stops the
+translation or the simulation with an assertion that names the class, the parameter and the value. Before, most of these models ran to
+their end with a wrong result; some stopped with a message of the tool that did not name the cause. Results of models with valid values
+do not change, except for the two bug fixes below. Parameters that must be positive now also have a <code>min</code> attribute.</p>
+<ul>
+<li>Time constants must be greater than 0, also not negative: <code>T</code> of <code>Controllers.I</code> (with <code>useGS = true</code> the input
+<code>T_GS</code>, during the whole simulation), <code>T</code> of <code>Controllers.Blocks.FO</code> and <code>Blocks.I</code>, <code>Tp</code> of <code>Blocks.LeadLAG</code>,
+the tracking time constant <code>eps</code> of <code>Controllers</code> and <code>Controllers.Blocks</code>, and in <code>LinearSystems.Continuous</code> and
+<code>LinearSystems.Discrete</code> <code>tau</code> of <code>FirstOrder</code>, <code>T2</code> of <code>LeadLag</code> and <code>T3</code> of <code>TwoPolesTwoZeroes</code>. A process with
+an unstable pole is modelled with <code>LinearSystems.Continuous.TransferFunction</code>.</li>
+<li>Complex poles: the natural frequency must be greater than 0 (<code>Controllers.Blocks.ComplexPoles</code> and the two blocks of
+<code>LinearSystems</code>), and <code>xi</code> of <code>Controllers.Blocks.ComplexPoles</code> must be between 0 and 1, as in <code>LinearSystems</code>. A system
+with <code>xi</code> above 1 is two real poles: use two first-order blocks in series, or a <code>TransferFunction</code> of <code>LinearSystems</code>.</li>
+<li><code>PID_2dof</code>, <code>PID_2dof_TDO</code> and <code>PID_2dof_TDO_FullyEventBased</code>: <code>Ti</code> and <code>N</code> must be greater than 0 and <code>Td</code> not
+negative; <code>TDsteps</code> of <code>PID_2dof_TDO</code> must be at least 1. <code>PID</code>, <code>PD</code> and <code>D</code>: <code>N</code> must be greater than 0.</li>
+<li>Sampled-only blocks: <code>Ts</code> must be greater than 0 in <code>LinearSystems.Discrete</code>, <code>Logical.Timers</code>, <code>Logical.Counter</code>,
+<code>FlipFlopSR</code> and <code>noiseGen</code>.</li>
+<li><code>RelayHysteresis</code>: <code>ThL</code> must not be greater than <code>ThH</code>; equal thresholds are accepted. <code>MathOperations.RealType</code>:
+<code>scaleFactor</code> must be greater than 0 with <code>FixedPoint = true</code>.</li>
+<li>Bug fix, <code>Controllers.PD</code>: the continuous controller with <code>Td = 0</code> did not translate. It is now the proportional
+controller; <code>CS_start</code> has no effect then, because there is no state.</li>
+<li>Bug fix, <code>PID_2dof_TDO</code>: <code>CSmin = CSmax</code> divided by zero, which could stop the simulation. The output is now
+constant.</li>
+<li>Tests: 39 more regression cases that must stop with these messages, and the self-checking tests <code>Tests.BugFixes.PDNoDerivative</code> and
+<code>TDOEqualLimits</code>. No model of the library or of <code>Tests</code> used a refused value.</li>
+<li>No conversion is needed from 2.0.5 (<code>noneFromVersion=\"2.0.5\"</code>).</li>
+</ul>
+
 <h4>Version 2.0.5 (2026-12-28)</h4>
 <p><b>Behaviour change: models that ran may now stop.</b> The controllers check four kinds of parameter values. A value that is not valid
 now stops the simulation with an assertion that names the class and the value. Before, the model ran to its end with a wrong
