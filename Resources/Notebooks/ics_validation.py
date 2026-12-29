@@ -18,7 +18,6 @@ by Resources/Traceability/pilot/write_annotations.py; each section first confirm
 with the __CMP_Establishes records in the test models, so the report and the records cannot drift.
 """
 import hashlib
-import html
 import json
 import os
 import pathlib
@@ -121,155 +120,12 @@ def _save(results):
 
 
 # ------------------------------------------------------------------ claims and their evidence
-def claims_table(claims, results_of, caption, root=None, repository=None, test_pages=None, cases=None):
-    """One table row per claim, with its evidence: every test and check, each linked where a target exists.
-
-    Nothing in here belongs to one library, so that it can move into the report kit:
-
-    claims      {claim id: {"statement": text, "source": (path, line), "tests": {test class: [check, ...]}}}
-    results_of  function from a test class to its final values {variable: value}, or {"error": text}
-    root        checkout with the class files, one per class (A.B.C is A/B/C.mo); needed for links
-    repository  address of the files, with the tag: "https://.../blob/v1.0.0"; None: names without links
-    test_pages  address of the online test report, one page per case; None: no test report
-    cases       {test class: name of the regression case that runs it as it is}
-
-    A check is a check block of the test (variables <check>.passed and, if it has them, .enable, .nChecked
-    and .maxRatio), the test's own verdict "passed", or a flag "ok_...". Every verdict is recorded on the
-    scoreboard. A link target that is not in the files is an error, never a broken link.
-    Returns {claim id: [(test, check, ok, reason, largest error / tolerance or None)]}.
-    """
-    esc = html.escape
-
-    def is_flag(chk):
-        return chk == "passed" or chk.startswith("ok_")
-
-    def judge(res, chk):
-        """(ok, reason, ratio) of one check in one run."""
-        ratio = None if is_flag(chk) else res.get(chk + ".maxRatio")
-        if "error" in res:
-            return False, "run failed: " + res["error"], None
-        if is_flag(chk):
-            what = "test verdict" if chk == "passed" else "function flag"
-            return res.get(chk) == 1.0, f"{what} {chk} = {res.get(chk)}", None
-        if res.get(chk + ".passed") is None:
-            return False, f"no result variable {chk}.passed", ratio
-        if res.get(chk + ".enable", 1.0) != 1.0:
-            return False, f"{chk} is disabled in this configuration", ratio
-        if res.get(chk + ".nChecked", 1) < 1:
-            return False, f"{chk} evaluated no instant (vacuous)", ratio
-        if res[chk + ".passed"] != 1.0:
-            return False, f"{chk} failed" + ("" if ratio is None else f", max error/tolerance {ratio:.3g}"), ratio
-        return True, "", ratio
-
-    def class_file(name):
-        return pathlib.Path(root).joinpath(*name.split(".")).with_suffix(".mo")
-
-    def bases(f):
-        """The class files that a model extends, looked up from its own package outwards."""
-        scope = f.relative_to(root).parent.parts
-        for name in re.findall(r"^\s*extends\s+\.?([\w.]+)", f.read_text(encoding="utf-8"), re.M):
-            found = (class_file(".".join((*scope[:k], name))) for k in range(len(scope), -1, -1))
-            yield from [b for b in found if b.is_file()][:1]
-
-    def declared(test, chk):
-        """(path, line) that declares a check, in the test or a base class; for a flag, that sets it."""
-        pat = re.compile(r"^\s*(?:Boolean\s+)?%s\s*:?=" % re.escape(chk) if is_flag(chk) else
-                         r"^\s*(?:(?:final|protected|public)\s+)?[A-Z][\w.]*\s+%s\s*(?:\(|\"|;|$)" % re.escape(chk))
-        todo, seen = [class_file(test)], set()
-        while todo:
-            f = todo.pop(0)
-            if f in seen:
-                continue
-            seen.add(f)
-            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-                if pat.match(line):
-                    return f.relative_to(root).as_posix(), n
-            todo.extend(bases(f))
-        raise LookupError(f"{test}: no declaration of {chk}")
-
-    def link(text, target):
-        """target() is (path, line or None); without a repository only the text."""
-        if not repository:
-            return esc(text)
-        path, line = target()
-        url = f"{repository.rstrip('/')}/{path}" + (f"#L{line}" if line else "")
-        return f'<a href="{esc(url, quote=True)}">{esc(text)}</a>'
-
-    def test_name(test):
-        name = link(test, lambda: (class_file(test).relative_to(root).as_posix(), None))
-        if test_pages and test in (cases or {}):
-            url = f"{test_pages.rstrip('/')}/{cases[test].lower()}/"
-            name += f' (<a href="{esc(url, quote=True)}">test report</a>)'
-        return name
-
-    def claim_cell(cid, claim, outcome):
-        """Lists in the fold-out, not tables: a website may count table rows."""
-        tests = {}
-        for t, chk, ok, why, ratio in outcome:
-            state = (f'<span class="rd-fail">failed: {esc(why)}</span>' if not ok else
-                     "passed, exact" if ratio is None else f"passed, error / tolerance {ratio:.2g}")
-            tests.setdefault(t, []).append(f"<li>{link(chk, lambda t=t, chk=chk: declared(t, chk))}: {state}</li>")
-        items = "".join(f'<li>{test_name(t)}<ul>{"".join(checks)}</ul></li>' for t, checks in tests.items())
-        failed = "".join(f'<div class="rd-fail">{esc(t)}: {esc(why)}</div>' for t, _, ok, why, _ in outcome if not ok)
-        return (f"<div>{link(cid, lambda: claim['source'])}</div><div>{esc(claim['statement'])}</div>{failed}"
-                f"<details><summary>{len(tests)} test(s), {len(outcome)} check(s)</summary><ul>{items}</ul></details>")
-
-    rows, failures, outcomes = [], [], {}
-    for cid, claim in claims.items():
-        outcome = [(t, chk, *judge(results_of(t), chk)) for t, chks in claim["tests"].items() for chk in chks]
-        outcomes[cid] = outcome
-        bad = [f"{cid}: {t}: {why}" for t, _, ok, why, _ in outcome if not ok]
-        ratios = [r for *_, r in outcome if r is not None]
-        rows.append({"claim": claim_cell(cid, claim, outcome),
-                     "checks passed": f"{len(outcome) - len(bad)} of {len(outcome)}",
-                     # a soft hyphen and no wrap: the columns are narrow in the PDF
-                     "largest error / toler&shy;ance": f"{max(ratios):.2g}" if ratios else "exact",
-                     "verdict": f'<span style="white-space:nowrap">{verdict(not bad)}</span>'})
-        failures += bad
-    note = ("Every check is read at the end of its run: enabled in that configuration, at least one instant "
-            "evaluated where the check counts them, and passed. Largest error / tolerance: the largest error at any "
-            "check instant of any check of the claim, divided by the tolerance of that check; a check passes up to 1. "
-            "'exact': the checks compare Boolean or Integer values or are flags, so there is no such number. "
-            "The evidence for a claim is the check in the test model, run for this report. ")
-    if test_pages:
-        note += "The linked test report shows separate regression runs of the same models against stored results. "
-    if failures:
-        note += "Failures: " + esc(" | ".join(failures[:40]) + (" ..." if len(failures) > 40 else ""))
-    table(pd.DataFrame(rows), caption, note=note)
-    return outcomes
-
-
-# What claims_table needs to know about this library. The links point to the release tag of the version in
+# What claims_table (credible_process.report) needs to know about this library. The links point to the release tag of the version in
 # package.mo, so that they show the files this report was run on; they work once that tag exists.
 _VERSION = re.search(r'^\s*version\s*=\s*"([^"]+)"', (_ROOT / "IndustrialControlSystems/package.mo").read_text(encoding="utf-8"),
                      re.M).group(1)
 _REPOSITORY = f"https://github.com/MBILLC/IndustrialControlSystems/blob/v{_VERSION}"
 _TEST_PAGES = "https://industrialcontrol.modelbased.cloud/tests"
-
-
-def _claim_records():
-    """{claim id: {"statement", "source": (path, line)}} of every __CMP_Claim in the class files."""
-    out, string = {}, r'"((?:[^"\\]|\\.)*)"'
-    for f in sorted((_ROOT / "IndustrialControlSystems").rglob("*.mo")):
-        text = f.read_text(encoding="utf-8")
-        for m in re.finditer(r"__CMP_Claim\s*\((.*?)(?=__CMP_Claim\s*\(|\Z)", text, re.S):
-            cid = re.search(r"\bid\s*=\s*" + string, m.group(1))
-            said = re.search(r"\bstatement\s*=\s*" + string, m.group(1))
-            if cid and said:
-                out[cid.group(1)] = {"statement": re.sub(r"\\(.)", r"\1", said.group(1)),
-                                     "source": (f.relative_to(_ROOT).as_posix(), text.count("\n", 0, m.start()) + 1)}
-    return out
-
-
-def _case_names():
-    """{test model: regression case that runs it as it is}: no modifiers and no expected failure."""
-    import yaml
-    listed = yaml.safe_load((_ROOT / "Tests/Resources/regression_cases.yaml").read_text(encoding="utf-8"))["cases"]
-    out = {}
-    for c in listed:
-        if not c.get("expect_failure") and not c.get("modifiers"):
-            out.setdefault(c["model"], c["name"])
-    return out
 
 
 def _verify_section(sec):
@@ -289,10 +145,10 @@ def _verify_section(sec):
     ok_map = check_table([("__CMP_Establishes records that disagree with ics_claims.json", len(drift), 0)],
                          f"{sec} - claim map against the test models' records", 0, absolute=True,
                          cols=("count", "allowed"), note=", ".join(drift))
-    records = _claim_records()
+    records = claim_records(_ROOT / "IndustrialControlSystems")
     outcomes = claims_table({c: {**records[c], "tests": v["tests"]} for c, v in sorted(claims.items())}, _run_test,
                             f"{sec} - claims and their establishing tests", root=_ROOT, repository=_REPOSITORY,
-                            test_pages=_TEST_PAGES, cases=_case_names())
+                            test_pages=_TEST_PAGES, cases=regression_cases(_ROOT / "Tests/Resources/regression_cases.yaml"))
     results = {}
     for cid, outcome in outcomes.items():
         bad = ["%s: %s" % (t.replace("Tests.", ""), why) for t, _, ok, why, _ in outcome if not ok]
