@@ -114,159 +114,162 @@ def _run_test(test):
     return res
 
 
-def _check(res, chk):
-    """(ok, detail) for one check of one run."""
-    if "error" in res:
-        return False, "run failed: " + res["error"]
-    if chk == "passed":
-        v = res.get("passed")
-        return (v == 1.0), ("test verdict passed = %s" % v)
-    if chk.startswith("ok_"):               # a function's flag in Tests.FunctionChecks
-        v = res.get(chk)
-        return (v == 1.0), ("function flag %s = %s" % (chk, v))
-    p = res.get(chk + ".passed")
-    if p is None:
-        return False, "no result variable %s.passed" % chk
-    en = res.get(chk + ".enable")
-    if en is not None and en != 1.0:
-        return False, "%s is disabled in this configuration" % chk
-    n = res.get(chk + ".nChecked")
-    if n is not None and n < 1:
-        return False, "%s evaluated no instant (vacuous)" % chk
-    if p != 1.0:
-        mr = res.get(chk + ".maxRatio")
-        return False, "%s failed" % chk + ("" if mr is None else ", max error/tolerance %.3g" % mr)
-    return True, ""
-
-
 def _save(results):
     old = json.loads(_RESULTS_FILE.read_text(encoding="utf-8")) if _RESULTS_FILE.exists() else {}
     old.update(results)
     _RESULTS_FILE.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-# ------------------------------------------------------------------ links from a claim to its evidence
-# The links point to the release tag of the version in package.mo, so that they show the files this report
-# was run on; they work once that tag exists. A target that is not in the files stops the report.
-_VERSION = re.search(r'^\s*version\s*=\s*"([^"]+)"', (_ROOT / "IndustrialControlSystems/package.mo").read_text(encoding="utf-8"),
-                     re.M).group(1)
-_BLOB = f"https://github.com/MBILLC/IndustrialControlSystems/blob/v{_VERSION}/"
-_TEST_REPORT = "https://industrialcontrol.modelbased.cloud/tests/"
-_STRING = r'"((?:[^"\\]|\\.)*)"'
-_RECORDS, _CASES = {}, {}
+# ------------------------------------------------------------------ claims and their evidence
+def claims_table(claims, results_of, caption, root=None, repository=None, test_pages=None, cases=None):
+    """One table row per claim, with its evidence: every test and check, each linked where a target exists.
 
+    Nothing in here belongs to one library, so that it can move into the report kit:
 
-def _claim_records():
-    """{claim id: (file, line, statement)} of every __CMP_Claim in the class files."""
-    if not _RECORDS:
-        for f in sorted((_ROOT / "IndustrialControlSystems").rglob("*.mo")):
-            text = f.read_text(encoding="utf-8")
-            for part in re.finditer(r"__CMP_Claim\s*\((.*?)(?=__CMP_Claim\s*\(|\Z)", text, re.S):
-                cid = re.search(r"\bid\s*=\s*" + _STRING, part.group(1))
-                said = re.search(r"\bstatement\s*=\s*" + _STRING, part.group(1))
-                if cid and said:
-                    _RECORDS[cid.group(1)] = (f, text.count("\n", 0, part.start()) + 1,
-                                              re.sub(r"\\(.)", r"\1", said.group(1)))
-    return _RECORDS
+    claims      {claim id: {"statement": text, "source": (path, line), "tests": {test class: [check, ...]}}}
+    results_of  function from a test class to its final values {variable: value}, or {"error": text}
+    root        checkout with the class files, one per class (A.B.C is A/B/C.mo); needed for links
+    repository  address of the files, with the tag: "https://.../blob/v1.0.0"; None: names without links
+    test_pages  address of the online test report, one page per case; None: no test report
+    cases       {test class: name of the regression case that runs it as it is}
 
+    A check is a check block of the test (variables <check>.passed and, if it has them, .enable, .nChecked
+    and .maxRatio), the test's own verdict "passed", or a flag "ok_...". Every verdict is recorded on the
+    scoreboard. A link target that is not in the files is an error, never a broken link.
+    Returns {claim id: [(test, check, ok, reason, largest error / tolerance or None)]}.
+    """
+    esc = html.escape
 
-def _base_classes(f):
-    """The files of the Tests classes that a test model extends."""
-    scope = f.relative_to(_ROOT).parent.parts
-    for name in re.findall(r"^\s*extends\s+\.?([\w.]+)", f.read_text(encoding="utf-8"), re.M):
-        for k in range(len(scope), -1, -1):
-            base = _ROOT.joinpath(*scope[:k], *name.split(".")).with_suffix(".mo")
-            if base.is_file() and _ROOT / "Tests" in base.parents:
-                yield base
-                break
+    def is_flag(chk):
+        return chk == "passed" or chk.startswith("ok_")
 
+    def judge(res, chk):
+        """(ok, reason, ratio) of one check in one run."""
+        ratio = None if is_flag(chk) else res.get(chk + ".maxRatio")
+        if "error" in res:
+            return False, "run failed: " + res["error"], None
+        if is_flag(chk):
+            what = "test verdict" if chk == "passed" else "function flag"
+            return res.get(chk) == 1.0, f"{what} {chk} = {res.get(chk)}", None
+        if res.get(chk + ".passed") is None:
+            return False, f"no result variable {chk}.passed", ratio
+        if res.get(chk + ".enable", 1.0) != 1.0:
+            return False, f"{chk} is disabled in this configuration", ratio
+        if res.get(chk + ".nChecked", 1) < 1:
+            return False, f"{chk} evaluated no instant (vacuous)", ratio
+        if res[chk + ".passed"] != 1.0:
+            return False, f"{chk} failed" + ("" if ratio is None else f", max error/tolerance {ratio:.3g}"), ratio
+        return True, "", ratio
 
-def _check_line(test, chk):
-    """(file, line) that declares a check, in the test model or its base class; for a flag, that sets it."""
-    if chk == "passed" or chk.startswith("ok_"):
-        pat = re.compile(r"^\s*(?:Boolean\s+)?%s\s*:?=" % re.escape(chk))
-    else:
-        pat = re.compile(r"^\s*(?:(?:final|protected|public)\s+)?[A-Z][\w.]*\s+%s\s*(?:\(|\"|;|$)" % re.escape(chk))
-    todo, seen = [_test_file(test)], set()
-    while todo:
-        f = todo.pop(0)
-        if f in seen:
-            continue
-        seen.add(f)
-        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-            if pat.match(line):
-                return f, n
-        todo.extend(_base_classes(f))
-    raise LookupError(f"{test}: no declaration of {chk}")
+    def class_file(name):
+        return pathlib.Path(root).joinpath(*name.split(".")).with_suffix(".mo")
 
+    def bases(f):
+        """The class files that a model extends, looked up from its own package outwards."""
+        scope = f.relative_to(root).parent.parts
+        for name in re.findall(r"^\s*extends\s+\.?([\w.]+)", f.read_text(encoding="utf-8"), re.M):
+            found = (class_file(".".join((*scope[:k], name))) for k in range(len(scope), -1, -1))
+            yield from [b for b in found if b.is_file()][:1]
 
-def _case_name(test):
-    """The regression case that runs a test model as it is: no modifiers, no expected failure."""
-    if not _CASES:
-        import yaml
-        listed = yaml.safe_load((_ROOT / "Tests/Resources/regression_cases.yaml").read_text(encoding="utf-8"))["cases"]
-        for c in listed:
-            if not c.get("expect_failure") and not c.get("modifiers"):
-                _CASES.setdefault(c["model"], c["name"])
-    return _CASES[test]
+    def declared(test, chk):
+        """(path, line) that declares a check, in the test or a base class; for a flag, that sets it."""
+        pat = re.compile(r"^\s*(?:Boolean\s+)?%s\s*:?=" % re.escape(chk) if is_flag(chk) else
+                         r"^\s*(?:(?:final|protected|public)\s+)?[A-Z][\w.]*\s+%s\s*(?:\(|\"|;|$)" % re.escape(chk))
+        todo, seen = [class_file(test)], set()
+        while todo:
+            f = todo.pop(0)
+            if f in seen:
+                continue
+            seen.add(f)
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                if pat.match(line):
+                    return f.relative_to(root).as_posix(), n
+            todo.extend(bases(f))
+        raise LookupError(f"{test}: no declaration of {chk}")
 
+    def link(text, target):
+        """target() is (path, line or None); without a repository only the text."""
+        if not repository:
+            return esc(text)
+        path, line = target()
+        url = f"{repository.rstrip('/')}/{path}" + (f"#L{line}" if line else "")
+        return f'<a href="{esc(url, quote=True)}">{esc(text)}</a>'
 
-def _source_url(f, line=None):
-    return _BLOB + f.relative_to(_ROOT).as_posix() + (f"#L{line}" if line else "")
+    def test_name(test):
+        name = link(test, lambda: (class_file(test).relative_to(root).as_posix(), None))
+        if test_pages and test in (cases or {}):
+            url = f"{test_pages.rstrip('/')}/{cases[test].lower()}/"
+            name += f' (<a href="{esc(url, quote=True)}">test report</a>)'
+        return name
 
+    def claim_cell(cid, claim, outcome):
+        """Lists in the fold-out, not tables: a website may count table rows."""
+        tests = {}
+        for t, chk, ok, why, ratio in outcome:
+            state = (f'<span class="rd-fail">failed: {esc(why)}</span>' if not ok else
+                     "passed, exact" if ratio is None else f"passed, error / tolerance {ratio:.2g}")
+            tests.setdefault(t, []).append(f"<li>{link(chk, lambda t=t, chk=chk: declared(t, chk))}: {state}</li>")
+        items = "".join(f'<li>{test_name(t)}<ul>{"".join(checks)}</ul></li>' for t, checks in tests.items())
+        failed = "".join(f'<div class="rd-fail">{esc(t)}: {esc(why)}</div>' for t, _, ok, why, _ in outcome if not ok)
+        return (f"<div>{link(cid, lambda: claim['source'])}</div><div>{esc(claim['statement'])}</div>{failed}"
+                f"<details><summary>{len(tests)} test(s), {len(outcome)} check(s)</summary><ul>{items}</ul></details>")
 
-def _link(url, text):
-    return f'<a href="{html.escape(url, quote=True)}">{html.escape(text)}</a>'
-
-
-def _ratio(res, chk):
-    """Largest error / tolerance of a check, None for one without a tolerance (Boolean, Integer, flag)."""
-    return res.get(chk + ".maxRatio")
-
-
-def _claim_cell(cid, outcome):
-    """HTML of a claim: linked id, statement, and a fold-out with every test and check.
-
-    outcome is [(test, check, ok, reason, ratio)]. Lists, not tables: the website counts table rows."""
-    f, line, statement = _claim_records()[cid]
-    tests = {}
-    for t, chk, ok, why, ratio in outcome:
-        if not ok:
-            state = f'<span class="rd-fail">failed: {html.escape(why)}</span>'
-        else:
-            state = "passed, exact" if ratio is None else f"passed, error / tolerance {ratio:.2g}"
-        tests.setdefault(t, []).append(f"<li>{_link(_source_url(*_check_line(t, chk)), chk)}: {state}</li>")
-    items = "".join(
-        f'<li>{_link(_source_url(_test_file(t)), t)} ({_link(_TEST_REPORT + _case_name(t).lower() + "/", "test report")})'
-        f'<ul>{"".join(checks)}</ul></li>' for t, checks in tests.items())
-    failed = "".join(f'<div class="rd-fail">{html.escape(t.replace("Tests.", "") + ": " + why)}</div>'
-                     for t, _, ok, why, _ in outcome if not ok)
-    return (f"<div>{_link(_source_url(f, line), cid)}</div><div>{html.escape(statement)}</div>{failed}"
-            f"<details><summary>{len(tests)} test(s), {len(outcome)} check(s)</summary><ul>{items}</ul></details>")
-
-
-def _claims_table(sec, outcomes):
-    """One row per claim, {claim id: outcome}; every verdict is recorded on the scoreboard. True if all hold."""
-    rows, failures = [], []
-    for cid, outcome in outcomes.items():
-        bad = [f"{cid}: {t.replace('Tests.', '')}: {why}" for t, _, ok, why, _ in outcome if not ok]
+    rows, failures, outcomes = [], [], {}
+    for cid, claim in claims.items():
+        outcome = [(t, chk, *judge(results_of(t), chk)) for t, chks in claim["tests"].items() for chk in chks]
+        outcomes[cid] = outcome
+        bad = [f"{cid}: {t}: {why}" for t, _, ok, why, _ in outcome if not ok]
         ratios = [r for *_, r in outcome if r is not None]
-        rows.append({"claim": _claim_cell(cid, outcome),
+        rows.append({"claim": claim_cell(cid, claim, outcome),
                      "checks passed": f"{len(outcome) - len(bad)} of {len(outcome)}",
                      # a soft hyphen and no wrap: the columns are narrow in the PDF
                      "largest error / toler&shy;ance": f"{max(ratios):.2g}" if ratios else "exact",
                      "verdict": f'<span style="white-space:nowrap">{verdict(not bad)}</span>'})
         failures += bad
     note = ("Every check is read at the end of its run: enabled in that configuration, at least one instant "
-            "evaluated (CheckRealWhile), and passed. Largest error / tolerance: the largest error at any check "
-            "instant of any check of the claim, divided by the tolerance of that check; a check passes up to 1. "
+            "evaluated where the check counts them, and passed. Largest error / tolerance: the largest error at any "
+            "check instant of any check of the claim, divided by the tolerance of that check; a check passes up to 1. "
             "'exact': the checks compare Boolean or Integer values or are flags, so there is no such number. "
-            "The evidence for a claim is the check in the test model, run for this report. The linked test report "
-            "shows separate regression runs of the same models against stored results. ")
+            "The evidence for a claim is the check in the test model, run for this report. ")
+    if test_pages:
+        note += "The linked test report shows separate regression runs of the same models against stored results. "
     if failures:
-        note += "Failures: " + html.escape(" | ".join(failures[:40]) + (" ..." if len(failures) > 40 else ""))
-    table(pd.DataFrame(rows), f"{sec} - claims and their establishing tests", note=note)
-    return not failures
+        note += "Failures: " + esc(" | ".join(failures[:40]) + (" ..." if len(failures) > 40 else ""))
+    table(pd.DataFrame(rows), caption, note=note)
+    return outcomes
+
+
+# What claims_table needs to know about this library. The links point to the release tag of the version in
+# package.mo, so that they show the files this report was run on; they work once that tag exists.
+_VERSION = re.search(r'^\s*version\s*=\s*"([^"]+)"', (_ROOT / "IndustrialControlSystems/package.mo").read_text(encoding="utf-8"),
+                     re.M).group(1)
+_REPOSITORY = f"https://github.com/MBILLC/IndustrialControlSystems/blob/v{_VERSION}"
+_TEST_PAGES = "https://industrialcontrol.modelbased.cloud/tests"
+
+
+def _claim_records():
+    """{claim id: {"statement", "source": (path, line)}} of every __CMP_Claim in the class files."""
+    out, string = {}, r'"((?:[^"\\]|\\.)*)"'
+    for f in sorted((_ROOT / "IndustrialControlSystems").rglob("*.mo")):
+        text = f.read_text(encoding="utf-8")
+        for m in re.finditer(r"__CMP_Claim\s*\((.*?)(?=__CMP_Claim\s*\(|\Z)", text, re.S):
+            cid = re.search(r"\bid\s*=\s*" + string, m.group(1))
+            said = re.search(r"\bstatement\s*=\s*" + string, m.group(1))
+            if cid and said:
+                out[cid.group(1)] = {"statement": re.sub(r"\\(.)", r"\1", said.group(1)),
+                                     "source": (f.relative_to(_ROOT).as_posix(), text.count("\n", 0, m.start()) + 1)}
+    return out
+
+
+def _case_names():
+    """{test model: regression case that runs it as it is}: no modifiers and no expected failure."""
+    import yaml
+    listed = yaml.safe_load((_ROOT / "Tests/Resources/regression_cases.yaml").read_text(encoding="utf-8"))["cases"]
+    out = {}
+    for c in listed:
+        if not c.get("expect_failure") and not c.get("modifiers"):
+            out.setdefault(c["model"], c["name"])
+    return out
 
 
 def _verify_section(sec):
@@ -279,25 +282,23 @@ def _verify_section(sec):
         have = {c for c in _establishes(t) if _CLAIMS.get(c, {}).get("section") == sec}
         if want != have:
             drift.append(t)
-    outcomes, results = {}, {}
-    n_runs_failed = 0
-    for t in tests:
-        if "error" in _run_test(t):
-            n_runs_failed += 1
-    for cid, v in sorted(claims.items()):
-        outcomes[cid] = [(t, chk, *_check(_run_test(t), chk), _ratio(_run_test(t), chk))
-                         for t, chks in v["tests"].items() for chk in chks]
-        bad = ["%s: %s" % (t.replace("Tests.", ""), why) for t, _, ok, why, _ in outcomes[cid] if not ok]
-        results[cid] = {"ok": not bad, "checks": len(outcomes[cid]), "failures": bad, "tests": sorted(v["tests"])}
-    _save(results)
+    n_runs_failed = sum("error" in _run_test(t) for t in tests)
     kpis([("claims", len(claims), ""), ("establishing tests run", len(tests), ""),
-          ("checks read", sum(r["checks"] for r in results.values()), ""),
+          ("checks read", sum(len(k) for v in claims.values() for k in v["tests"].values()), ""),
           ("runs failed", n_runs_failed, "")])
     ok_map = check_table([("__CMP_Establishes records that disagree with ics_claims.json", len(drift), 0)],
                          f"{sec} - claim map against the test models' records", 0, absolute=True,
                          cols=("count", "allowed"), note=", ".join(drift))
-    ok = _claims_table(sec, outcomes)
-    return ok and ok_map
+    records = _claim_records()
+    outcomes = claims_table({c: {**records[c], "tests": v["tests"]} for c, v in sorted(claims.items())}, _run_test,
+                            f"{sec} - claims and their establishing tests", root=_ROOT, repository=_REPOSITORY,
+                            test_pages=_TEST_PAGES, cases=_case_names())
+    results = {}
+    for cid, outcome in outcomes.items():
+        bad = ["%s: %s" % (t.replace("Tests.", ""), why) for t, _, ok, why, _ in outcome if not ok]
+        results[cid] = {"ok": not bad, "checks": len(outcome), "failures": bad, "tests": sorted(claims[cid]["tests"])}
+    _save(results)
+    return ok_map and all(r["ok"] for r in results.values())
 
 
 def verify_pid_controllers():
