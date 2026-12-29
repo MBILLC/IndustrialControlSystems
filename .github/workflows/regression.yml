@@ -44,8 +44,10 @@
 #
 # Run time: one case is a compile plus a simulation on the one compiler worker; ModCheck
 # submits the cases in batches of 12 and may pause between batches. Measured on 2026-12-28:
-# `both` (365 cases, 908 checks) took about 70 minutes, most of it the Tests list, hence
-# the push default. The 6 h job limit leaves room for a slower server. Cases that fail the 600 s per-case timeout in the case list count as failures.
+# `both` took about 70 minutes with 365 cases, and 2 h 12 min with 406 cases (957 checks) while other
+# runs used the same server; most of it is the Tests list, hence the push default. The 6 h job
+# limit leaves room for a slower server. Cases that fail the 600 s per-case timeout in the case
+# list count as failures.
 #
 # The reports are uploaded as reports/<list>/ (reports/applications/, reports/tests/), each
 # an HtmlReports bundle -- the form a later step can attach to the documentation site
