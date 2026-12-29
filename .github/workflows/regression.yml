@@ -7,6 +7,12 @@
 # takes over an hour; see below) -- and by hand. A push that changes only documentation does
 # not run it (the scope job: documentation never starts a regression run).
 #
+# Publishing a release runs the full suite (both case lists) on the release's tag, with the
+# defaults of a run started by hand. When that run has passed, the last job (tell-the-site) sends a
+# repository_dispatch of type library-release, client_payload.ref = the tag, to
+# MBILLC/IndustrialControlSystems-site, which reads the reports of this run. Without the secret
+# SITE_DISPATCH_TOKEN nothing is sent; the site then finds the release by its own hourly check.
+#
 # Start it by hand from the Actions tab (regression -> Run workflow) or from a shell:
 #   gh workflow run regression.yml --repo MBILLC/IndustrialControlSystems
 #   gh workflow run regression.yml --repo MBILLC/IndustrialControlSystems -f config=applications -f case=Applications_ControlStrategies_LeadLagFilter
@@ -32,6 +38,9 @@
 #                       JupyterHub API with the same key) and stop it again at the end, only
 #                       when this run started it and no other ci- workspace is in use.
 #                       Without it the run warns and needs the server running already.
+#   SITE_DISPATCH_TOKEN optional: a fine-grained token with Contents: read and write on
+#                       MBILLC/IndustrialControlSystems-site (GitHub asks for this to send a
+#                       repository_dispatch). Used only after a release run that passed.
 #
 # Run time: one case is a compile plus a simulation on the one compiler worker; ModCheck
 # submits the cases in batches of 12 and may pause between batches. Measured on 2026-12-28:
@@ -51,6 +60,8 @@ on:
       - "Tests/**"
       - ".impact/**"
       - ".github/workflows/regression.yml"
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       config:
@@ -84,7 +95,7 @@ jobs:
   # Holding: with the repository variable REGRESSION_HOLD=true, or [skip regression] in the message
   # of the push's newest commit (for a merge: in the pull request's title), a push does not run; several planned changes then get one run at the
   # end, started by hand (gh variable delete REGRESSION_HOLD; gh workflow run regression.yml).
-  # A run started by hand always runs. Unsure (a new branch, a base commit not in the clone)
+  # A run started by hand or by a release always runs. Unsure (a new branch, a base commit not in the clone)
   # means a full run.
   scope:
     runs-on: ubuntu-latest
@@ -117,7 +128,7 @@ jobs:
           HOLD: ${{ vars.REGRESSION_HOLD }}
         run: |
           if [ "$EVENT" != push ]; then
-            echo "started by hand ($EVENT): the regression runs as asked"
+            echo "not a push ($EVENT): the regression runs as asked"
             { echo "run=true"; echo "scope=full"; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -230,13 +241,15 @@ jobs:
       - name: Run the regression suite
         shell: bash   # = bash -eo pipefail: a failing harness is not hidden by the tee
         env:
+          EVENT: ${{ github.event_name }}
           CONFIG: ${{ inputs.config }}
           CASE: ${{ inputs.case }}
           RTOL_FACTOR: ${{ inputs.rtol_factor }}
           REPORT_FORMAT: ${{ inputs.report_format }}
         run: |
-          # The inputs are empty when the run was not started from the form: a push runs
-          # the Applications examples only (the Tests run takes hours).
+          # The inputs are empty when the run was not started from the form: a release runs both
+          # lists, a push the Applications examples only (the Tests run takes over an hour).
+          if [ "$EVENT" = release ]; then CONFIG=${CONFIG:-both}; fi
           CONFIG=${CONFIG:-applications}
           RTOL_FACTOR=${RTOL_FACTOR:-100}
           REPORT_FORMAT=${REPORT_FORMAT:-html}
@@ -313,3 +326,23 @@ jobs:
                   print(f"::notice::Another CI run still uses the server ({', '.join(others)}): it is left running.")
               else:
                   impact_session.stop_server(key, url)
+
+  # Only after a complete release run: both case lists ran and passed (the regression job succeeded).
+  tell-the-site:
+    needs: regression
+    if: github.event_name == 'release' && needs.regression.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Tell the website that the reports of this release are ready
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No SITE_DISPATCH_TOKEN secret: nothing sent. The site finds the release by its own hourly check."
+            exit 0
+          fi
+          gh api --method POST repos/MBILLC/IndustrialControlSystems-site/dispatches \
+            -f event_type=library-release -f "client_payload[ref]=$TAG"
+          echo "Sent library-release to MBILLC/IndustrialControlSystems-site."
