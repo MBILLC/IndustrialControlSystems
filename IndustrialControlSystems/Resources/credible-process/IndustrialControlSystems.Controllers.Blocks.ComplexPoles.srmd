@@ -11,6 +11,7 @@
     <stc:ClassificationEntry keyword="cou.validity-domain">blk-complexpoles.output-limits/not-applied-without-antiwindup: AntiWindup = false</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">continuous only (no Ts)</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">Ymin and Ymax act only with AntiWindup = true</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">xi outside 0 to 1 is refused (assert): no overdamped pair</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-blocks-relays.mtmd</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">blk-complexpoles.law/matches-msl-reference: report sec 3.4; Tests.Controllers.MCDC.Blocks.ComplexPoles.Base</stc:ClassificationEntry>

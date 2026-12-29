@@ -334,6 +334,7 @@ The model requirements are this family's behaviours: one requirement per `__CMP_
 - `PD`: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
 - `PD`: useGS has no effect: this class has no gain-scheduling inputs
 - `PD`: no integral state: on release from tracking CS steps from TR to the control law
+- `PD`: continuous with Td = 0: a proportional controller without state, CS_start has no effect; shown by the regression test Tests.BugFixes.PDNoDerivative, not by a claim
 - `PI`: CSmin and CSmax are not applied unless AntiWindup = true (default false)
 - `PI`: the sampled branch (Ts > 0) reads SP and PV by sample-and-hold, without an anti-alias filter
 - `PI`: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm

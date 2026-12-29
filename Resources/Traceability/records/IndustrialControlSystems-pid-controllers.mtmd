@@ -67,6 +67,7 @@
 - PD: the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm
 - PD: useGS has no effect: this class has no gain-scheduling inputs
 - PD: no integral state: on release from tracking CS steps from TR to the control law
+- PD: continuous with Td = 0: a proportional controller without state, CS_start has no effect; shown by the regression test Tests.BugFixes.PDNoDerivative, not by a claim
 - PI / pi-controller.initialisation: valid over CS_start inside [CSmin, CSmax] when AntiWindup = true; Ts = 0 or Ts &gt; 0
 - PI / pi-controller.initialisation/cs-start: valid over CS_start = 0 or FBstart = 0.4; Kp = 2, Ti = 5 s
 - PI / pi-controller.initialisation/nonzero-cs-start: valid over CS_start = 0.3
