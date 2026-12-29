@@ -253,8 +253,9 @@ def _claims_table(sec, outcomes):
         ratios = [r for *_, r in outcome if r is not None]
         rows.append({"claim": _claim_cell(cid, outcome),
                      "checks passed": f"{len(outcome) - len(bad)} of {len(outcome)}",
-                     "largest error / tolerance": f"{max(ratios):.2g}" if ratios else "exact",
-                     "verdict": verdict(not bad)})
+                     # a soft hyphen and no wrap: the columns are narrow in the PDF
+                     "largest error / toler&shy;ance": f"{max(ratios):.2g}" if ratios else "exact",
+                     "verdict": f'<span style="white-space:nowrap">{verdict(not bad)}</span>'})
         failures += bad
     note = ("Every check is read at the end of its run: enabled in that configuration, at least one instant "
             "evaluated (CheckRealWhile), and passed. Largest error / tolerance: the largest error at any check "
