@@ -350,7 +350,7 @@ check a configuration of a class, look for its variant there first; the generato
 | events every 0.1 s, slow run, staircase signals | a comparison/logic/math block at its default `Ts=0.1` | `Ts=0` (not possible for `FlipFlopSR`) |
 | run stops with "the sampling time Ts = 0 s must be greater than 0" | `Controllers.Digital.*` left at the default `Ts=0`, or `Ts=0` set on a sampled-only block | `Ts>0` |
 | run stops with "the damping ratio xi = … must be between 0 and 1" | `Controllers.Blocks.ComplexPoles` with `xi > 1`: two real poles | two `Blocks.FO` in series, or a `TransferFunction` |
-| a model that ran with an older version stops with "… must be greater than 0" | since 2.0.6 time constants, `N`, `eps` and `scaleFactor` are checked | correct the value; an unstable pole goes into a `TransferFunction` |
+| run stops with "… must be greater than 0" for a time constant, `N`, `eps` or `scaleFactor` | 0 or a negative value is refused | correct the value; an unstable pole goes into a `TransferFunction` |
 | run stops with "CSmin ... must not be greater than CSmax" (or `Ymin`, `Ymax`) | swapped limits, or only one limit set: the defaults are 0 and 1 | set both limits |
 | gain schedule has no effect | `PID`/`PD`/`D` have no GS inputs | a different structure |
 | autotuning never finishes, `iMode` stays 1 (`digital`) or 2 (`mixedMode`) | PV never crosses SP, or period never settles; no abort | larger `slope`, smaller load, filtered PV, check actuator range |

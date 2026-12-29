@@ -4,3 +4,7 @@ IndustrialControlSystems.Controllers.PI/sibling-assert/Ti,none,,,"Already checke
 "IndustrialControlSystems.Controllers.Logic.RelayHysteresis/min-max-order/Ymin,Ymax",none,,,"Ymin greater than Ymax is a reverse-acting relay, which can be meant.",Hubertus Tummescheit,2026-12-28
 IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStep/sibling-assert/m,none,,,"The function ignores the sign of m, and m = 0 keeps the initial value.",Hubertus Tummescheit,2026-12-28
 IndustrialControlSystems.MathOperations.RealType.Signals.SmoothStepSignal/sibling-assert/m,none,,,"The function ignores the sign of m, and m = 0 keeps the initial value.",Hubertus Tummescheit,2026-12-28
+IndustrialControlSystems.Controllers.Digital.PID_2dof_TDO_FullyEventBased/sibling-assert/TDsteps,none,,,"The parameter has no effect here: only PID_2dof_TDO uses the number of steps.",Hubertus Tummescheit,2026-12-28
+IndustrialControlSystems.LinearSystems.Continuous.TwoPolesTwoZeroes/sibling-assert/T2,none,,,"T2 is the time constant of a zero here and may be 0 or negative; that it differs from T3 is already asserted. In LeadLag T2 is the pole.",Hubertus Tummescheit,2026-12-28
+IndustrialControlSystems.Logical.LogicalOperations.Interfaces.LogicalBlock/sibling-assert/Ts,none,,,"Ts = 0 means continuous; only FlipFlopSR has no continuous version.",Hubertus Tummescheit,2026-12-28
+IndustrialControlSystems.MathOperations.RealType.Interfaces.RealNinOperation/sibling-assert/Ts,none,,,"Ts = 0 means continuous; only noiseGen has no continuous version.",Hubertus Tummescheit,2026-12-28
