@@ -343,6 +343,11 @@ jobs:
             echo "::notice::No SITE_DISPATCH_TOKEN secret: nothing sent. The site finds the release by its own hourly check."
             exit 0
           fi
-          gh api --method POST repos/MBILLC/IndustrialControlSystems-site/dispatches \
-            -f event_type=library-release -f "client_payload[ref]=$TAG"
-          echo "Sent library-release to MBILLC/IndustrialControlSystems-site."
+          # A failure here (an expired token) must not fail the run: the site takes reports only from
+          # runs that succeeded, and its hourly check still finds this one.
+          if gh api --method POST repos/MBILLC/IndustrialControlSystems-site/dispatches \
+               -f event_type=library-release -f "client_payload[ref]=$TAG"; then
+            echo "Sent library-release to MBILLC/IndustrialControlSystems-site."
+          else
+            echo "::warning::The website could not be told (is SITE_DISPATCH_TOKEN still valid?). Its own hourly check finds the release."
+          fi
