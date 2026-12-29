@@ -2,17 +2,20 @@ within IndustrialControlSystems.Controllers.Blocks;
 model LeadLAG "Lead lag process with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
   parameter Real mu = 1 "Gain of the system" annotation(Evaluate = true);
-  parameter Real Tp = 1 "Pole time constant" annotation(Evaluate = true);
+  parameter Real Tp(min=Modelica.Constants.small) = 1 "Pole time constant" annotation(Evaluate = true);
   parameter Real Tz = 2 "Zero time constant" annotation(Evaluate = true);
   parameter Real y_start = 0 "output initial value" annotation(Evaluate = true);
 protected
   Real Y "output before saturation";
   Real uF "input filtered";
-  parameter Real K1 = mu*(Tp - Tz)/Tp "first gain";
+  parameter Real K1 = if Tp > Modelica.Constants.small then mu*(Tp - Tz)/Tp else 0
+    "first gain (0 is a placeholder where Tp is not positive: the assert reports it)";
   parameter Real K2 = Tz/(Tp - Tz) "second gain";
 initial equation
   y = y_start;
 equation
+  assert(Tp > Modelica.Constants.small, "Controllers.Blocks.LeadLAG: the pole time constant Tp = " + String(Tp)
+    + " s must be greater than 0");
   // assert that Td <> Tp
   assert(abs(Tp - Tz)>1e-4, "Td and Tp must be different!");
 
@@ -105,7 +108,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "095821a92ff219e9dde735d2121c17081bdf73a1dbb95708d3e2b6cf22315948",
+      semanticHash = "de7c60952347244f2ce501b74344e21292b0db416ba87a1a2d020719369ad7b8",
       effects = {
         __CMP_Effect(
           id = "blk-leadlag.law",

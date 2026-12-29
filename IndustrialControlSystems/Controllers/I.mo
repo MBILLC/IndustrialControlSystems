@@ -1,7 +1,7 @@
 within IndustrialControlSystems.Controllers;
 model I "Integral controller"
   extends Interfaces.Controller;
-  parameter Real T = 1 "Integral time"
+  parameter Real T(min=Modelica.Constants.small) = 1 "Integral time"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   Real T_act "Actual integral time";
   Real Iout "output of the Integral block";
@@ -35,6 +35,8 @@ equation
     T_in = T;
   end if;
   T_act = T_in;
+  assert(T_act > Modelica.Constants.small, "Controllers.I: the integral time T = " + String(T_act)
+    + " s must be greater than 0 (with useGS = true: the input T_GS)");
   if Ts > 0 then
     // Discrete time controller
     when sample(0,Ts) then
@@ -145,7 +147,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "c56658ab9e30848f5ce2d2a81732ca921cb65a07553eb5ecabbe74df3d926ec1",
+      semanticHash = "7e1d3950314cf94f14e6f1b2228ca43fa89030e3356df10596f7f4e8b7fb7f09",
       effects = {
         __CMP_Effect(
           id = "i-controller.initialisation",

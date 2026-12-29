@@ -8,7 +8,7 @@ model TwoPolesTwoZeroes
     annotation(Dialog(group = "Block parameters"));
   parameter Real T2 = 0.03 "second zero's time constant"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real T3 = 0.5 "pole's time constant"
+  parameter Real T3(min=Modelica.Constants.small) = 0.5 "pole's time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
@@ -21,6 +21,8 @@ initial equation
   pre(u_s) = u;
   pre(u_pre) = u;
 equation
+  assert(T3 > Modelica.Constants.small, "Discrete.TwoPolesTwoZeroes: the pole time constant T3 = " + String(T3)
+    + " s must be greater than 0");
   assert(abs(T2-T3)>1e-8 and abs(T1-T3)>1e-8,"T1 and T2 must be != T3");
 
   when sample(0,Ts) then
@@ -106,7 +108,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "5ff8ff19f6a6cd899b5e46b37888a3514e35aa9987e1c6351915c02f711faa53",
+      semanticHash = "988dec7a64e6f13bd68d9d288e1174ceb0279135754f84a753272db45c81cd5d",
       effects = {
         __CMP_Effect(
           id = "tpz-discrete.response",

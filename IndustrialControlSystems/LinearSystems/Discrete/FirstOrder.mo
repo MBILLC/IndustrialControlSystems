@@ -3,7 +3,7 @@ model FirstOrder "First order process: mu/(1+tau*s)"
   extends Interfaces.DiscreteBaseBlock;
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real tau = 0.3 "Time constant"
+  parameter Real tau(min=Modelica.Constants.small) = 0.3 "Time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
@@ -13,6 +13,8 @@ initial equation
   pre(u_s) = u;
   pre(y) = y_start;
 equation
+  assert(tau > Modelica.Constants.small, "Discrete.FirstOrder: the time constant tau = " + String(tau)
+    + " s must be greater than 0");
   when sample(0,Ts) then
     y = Functions.f1Pole(alfa,u,pre(u_s),pre(y),Ts,mu,tau);
     u_s = u;
@@ -79,7 +81,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "349021cf74f774958ec626cedcdbd18e23896ca789742fe87fee537022826b08",
+      semanticHash = "cf8bd14008968f4e7bdb1144a5a60fdbcbcbc404b86d8c8ea74b23dbe57b3acb",
       effects = {
         __CMP_Effect(
           id = "fo-discrete.recurrence",

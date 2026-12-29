@@ -3,7 +3,7 @@ model ComplexPoles "Process with complex poles"
   extends Interfaces.DiscreteBaseBlock;
   parameter Real xi = 0.8 "Damping coefficient"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real omegan = 0.1 "Natural frequency"
+  parameter Real omegan(min=Modelica.Constants.small) = 0.1 "Natural frequency"
     annotation(Dialog(group = "Block parameters"));
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
@@ -21,6 +21,8 @@ initial equation
   pre(u_s) = u;
   pre(u_pre1) = u;
 equation
+  assert(omegan > Modelica.Constants.small, "Discrete.ComplexPoles: the natural frequency omegan = " + String(omegan)
+    + " rad/s must be greater than 0");
   assert(xi>= 0 and xi <= 1,"Damping coefficient must be between 0 and 1.");
 
   when sample(0,Ts) then
@@ -57,6 +59,7 @@ equation
   </pre>
   <br>
   The damping coefficient <FONT FACE=Courier>xi</FONT> must be between <FONT FACE=Courier>[0,1]</FONT>.
+  With xi &gt; 1 the system has two real poles: use two first-order blocks in series, or TransferFunction.
   </p>
   <p>
   <h4>Discretisation</h4>
@@ -100,7 +103,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "be06f157a41a5f5fad3a2c23875fff0463ad4e26231547ccf9664d91833d3def",
+      semanticHash = "1e11df7156a14a2ebc8fe9f3c5b3ff1f72773606ae68b6edac4fb8df7bedf0e1",
       effects = {
         __CMP_Effect(
           id = "complexpoles-discrete.equilibrium",

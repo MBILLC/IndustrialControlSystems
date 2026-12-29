@@ -32,7 +32,7 @@ It needs Python 3 with numpy and PyYAML, and no simulation tool. It writes CSV a
 
 ### Continuous integration
 
-`.github/workflows/regression.yml` runs both regression suites on a Modelon Impact server: on every push to `master` that touches the libraries (the `Applications` examples only, since the 355 `Tests` cases take over an hour), and by hand from the Actions tab or with `gh workflow run regression.yml -f config=applications|tests|both [-f case=<case name>]`. Each run imports the checked-out commit into a throwaway Impact workspace, compares against the stored references, uploads the reports as `reports/<list>/`, and deletes the workspace. It needs three repository secrets: `IMPACT_API_KEY` (the Impact API key), `MODCHECK_READ_TOKEN` (read access to the private MBILLC/ModCheck) and `MODELON_AUTO_TOKEN` (read access to MBILLC/modelon-auto, which starts a stopped Impact server; optional if the server is already running).
+`.github/workflows/regression.yml` runs both regression suites on a Modelon Impact server: on every push to `master` that touches the libraries (the `Applications` examples only, since the 396 `Tests` cases take over an hour), on the tag of every published release (both suites), and by hand from the Actions tab or with `gh workflow run regression.yml -f config=applications|tests|both [-f case=<case name>]`. Each run imports the checked-out commit into a throwaway Impact workspace, compares against the stored references, uploads the reports as `reports/<list>/`, and deletes the workspace. After a release run that passed, the workflow tells the website repository, if the optional secret `SITE_DISPATCH_TOKEN` exists. It needs three repository secrets: `IMPACT_API_KEY` (the Impact API key), `MODCHECK_READ_TOKEN` (read access to the private MBILLC/ModCheck) and `MODELON_AUTO_TOKEN` (read access to MBILLC/modelon-auto, which starts a stopped Impact server; optional if the server is already running).
 
 ## Using the Claude skill
 
@@ -50,6 +50,7 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 
 ## Releases
 
+- IndustrialControlSystems v2.0.6 (2026-12-28): more parameter values are refused: time constants, natural frequencies, `N`, `eps`, the `Ts` of sampled-only blocks, `xi` outside 0 to 1, swapped relay thresholds; models that ran may now stop. Bug fixes: continuous `PD` with `Td = 0`, `PID_2dof_TDO` with equal limits
 - IndustrialControlSystems v2.0.5 (2026-12-28): the controllers refuse parameter values that gave a wrong control signal: `Ts` of 0 in the digital controllers, swapped output limits, an integral time of 0 or less in `PI`, a negative derivative time in `PD` and `D`; models that ran may now stop
 - IndustrialControlSystems v2.0.4 (2026-12-22): a bug fix in the smooth-step set-point function (limit cases only); checks that refuse `alfa` outside 0 to 1, a smooth tooth that falls before its rise has ended and a delay time of 0; a Claude skill in `Resources/skills`; credibility records and report; documentation fixes
 - IndustrialControlSystems v2.0.3 (2026-12-04): documentation only, the repository is MBILLC/IndustrialControlSystems; no model changes
@@ -59,6 +60,18 @@ Give `scripts/find_examples.py` the two library roots and a class (`python3 ~/.c
 - IndustrialControlSystems v1.2.0 (2024-08-07)
 
 The full release notes are in `IndustrialControlSystems.UserGuide.ReleaseNotes`.
+
+### Version 2.0.6 (2026-12-28)
+
+**Behaviour change: models that ran may now stop.** More parameter values are refused, with an assertion that names the class, the parameter and the value:
+
+- time constants of 0 or less: `T` of `Controllers.I` (also from the gain-scheduling input `T_GS`), `Blocks.FO` and `Blocks.I`, `Tp` of `Blocks.LeadLAG`, `eps` of the controllers and blocks, and `tau`, `T2`, `T3` of the first-order, lead-lag and two-poles blocks in `LinearSystems`. Model an unstable pole with `LinearSystems.Continuous.TransferFunction`;
+- a natural frequency of 0 or less in the `ComplexPoles` blocks, and `xi` outside 0 to 1 in `Controllers.Blocks.ComplexPoles`, as already in `LinearSystems`. `xi` above 1 gives two real poles: use two first-order blocks in series, or a `TransferFunction`;
+- in the digital PIDs `Ti` or `N` of 0 or less, a negative `Td` and `TDsteps` below 1; `N` of 0 or less in `PID`, `PD` and `D`;
+- a sampling time `Ts` of 0 or less in the blocks that exist only sampled (`LinearSystems.Discrete`, timers, counters, `FlipFlopSR`, `noiseGen`);
+- `ThL` greater than `ThH` in `RelayHysteresis`, and a `scaleFactor` of 0 or less with `FixedPoint = true`.
+
+Two bugs are fixed: the continuous `PD` with `Td = 0` did not translate and is now a proportional controller, and `PID_2dof_TDO` with `CSmin = CSmax` divided by zero and now gives the constant output. Other results of valid models do not change. The claims in the credibility report now link to their source, tests and checks. No conversion is needed from 2.0.5 (`noneFromVersion="2.0.5"`).
 
 ### Version 2.0.5 (2026-12-28)
 

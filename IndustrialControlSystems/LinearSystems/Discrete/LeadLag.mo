@@ -5,7 +5,7 @@ model LeadLag "Lead lag process: mu(1+T1*s)/(1+T2*s)"
     annotation(Dialog(group = "Block parameters"));
   parameter Real T1 = 0.001 "Zero time constant"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real T2 = 0.25 "Pole time constant"
+  parameter Real T2(min=Modelica.Constants.small) = 0.25 "Pole time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
@@ -15,6 +15,8 @@ initial equation
   pre(u_s) = u;
   pre(y) = y_start;
 equation
+  assert(T2 > Modelica.Constants.small, "Discrete.LeadLag: the pole time constant T2 = " + String(T2)
+    + " s must be greater than 0");
   assert(abs(T1-T2)>1e-8,"T1 must be != T2");
 
   when sample(0,Ts) then
@@ -85,7 +87,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "3fc248f07edbc0d35f6619a22b7151d9eba3d66a0bbd726041f7e38e50249e70",
+      semanticHash = "a6a0a5d5c7a7aaf7f47cce4ac27d594e3d6677b1edec79a16f68c78c01c5d845",
       effects = {
         __CMP_Effect(
           id = "leadlag-discrete.recurrence",

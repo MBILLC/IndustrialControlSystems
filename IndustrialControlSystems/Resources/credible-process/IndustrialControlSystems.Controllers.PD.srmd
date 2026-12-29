@@ -18,6 +18,7 @@
     <stc:ClassificationEntry keyword="cou.excluded-use">the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">useGS has no effect: this class has no gain-scheduling inputs</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">no integral state: on release from tracking CS steps from TR to the control law</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">continuous with Td = 0: a proportional controller without state, CS_start has no effect; shown by the regression test Tests.BugFixes.PDNoDerivative, not by a claim</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-pid-controllers.mtmd</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-note">pd-controller.initialisation/cs-start: report sec 3.1; Tests.Controllers.MCDC.PD.Base; 17 MC/DC variant(s) of Tests.Controllers.MCDC.PD</stc:ClassificationEntry>

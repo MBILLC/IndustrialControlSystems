@@ -6,7 +6,7 @@
     <stc:ClassificationEntry keyword="cou.intended-use">Model of a Set-reset Flip Flop -- behaviours and offered quantities: flipflop-sr.logic: y1, y2</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">flipflop-sr.logic: Ts = 0.1 s (sampled only); q_start false and true</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.validity-domain">flipflop-sr.logic/set-dominant: setDominant = true</stc:ClassificationEntry>
-    <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: Ts = 0 is not supported</stc:ClassificationEntry>
+    <stc:ClassificationEntry keyword="cou.excluded-use">sampled only: Ts = 0 is refused (assert)</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.excluded-use">reset-dominant by default (IEC RS); setDominant = true gives the IEC SR</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.credibility-ceiling">CL1</stc:ClassificationEntry>
     <stc:ClassificationEntry keyword="cou.evidence-ref">../../../Resources/Traceability/records/IndustrialControlSystems-logic-comparisons.mtmd</stc:ClassificationEntry>

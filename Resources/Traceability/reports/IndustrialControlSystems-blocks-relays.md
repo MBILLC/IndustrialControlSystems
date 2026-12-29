@@ -170,6 +170,7 @@ The model requirements are this family's behaviours: one requirement per `__CMP_
 
 - `IndustrialControlSystems.Controllers.Blocks.ComplexPoles`: continuous only (no Ts)
 - `IndustrialControlSystems.Controllers.Blocks.ComplexPoles`: Ymin and Ymax act only with AntiWindup = true
+- `IndustrialControlSystems.Controllers.Blocks.ComplexPoles`: xi outside 0 to 1 is refused (assert): no overdamped pair
 - `FO`: continuous only (no Ts)
 - `FO`: Ymin and Ymax act only with AntiWindup = true
 - `IndustrialControlSystems.Controllers.Blocks.I`: continuous only (no Ts)

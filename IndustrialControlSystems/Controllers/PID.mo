@@ -11,7 +11,7 @@ model PID
     annotation(Evaluate = true);
   parameter Real Td = 1 "Derivative time"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
-  parameter Real N =  10 "Derivative filter ratio"
+  parameter Real N(min=Modelica.Constants.small) = 10 "Derivative filter ratio"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   parameter Real b = 1
     "Set point weighting for the proportional action"
@@ -53,6 +53,8 @@ equation
   assert(Ti>0, "Integral time must be positive");
   assert(Tt>0, "Reset time must be positive");
   assert(Td>=0,"derivative time must be >= 0");
+  assert(N > Modelica.Constants.small, "Controllers.PID: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
 
   if Ts > 0 then
     // Discrete time controller
@@ -226,7 +228,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "141a6ffc0244e22dedc2140082ba8e00e12c79c1b912be6e653140012788a1fd",
+      semanticHash = "5421263f18c6f3c972b54c591ac60e2c04a6d03dd082d62060e0885dd1fa3354",
       effects = {
         __CMP_Effect(
           id = "pid-controller.initialisation",

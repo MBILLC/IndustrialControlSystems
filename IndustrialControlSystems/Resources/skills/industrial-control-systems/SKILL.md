@@ -2,7 +2,7 @@
 name: industrial-control-systems
 description: >
   Use when CHOOSING, CONFIGURING or WIRING blocks of the IndustrialControlSystems Modelica library
-  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.5): P/PI/PD/PID controllers with
+  (Bonvini/Leva, Politecnico di Milano; MBILLC/IndustrialControlSystems 2.0.6): P/PI/PD/PID controllers with
   tracking, bias, anti-windup and gain scheduling, digital 2-dof PIDs with manual/forbid modes and
   time-division output, relay PI autotuners, linear systems, relays, timers, counters, logic,
   fixed-point math; or when a loop built from them misbehaves (no saturation, windup, bump or
@@ -26,7 +26,7 @@ set — tracking, bias, bumpless start, autotuning, incremental digital PIDs, PL
 **one block that is continuous (`Ts=0`) or sampled (`Ts>0`) by a single parameter**, so a loop can
 be designed in continuous time and checked as the digital implementation without rewiring.
 
-Grounded on IndustrialControlSystems **2.0.5** (MBILLC), MSL 4.1.0. Everything below was read
+Grounded on IndustrialControlSystems **2.0.6** (MBILLC), MSL 4.1.0. Everything below was read
 from the source. The source of this skill is the library's
 `IndustrialControlSystems/Resources/skills/industrial-control-systems`.
 
@@ -46,7 +46,7 @@ always equivalent.
    the autotuners ignore `CS_start`) and the derivative kick at a set-point step (§4.2) are where
    this library most often differs from what was intended.
 4. Check the version, in the directory that holds `IndustrialControlSystems/`:
-   `grep -o 'version="[0-9.]*"' IndustrialControlSystems/package.mo`. This skill describes 2.0.5;
+   `grep -o 'version="[0-9.]*"' IndustrialControlSystems/package.mo`. This skill describes 2.0.6;
    on another version read the class source before relying on a statement here.
 
 ---
@@ -73,7 +73,8 @@ branch (`Ts` is `Evaluate=true` on the controllers, so this is structural there)
 into a continuous loop silently samples and holds its output every 0.1 s — a 0–100 ms delay and
 an event every 100 ms. In a model with fast dynamics this is both wrong and slow. Set `Ts=0`
 (comparisons, logical operations and math blocks support it — except `FlipFlopSR`, which is
-sampled only) unless the PLC scan time is the point.
+sampled only) unless the PLC scan time is the point. A `Ts` of 0 or less in a sampled-only block stops the run
+with an assertion that names `Ts`.
 
 Further sampling semantics:
 - The sampled branches read inputs inside the `when` — that is sample-and-hold of SP and PV at
@@ -190,7 +191,8 @@ gain-scheduling inputs (`useGS` is inherited but inert).
 ### 4.4 `PD` and `D`
 `Controllers.PD` is `CS = Kp·[(SP−PV) + sTd/(1+sTd/N)·(SP−PV)] + bias`, starting at `CS_start`
 (§3). Measured with `Kp=2`: steady output 2 for e = 1; a set-point step kicks to `Kp·(1+N)` and
-decays to `Kp·e`. `Controllers.D` is derivative-only by design.
+decays to `Kp·e`. Continuous with `Td=0` it is `P`: no state, and `CS_start` has no effect. `Controllers.D` is
+derivative-only by design. `N` must be greater than 0 in `PID`, `PD` and `D` (assert).
 
 ### 4.5 Defaults are demo values
 `Kp=5`, `Ti=1`, `Td=1` on the analog controllers; `Kp=1`, `Ti=10`, `Td=0`, `N=5`, `c=0` on the
@@ -208,10 +210,11 @@ to check the gains against before using them on the real plant model.
   (manual has priority over tracking; `CS += CSinc` each sample); `useForbid` → `Finc`, `Fdec`
   (block increments/decrements — "external locks" for cascades and split range). There is no
   `CSdec` input: decrement with a negative `CSinc`.
+- Asserted: `Ti > 0`, `N > 0`, `Td >= 0`, and `TDsteps >= 1` in `PID_2dof_TDO`.
 - **TDO** (time-division output): `CS` is a PWM between `CSmin` and `CSmax`, the duty cycle
   proportional to the PID output. `PID_2dof_TDO` samples at `Ts/TDsteps` (`TDsteps=100`), which
   makes simulations slow; `PID_2dof_TDO_FullyEventBased` produces the same PWM with at most two
-  events per `Ts` — prefer it. `TestPID_TDO` vs `TestPID_TDOe` compare the two.
+  events per `Ts` — prefer it. With `CSmin = CSmax` the output is constant. `TestPID_TDO` vs `TestPID_TDOe` compare the two.
 
 ## 6. Relay autotuners (`Controllers.AutoTuning.ATPIrelayNCdigital`, `ATPIrelayNCmixedMode`)
 
@@ -272,9 +275,13 @@ Traps:
   limiter, for building plant stand-ins or controller pieces; `Ymin`/`Ymax` act only with
   `AntiWindup=true` (§2). In tracking, `Blocks.ComplexPoles` follows `TR` through a critically damped
   lag with time constant `eps` (`tr = Y + 2·eps·dY + eps²·der(dY)`).
+- **Time constants and natural frequencies must be greater than 0** (assert) in `Controllers.I`, `Controllers.Blocks` and
+  `LinearSystems`; `eps` too. Model an unstable pole with `LinearSystems.Continuous.TransferFunction`. `xi` of every
+  `ComplexPoles` block must be 0 to 1 (assert): `xi > 1` is two real poles, so use two first-order blocks in series or a
+  `TransferFunction`.
 - `Controllers.Logic.Relay(Th)` has **no hysteresis** — in continuous time it chatters on a noisy
   or slowly crossing signal. `RelayHysteresis` defaults `ThL = ThH = 0`, i.e. also no hysteresis;
-  set `ThL < ThH`. `initState` sets the starting state.
+  set `ThL < ThH` (`ThL > ThH` is refused). `initState` sets the starting state.
 - `Logical.Timers` (sampled, `Ts=0.01` by default); the names are not IEC 61131-3's. `Timer_On` is a
   **pulse** timer (`Q` true for `PV` s after the rising edge of `S`, while `S` stays true;
   `Timer_On_Redge` continues if `S` falls). `Timer_OffDelay` is the IEC **on-delay (TON)** (`Q` true
@@ -287,7 +294,7 @@ Traps:
 - `LogicalOperations.FlipFlopSR` (sampled only, `q_start=false`): **reset-dominant** by default —
   `S=R=true` gives `Q=false` (IEC `RS`). `setDominant=true` gives the IEC `SR` (set wins).
 - `MathOperations.RealType.*` with `FixedPoint=true`, `Nbit` (default 16),
-  `scaleFactor` (default 1) emulate fixed-point arithmetic of a PLC/µC, with an overflow assert.
+  `scaleFactor` (default 1, must be greater than 0) emulate fixed-point arithmetic of a PLC/µC, with an overflow assert.
   `toFixedPoint` rounds half away from zero; fixed-point `RealType.Div` rounds the quotient to the
   output scale.
   `Applications.ProcessControl.LevelControl` uses it to size `Nbit`/`scaleFactor` for the
@@ -297,7 +304,7 @@ Traps:
 - `RealType.Pow` asserts `abs(u1) >= Modelica.Constants.eps or u2 > 0`: only a base below `eps` with exponent ≤ 0 stops
   the run. `Signals.noiseGen` (`amp=0.01`, filter `Tf=1`) is zero-mean (divides by `2^31 − 1`). `SmoothStepSignal.tin` is unused.
 - OpenModelica: the library translates, including the `MathOperations` blocks, `Timer_OffDelay`
-  and `Timer_On_Redge`, and all 337 models of `Tests` check.
+  and `Timer_On_Redge`, and all 333 models and blocks of `Tests` check.
 
 ## 8. Which example to copy
 
@@ -341,7 +348,9 @@ check a configuration of a class, look for its variant there first; the generato
 | huge `CS` spike at a set-point step | derivative on error with `c=1`: `Kp·N·c·ΔSP` | `c=0`, ramp the set point |
 | bump at t=0 despite `CS_start` | digital PIDs and autotuners ignore `CS_start`; `PI`/`PID` with `AntiWindup` and `sat(CS_start) − bias` outside the limits (§3) | bias or tracking |
 | events every 0.1 s, slow run, staircase signals | a comparison/logic/math block at its default `Ts=0.1` | `Ts=0` (not possible for `FlipFlopSR`) |
-| run stops with "the sampling time Ts = 0 s must be greater than 0" | `Controllers.Digital.*` left at the default `Ts=0` | `Ts>0` |
+| run stops with "the sampling time Ts = 0 s must be greater than 0" | `Controllers.Digital.*` left at the default `Ts=0`, or `Ts=0` set on a sampled-only block | `Ts>0` |
+| run stops with "the damping ratio xi = … must be between 0 and 1" | `Controllers.Blocks.ComplexPoles` with `xi > 1`: two real poles | two `Blocks.FO` in series, or a `TransferFunction` |
+| a model that ran with an older version stops with "… must be greater than 0" | since 2.0.6 time constants, `N`, `eps` and `scaleFactor` are checked | correct the value; an unstable pole goes into a `TransferFunction` |
 | run stops with "CSmin ... must not be greater than CSmax" (or `Ymin`, `Ymax`) | swapped limits, or only one limit set: the defaults are 0 and 1 | set both limits |
 | gain schedule has no effect | `PID`/`PD`/`D` have no GS inputs | a different structure |
 | autotuning never finishes, `iMode` stays 1 (`digital`) or 2 (`mixedMode`) | PV never crosses SP, or period never settles; no abort | larger `slope`, smaller load, filtered PV, check actuator range |

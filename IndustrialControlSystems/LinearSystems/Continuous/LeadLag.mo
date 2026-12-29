@@ -3,7 +3,7 @@ model LeadLag "Lead lag process: mu(1+T1*s)/(1+T2*s)"
   extends Interfaces.BaseBlock;
   parameter Real T1 = 3 "zero's time constant"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real T2 = 5 "pole's time constant"
+  parameter Real T2(min=Modelica.Constants.small) = 5 "pole's time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
@@ -15,7 +15,8 @@ model LeadLag "Lead lag process: mu(1+T1*s)/(1+T2*s)"
     annotation(Dialog(group = "Initial conditions"));
   Real dy "Lag state variable (pole output)";
 protected
-  parameter Real A = T1/T2 "Ratio T1/T2 for partial fraction";
+  parameter Real A = if T2 > Modelica.Constants.small then T1/T2 else 0
+    "Ratio T1/T2 for partial fraction (0 is a placeholder where T2 is not positive: the assert reports it)";
   parameter Real B = 1 - A "Complement of A (= 1 - T1/T2)";
 initial equation
   if initOutput then
@@ -24,6 +25,8 @@ initial equation
     dy = y_start;
   end if;
 equation
+  assert(T2 > Modelica.Constants.small, "Continuous.LeadLag: the pole time constant T2 = " + String(T2)
+    + " s must be greater than 0");
   assert(abs(A-1)>1e-8,"T1 must be != T2");
   dy + T2*der(dy) = mu*B*u;
   y = u*mu*A + dy;
@@ -93,7 +96,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "c92999690138e7a88ff41b5e3c133bfb4f3347b51ca2609265ac3ef2d9b007dd",
+      semanticHash = "e61c42f91f7ef001e9b806e9f55412ce2b4b77053870def5cd769337a97b7649",
       effects = {
         __CMP_Effect(
           id = "leadlag-continuous.response",

@@ -2,8 +2,8 @@ within IndustrialControlSystems.Controllers.Blocks;
 model ComplexPoles "Process with complex poles and tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
   parameter Real mu = 1 "Gain of the system" annotation(Evaluate = true);
-  parameter Real omega = 1 "natural frequency of the complex poles" annotation(Evaluate = true);
-  parameter Real xi = 1 "damping factor" annotation(Evaluate = true);
+  parameter Real omega(min=Modelica.Constants.small) = 1 "natural frequency of the complex poles" annotation(Evaluate = true);
+  parameter Real xi(min=0, max=1) = 1 "damping ratio, 0 to 1" annotation(Evaluate = true);
   parameter Real y_start = 0 "output initial value" annotation(Evaluate = true);
   parameter Real y_der_start = 0 "output initial slope" annotation(Evaluate = true);
 protected
@@ -13,6 +13,10 @@ initial equation
   y  = y_start;
   dY = y_der_start;
 equation
+  assert(omega > Modelica.Constants.small, "Controllers.Blocks.ComplexPoles: the natural frequency omega = " + String(omega)
+    + " rad/s must be greater than 0");
+  assert(xi >= 0 and xi <= 1, "Controllers.Blocks.ComplexPoles: the damping ratio xi = " + String(xi)
+    + " must be between 0 and 1: a greater value gives two real poles, use two first-order blocks or a transfer function");
 
   if not ts then
     if AntiWindup then
@@ -64,6 +68,10 @@ equation
    ----  = mu ------------------------------------
    U(s)        (1 + s*2*xi/omega + (s/omega)^2)
   </pre>
+  The damping ratio xi must be between 0 and 1 and omega must be greater than 0; an assertion stops the simulation
+  otherwise. With xi &gt; 1 the system has two real poles, not complex ones: use two first-order blocks
+  (<a href=\"modelica://IndustrialControlSystems.Controllers.Blocks.FO\">FO</a>) in series, or
+  <a href=\"modelica://IndustrialControlSystems.LinearSystems.Continuous.TransferFunction\">LinearSystems.Continuous.TransferFunction</a>.
   
   
   <h4>AntiWindUp mode</h4>
@@ -99,7 +107,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "31380a65071c01736b8cc6d7f3758bdd944c82321c9f9a5e417659129f4fcc0d",
+      semanticHash = "591f3a7a13f940a1ffbd0667def2171d8611efef3c70e650b5b784feb5ca6508",
       effects = {
         __CMP_Effect(
           id = "blk-complexpoles.law",
@@ -147,5 +155,6 @@ equation
           })
       },
       limitations = {"continuous only (no Ts)",
-                      "Ymin and Ymax act only with AntiWindup = true"}));
+                      "Ymin and Ymax act only with AntiWindup = true",
+                      "xi outside 0 to 1 is refused (assert): no overdamped pair"}));
 end ComplexPoles;

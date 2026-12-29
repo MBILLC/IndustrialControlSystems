@@ -6,7 +6,7 @@ partial model RealSimpleOperation "Partial interface of a real operation with tw
     annotation(Evaluate=true, Dialog(group = "Fixed Point"));
   parameter Integer Nbit=16 " Number of bits for representing the real numbers"
     annotation(Evaluate=true);
-  parameter Real scaleFactor = 1
+  parameter Real scaleFactor(min=Modelica.Constants.small) = 1
     "Scale factor for Fixed Point numbers"
     annotation(Dialog(group = "Fixed Point"));
   Integer U1fp "Fixed-point (integer) value of the input";
@@ -28,6 +28,8 @@ partial model RealSimpleOperation "Partial interface of a real operation with tw
     "minimum number that can be represented with Fixed Point notation"
     annotation(Evaluate=true, Dialog(group = "Fixed Point"));
 equation
+  assert(not FixedPoint or scaleFactor > Modelica.Constants.small, "MathOperations.RealType: the scale factor scaleFactor = " + String(scaleFactor)
+    + " must be greater than 0 with FixedPoint = true");
 
   annotation (Diagram(graphics),
                        Icon(graphics={Rectangle(

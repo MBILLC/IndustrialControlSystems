@@ -10,7 +10,7 @@ partial model RealNinOperation "Partial interface of a real operation with nInpu
        annotation(Evaluate=true, Dialog(group = "Fixed Point"));
   parameter Integer Nbit=16 " Number of bits for representing the real numbers"
     annotation (Dialog(group="Fixed Point", enable=FixedPoint));
-  parameter Real scaleFactor = 1
+  parameter Real scaleFactor(min=Modelica.Constants.small) = 1
     "Scale factor for Fixed Point numbers"
     annotation(Dialog(group = "Fixed Point"));
   Integer Ufp[nInput] "Fixed-point (integer) value of the inputs";
@@ -35,6 +35,8 @@ partial model RealNinOperation "Partial interface of a real operation with nInpu
     .Modelica.Blocks.Sources.RealExpression[nInput]  u_par(y = zeros(nInput)) if (not useInputs) "Zero inputs, used if useInputs = false" annotation(Placement(transformation(extent = {{-63.0,22.0},{-53.0,34.0}},rotation = 0.0,origin = {0.0,0.0})));
     .Modelica.Blocks.Interfaces.RealOutput u_set[nInput] "u value if not an input" annotation(Placement(transformation(extent = {{-38.0,18.0},{-18.0,38.0}},rotation = 0.0,origin = {0.0,0.0}),iconTransformation(extent = {{80,-10},{100,10}})));
 equation
+  assert(not FixedPoint or scaleFactor > Modelica.Constants.small, "MathOperations.RealType.Expression: the scale factor scaleFactor = " + String(scaleFactor)
+    + " must be greater than 0 with FixedPoint = true");
     connect(u_par.y,u_set) annotation(Line(points = {{-52.5,28},{-28,28}},color = {0,0,127}));
     connect(u,u_set) annotation(Line(points = {{-80,0},{-44,0},{-44,28},{-28,28}},color = {0,0,127}));
 

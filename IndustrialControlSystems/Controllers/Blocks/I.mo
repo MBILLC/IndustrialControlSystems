@@ -1,13 +1,16 @@
 within IndustrialControlSystems.Controllers.Blocks;
 model I "Integrator with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
-  parameter Real T = 1 "Integral time" annotation(Evaluate = true);
+  parameter Real T(min=Modelica.Constants.small) = 1 "Integral time" annotation(Evaluate = true);
   parameter Real y_start = 0 "State initial value" annotation(Evaluate = true);
 protected
   Real Y "Internal integrator state (anti-windup)";
 initial equation
   y = y_start;
 equation
+  assert(T > Modelica.Constants.small, "Controllers.Blocks.I: the integral time T = " + String(T)
+    + " s must be greater than 0");
+
   if AntiWindup then
     if not ts then
       der(Y) = 1/T*u + 1/eps*(y - Y);
@@ -84,7 +87,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "f9ac8de3c72716fdc527dae0e53cacfc80d327cc732ca8a1c7af3fec42c6b63d",
+      semanticHash = "f5f52cedff224bb22de22878d5dd33db37ce72a81dab77325f9c70012aa2b769",
       effects = {
         __CMP_Effect(
           id = "blk-i.law",

@@ -363,7 +363,7 @@ The model requirements are this family's behaviours: one requirement per `__CMP_
 ### Limitations the classes declare (the assumptions the stated level rests on)
 
 - `IndustrialControlSystems.Logical.LogicalOperations.And`: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
-- `FlipFlopSR`: sampled only: Ts = 0 is not supported
+- `FlipFlopSR`: sampled only: Ts = 0 is refused (assert)
 - `FlipFlopSR`: reset-dominant by default (IEC RS); setDominant = true gives the IEC SR
 - `Nand`: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
 - `Nor`: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop

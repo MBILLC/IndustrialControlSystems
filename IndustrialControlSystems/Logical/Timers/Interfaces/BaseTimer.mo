@@ -1,6 +1,6 @@
 within IndustrialControlSystems.Logical.Timers.Interfaces;
 partial model BaseTimer "Partial interface of a generic timer"
-  parameter Real Ts = 0.01 "Sampling time [s]" annotation(Evaluate=true);
+  parameter Real Ts(min=Modelica.Constants.small) = 0.01 "Sampling time [s]" annotation(Evaluate=true);
   Modelica.Blocks.Interfaces.BooleanInput S "Set signal"
                                                   annotation (Placement(
         transformation(extent={{-100,-20},{-60,20}}), iconTransformation(extent={{-100,20},
@@ -19,6 +19,9 @@ partial model BaseTimer "Partial interface of a generic timer"
   Modelica.Blocks.Interfaces.BooleanOutput Q "status of the timer"
     annotation (Placement(transformation(extent={{80,-40},{100,-20}}),
         iconTransformation(extent={{80,-10},{100,10}})));
+equation
+  assert(Ts > Modelica.Constants.small, "Logical.Timers: the sampling time Ts = " + String(Ts)
+    + " s must be greater than 0: the timers have no continuous version");
   annotation (Icon(graphics={
         Rectangle(
           extent={{-100,100},{100,-100}},

@@ -4,11 +4,11 @@ model PID_2dof_TDO_FullyEventBased
   extends Interfaces.Controller;
   parameter Real Kp = 1 "Gain"
     annotation(Dialog(group = "Parameters"));
-  parameter Real Ti = 10 "Integral time"
+  parameter Real Ti(min=Modelica.Constants.small) = 10 "Integral time"
     annotation(Dialog(group = "Parameters"));
   parameter Real Td = 0 "Derivative time"
     annotation(Dialog(group = "Parameters"));
-  parameter Real N = 5 "Derivative filter ratio"
+  parameter Real N(min=Modelica.Constants.small) = 5 "Derivative filter ratio"
     annotation(Dialog(group = "Parameters"));
   parameter Real b = 1 "SP weight in P action"
     annotation(Dialog(group = "Parameters"));
@@ -40,6 +40,11 @@ equation
   // the output switches between CSmin and CSmax, also without AntiWindup
   assert(CSmin <= CSmax, "PID_2dof_TDO_FullyEventBased: CSmin = " + String(CSmin) + " must not be greater than CSmax = "
     + String(CSmax) + ": the output switches between the two");
+  assert(Ti > Modelica.Constants.small, "PID_2dof_TDO_FullyEventBased: the integral time Ti = " + String(Ti)
+    + " s must be greater than 0");
+  assert(Td >= 0, "PID_2dof_TDO_FullyEventBased: the derivative time Td = " + String(Td) + " s must not be negative");
+  assert(N > Modelica.Constants.small, "PID_2dof_TDO_FullyEventBased: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
 
 algorithm
   when sample(0,Ts) then
@@ -218,7 +223,7 @@ algorithm
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "0a4254dfd27b73c7caff6a3118ea370b46a8308e8b382c406320300e73b7f3fb",
+      semanticHash = "2b2acb9c7ec151c87067057013c06520ed9ab8a1093b25fe0c716f596174b232",
       effects = {
         __CMP_Effect(
           id = "pid-2dof-tdo-feb.incremental-law",

@@ -8,7 +8,7 @@ model TwoPolesTwoZeroes
     annotation(Dialog(group = "Block parameters"));
   parameter Real T2 = 2 "second zero's time constant"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real T3 = 10 "pole's time constant"
+  parameter Real T3(min=Modelica.Constants.small) = 10 "pole's time constant"
     annotation(Dialog(group = "Block parameters"));
   parameter Real y_start = 0 "Output initial value"
     annotation(Dialog(group = "Initial conditions"));
@@ -16,11 +16,14 @@ model TwoPolesTwoZeroes
   Real z "Intermediate signal (zero output)";
   Real h "First zero state variable";
 protected
-  parameter Real A = T2/T3 "Ratio T2/T3 for partial fraction";
+  parameter Real A = if T3 > Modelica.Constants.small then T2/T3 else 0
+    "Ratio T2/T3 for partial fraction (0 is a placeholder where T3 is not positive: the assert reports it)";
   parameter Real B = 1 - A "Complement of A (= 1 - T2/T3)";
 initial equation
   y = y_start;
 equation
+  assert(T3 > Modelica.Constants.small, "Continuous.TwoPolesTwoZeroes: the pole time constant T3 = " + String(T3)
+    + " s must be greater than 0");
   assert(abs(A-1)>1e-8,"T2 must be != T3");
 
   z = T1*u + h;
@@ -87,7 +90,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "5aad43e6aa1cba877eb8ddf9d8980e437c2056ef590a66ece233e87654bf44ec",
+      semanticHash = "741669073c4b6687e1887ea44ed245a1592537b0017bb2cc5d32cacf9ad0c5d9",
       effects = {
         __CMP_Effect(
           id = "tpz-continuous.response",

@@ -4,11 +4,11 @@ model PID_2dof_TDO
   extends Interfaces.Controller;
   parameter Real Kp = 1 "Gain"
     annotation(Dialog(group = "Parameters"));
-  parameter Real Ti = 10 "Integral time"
+  parameter Real Ti(min=Modelica.Constants.small) = 10 "Integral time"
     annotation(Dialog(group = "Parameters"));
   parameter Real Td = 0 "Derivative time"
     annotation(Dialog(group = "Parameters"));
-  parameter Real N = 5 "Derivative filter ratio"
+  parameter Real N(min=Modelica.Constants.small) = 5 "Derivative filter ratio"
     annotation(Dialog(group = "Parameters"));
   parameter Real b = 1 "SP weight in P action"
     annotation(Dialog(group = "Parameters"));
@@ -41,6 +41,12 @@ equation
   // the output switches between CSmin and CSmax, also without AntiWindup
   assert(CSmin <= CSmax, "PID_2dof_TDO: CSmin = " + String(CSmin) + " must not be greater than CSmax = "
     + String(CSmax) + ": the output switches between the two");
+  assert(Ti > Modelica.Constants.small, "PID_2dof_TDO: the integral time Ti = " + String(Ti)
+    + " s must be greater than 0");
+  assert(Td >= 0, "PID_2dof_TDO: the derivative time Td = " + String(Td) + " s must not be negative");
+  assert(N > Modelica.Constants.small, "PID_2dof_TDO: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
+  assert(TDsteps >= 1, "PID_2dof_TDO: the number of steps TDsteps = " + String(TDsteps) + " must be at least 1");
 
 algorithm
   when sample(0,Ts/TDsteps) then
@@ -102,7 +108,8 @@ algorithm
       pvo     := pv;
       cso     := cs;
       dold    := d;
-      StepsUp :=((cs-CSmin)/(CSmax-CSmin)*Ts);
+      // equal limits: the output is constant, and the division would be 0/0
+      StepsUp := if CSmax > CSmin then (cs-CSmin)/(CSmax-CSmin)*Ts else 0;
 
     end if;
 
@@ -157,7 +164,8 @@ algorithm
   The Control Signal <FONT FACE=Courier>CS</FONT> computed by the PID controller can have two values: <FONT FACE=Courier>CSmin</FONT> and <FONT FACE=Courier>CSmax</FONT>.<br>
   The result is a rectangular wave, which duty cycle is proportional to the control action computed by the controller.<br>
   The sampling time <FONT FACE=Courier>Ts</FONT> is divided in <FONT FACE=Courier>TDsteps</FONT> intervals. For each one of these sub intervals, <br>
-  the CS may be at <FONT FACE=Courier>CSmin</FONT> or <FONT FACE=Courier>CSmax</FONT>. This results in a very high frequency sampling that may slow down the simulation.
+  the CS may be at <FONT FACE=Courier>CSmin</FONT> or <FONT FACE=Courier>CSmax</FONT>. This results in a very high frequency sampling that may slow down the simulation.<br>
+  With <FONT FACE=Courier>CSmin = CSmax</FONT> the output is constant.
   
   <h4>AntiWindUp mode</h4>
   If the boolean flag <FONT FACE=Courier>AntiWindup</FONT> is true the output of the block ( <FONT FACE=Courier>CS</FONT> ) saturates
@@ -205,7 +213,7 @@ algorithm
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "c95e482ac3248853cdc5ad254a789c9b38df5ddc3e58d063000800e2eacf19e1",
+      semanticHash = "45649a9608650917fbad08f14d983f021bce3fe578d6a5043118fd7dadb1ab93",
       effects = {
         __CMP_Effect(
           id = "pid-2dof-tdo.incremental-law",

@@ -141,7 +141,8 @@ EXPECTED_FAILURES = {
         ("Refuse_Delay_Ts_Zero", {"delay_disc.Ts": 0},
          r"Discrete\.Delay: the sampling time Ts = 0(\.0*)? s, which is the delay time, must be greater than 0"),
         ("Refuse_MultiStepsDelay_Ts_Zero", {"delay_multi.Ts": 0},
-         r"MultiStepsDelay: the sampling time Ts = 0(\.0*)? s must be greater than 0"),
+         # since 2.0.6 the base class has a check too, and the tools report that one first
+         r"(MultiStepsDelay|LinearSystems\.Discrete): the sampling time Ts = 0(\.0*)? s must be greater than 0"),
     ],
 }
 
@@ -194,6 +195,116 @@ EXPECTED_FAILURES.update({
          rf"Controllers\.D: the derivative time Td = {_VAL} s must not be negative"),
     ],
 })
+
+# Time constants, filter ratios, natural frequencies, thresholds, scale factors and sampling times (2.0.6). One case per
+# assert, on the class that declares it; a class that inherits an assert has no case of its own. A negative value is
+# used where the model then runs to its end without the assertion, 0 where the value is a sampling time, a step count
+# or a scale factor.
+def _positive(label, unit=" s"):
+    return rf"{label} = {_VAL}{unit} must be greater than 0"
+
+
+for _cls in ("PID_2dof", "PID_2dof_TDO", "PID_2dof_TDO_FullyEventBased"):
+    EXPECTED_FAILURES[f"Tests.Controllers.MCDC.Digital.{_cls}.Base"] += [
+        ("Refuse_Ti_Negative", {"dut.Ti": -5}, rf"\b{_cls}: " + _positive("the integral time Ti")),
+        ("Refuse_Td_Negative", {"Td": -1}, rf"\b{_cls}: the derivative time Td = {_VAL} s must not be negative"),
+        ("Refuse_N_Negative", {"dut.N": -5}, rf"\b{_cls}: " + _positive("the derivative filter ratio N", "")),
+    ]
+EXPECTED_FAILURES["Tests.Controllers.MCDC.Digital.PID_2dof_TDO.Base"] += [
+    ("Refuse_TDsteps_Zero", {"dut.TDsteps": 0},
+     rf"PID_2dof_TDO: the number of steps TDsteps = {_VAL} must be at least 1"),
+]
+for _cls in ("PID", "PD", "D"):
+    EXPECTED_FAILURES.setdefault(f"Tests.Controllers.MCDC.{_cls}.Base", []).append(
+        ("Refuse_N_Negative", {"dut.N": -10}, rf"Controllers\.{_cls}: " + _positive("the derivative filter ratio N", "")))
+EXPECTED_FAILURES.update({
+    "Tests.Controllers.MCDC.I.Base": [
+        ("Refuse_T_Negative", {"dut.T": -1}, r"Controllers\.I: " + _positive("the integral time T")),
+    ],
+    # the scheduled T is checked, not the parameter T, which stays at 5 s here
+    "Tests.Controllers.MCDC.I.GainScheduling": [
+        ("Refuse_T_GS_Negative", {"TGS": -2.5}, r"Controllers\.I: " + _positive("the integral time T")),
+    ],
+    # eps is the time constant of the tracking mode, declared in the two base classes
+    "Tests.Controllers.MCDC.PI.Tracking": [
+        ("Refuse_eps_Negative", {"dut.eps": -0.1}, r"Controllers: " + _positive("the tracking time constant eps")),
+    ],
+    "Tests.Controllers.MCDC.Blocks.FO.Tracking": [
+        ("Refuse_eps_Negative", {"dut.eps": -0.1}, r"Controllers\.Blocks: " + _positive("the tracking time constant eps")),
+    ],
+    "Tests.Controllers.MCDC.Blocks.FO.Base": [
+        ("Refuse_T_Negative", {"dut.T": -2}, r"Controllers\.Blocks\.FO: " + _positive("the time constant T")),
+    ],
+    "Tests.Controllers.MCDC.Blocks.I.Base": [
+        ("Refuse_T_Negative", {"dut.T": -5}, r"Controllers\.Blocks\.I: " + _positive("the integral time T")),
+    ],
+    "Tests.Controllers.MCDC.Blocks.LeadLAG.Base": [
+        ("Refuse_Tp_Negative", {"dut.Tp": -1}, r"Controllers\.Blocks\.LeadLAG: " + _positive("the pole time constant Tp")),
+    ],
+    # one assert for both limits of xi, but two ways to break it: a case each
+    "Tests.Controllers.MCDC.Blocks.ComplexPoles.Base": [
+        ("Refuse_omega_Negative", {"dut.omega": -1},
+         r"Controllers\.Blocks\.ComplexPoles: " + _positive("the natural frequency omega", " rad/s")),
+        ("Refuse_xi_Negative", {"dut.xi": -0.5},
+         rf"Controllers\.Blocks\.ComplexPoles: the damping ratio xi = {_VAL} must be between 0 and 1"),
+        ("Refuse_xi_Above1", {"dut.xi": 2},
+         rf"Controllers\.Blocks\.ComplexPoles: the damping ratio xi = {_VAL} must be between 0 and 1"),
+    ],
+    "Tests.LinearSystems.ComplexPolesContinuous": [
+        ("Refuse_omegan_Negative", {"cpStep.omegan": -2},
+         r"Continuous\.ComplexPoles: " + _positive("the natural frequency omegan", " rad/s")),
+    ],
+    "Tests.LinearSystems.ComplexPolesDiscrete": [
+        ("Refuse_omegan_Negative", {"cp1_BE.omegan": -2},
+         r"Discrete\.ComplexPoles: " + _positive("the natural frequency omegan", " rad/s")),
+    ],
+    "Tests.LinearSystems.TwoPolesTwoZeroesContinuous": [
+        ("Refuse_T3_Negative", {"tptz_T1.T3": -10},
+         r"Continuous\.TwoPolesTwoZeroes: " + _positive("the pole time constant T3")),
+    ],
+    "Tests.LinearSystems.TwoPolesTwoZeroesDiscrete": [
+        ("Refuse_T3_Negative", {"step_BE.T3": -0.5},
+         r"Discrete\.TwoPolesTwoZeroes: " + _positive("the pole time constant T3")),
+    ],
+    "Tests.LinearSystems.DiscreteClosedForms": [
+        ("Refuse_FirstOrder_tau_Negative", {"fo_BE.tau": -0.5},
+         r"Discrete\.FirstOrder: " + _positive("the time constant tau")),
+        ("Refuse_LeadLag_T2_Negative", {"ll_BE.T2": -0.5},
+         r"Discrete\.LeadLag: " + _positive("the pole time constant T2")),
+        ("Refuse_Ts_Zero", {"fo_BE.Ts": 0}, r"LinearSystems\.Discrete: " + _positive("the sampling time Ts")),
+    ],
+    "Tests.Logical.MCDC.Timer_On": [
+        ("Refuse_Ts_Zero", {"dut.Ts": 0}, r"Logical\.Timers: " + _positive("the sampling time Ts")),
+    ],
+    "Tests.Logical.MCDC.Counter": [
+        ("Refuse_Ts_Zero", {"dut.Ts": 0}, r"Logical\.Counter: " + _positive("the sampling time Ts")),
+    ],
+    "Tests.Logical.MCDC.FlipFlopSR.Base": [
+        ("Refuse_Ts_Zero", {"dut.Ts": 0}, r"Logical\.LogicalOperations: " + _positive("the sampling time Ts")),
+    ],
+    "Tests.BugFixes.NoiseGenZeroMean": [
+        ("Refuse_Ts_Zero", {"noise.Ts": 0}, r"Signals\.noiseGen: " + _positive("the sampling time Ts")),
+    ],
+    "Tests.MathOperations.MCDC.RealType.Add.FixedPoint": [
+        ("Refuse_scaleFactor_Zero", {"dut.scaleFactor": 0},
+         r"MathOperations\.RealType: " + _positive("the scale factor scaleFactor", "")),
+    ],
+    "Tests.MathOperations.MCDC.RealType.Expression.FixedPoint": [
+        ("Refuse_scaleFactor_Zero", {"dut.scaleFactor": 0},
+         # OpenModelica reports the min attribute, then divides by zero before it reaches the assertion
+         r"MathOperations\.RealType\.Expression: " + _positive("the scale factor scaleFactor", "")
+         + r"|violating min constraint: \S+ <= dut\.scaleFactor, has value: 0"),
+    ],
+    # equal thresholds are legal (a relay without hysteresis), swapped ones are not
+    "Tests.Controllers.MCDC.Logic.RelayHysteresis.Base": [
+        ("Refuse_Thresholds_Swapped", {"ThL": 0.5},
+         rf"RelayHysteresis: the low threshold ThL = {_VAL} must not be greater than the high threshold ThH = {_VAL}"),
+    ],
+})
+EXPECTED_FAILURES["Tests.LinearSystems.ContinuousClosedForms"] += [
+    ("Refuse_FirstOrder_tau_Negative", {"fo.tau": -3}, r"Continuous\.FirstOrder: " + _positive("the time constant tau")),
+    ("Refuse_LeadLag_T2_Negative", {"ll.T2": -5}, r"Continuous\.LeadLag: " + _positive("the pole time constant T2")),
+]
 
 LIBRARY_SUBPACKAGES = {"Controllers", "LinearSystems", "Logical", "MathOperations"}
 

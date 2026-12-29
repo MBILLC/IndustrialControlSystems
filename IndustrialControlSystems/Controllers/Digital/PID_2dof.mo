@@ -3,11 +3,11 @@ model PID_2dof "Digital 2-dof PID controller"
   extends Interfaces.Controller;
   parameter Real Kp = 1 "Gain"
     annotation(Dialog(group = "Parameters"));
-  parameter Real Ti = 10 "Integral time"
+  parameter Real Ti(min=Modelica.Constants.small) = 10 "Integral time"
     annotation(Dialog(group = "Parameters"));
   parameter Real Td = 0 "Derivative time"
     annotation(Dialog(group = "Parameters"));
-  parameter Real N = 5 "Derivative filter ratio"
+  parameter Real N(min=Modelica.Constants.small) = 5 "Derivative filter ratio"
     annotation(Dialog(group = "Parameters"));
   parameter Real b = 1 "SP weight in P action"
     annotation(Dialog(group = "Parameters"));
@@ -25,6 +25,13 @@ protected
   discrete Real dd "Derivative action increment";
   discrete Real cs "Internal control signal";
   discrete Real dcs "Control signal increment";
+equation
+  assert(Ti > Modelica.Constants.small, "PID_2dof: the integral time Ti = " + String(Ti)
+    + " s must be greater than 0");
+  assert(Td >= 0, "PID_2dof: the derivative time Td = " + String(Td) + " s must not be negative");
+  assert(N > Modelica.Constants.small, "PID_2dof: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
+
 algorithm
   when sample(0,Ts) then
 
@@ -165,7 +172,7 @@ algorithm
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "095c23ef8b0e069413875831dbebe9931f7fb86535854779c4f43929231816bc",
+      semanticHash = "ad50619dfc8e084887429938f969e3fed5ff7c25778137eec0132f83cd6a1ecb",
       effects = {
         __CMP_Effect(
           id = "pid-2dof.incremental-law",

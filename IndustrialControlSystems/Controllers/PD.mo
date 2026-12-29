@@ -5,7 +5,7 @@ model PD "Proportional + Derivative controller"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   parameter Real Td = 1 "Derivative time"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
-  parameter Real N =  10 "Derivative filter ratio"
+  parameter Real N(min=Modelica.Constants.small) = 10 "Derivative filter ratio"
     annotation(Evaluate = true, Dialog(group = "Parameters"));
   Real Fin "Low-pass filtered error, scaled by Kp*N (state of the derivative filter)";
   Real satin "input of the saturation block";
@@ -23,14 +23,16 @@ initial equation
     // Discrete time initialisation
     pre(Fin) = Kp*(1 + N)*(SP - PV) + bias
                - (if AntiWindup then max(CSmin,min(CSmax,CS_start)) else CS_start);
-  else
-    // Continuous time initialisation
+  elseif Td > 0 then
+    // Continuous time initialisation (without derivative, Td = 0, there is no state)
     Fin = Kp*(1 + N)*(SP - PV) + bias
           - (if AntiWindup then max(CSmin,min(CSmax,CS_start)) else CS_start);
   end if;
 
 equation
   assert(Td >= 0, "Controllers.PD: the derivative time Td = " + String(Td) + " s must not be negative");
+  assert(N > Modelica.Constants.small, "Controllers.PD: the derivative filter ratio N = " + String(N)
+    + " must be greater than 0");
 
   if Ts > 0 then
     // Discrete time controller
@@ -56,7 +58,12 @@ equation
     CS    = if AntiWindup then max(CSmin,min(CSmax,satin)) else satin;
     // proportional action + real derivative action Kp*N*(e - lowpass(e))
     satin = if ts then tr else Kp*(SP - PV) + Kp*N*(SP - PV) - Fin + bias;
-    Fin + Td/N*der(Fin) = Kp*N*(SP - PV);
+    if Td > 0 then
+      Fin + Td/N*der(Fin) = Kp*N*(SP - PV);
+    else
+      // no derivative action: CS = Kp*(SP - PV) + bias, as in P
+      Fin = Kp*N*(SP - PV);
+    end if;
   end if;
 
   annotation (Icon(graphics={Text(
@@ -77,6 +84,12 @@ equation
   the state of the derivative filter is initialised accordingly. In the sampled version
   (Ts &gt; 0) the state is set one sample before t = 0, so the derivative part has already
   decayed by one filter step at t = 0.
+  <br/><br/>
+  In continuous time (Ts = 0) with <code>Td = 0</code> there is no derivative part and no state: the block is
+  the proportional controller <a href=\"modelica://IndustrialControlSystems.Controllers.P\">P</a> with the same Kp, and
+  <code>CS_start</code> has no effect.
+  <br/><br/>
+  An assertion stops the simulation if N is not greater than 0 or Td is negative.
   <br/><br/>
   <b>Scheme</b><br/><br/>
   <img src=\"modelica://IndustrialControlSystems/Resources/Images/Controllers/PropDerivative.png\">
@@ -125,7 +138,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "5fb278aef92dcec9b4c519adb61524f69e12894293e2a70d23fbc52bfdbbae46",
+      semanticHash = "f63019bdecb45200afa23845582763e5a3a3ce32dcf3fde01afb5198c52918b9",
       effects = {
         __CMP_Effect(
           id = "pd-controller.initialisation",
@@ -214,5 +227,6 @@ equation
                       "the sampled branch (Ts > 0) reads SP and PV by sample-and-hold, without an anti-alias filter",
                       "the sampled branch is verified only as an approximation band around the continuous law at Ts = 0.05 s, not as a device-exact algorithm",
                       "useGS has no effect: this class has no gain-scheduling inputs",
-                      "no integral state: on release from tracking CS steps from TR to the control law"}));
+                      "no integral state: on release from tracking CS steps from TR to the control law",
+                      "continuous with Td = 0: a proportional controller without state, CS_start has no effect; shown by the regression test Tests.BugFixes.PDNoDerivative, not by a claim"}));
 end PD;

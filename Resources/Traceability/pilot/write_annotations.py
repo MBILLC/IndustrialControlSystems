@@ -276,6 +276,9 @@ def pid_controllers():
             lim.append("useGS has no effect: this class has no gain-scheduling inputs")
         if cls in ("P", "PD", "D"):
             lim.append("no integral state: on release from tracking CS steps from TR to the control law")
+        if cls == "PD":
+            lim.append("continuous with Td = 0: a proportional controller without state, CS_start has no effect; shown by the "
+                       "regression test Tests.BugFixes.PDNoDerivative, not by a claim")
         if cls == "PID":
             lim.append("default back-calculation time Tt = max(1e3*eps, sqrt(Ti*Td)) is at least 100 s with eps = 0.1, "
                        "so the default PID still winds up: set Tt explicitly (only Tt = sqrt(Ti*Td) is verified)")
@@ -435,6 +438,8 @@ def blocks_relays():
                   "0.1 (checks exceedsMax, exceedsMin), report sec 3.4", S, domain="AntiWindup = false")
         mcdc_establish(pkg, c, ["exceedsMax", "exceedsMin"])
         limitations(C, "continuous only (no Ts)", "Ymin and Ymax act only with AntiWindup = true")
+        if cls == "ComplexPoles":
+            limitations(C, "xi outside 0 to 1 is refused (assert): no overdamped pair")
     for cls, pre, stmt in (("Relay", "relay", "y = Ymax where u >= Th and Ymin elsewhere (no hysteresis)"),
                            ("RelayHysteresis", "relay-hysteresis",
                             "y = Ymax after u reached ThH, Ymin after u reached ThL, and initState before either")):
@@ -721,7 +726,7 @@ def logic_comparisons():
     c = claim(C, "flipflop-sr.logic", "set-dominant", "closed-form",
               "with setDominant = true S = R = true keeps y1 set (IEC SR)", None, S, domain="setDominant = true")
     establish(c, "Tests.BugFixes.FlipFlopSRDominance", ["chkSet"])
-    limitations(C, "sampled only: Ts = 0 is not supported", "reset-dominant by default (IEC RS); setDominant = true gives the IEC SR")
+    limitations(C, "sampled only: Ts = 0 is refused (assert)", "reset-dominant by default (IEC RS); setDominant = true gives the IEC SR")
     ops = {"Equal": "equal", "NotEqual": "notequal", "Great": "great", "GreatEq": "greateq", "Less": "less", "LessEq": "lesseq"}
     for typ, tpre, T in (("RealType", "real", "Tests.Logical.Comparisons.RealComparisons"),
                          ("IntegerType", "integer", "Tests.Logical.Comparisons.IntegerComparisons")):

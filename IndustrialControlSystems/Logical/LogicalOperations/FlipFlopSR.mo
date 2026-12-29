@@ -115,6 +115,6 @@ info="
               evidence = "report sec 3.8; Tests.BugFixes.FlipFlopSRDominance")
           })
       },
-      limitations = {"sampled only: Ts = 0 is not supported",
+      limitations = {"sampled only: Ts = 0 is refused (assert)",
                       "reset-dominant by default (IEC RS); setDominant = true gives the IEC SR"}));
 end FlipFlopSR;

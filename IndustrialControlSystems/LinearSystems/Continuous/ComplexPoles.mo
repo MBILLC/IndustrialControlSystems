@@ -3,7 +3,7 @@ model ComplexPoles "Process with complex poles"
   extends Interfaces.BaseBlock;
   parameter Real xi = 0.8 "Damping coefficient"
     annotation(Dialog(group = "Block parameters"));
-  parameter Real omegan = 0.1 "Natural frequency"
+  parameter Real omegan(min=Modelica.Constants.small) = 0.1 "Natural frequency"
     annotation(Dialog(group = "Block parameters"));
   parameter Real mu = 1 "Gain"
     annotation(Dialog(group = "Block parameters"));
@@ -16,6 +16,8 @@ initial equation
   y  = y_start;
   dy = dy_start;
 equation
+  assert(omegan > Modelica.Constants.small, "Continuous.ComplexPoles: the natural frequency omegan = " + String(omegan)
+    + " rad/s must be greater than 0");
   assert(xi>= 0 and xi <= 1,"Damping coefficient must be between 0 and 1.");
 
   dy = der(y);
@@ -58,7 +60,9 @@ equation
   <p>
   with <FONT FACE=Courier>dy = der(y)</FONT>. The output starts at <FONT FACE=Courier>y_start</FONT> with slope <FONT FACE=Courier>dy_start</FONT>.
   The static gain is <FONT FACE=Courier>mu</FONT>, the natural frequency <FONT FACE=Courier>omegan</FONT> [rad/s] and the damping coefficient
-  <FONT FACE=Courier>xi</FONT>; an assertion stops the simulation if <FONT FACE=Courier>xi</FONT> is outside [0, 1].
+  <FONT FACE=Courier>xi</FONT>; an assertion stops the simulation if <FONT FACE=Courier>xi</FONT> is outside [0, 1]
+  or <FONT FACE=Courier>omegan</FONT> is not greater than 0.
+  With xi &gt; 1 the system has two real poles: use two first-order blocks in series, or TransferFunction.
   </p>
 </HTML>", revisions="<html>
 <dl><dt>Industrial Control Systems (v 1.0.0) : April-May 2012</dt>
@@ -80,7 +84,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "e55bfb445869e11e9e8164464e27366cdfd46230f3dfaeaaaff4a330442db5f5",
+      semanticHash = "bf18600ea9410e0f2236ff028761b95f21ccf32f83a33e6e6e253e8b53074cd8",
       effects = {
         __CMP_Effect(
           id = "complexpoles-continuous.response",

@@ -5,7 +5,7 @@ partial model Block "Partial interface for a continuous time control block"
   Boolean ts "Track switch (true: tracking mode)";
   parameter Boolean useTS = false "=true, if TS input is enabled"
   annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
-  parameter Real eps = 0.001
+  parameter Real eps(min=Modelica.Constants.small) = 0.001
     "Small time constant used in tracking mode"
     annotation(Evaluate = true, Dialog(group = "Tracking"));
   parameter Boolean AntiWindup = false
@@ -40,6 +40,8 @@ protected
 equation
   assert(not AntiWindup or Ymin <= Ymax, "Controllers.Blocks: Ymin = " + String(Ymin) + " must not be greater than Ymax = "
     + String(Ymax) + ": the output cannot respect both limits");
+  assert(eps > Modelica.Constants.small, "Controllers.Blocks: the tracking time constant eps = " + String(eps)
+    + " s must be greater than 0");
 
   connect(TR_in, TR);
   connect(TS_in, TS);

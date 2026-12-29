@@ -1,7 +1,7 @@
 within IndustrialControlSystems.Logical.LogicalOperations.Interfaces;
 partial model LogicalBlock2x2
   "partial interface of a generic 2x2 logical block"
-  parameter Real Ts = 0.1 "sampling time";
+  parameter Real Ts(min=Modelica.Constants.small) = 0.1 "sampling time";
   Modelica.Blocks.Interfaces.BooleanInput u1 "input"
     annotation (Placement(transformation(extent={{-100,30},{-60,70}},
           rotation=0), iconTransformation(extent={{-100,30},{-60,70}})));
@@ -14,6 +14,9 @@ partial model LogicalBlock2x2
   Modelica.Blocks.Interfaces.BooleanOutput y2 "output"
     annotation (Placement(transformation(extent={{80,-60},{100,-40}},
           rotation=0), iconTransformation(extent={{80,-54},{100,-34}})));
+equation
+  assert(Ts > Modelica.Constants.small, "Logical.LogicalOperations: the sampling time Ts = " + String(Ts)
+    + " s must be greater than 0: a flip-flop has no continuous version");
   annotation (Diagram(graphics),
                        Icon(graphics={Rectangle(
           extent={{-100,100},{100,-100}},

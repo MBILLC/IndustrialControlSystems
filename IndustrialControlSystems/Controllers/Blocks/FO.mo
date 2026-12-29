@@ -2,13 +2,16 @@ within IndustrialControlSystems.Controllers.Blocks;
 model FO "First Order process with tracking mode (and limiter)"
   extends IndustrialControlSystems.Controllers.Interfaces.Block;
   parameter Real mu = 1 "Gain of the system" annotation(Evaluate = true);
-  parameter Real T = 1 "Pole time constant" annotation(Evaluate = true);
+  parameter Real T(min=Modelica.Constants.small) = 1 "Pole time constant" annotation(Evaluate = true);
   parameter Real y_start = 0 "output initial value" annotation(Evaluate = true);
 protected
   Real Y "output before saturation";
 initial equation
   Y = y_start;
 equation
+  assert(T > Modelica.Constants.small, "Controllers.Blocks.FO: the time constant T = " + String(T)
+    + " s must be greater than 0");
+
   if not ts then
     if AntiWindup then
       y = min(Ymax,max(Ymin,Y));
@@ -88,7 +91,7 @@ equation
     __CMP_Evidence(
       schema = "0.1",
       updated = "2026-12-22T00:13:00Z",
-      semanticHash = "6ac0e1a99614b20442980113b648935b6f83337489a9f24dbd9171d19956350b",
+      semanticHash = "1e91ece389f30361dfd234e0ff945b834aab834fec6ab20304703e745448ea64",
       effects = {
         __CMP_Effect(
           id = "blk-fo.law",

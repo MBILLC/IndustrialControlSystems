@@ -37,6 +37,9 @@ info="
     <li><b>TwoPolesTwoZeroes</b> &mdash; integrator, one pole and two zeros mu*(1+s*T1)*(1+s*T2)/(s*(1+s*T3))</li>
     <li><b>TransferFunction</b> &mdash; generic rational transfer function num(s)/den(s)</li>
   </ul>
+  The pole time constants (tau, T2 of LeadLag, T3 of TwoPolesTwoZeroes) and omegan must be greater than 0: an
+  assertion stops the simulation otherwise. A process with an unstable pole is modelled with
+  <code>TransferFunction</code>, for example 1/(1 - 2*s) with num = {1}, den = {-2, 1}.
   </p>
   </HTML>", revisions="<html>
 </html>"));

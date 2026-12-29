@@ -12,7 +12,7 @@
 - IndustrialControlSystems.Logical.LogicalOperations.And: default Ts = 0.1 s samples and holds the output: set Ts = 0 in a continuous loop
 - FlipFlopSR / flipflop-sr.logic: valid over Ts = 0.1 s (sampled only); q_start false and true
 - FlipFlopSR / flipflop-sr.logic/set-dominant: valid over setDominant = true
-- FlipFlopSR: sampled only: Ts = 0 is not supported
+- FlipFlopSR: sampled only: Ts = 0 is refused (assert)
 - FlipFlopSR: reset-dominant by default (IEC RS); setDominant = true gives the IEC SR
 - Nand / nand-gate.continuous: valid over Ts = 0; 3 and 2 inputs
 - Nand / nand-gate.sampled: valid over Ts = 0.1 s; 3 inputs
