@@ -580,6 +580,89 @@
     }
   },
   {
+    "name": "BugFixes_PDNoDerivative",
+    "model": "Tests.BugFixes.PDNoDerivative",
+    "variables": [
+      "p.CS",
+      "pOpt.CS",
+      "passed",
+      "pd.CS",
+      "pdOpt.CS",
+      "pdStart.CS",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.15848001604899764,
+      "steps": 1204,
+      "rhs_evaluations": 2020,
+      "jacobian_evaluations": 204,
+      "time_events": 204,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-fx-full'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 30793,
+    "record": {
+      "schema": 1,
+      "record_id": "8e5bb4e10c7cae0ee741b56a1fde97851366d23656a4c1040cb679eeed68e492",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-28T23:49:18",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "7b4df6cbc679877bef8bbf1ca13a6558",
+        "impact_fmu_id": "tests_bugfixes_pdnoderivative_20261228_234916_27dff22",
+        "model_description_sha256": "774dd8210619bca2d4ed6b6a0c450c33c4ed82d97da66537916737ba677467f6"
+      },
+      "experiment": {
+        "case_entry_sha256": "6b0c6dddb532f88ddc0ae4f9ad90d3283403ce0fcdb2794a87b1af2abaeabc35",
+        "descriptor": "impact workspace 'ics-fx-full'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_pdnoderivative_20261228_234915_517a911",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-fx-full",
+        "definition_sha256": "93efe0717b9e40f1473eabd643244180bd55795697482c57a5295988f2857146"
+      },
+      "model": {
+        "class": "Tests.BugFixes.PDNoDerivative",
+        "libraries": [
+          {
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.6",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.6"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 30793,
+        "file": "BugFixes_PDNoDerivative.npz",
+        "format": "npz",
+        "sha256": "54eaeb866c6d0a9f2b21c8e7c84d3afb4acf847989aeccf4a4d310336ec3d597"
+      },
+      "run": {
+        "utc": "2026-12-28T23:49:21+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
     "name": "BugFixes_PowNonPositiveExponent",
     "model": "Tests.BugFixes.PowNonPositiveExponent",
     "variables": [
@@ -658,6 +741,87 @@
           "api": 1,
           "commit": "12f298b12a058cbbb2fe9e3638f7e8983e53bad4",
           "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BugFixes_TDOEqualLimits",
+    "model": "Tests.BugFixes.TDOEqualLimits",
+    "variables": [
+      "feb.CS",
+      "passed",
+      "tdo.CS",
+      "tdoAW.CS",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.16417935001663864,
+      "steps": 1272,
+      "rhs_evaluations": 3672,
+      "jacobian_evaluations": 600,
+      "time_events": 600,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ics-fx-full'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 2690,
+    "record": {
+      "schema": 1,
+      "record_id": "728490494a5cf5ddaf22912ef50159dd98824fbaddbe38f4af8dbe6b659c6d2d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-28T23:49:24",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "400be76a576368267677d3f8c96a5c7c",
+        "impact_fmu_id": "tests_bugfixes_tdoequallimits_20261228_234922_7bcb2d1",
+        "model_description_sha256": "fe8d025ef7770158d1fa4b52af40ebe57df41d287208ea4e4358499ded59e1fa"
+      },
+      "experiment": {
+        "case_entry_sha256": "b71579eaed9a7fa7f4b2ddb5c007f5d7f58f1982717841af2037973cff5cf28c",
+        "descriptor": "impact workspace 'ics-fx-full'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "tests_bugfixes_tdoequallimits_20261228_234921_c261f7c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ics-fx-full",
+        "definition_sha256": "1922a514b8d254770e5a59b42d1ba2e73a2d7ce7dd0fd703fbb20d4179f633ee"
+      },
+      "model": {
+        "class": "Tests.BugFixes.TDOEqualLimits",
+        "libraries": [
+          {
+            "name": "Tests",
+            "uses": {
+              "IndustrialControlSystems": "2.0.6",
+              "Modelica": "4.1.0"
+            },
+            "version": "2.0.6"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 2690,
+        "file": "BugFixes_TDOEqualLimits.npz",
+        "format": "npz",
+        "sha256": "f9c0473d010d710eca31580419a053023497ea1db6fabbfa6f1be3fd0587773d"
+      },
+      "run": {
+        "utc": "2026-12-28T23:49:27+00:00",
+        "modcheck": {
+          "api": 1
         }
       }
     }
